@@ -177,6 +177,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-content-encoding',
   },
   {
+    id: '@monok-ui/core/highlight-match',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'highlight-match.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-highlight-match.md'),
+    refRoute: '/reference/core-highlight-match',
+  },
+  {
+    id: '@monok-ui/core/hsts-header',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'hsts-header.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-hsts-header.md'),
+    refRoute: '/reference/core-hsts-header',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),

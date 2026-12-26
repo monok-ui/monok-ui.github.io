@@ -102,6 +102,8 @@ export default defineConfig({
           { text: '@monok-ui/core/link-header', link: '/reference/core-link-header' },
           { text: '@monok-ui/core/skeleton-a11y', link: '/reference/core-skeleton-a11y' },
           { text: '@monok-ui/core/content-encoding', link: '/reference/core-content-encoding' },
+          { text: '@monok-ui/core/highlight-match', link: '/reference/core-highlight-match' },
+          { text: '@monok-ui/core/hsts-header', link: '/reference/core-hsts-header' },
           { text: '@monok-ui/tokens', link: '/reference/tokens' },
           { text: '@monok-ui/dom', link: '/reference/dom' },
           { text: '@monok-ui/registry-schema', link: '/reference/registry-schema' },
