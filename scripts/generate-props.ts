@@ -14,6 +14,11 @@ const output = path.join(root, 'src/generated/props.json');
 const targets: Array<{ name: string; file: string; component?: string }> = [
   { name: 'ButtonProps', file: 'button.tsx', component: 'Button' },
   { name: 'InputProps', file: 'input.tsx', component: 'Input' },
+  { name: 'TextareaProps', file: 'textarea.tsx', component: 'Textarea' },
+  { name: 'NumberInputProps', file: 'number-input.tsx', component: 'NumberInput' },
+  { name: 'RadioGroupProps', file: 'radio-group.tsx', component: 'RadioGroup' },
+  { name: 'RadioOption', file: 'radio-group.tsx' },
+  { name: 'SliderProps', file: 'slider.tsx', component: 'Slider' },
   { name: 'CheckboxProps', file: 'checkbox.tsx', component: 'Checkbox' },
   { name: 'SwitchProps', file: 'switch.tsx', component: 'Switch' },
   { name: 'SelectProps', file: 'select.tsx', component: 'Select' },

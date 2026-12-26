@@ -3,14 +3,22 @@ export interface ComponentEntry {
   name: string;
   /** One sentence: what it is for. */
   summary: string;
+  /** Ids of the platforms that have it. Leave out when all of them do. */
+  platforms?: string[];
 }
 
-/** The twelve listed components. A component only goes here once it passes `pnpm run check`. */
+const web = ['react', 'vue', 'angular'];
+
+/** The listed components. A component only goes here once it passes `pnpm run check`. */
 export const components: ComponentEntry[] = [
   { slug: 'button', name: 'Button', summary: 'Runs an action, and shows progress while it runs.' },
   { slug: 'input', name: 'Input', summary: 'One line of text with a label, help and error text.' },
+  { slug: 'textarea', name: 'Textarea', summary: 'Several lines of text with a label, help and error text.', platforms: web },
+  { slug: 'number-input', name: 'NumberInput', summary: 'Takes an exact number, with buttons to step it.', platforms: web },
   { slug: 'checkbox', name: 'Checkbox', summary: 'Turns one option on or off inside a form.' },
+  { slug: 'radio-group', name: 'RadioGroup', summary: 'Picks one option from a few that all stay visible.', platforms: web },
   { slug: 'switch', name: 'Switch', summary: 'Changes a setting that applies right away.' },
+  { slug: 'slider', name: 'Slider', summary: 'Picks a number from a range by dragging.', platforms: web },
   { slug: 'select', name: 'Select', summary: 'Picks one option from a short list.' },
   { slug: 'combobox', name: 'Combobox', summary: 'Picks one option from a long list by typing.' },
   { slug: 'dropdown-menu', name: 'DropdownMenu', summary: 'Opens a list of actions from a button.' },

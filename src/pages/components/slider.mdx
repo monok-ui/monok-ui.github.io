@@ -1,0 +1,46 @@
+---
+layout: ../../layouts/Doc.astro
+title: Slider
+description: Picks a number from a range by dragging.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SliderBasic from '../../demos/slider-basic';
+import SliderCommit from '../../demos/slider-commit';
+
+<PlatformDemo component="slider" file="slider-basic"><SliderBasic client:load /></PlatformDemo>
+
+Use a slider when the exact number does not matter and the effect is visible right away. For exact numbers, use [NumberInput](/components/number-input/).
+
+`formatValue` sets the text of the value, on screen and for screen readers.
+
+## Wait for the end
+
+`onValueChange` runs all the time while people drag. For slow work, such as a search, use `onValueCommit`. It runs once, when they let go.
+
+<Demo file="slider-commit"><SliderCommit client:visible /></Demo>
+
+## In a form
+
+Give it a `name` and it submits its number. A form reset restores `defaultValue`.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>→</kbd> | One step up. |
+| <kbd>↓</kbd> <kbd>←</kbd> | One step down. |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | A larger step. The browser decides how large. |
+| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the lowest or highest value. |
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML range `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="SliderProps" />

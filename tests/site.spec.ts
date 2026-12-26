@@ -130,5 +130,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(12);
+  expect(components).toHaveLength(16);
 });

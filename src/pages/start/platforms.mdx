@@ -12,14 +12,14 @@ All platforms use the same state machines, so a component opens, closes and sele
 
 | Platform | Components | How it is tested |
 | --- | --- | --- |
-| React 18 and 19 | All 12 | Chrome, Firefox and WebKit, mouse and keyboard |
-| Vue 3.5 | All 12 | The same tests as React |
-| Angular 17.1 and newer | All 12 | The same tests as React, on Angular 19 |
-| React Native 0.73 and newer | All 12 | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, both with React Native 0.79, and in Chrome through react-native-web |
-| uni-app with Vue 3 | All 12 | As a phone web page. The WeChat build is compiled, not run |
-| Plain HTML | 6 of 12 | Chrome, Firefox and WebKit, mouse and keyboard |
+| React 18 and 19 | All | Chrome, Firefox and WebKit, mouse and keyboard |
+| Vue 3.5 | All | The same tests as React |
+| Angular 17.1 and newer | All | The same tests as React, on Angular 19 |
+| React Native 0.73 and newer | 12 | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, both with React Native 0.79, and in Chrome through react-native-web |
+| uni-app with Vue 3 | 12 | As a phone web page. The WeChat build is compiled, not run |
+| Plain HTML | 6 | Chrome, Firefox and WebKit, mouse and keyboard |
 
-WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
+Textarea, RadioGroup, Slider and NumberInput are new, and so far only on the web. WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
 
 ## Install
 

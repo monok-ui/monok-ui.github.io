@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, Popover, Select, Switch, Tabs, Toaster, Tooltip, toast } from '@monok-ui/react';
+import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, NumberInput, Popover, RadioGroup, Select, Slider, Switch, Tabs, Textarea, Toaster, Tooltip, toast } from '@monok-ui/react';
 
 const cities = ['Lisbon', 'Lagos', 'Lima', 'London'].map((city) => ({ value: city, label: city }));
 
@@ -8,6 +8,31 @@ const previews: Record<string, () => React.ReactElement> = {
   input: () => (
     <div className="stack">
       <Input label="Name" placeholder="Ada" />
+    </div>
+  ),
+  textarea: () => (
+    <div className="stack">
+      <Textarea label="Note" rows={2} placeholder="Ring twice" />
+    </div>
+  ),
+  'number-input': () => (
+    <div className="stack">
+      <NumberInput label="Guests" min={1} max={12} defaultValue={2} />
+    </div>
+  ),
+  'radio-group': () => (
+    <RadioGroup
+      label="Size"
+      items={[
+        { value: 's', label: 'Small' },
+        { value: 'm', label: 'Medium' },
+      ]}
+      defaultValue="s"
+    />
+  ),
+  slider: () => (
+    <div className="stack">
+      <Slider label="Volume" showValue defaultValue={40} />
     </div>
   ),
   checkbox: () => <Checkbox label="Remember me" defaultChecked />,

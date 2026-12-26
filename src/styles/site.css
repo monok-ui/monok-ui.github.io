@@ -756,8 +756,8 @@
 
   /* Fields fill their container, so a field or form alone on the stage needs a width. */
 
-  .demo-stage > astro-island > :is(form, [data-scope='select'], [data-scope='combobox'], [data-scope='input']),
-  .demo-stage > astro-island > div:not([data-mk-design]) > [data-part='root']:is([data-scope='select'], [data-scope='combobox'], [data-scope='input']) {
+  .demo-stage > astro-island > :is(form, [data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input']),
+  .demo-stage > astro-island > div:not([data-mk-design]) > :is([data-part='root'], [data-part='field']):is([data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input']) {
     width: min(320px, calc(100vw - 80px));
     max-width: 100%;
   }

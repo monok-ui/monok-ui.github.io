@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Doc.astro
+title: NumberInput
+description: Takes an exact number, with buttons to step it.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import NumberInputBasic from '../../demos/number-input-basic';
+import NumberInputDecimals from '../../demos/number-input-decimals';
+
+<PlatformDemo component="number-input" file="number-input-basic"><NumberInputBasic client:load /></PlatformDemo>
+
+Use it for amounts, such as quantities and prices. For digits that are not a number, such as a phone number, use [Input](/components/input/).
+
+People can type freely. `onValueChange` runs after a step, on <kbd>Enter</kbd> and when they leave the field. A number outside `min` and `max` moves to the nearest limit, and text that is not a number goes back to the last value.
+
+## Decimals
+
+Steps stay exact, so three steps of 0.1 give 0.3. `decimalSeparator` sets the character people see and type. The form still submits a plain number, such as `2.5`.
+
+<Demo file="number-input-decimals"><NumberInputDecimals client:visible /></Demo>
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>↓</kbd> | One step up or down. |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Ten steps up or down. |
+| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to `min` or `max`, when they are set. |
+
+The step buttons are for pointers, so <kbd>Tab</kbd> skips them.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="NumberInputProps" />

@@ -17,7 +17,7 @@ if (!fs.existsSync(dist)) {
 }
 
 // 1. Every listed component has a page with a live demo, props and accessibility or keyboard notes.
-for (const { slug, name } of components) {
+for (const { slug, name, platforms: available } of components) {
   const page = read(`src/pages/components/${slug}.mdx`);
   const demo = /<PlatformDemo component="[\w-]+" file="([\w-]+)">/.exec(page)?.[1];
   if (!demo) problems.push(`${name}: the page has no live demo`);
@@ -25,7 +25,7 @@ for (const { slug, name } of components) {
     problems.push(`${name}: the first demo does not use the component`);
   }
   for (const platform of platforms) {
-    if (!platform.file || (platform.id === 'wc' && withoutHtml.includes(slug))) continue;
+    if (!platform.file || (available && !available.includes(platform.id)) || (platform.id === 'wc' && withoutHtml.includes(slug))) continue;
     if (!fs.existsSync(path.join(root, 'src/examples', slug, platform.file))) {
       problems.push(`${name}: no ${platform.name} example`);
     }

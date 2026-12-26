@@ -46,7 +46,7 @@ const initial: Booking[] = [
 
 let nextId = 4;
 
-/** A room booking board that uses all twelve components. */
+/** A room booking board built with the components. */
 export default function HomeBoard() {
   const [bookings, setBookings] = useState(initial);
   const [day, setDay] = useState<Day>('today');
