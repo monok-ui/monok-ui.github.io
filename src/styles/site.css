@@ -465,6 +465,7 @@
 
   .demo-stage {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     min-height: 208px;
     min-width: 0;
@@ -756,8 +757,8 @@
 
   /* Fields fill their container, so a field or form alone on the stage needs a width. */
 
-  .demo-stage > astro-island > :is(form, [data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input']),
-  .demo-stage > astro-island > div:not([data-mk-design]) > :is([data-part='root'], [data-part='field']):is([data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input']) {
+  .demo-stage > astro-island > :is(form, [data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input'], [data-scope='date-picker'], [data-scope='file-upload'], [data-scope='progress'], [data-scope='alert'], [data-scope='card']),
+  .demo-stage > astro-island > div:not([data-mk-design]) > :is([data-part='root'], [data-part='field']):is([data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input'], [data-scope='date-picker'], [data-scope='file-upload'], [data-scope='progress'], [data-scope='alert'], [data-scope='card']) {
     width: min(320px, calc(100vw - 80px));
     max-width: 100%;
   }
@@ -773,6 +774,7 @@
 
   .stack {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     width: min(100%, 320px);
   }

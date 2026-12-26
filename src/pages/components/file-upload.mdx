@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Doc.astro
+title: FileUpload
+description: Takes files by drop or from the file dialog.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import FileUploadBasic from '../../demos/file-upload-basic';
+import FileUploadLimits from '../../demos/file-upload-limits';
+
+<PlatformDemo component="file-upload" file="file-upload-basic"><FileUploadBasic client:load /></PlatformDemo>
+
+It collects files and does not send them. `onFilesChange` gives you the chosen `File` objects, and the upload is up to you.
+
+## Limit the files
+
+`accept`, `maxSize` and `maxFiles` turn away files that do not fit. The field says which file was refused and why. `onReject` gives you the same list.
+
+<Demo file="file-upload-limits"><FileUploadLimits client:visible /></Demo>
+
+These limits help people, but they do not protect a server. Check the files again there.
+
+## In a form
+
+Give it a `name` and the files are submitted like those of a native file field. With `required`, the browser blocks the form until a file is chosen.
+
+## Accessibility
+
+- <kbd>Tab</kbd> reaches the field, and <kbd>Space</kbd> opens the file dialog. Dropping a file is never the only way.
+- Every remove button carries the name of its file.
+- The reason for a refused file is linked to the field, so screen readers read both together.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="FileUploadProps" />

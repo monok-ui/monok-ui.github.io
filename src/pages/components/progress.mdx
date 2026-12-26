@@ -1,0 +1,36 @@
+---
+layout: ../../layouts/Doc.astro
+title: Progress
+description: Shows how far a task has come.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ProgressBasic from '../../demos/progress-basic';
+import ProgressUnknown from '../../demos/progress-unknown';
+
+<PlatformDemo component="progress" file="progress-basic"><ProgressBasic client:load /></PlatformDemo>
+
+Use it when you know how much is left. For a wait without a number that lasts a few seconds, use [Spinner](/components/spinner/).
+
+## Without a number
+
+Leave out `value` while you cannot tell how much is left.
+
+<Demo file="progress-unknown"><ProgressUnknown client:visible /></Demo>
+
+## Accessibility
+
+- Give it a `label`, or an `aria-label` when there is no room for text.
+- Screen readers read `valueText` instead of the bare number, so write what it means, such as "3 of 8 files".
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="ProgressProps" />

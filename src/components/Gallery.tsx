@@ -1,5 +1,36 @@
 import type * as React from 'react';
-import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, NumberInput, Popover, RadioGroup, Select, Slider, Switch, Tabs, Textarea, Toaster, Tooltip, toast } from '@monok-ui/react';
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Combobox,
+  DatePicker,
+  Dialog,
+  DropdownMenu,
+  EmptyState,
+  FileUpload,
+  Input,
+  NumberInput,
+  PinInput,
+  Popover,
+  Progress,
+  RadioGroup,
+  Select,
+  Separator,
+  Skeleton,
+  Slider,
+  Spinner,
+  Switch,
+  Tabs,
+  Textarea,
+  Toaster,
+  ToggleGroup,
+  Tooltip,
+  toast,
+} from '@monok-ui/react';
 
 const cities = ['Lisbon', 'Lagos', 'Lima', 'London'].map((city) => ({ value: city, label: city }));
 
@@ -86,6 +117,69 @@ const previews: Record<string, () => React.ReactElement> = {
       </Button>
       <Toaster />
     </>
+  ),
+  'pin-input': () => <PinInput label="Code" length={4} />,
+  'toggle-group': () => (
+    <ToggleGroup
+      label="View"
+      required
+      items={[
+        { value: 'list', label: 'List' },
+        { value: 'board', label: 'Board' },
+      ]}
+      defaultValue={['list']}
+    />
+  ),
+  'date-picker': () => (
+    <div className="stack">
+      <DatePicker label="Arrival" defaultValue="2027-01-15" />
+    </div>
+  ),
+  'file-upload': () => (
+    <div className="stack">
+      <FileUpload label="Attachments" maxFiles={5} />
+    </div>
+  ),
+  alert: () => (
+    <div className="stack">
+      <Alert title="Your trial ends on Friday" tone="warning" />
+    </div>
+  ),
+  progress: () => (
+    <div className="stack">
+      <Progress label="Uploading" value={3} max={8} valueText="3 of 8" />
+    </div>
+  ),
+  spinner: () => <Spinner label="Loading messages" />,
+  skeleton: () => (
+    <div className="stack">
+      <Skeleton shape="text" lines={3} />
+    </div>
+  ),
+  card: () => (
+    <div className="stack">
+      <Card title="Team plan" description="Renews on 1 February">
+        Eight of ten seats are in use.
+      </Card>
+    </div>
+  ),
+  badge: () => (
+    <div className="row">
+      <Badge tone="success">Paid</Badge>
+      <Badge tone="danger">Overdue</Badge>
+    </div>
+  ),
+  avatar: () => (
+    <div className="row">
+      <Avatar name="Ada Lovelace" />
+      <Avatar name="Grace Hopper" src="/avatar.svg" />
+    </div>
+  ),
+  'empty-state': () => <EmptyState title="No projects yet" description="Create one to get started." />,
+  separator: () => (
+    <div className="stack">
+      <Separator label="or" />
+    </div>
   ),
 };
 

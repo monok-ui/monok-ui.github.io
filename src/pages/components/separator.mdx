@@ -1,0 +1,35 @@
+---
+layout: ../../layouts/Doc.astro
+title: Separator
+description: Divides groups of content with a line.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SeparatorBasic from '../../demos/separator-basic';
+import SeparatorVertical from '../../demos/separator-vertical';
+
+<PlatformDemo component="separator" file="separator-basic"><SeparatorBasic client:load /></PlatformDemo>
+
+Space alone often separates well enough. Use a line when two groups would otherwise read as one.
+
+## Between items in a row
+
+A vertical line is as tall as the row it is in.
+
+<Demo file="separator-vertical"><SeparatorVertical client:visible /></Demo>
+
+## Accessibility
+
+The line is decoration, and screen readers skip it. Set `decorative={false}` when it marks a real change of topic.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="SeparatorProps" />

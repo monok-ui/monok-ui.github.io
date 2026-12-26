@@ -1,0 +1,29 @@
+---
+layout: ../../layouts/Doc.astro
+title: Skeleton
+description: Holds the place of content that is loading.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SkeletonBasic from '../../demos/skeleton-basic';
+
+<PlatformDemo component="skeleton" file="skeleton-basic"><SkeletonBasic client:load /></PlatformDemo>
+
+Match the size of what will appear, so nothing jumps when it arrives. Numbers in `width` and `height` are pixels, and text can be any CSS length.
+
+The animation stops for people who prefer less motion.
+
+## Accessibility
+
+Screen readers skip it. Put `aria-busy` on the section while it loads, as in the example.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="SkeletonProps" />

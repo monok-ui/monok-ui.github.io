@@ -1,0 +1,37 @@
+---
+layout: ../../layouts/Doc.astro
+title: Alert
+description: Explains a problem or a result on the page.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import AlertBasic from '../../demos/alert-basic';
+import AlertClosable from '../../demos/alert-closable';
+
+<PlatformDemo component="alert" file="alert-basic"><AlertBasic client:load /></PlatformDemo>
+
+Use it for a message that stays where it belongs, such as above a form. For a short confirmation that leaves by itself, use [Toast](/components/toast/). For an error in one field, use the `error` of that field.
+
+## Close it
+
+Pass `onClose` and a close button appears. The alert then hides itself. To decide yourself when it hides, control it with `open`.
+
+<Demo file="alert-closable"><AlertClosable client:visible /></Demo>
+
+## Accessibility
+
+- A `danger` alert interrupts the screen reader. The other tones wait until it is done talking.
+- Screen readers announce a message that appears after the page has loaded. One that is there from the start is read in its place.
+- The icon is decoration, so the text has to carry the meaning.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="AlertProps" />

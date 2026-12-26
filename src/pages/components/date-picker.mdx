@@ -1,0 +1,53 @@
+---
+layout: ../../layouts/Doc.astro
+title: DatePicker
+description: Picks one day from a calendar.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import DatePickerBasic from '../../demos/date-picker-basic';
+import DatePickerLimits from '../../demos/date-picker-limits';
+
+<PlatformDemo component="date-picker" file="date-picker-basic"><DatePickerBasic client:load /></PlatformDemo>
+
+Use it when the day of the week matters, such as for a booking. For a date people know by heart, such as a birthday, typing into an [Input](/components/input/) is faster.
+
+Values are plain text in the form `YYYY-MM-DD`. They have no time and no time zone, so a day never shifts when people travel.
+
+## Limit the days
+
+`min` and `max` set the range. `isDateDisabled` blocks single days, such as weekends.
+
+<Demo file="date-picker-limits"><DatePickerLimits client:visible /></Demo>
+
+## In a form
+
+Give it a `name` and it submits the day as `YYYY-MM-DD`. A form reset restores `defaultValue`. The browser cannot check `required` here, so check the value yourself and pass the message to `error`.
+
+## Languages
+
+Month names, weekdays and the first day of the week follow the [language](/start/languages/). `weekStart` overrides the first day.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Space</kbd> | Opens the calendar. |
+| <kbd>←</kbd> <kbd>→</kbd> | One day back or forward. |
+| <kbd>↑</kbd> <kbd>↓</kbd> | One week back or forward. |
+| <kbd>Home</kbd> <kbd>End</kbd> | First or last day of the week. |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | One month back or forward. With <kbd>Shift</kbd>, one year. |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Picks the day and closes the calendar. |
+| <kbd>Esc</kbd> | Closes the calendar without a change. |
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="DatePickerProps" />

@@ -1,0 +1,29 @@
+---
+layout: ../../layouts/Doc.astro
+title: Avatar
+description: Shows a person as a picture or initials.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import AvatarBasic from '../../demos/avatar-basic';
+
+<PlatformDemo component="avatar" file="avatar-basic"><AvatarBasic client:load /></PlatformDemo>
+
+The initials stay until the picture has loaded, and they come back when it fails. There is no empty circle in between.
+
+`name` is always needed. It supplies the initials and the text for screen readers.
+
+## Accessibility
+
+Screen readers read the avatar as an image with the person's name. When the name is written next to it, pass `aria-hidden` so it is not read twice.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `span`, including `ref`.
+
+<Props of="AvatarProps" />

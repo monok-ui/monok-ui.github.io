@@ -1,0 +1,44 @@
+---
+layout: ../../layouts/Doc.astro
+title: PinInput
+description: Takes a short code, such as one sent by text message.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import PinInputBasic from '../../demos/pin-input-basic';
+import PinInputLetters from '../../demos/pin-input-letters';
+
+<PlatformDemo component="pin-input" file="pin-input-basic"><PinInputBasic client:load /></PlatformDemo>
+
+Use it for codes that people copy from somewhere else. For a password, use [Input](/components/input/).
+
+It is one text field drawn as several boxes. Pasting, autofill and deleting therefore work as in any other field. Characters that do not fit the code are dropped, so a pasted `123-456` becomes `123456`.
+
+`onComplete` runs once the last box is filled. Check the code there, and people do not need a button.
+
+## Letters and hidden characters
+
+Set `numericOnly={false}` to accept letters, and `mask` to hide what was typed.
+
+<Demo file="pin-input-letters"><PinInputLetters client:visible /></Demo>
+
+## In a form
+
+Give it a `name` and it submits the code as one value. With `required`, the browser blocks the form until every box is filled.
+
+## Accessibility
+
+- Screen readers announce one field with its label, not one field for every box.
+- On a phone, the number keyboard opens and offers the code from a text message.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="PinInputProps" />

@@ -1,0 +1,28 @@
+---
+layout: ../../layouts/Doc.astro
+title: EmptyState
+description: Explains an empty list and offers a next step.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import EmptyStateBasic from '../../demos/empty-state-basic';
+
+<PlatformDemo component="empty-state" file="empty-state-basic"><EmptyStateBasic client:load /></PlatformDemo>
+
+Say what will appear here and how to start. After a search without results, offer to clear the search instead.
+
+## Accessibility
+
+- `title` is a real heading. Set `headingLevel` so that it fits the headings around it.
+- The icon is decoration, and screen readers skip it.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="EmptyStateProps" />

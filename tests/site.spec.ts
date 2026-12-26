@@ -19,6 +19,17 @@ for (const url of urls) {
       expect(violations.map((v) => `${mode} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     }
 
+    const spills = await page.evaluate(() =>
+      [...document.querySelectorAll('.demo-stage')].filter((stage) => {
+        const edge = stage.getBoundingClientRect().right - parseFloat(getComputedStyle(stage).paddingRight);
+        return [...stage.querySelectorAll('[data-part="root"], [data-part="field"]')].some((part) => {
+          const { width, right } = part.getBoundingClientRect();
+          return width > 0 && right > edge + 1;
+        });
+      }).length
+    );
+    expect(spills, 'demos wider than their stage').toBe(0);
+
     for (const width of [360, 768]) {
       await page.setViewportSize({ width, height: 800 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -27,20 +38,6 @@ for (const url of urls) {
     expect(errors).toEqual([]);
   });
 }
-
-test('no demo spills out of its own container', async ({ page }) => {
-  for (const url of urls.filter((entry) => entry !== '/')) {
-    await page.goto(url, { waitUntil: 'networkidle' });
-    const spills = await page.evaluate(() =>
-      [...document.querySelectorAll('.demo-stage [data-part="root"]')].filter((element) => {
-        const own = element.getBoundingClientRect();
-        const parent = element.parentElement!.closest(':not(astro-island)')!.getBoundingClientRect();
-        return own.width > 0 && own.right > parent.right + 1;
-      }).length
-    );
-    expect(spills, url).toBe(0);
-  }
-});
 
 test('the home board books a room, and undo removes it', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -130,5 +127,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(16);
+  expect(components).toHaveLength(29);
 });
