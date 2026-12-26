@@ -153,6 +153,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-range-header',
   },
   {
+    id: '@monok-ui/core/kbd-chord',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'kbd-chord.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-kbd-chord.md'),
+    refRoute: '/reference/core-kbd-chord',
+  },
+  {
+    id: '@monok-ui/core/link-header',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'link-header.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-link-header.md'),
+    refRoute: '/reference/core-link-header',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
@@ -443,6 +455,8 @@ function checkExamples(mdFiles: string[]): CheckReport {
     '@monok-ui/core/csp-policy': [`${monokRootPosix}/packages/core/dist/machines/csp-policy.d.ts`],
     '@monok-ui/core/progress-label': [`${monokRootPosix}/packages/core/dist/machines/progress-label.d.ts`],
     '@monok-ui/core/range-header': [`${monokRootPosix}/packages/core/dist/machines/range-header.d.ts`],
+    '@monok-ui/core/kbd-chord': [`${monokRootPosix}/packages/core/dist/machines/kbd-chord.d.ts`],
+    '@monok-ui/core/link-header': [`${monokRootPosix}/packages/core/dist/machines/link-header.d.ts`],
     '@monok-ui/core/*': [`${monokRootPosix}/packages/core/dist/machines/*.d.ts`, `${monokRootPosix}/packages/core/dist/*.d.ts`],
     '@monok-ui/tokens': [`${monokRootPosix}/packages/tokens/dist/index.d.ts`],
     '@monok-ui/dom': [`${monokRootPosix}/packages/dom/dist/index.d.ts`],

@@ -30,12 +30,14 @@ Every package below is checked bidirectionally in CI using the TypeScript Compil
 | [`@monok-ui/core/csp-policy`](/reference/core-csp-policy) | 5 | — |
 | [`@monok-ui/core/progress-label`](/reference/core-progress-label) | 3 | — |
 | [`@monok-ui/core/range-header`](/reference/core-range-header) | 2 | — |
+| [`@monok-ui/core/kbd-chord`](/reference/core-kbd-chord) | 3 | — |
+| [`@monok-ui/core/link-header`](/reference/core-link-header) | 4 | — |
 | [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
 | [`@monok-ui/dom`](/reference/dom) | 38 | — |
 | [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
 | [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
 | [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
-| **Total** | **244** | **15** |
+| **Total** | **251** | **15** |
 
 For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
 

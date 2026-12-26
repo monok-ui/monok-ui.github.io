@@ -98,6 +98,8 @@ export default defineConfig({
           { text: '@monok-ui/core/csp-policy', link: '/reference/core-csp-policy' },
           { text: '@monok-ui/core/progress-label', link: '/reference/core-progress-label' },
           { text: '@monok-ui/core/range-header', link: '/reference/core-range-header' },
+          { text: '@monok-ui/core/kbd-chord', link: '/reference/core-kbd-chord' },
+          { text: '@monok-ui/core/link-header', link: '/reference/core-link-header' },
           { text: '@monok-ui/tokens', link: '/reference/tokens' },
           { text: '@monok-ui/dom', link: '/reference/dom' },
           { text: '@monok-ui/registry-schema', link: '/reference/registry-schema' },
