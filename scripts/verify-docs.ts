@@ -27,6 +27,24 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-kernel',
   },
   {
+    id: '@monok-ui/core/presence',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'primitives', 'presence.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-presence.md'),
+    refRoute: '/reference/core-presence',
+  },
+  {
+    id: '@monok-ui/core/input-group',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'input-group.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-input-group.md'),
+    refRoute: '/reference/core-input-group',
+  },
+  {
+    id: '@monok-ui/core/spinner',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'spinner.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-spinner.md'),
+    refRoute: '/reference/core-spinner',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
@@ -296,6 +314,9 @@ function checkExamples(mdFiles: string[]): CheckReport {
   const pathsMap: Record<string, string[]> = {
     '@monok-ui/core': [`${monokRootPosix}/packages/core/dist/index.d.ts`],
     '@monok-ui/core/kernel': [`${monokRootPosix}/packages/core/dist/kernel.d.ts`],
+    '@monok-ui/core/presence': [`${monokRootPosix}/packages/core/dist/primitives/presence.d.ts`],
+    '@monok-ui/core/input-group': [`${monokRootPosix}/packages/core/dist/machines/input-group.d.ts`],
+    '@monok-ui/core/spinner': [`${monokRootPosix}/packages/core/dist/machines/spinner.d.ts`],
     '@monok-ui/core/*': [`${monokRootPosix}/packages/core/dist/machines/*.d.ts`, `${monokRootPosix}/packages/core/dist/*.d.ts`],
     '@monok-ui/tokens': [`${monokRootPosix}/packages/tokens/dist/index.d.ts`],
     '@monok-ui/dom': [`${monokRootPosix}/packages/dom/dist/index.d.ts`],

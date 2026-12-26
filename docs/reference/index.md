@@ -9,12 +9,15 @@ Every package below is checked bidirectionally in CI using the TypeScript Compil
 | Module | Exports covered | Extra entries |
 | --- | ---: | --- |
 | [`@monok-ui/core/kernel`](/reference/core-kernel) | 6 | — |
+| [`@monok-ui/core/primitives/presence`](/reference/core-presence) | 6 | — |
+| [`@monok-ui/core/input-group`](/reference/core-input-group) | 6 | — |
+| [`@monok-ui/core/spinner`](/reference/core-spinner) | 7 | — |
 | [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
 | [`@monok-ui/dom`](/reference/dom) | 38 | — |
 | [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
 | [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
 | [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
-| **Total** | **152** | **15** |
+| **Total** | **171** | **15** |
 
 For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
 

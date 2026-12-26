@@ -59,6 +59,7 @@ export default defineConfig({
         text: 'Guides',
         items: [
           { text: 'Coexist multiple Design Packs', link: '/guides/coexist-design-packs' },
+          { text: 'Switch Design Packs vs themes', link: '/guides/switch-design-packs-vs-themes' },
           { text: 'Author a Design Pack', link: '/guides/author-design-pack' },
           { text: 'Submit a community Component', link: '/guides/submit-community-component' },
           { text: 'Add a Native Service', link: '/guides/add-native-service' },
@@ -72,6 +73,9 @@ export default defineConfig({
         items: [
           { text: 'Overview & Coverage', link: '/reference/' },
           { text: '@monok-ui/core/kernel', link: '/reference/core-kernel' },
+          { text: '@monok-ui/core/presence', link: '/reference/core-presence' },
+          { text: '@monok-ui/core/input-group', link: '/reference/core-input-group' },
+          { text: '@monok-ui/core/spinner', link: '/reference/core-spinner' },
           { text: '@monok-ui/tokens', link: '/reference/tokens' },
           { text: '@monok-ui/dom', link: '/reference/dom' },
           { text: '@monok-ui/registry-schema', link: '/reference/registry-schema' },
