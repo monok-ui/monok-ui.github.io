@@ -26,12 +26,14 @@ Every package below is checked bidirectionally in CI using the TypeScript Compil
 | [`@monok-ui/core/accept-language`](/reference/core-accept-language) | 3 | — |
 | [`@monok-ui/core/fieldset`](/reference/core-fieldset) | 6 | — |
 | [`@monok-ui/core/safe-origin`](/reference/core-safe-origin) | 3 | — |
+| [`@monok-ui/core/separator`](/reference/core-separator) | 4 | — |
+| [`@monok-ui/core/csp-policy`](/reference/core-csp-policy) | 5 | — |
 | [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
 | [`@monok-ui/dom`](/reference/dom) | 38 | — |
 | [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
 | [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
 | [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
-| **Total** | **230** | **15** |
+| **Total** | **239** | **15** |
 
 For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
 

@@ -129,6 +129,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-safe-origin',
   },
   {
+    id: '@monok-ui/core/separator',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'separator.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-separator.md'),
+    refRoute: '/reference/core-separator',
+  },
+  {
+    id: '@monok-ui/core/csp-policy',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'csp-policy.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-csp-policy.md'),
+    refRoute: '/reference/core-csp-policy',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
@@ -415,6 +427,8 @@ function checkExamples(mdFiles: string[]): CheckReport {
     '@monok-ui/core/accept-language': [`${monokRootPosix}/packages/core/dist/machines/accept-language.d.ts`],
     '@monok-ui/core/fieldset': [`${monokRootPosix}/packages/core/dist/machines/fieldset.d.ts`],
     '@monok-ui/core/safe-origin': [`${monokRootPosix}/packages/core/dist/machines/safe-origin.d.ts`],
+    '@monok-ui/core/separator': [`${monokRootPosix}/packages/core/dist/machines/separator.d.ts`],
+    '@monok-ui/core/csp-policy': [`${monokRootPosix}/packages/core/dist/machines/csp-policy.d.ts`],
     '@monok-ui/core/*': [`${monokRootPosix}/packages/core/dist/machines/*.d.ts`, `${monokRootPosix}/packages/core/dist/*.d.ts`],
     '@monok-ui/tokens': [`${monokRootPosix}/packages/tokens/dist/index.d.ts`],
     '@monok-ui/dom': [`${monokRootPosix}/packages/dom/dist/index.d.ts`],
