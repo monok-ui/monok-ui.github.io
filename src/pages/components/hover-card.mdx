@@ -1,0 +1,30 @@
+---
+layout: ../../layouts/Doc.astro
+title: HoverCard
+description: Previews what a link leads to.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import HoverCardBasic from '../../demos/hover-card-basic';
+
+<PlatformDemo component="hover-card" file="hover-card-basic"><HoverCardBasic client:load /></PlatformDemo>
+
+Touch screens have no hover, so the card may never be seen. Show only what the page behind the link says too. For content people need, use [Popover](/components/popover/). For one line of text, use [Tooltip](/components/tooltip/).
+
+## Accessibility
+
+- The card appears when the pointer rests on the link or the keyboard moves to it, and never on touch.
+- It stays open while the pointer is over it, so people can read, select text and use links in it.
+- It never takes focus. <kbd>Esc</kbd> hides it.
+- Screen readers do not announce it, because the link leads to the same content.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the card, including `ref`.
+
+<Props of="HoverCardProps" />

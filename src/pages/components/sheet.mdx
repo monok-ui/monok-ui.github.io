@@ -1,0 +1,40 @@
+---
+layout: ../../layouts/Doc.astro
+title: Sheet
+description: Slides in from an edge of the screen.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SheetBasic from '../../demos/sheet-basic';
+import SheetSides from '../../demos/sheet-sides';
+
+<PlatformDemo component="sheet" file="sheet-basic"><SheetBasic client:load /></PlatformDemo>
+
+Use it for filters, details or a longer form that belongs to the page behind it. For a short question, use [AlertDialog](/components/alert-dialog/).
+
+The footer stays in view while a long sheet scrolls.
+
+## Choose an edge
+
+`start` and `end` follow the reading direction, so a sheet at the end opens on the left in Arabic. On a phone, `bottom` is easiest to reach.
+
+<Demo file="sheet-sides"><SheetSides client:visible /></Demo>
+
+## Accessibility
+
+- <kbd>Tab</kbd> stays inside the sheet, and the page behind it cannot be reached or scrolled.
+- <kbd>Esc</kbd> and a press beside the sheet close it. Focus returns to the trigger.
+- It appears without sliding for people who prefer less motion.
+- Without a `title`, pass an `aria-label`.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the panel, including `ref`.
+
+<Props of="SheetProps" />

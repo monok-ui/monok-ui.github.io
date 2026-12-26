@@ -1,17 +1,21 @@
 import type * as React from 'react';
 import {
   Alert,
+  AlertDialog,
   Avatar,
   Badge,
   Button,
   Card,
   Checkbox,
   Combobox,
+  CommandPalette,
+  ContextMenu,
   DatePicker,
   Dialog,
   DropdownMenu,
   EmptyState,
   FileUpload,
+  HoverCard,
   Input,
   NumberInput,
   PinInput,
@@ -20,6 +24,7 @@ import {
   RadioGroup,
   Select,
   Separator,
+  Sheet,
   Skeleton,
   Slider,
   Spinner,
@@ -180,6 +185,46 @@ const previews: Record<string, () => React.ReactElement> = {
     <div className="stack">
       <Separator label="or" />
     </div>
+  ),
+  'context-menu': () => (
+    <ContextMenu
+      items={[
+        { id: 'open', label: 'Open' },
+        { id: 'delete', label: 'Delete', destructive: true },
+      ]}
+    >
+      <Button variant="surface">Right-click me</Button>
+    </ContextMenu>
+  ),
+  'command-palette': () => (
+    <CommandPalette
+      items={[
+        { id: 'inbox', label: 'Go to inbox' },
+        { id: 'theme', label: 'Change theme' },
+      ]}
+      trigger={<Button variant="surface">Find a command</Button>}
+    />
+  ),
+  'hover-card': () => (
+    <HoverCard trigger={<a href="/components/hover-card/">Ada Lovelace</a>}>Mathematician, London.</HoverCard>
+  ),
+  'alert-dialog': () => (
+    <AlertDialog
+      trigger={<Button variant="surface">Delete draft</Button>}
+      title="Delete this draft?"
+      description="This cannot be undone."
+      confirmLabel="Delete"
+      destructive
+    />
+  ),
+  sheet: () => (
+    <Sheet
+      trigger={<Button variant="surface">Filters</Button>}
+      title="Filter tasks"
+      footer={({ close }) => <Button onClick={close}>Show tasks</Button>}
+    >
+      <Checkbox label="Only mine" />
+    </Sheet>
   ),
 };
 

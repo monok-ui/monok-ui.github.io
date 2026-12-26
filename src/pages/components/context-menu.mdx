@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Doc.astro
+title: ContextMenu
+description: Opens a menu of actions at the pointer.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ContextMenuBasic from '../../demos/context-menu-basic';
+
+<PlatformDemo component="context-menu" file="context-menu-basic"><ContextMenuBasic client:load /></PlatformDemo>
+
+Right-click the area, or press and hold it on a touch screen.
+
+People often do not notice a context menu. Offer the same actions somewhere they can see, such as in a [DropdownMenu](/components/dropdown-menu/).
+
+It takes the same `items` as DropdownMenu. The area is a `div` around your content, and it leaves clicks and links alone.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Shift</kbd> <kbd>F10</kbd> or the menu key | Opens the menu at the focused element. |
+| <kbd>↓</kbd> <kbd>↑</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Moves through the items. |
+| Any letter | Jumps to the next item that starts with what you type. |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Runs the item. |
+| <kbd>Esc</kbd> | Closes the menu and returns to where you were. |
+
+The keyboard only reaches the menu when something in the area can take focus, such as a link or a button.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the area, including `ref`.
+
+<Props of="ContextMenuProps" />
+
+### Item
+
+<Props of="DropdownMenuItem" />

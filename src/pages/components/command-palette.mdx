@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Doc.astro
+title: CommandPalette
+description: Finds and runs any command from the keyboard.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import CommandPaletteBasic from '../../demos/command-palette-basic';
+
+<PlatformDemo component="command-palette" file="command-palette-basic"><CommandPaletteBasic client:load /></PlatformDemo>
+
+Use it in apps with many pages or actions. It is a second way to reach them, so keep the menus and buttons too.
+
+`hotkey` opens and closes it from anywhere. `Mod+K` is <kbd>⌘</kbd> <kbd>K</kbd> on a Mac and <kbd>Ctrl</kbd> <kbd>K</kbd> elsewhere. Show the shortcut near the trigger, so people learn it.
+
+## Help people find a command
+
+The search looks at `label`, `keywords` and `group`. Add the words people might type instead, such as "dark" for a theme setting. The best match comes first, and commands with the same `group` stay together.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↓</kbd> <kbd>↑</kbd> | Moves through the commands. |
+| <kbd>Enter</kbd> | Runs the command and closes the palette. |
+| <kbd>Esc</kbd> | Closes the palette and returns to where you were. |
+
+`shortcut` only shows a hint. Listening for the shortcut is up to your app.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+`className` and `ref` apply to the panel.
+
+<Props of="CommandPaletteProps" />
+
+### Command
+
+<Props of="CommandPaletteItem" />

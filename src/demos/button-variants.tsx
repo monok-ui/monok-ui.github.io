@@ -7,6 +7,7 @@ export default function ButtonVariants() {
       <Button variant="ink">Invite</Button>
       <Button variant="surface">Preview</Button>
       <Button variant="ghost">Discard</Button>
+      <Button variant="danger">Delete</Button>
     </div>
   );
 }

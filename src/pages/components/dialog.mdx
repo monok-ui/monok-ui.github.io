@@ -4,28 +4,15 @@ title: Dialog
 description: Asks for a decision or input before anything else.
 ---
 
-import Demo from '../../components/Demo.astro';
 import PlatformDemo from '../../components/PlatformDemo.astro';
 import Props from '../../components/Props.astro';
 import DialogBasic from '../../demos/dialog-basic';
-import DialogConfirm from '../../demos/dialog-confirm';
-import DialogSheet from '../../demos/dialog-sheet';
 
 <PlatformDemo component="dialog" file="dialog-basic"><DialogBasic client:load /></PlatformDemo>
 
 Pass a `trigger` and the dialog manages itself. To open it from code, use `open` and `onOpenChange` instead.
 
-## Confirm something serious
-
-Say what will happen in the title, and repeat the verb on the button. Turn off `closeOnBackdrop` so a stray click does not dismiss the question. Focus starts on the first button, so put the safe choice first.
-
-<Demo file="dialog-confirm"><DialogConfirm client:visible /></Demo>
-
-## Open from the bottom
-
-`presentation="sheet"` attaches the panel to the bottom edge, within reach of a thumb.
-
-<Demo file="dialog-sheet"><DialogSheet client:visible /></Demo>
+To ask before something that cannot be undone, use [AlertDialog](/components/alert-dialog/). For a panel at the side of the screen, use [Sheet](/components/sheet/).
 
 ## Accessibility
 
