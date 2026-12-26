@@ -1,0 +1,42 @@
+---
+layout: ../../layouts/Doc.astro
+title: Textarea
+description: Several lines of text with a label, help and error text.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import TextareaBasic from '../../demos/textarea-basic';
+import TextareaError from '../../demos/textarea-error';
+
+<PlatformDemo component="textarea" file="textarea-basic"><TextareaBasic client:load /></PlatformDemo>
+
+It grows with its text, up to 320 pixels, and then scrolls. `rows` sets how many lines it shows at least. Set `autoResize` to false for a fixed height that people can drag.
+
+With `maxLength` it also shows how many characters are used.
+
+## Errors
+
+`error` puts the message under the field, links it for screen readers and marks the field invalid.
+
+<Demo file="textarea-error"><TextareaError client:visible /></Demo>
+
+## In a form
+
+Give it a `name` and it submits like a native text area. `required` works too, and a form reset restores `defaultValue`.
+
+## Accessibility
+
+- Without a visible `label`, pass an `aria-label`.
+- Screen readers read the help text and the character count when the field gets focus, not after every key.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts every attribute of an HTML `textarea`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="TextareaProps" />

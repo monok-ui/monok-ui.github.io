@@ -1,32 +1,48 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Command line
-description: Look up what the repository contains with the monok command.
+description: Add components to your app with the monok command.
 ---
 
 import Shell from '../../components/Shell.astro';
 
-The `monok` command reads the component registry in the repository. It is useful for exploring, but **it cannot install the twelve components yet**. Use the [install steps](/start/) instead.
+The `monok` command finds components and adds them to your app.
 
-## Run it
-
-It works from a clone of the repository, because it reads the registry from disk.
+**It is not on npm yet.** Until the first release, run it from a clone of the repository. Its commands stay the same.
 
 <Shell file="advanced-cli.sh" />
 
-## Commands
+## Add a component
+
+`monok add select` does four things:
+
+1. It finds the framework of your app in `package.json`.
+2. It shows what it is about to install.
+3. It installs the package with your own package manager, without running install scripts.
+4. It prints the import, and what to set up once.
+
+Some entries are source files instead of a package. Those are copied into your app after a checksum test. `monok.lock` records both kinds.
+
+| Option | What it does |
+| --- | --- |
+| `--dry-run` | Shows the plan and changes nothing. |
+| `--no-install` | Leaves the packages to you and prints the command. |
+| `--framework`, `--platform` | Set the target when `monok` cannot tell, such as `wc` for plain HTML. |
+| `--yes` | Overwrites files that you changed. Without it, `add` stops. |
+
+## Other commands
 
 | Command | What it does |
 | --- | --- |
 | `search <words>` | Finds entries by name or description. |
 | `list` | Lists every entry. |
-| `inspect <id>` | Shows one entry with its platforms and files. |
-| `add <id> --dry-run` | Shows what an install would write. |
+| `inspect <name>` | Shows one entry with its platforms. |
+| `status`, `diff` | Show which copied files you have changed. |
 | `validate <file>` | Checks a manifest you are writing. |
 | `stats` | Counts entries by platform. |
 
 Add `--json` to `search`, `list` and `stats` for output that a script can read.
 
-## What add does today
+## Ready or not
 
-For entries that ship source files, `add` copies them into your app and records a checksum in `monok.lock`. For entries that point to a package, it only writes the lock file and installs nothing. The twelve components are in the second group.
+The registry also lists components that are not on this site. An entry marked `preview` passed the acceptance tests on that platform. Everything else is `experimental`.

@@ -1,4 +1,4 @@
 cd monok-ui
 pnpm install
 pnpm run build
-node packages/cli/dist/bin.js search dialog --framework react
+node packages/cli/dist/bin.js add select --cwd ../my-app --dry-run
