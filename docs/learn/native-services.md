@@ -10,15 +10,15 @@ Passing arbitrary UI subtrees across JSON bridges breaks accessibility, keyboard
 
 Monok UI keeps **data-driven services** inside one shared native layer (`native/ios` and `native/android`) while leaving **arbitrary-children containers** (`<Sheet><Form /></Sheet>`) inside each platform's own rendering tree:
 
-- **iOS (`native/ios`)**: 44 pure Swift modules inside `MonokNativeCore` (tested with `swift test` and `xcodebuild` Simulator builds).
-- **Android (`native/android`)**: 44 pure Kotlin modules inside `monok.core` (compiled under `android-36 -Werror` with pure JVM helpers tested on JDK 17).
+- **iOS (`native/ios`)**: 45 pure Swift modules inside `MonokNativeCore` (tested with `swift test` and `xcodebuild` Simulator builds).
+- **Android (`native/android`)**: 45 pure Kotlin modules inside `monok.core` (compiled under `android-36 -Werror` with pure JVM helpers tested on JDK 17).
 
 ## Two thin bridge adapters {#bridges}
 
 | Bridge | Target Ecosystem | Parity |
 | --- | --- | --- |
-| `@monok-ui/rn-native` | React Native / Expo Modules | 44 / 44 modules |
-| `uni_modules/monok-native-services` | uni-app UTS (iOS, Android, MP-Weixin, Web) | 44 / 44 modules |
+| `@monok-ui/rn-native` | React Native / Expo Modules | 45 / 45 modules |
+| `uni_modules/monok-native-services` | uni-app UTS (iOS, Android, MP-Weixin, Web) | 45 / 45 modules |
 
 Marketplace visual components never bundle private copies of Swift or Kotlin code. They declare required and optional capabilities inside `nativeCapabilities` (see [`NativeCapabilitiesSpec`](/reference/registry-schema#NativeCapabilitiesSpec)) with graded fallbacks.
 

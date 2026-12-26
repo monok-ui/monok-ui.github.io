@@ -141,6 +141,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-csp-policy',
   },
   {
+    id: '@monok-ui/core/progress-label',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'progress-label.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-progress-label.md'),
+    refRoute: '/reference/core-progress-label',
+  },
+  {
+    id: '@monok-ui/core/range-header',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'range-header.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-range-header.md'),
+    refRoute: '/reference/core-range-header',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
@@ -429,6 +441,8 @@ function checkExamples(mdFiles: string[]): CheckReport {
     '@monok-ui/core/safe-origin': [`${monokRootPosix}/packages/core/dist/machines/safe-origin.d.ts`],
     '@monok-ui/core/separator': [`${monokRootPosix}/packages/core/dist/machines/separator.d.ts`],
     '@monok-ui/core/csp-policy': [`${monokRootPosix}/packages/core/dist/machines/csp-policy.d.ts`],
+    '@monok-ui/core/progress-label': [`${monokRootPosix}/packages/core/dist/machines/progress-label.d.ts`],
+    '@monok-ui/core/range-header': [`${monokRootPosix}/packages/core/dist/machines/range-header.d.ts`],
     '@monok-ui/core/*': [`${monokRootPosix}/packages/core/dist/machines/*.d.ts`, `${monokRootPosix}/packages/core/dist/*.d.ts`],
     '@monok-ui/tokens': [`${monokRootPosix}/packages/tokens/dist/index.d.ts`],
     '@monok-ui/dom': [`${monokRootPosix}/packages/dom/dist/index.d.ts`],

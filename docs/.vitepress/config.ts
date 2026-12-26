@@ -96,6 +96,8 @@ export default defineConfig({
           { text: '@monok-ui/core/safe-origin', link: '/reference/core-safe-origin' },
           { text: '@monok-ui/core/separator', link: '/reference/core-separator' },
           { text: '@monok-ui/core/csp-policy', link: '/reference/core-csp-policy' },
+          { text: '@monok-ui/core/progress-label', link: '/reference/core-progress-label' },
+          { text: '@monok-ui/core/range-header', link: '/reference/core-range-header' },
           { text: '@monok-ui/tokens', link: '/reference/tokens' },
           { text: '@monok-ui/dom', link: '/reference/dom' },
           { text: '@monok-ui/registry-schema', link: '/reference/registry-schema' },
