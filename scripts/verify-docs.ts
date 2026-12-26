@@ -105,6 +105,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-csp-nonce',
   },
   {
+    id: '@monok-ui/core/number-field',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'number-field.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-number-field.md'),
+    refRoute: '/reference/core-number-field',
+  },
+  {
+    id: '@monok-ui/core/accept-language',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'accept-language.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-accept-language.md'),
+    refRoute: '/reference/core-accept-language',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
@@ -387,6 +399,8 @@ function checkExamples(mdFiles: string[]): CheckReport {
     '@monok-ui/core/external-link-rel': [`${monokRootPosix}/packages/core/dist/machines/external-link-rel.d.ts`],
     '@monok-ui/core/base64-url': [`${monokRootPosix}/packages/core/dist/machines/base64-url.d.ts`],
     '@monok-ui/core/csp-nonce': [`${monokRootPosix}/packages/core/dist/machines/csp-nonce.d.ts`],
+    '@monok-ui/core/number-field': [`${monokRootPosix}/packages/core/dist/machines/number-field.d.ts`],
+    '@monok-ui/core/accept-language': [`${monokRootPosix}/packages/core/dist/machines/accept-language.d.ts`],
     '@monok-ui/core/*': [`${monokRootPosix}/packages/core/dist/machines/*.d.ts`, `${monokRootPosix}/packages/core/dist/*.d.ts`],
     '@monok-ui/tokens': [`${monokRootPosix}/packages/tokens/dist/index.d.ts`],
     '@monok-ui/dom': [`${monokRootPosix}/packages/dom/dist/index.d.ts`],
