@@ -1,0 +1,35 @@
+---
+layout: ../../layouts/Doc.astro
+title: Badge
+description: Marks something with a short status.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import BadgeBasic from '../../demos/badge-basic';
+
+<PlatformDemo component="badge" file="badge-basic"><BadgeBasic client:load /></PlatformDemo>
+
+Keep it to one or two words. It is only a label, so for something people can press, use a [Button](/components/button/).
+
+| Tone | Use it for |
+| --- | --- |
+| `neutral` | A plain fact, such as Draft |
+| `accent` | Something new or selected |
+| `success` | Finished or healthy |
+| `warning` | Needs attention soon |
+| `danger` | Failed or blocked |
+
+## Accessibility
+
+Screen readers read the text and not the color. Write "Failed", not only a red "3".
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `span`, including `ref`.
+
+<Props of="BadgeProps" />

@@ -1,0 +1,28 @@
+---
+layout: ../../layouts/Doc.astro
+title: Card
+description: Groups content and actions that belong together.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import CardBasic from '../../demos/card-basic';
+
+<PlatformDemo component="card" file="card-basic"><CardBasic client:load /></PlatformDemo>
+
+All parts are optional. Put the main content between the tags, and leave out what you do not need.
+
+## Accessibility
+
+- `title` is a real heading. Set `headingLevel` so that it fits the headings around it.
+- The card itself is not a button. Put a link or a [Button](/components/button/) inside it.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="CardProps" />

@@ -1,0 +1,47 @@
+---
+layout: ../../layouts/Doc.astro
+title: ToggleGroup
+description: Switches a view or a format with a row of buttons.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ToggleGroupBasic from '../../demos/toggle-group-basic';
+import ToggleGroupMultiple from '../../demos/toggle-group-multiple';
+
+<PlatformDemo component="toggle-group" file="toggle-group-basic"><ToggleGroupBasic client:load /></PlatformDemo>
+
+Use it when the change shows right away, such as a layout or an alignment. For an answer in a form, use [RadioGroup](/components/radio-group/). To switch between panels, use [Tabs](/components/tabs/).
+
+The value is always a list, even when only one button can be pressed. With `required`, one button stays pressed. Without it, a second press releases the button.
+
+## Several at once
+
+With `multiple`, each button turns on and off by itself.
+
+<Demo file="toggle-group-multiple"><ToggleGroupMultiple client:visible /></Demo>
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the next button. |
+| <kbd>←</kbd> <kbd>→</kbd> | Moves between the buttons, and wraps around at the ends. |
+| <kbd>Space</kbd> <kbd>Enter</kbd> | Presses or releases the button. |
+
+Give every button that only shows an icon an `aria-label`.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="ToggleGroupProps" />
+
+### Option
+
+<Props of="ToggleOption" />
