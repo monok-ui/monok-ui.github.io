@@ -36,12 +36,16 @@ Every package below is checked bidirectionally in CI using the TypeScript Compil
 | [`@monok-ui/core/content-encoding`](/reference/core-content-encoding) | 1 | — |
 | [`@monok-ui/core/highlight-match`](/reference/core-highlight-match) | 3 | — |
 | [`@monok-ui/core/hsts-header`](/reference/core-hsts-header) | 3 | — |
+| [`@monok-ui/core/vary-header`](/reference/core-vary-header) | 3 | — |
+| [`@monok-ui/core/download-trigger`](/reference/core-download-trigger) | 3 | — |
+| [`@monok-ui/core/http-status`](/reference/core-http-status) | 4 | — |
+| [`@monok-ui/core/aspect-crop`](/reference/core-aspect-crop) | 4 | — |
 | [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
 | [`@monok-ui/dom`](/reference/dom) | 38 | — |
 | [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
 | [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
 | [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
-| **Total** | **261** | **15** |
+| **Total** | **275** | **15** |
 
 For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
 

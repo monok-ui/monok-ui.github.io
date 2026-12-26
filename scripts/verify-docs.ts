@@ -189,6 +189,30 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-hsts-header',
   },
   {
+    id: '@monok-ui/core/vary-header',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'vary-header.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-vary-header.md'),
+    refRoute: '/reference/core-vary-header',
+  },
+  {
+    id: '@monok-ui/core/download-trigger',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'download-trigger.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-download-trigger.md'),
+    refRoute: '/reference/core-download-trigger',
+  },
+  {
+    id: '@monok-ui/core/http-status',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'http-status.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-http-status.md'),
+    refRoute: '/reference/core-http-status',
+  },
+  {
+    id: '@monok-ui/core/aspect-crop',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'aspect-crop.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-aspect-crop.md'),
+    refRoute: '/reference/core-aspect-crop',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
