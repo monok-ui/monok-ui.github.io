@@ -100,6 +100,8 @@ export default defineConfig({
           { text: '@monok-ui/core/range-header', link: '/reference/core-range-header' },
           { text: '@monok-ui/core/kbd-chord', link: '/reference/core-kbd-chord' },
           { text: '@monok-ui/core/link-header', link: '/reference/core-link-header' },
+          { text: '@monok-ui/core/skeleton-a11y', link: '/reference/core-skeleton-a11y' },
+          { text: '@monok-ui/core/content-encoding', link: '/reference/core-content-encoding' },
           { text: '@monok-ui/tokens', link: '/reference/tokens' },
           { text: '@monok-ui/dom', link: '/reference/dom' },
           { text: '@monok-ui/registry-schema', link: '/reference/registry-schema' },

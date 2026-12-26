@@ -165,6 +165,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-link-header',
   },
   {
+    id: '@monok-ui/core/skeleton-a11y',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'skeleton-a11y.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-skeleton-a11y.md'),
+    refRoute: '/reference/core-skeleton-a11y',
+  },
+  {
+    id: '@monok-ui/core/content-encoding',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'content-encoding.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-content-encoding.md'),
+    refRoute: '/reference/core-content-encoding',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
