@@ -1,0 +1,18 @@
+<button type="button" id="open">Invite</button>
+
+<mk-wc-dialog>
+  <div data-part="backdrop">
+    <div data-part="content" aria-labelledby="title">
+      <h2 id="title" data-scope="dialog" data-part="title">Invite a teammate</h2>
+      <button type="button" data-part="close-trigger" aria-label="Close">×</button>
+    </div>
+  </div>
+</mk-wc-dialog>
+
+<script type="module">
+  import '@monok-ui/wc/dialog/register';
+
+  document.querySelector('#open').addEventListener('click', () => {
+    document.querySelector('mk-wc-dialog').showModal();
+  });
+</script>

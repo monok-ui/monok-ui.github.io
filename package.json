@@ -1,26 +1,48 @@
 {
   "name": "monok-ui-docs",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "license": "MIT",
   "type": "module",
-  "description": "Official documentation site and automated verification suite for Monok UI",
+  "description": "Documentation site for Monok UI",
   "packageManager": "pnpm@10.33.2",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "sync:assets": "tsx scripts/sync-assets.ts",
-    "docs:dev": "pnpm run sync:assets && vitepress dev docs",
-    "docs:build": "pnpm run sync:assets && vitepress build docs && tsx scripts/generate-redirects.ts",
-    "docs:preview": "vitepress preview docs",
-    "verify": "tsx scripts/verify-docs.ts",
-    "verify:update-urls": "tsx scripts/verify-docs.ts --update-urls"
+    "dev": "pnpm run generate && astro dev --port 4321",
+    "build": "pnpm run generate && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "generate": "node scripts/generate-props.ts && node scripts/generate-search.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-site.ts",
+    "test": "playwright test",
+    "verify": "pnpm run build && pnpm run typecheck && pnpm run check && pnpm run test"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/mona-sans": "^6.0.0",
+    "@fontsource/commit-mono": "^6.0.0",
+    "@monok-ui/core": "link:../monok-ui/packages/core",
+    "@monok-ui/react": "link:../monok-ui/packages/react",
+    "astro": "^7.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.94.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.10.0",
-    "tsx": "^4.19.2",
-    "typescript": "^5.8.2",
-    "vitepress": "^1.6.3"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }

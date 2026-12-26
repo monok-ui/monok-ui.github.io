@@ -1,0 +1,27 @@
+---
+layout: ../../layouts/Doc.astro
+title: Build a form
+description: Use the browser's own form handling, or connect a form library.
+---
+
+import Demo from '../../components/Demo.astro';
+import FormNative from '../../demos/form-native';
+import FormHook from '../../demos/form-hook';
+
+## With plain HTML
+
+Give each field a `name`. The fields then submit, validate and reset like native ones, so `FormData` holds every value.
+
+<Demo file="form-native"><FormNative client:load /></Demo>
+
+The browser checks `required` on [Input](/components/input/) and [Checkbox](/components/checkbox/). It cannot check a [Select](/components/select/) or [Combobox](/components/combobox/), so set their `error` yourself.
+
+## With React Hook Form
+
+[Input](/components/input/) works with `register`. Wrap the others in `Controller`, and pass the message to `error`. This library is only an example: any other works the same way through `value`, `onValueChange` and `ref`.
+
+<Demo file="form-hook"><FormHook client:load /></Demo>
+
+## Where errors go
+
+Show an error next to its field, and say how to fix it. “Enter an email address” helps, “Invalid input” does not. After a failed submit, focus the first field with an error. React Hook Form does this for you.

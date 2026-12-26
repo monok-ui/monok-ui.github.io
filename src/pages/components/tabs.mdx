@@ -1,0 +1,47 @@
+---
+layout: ../../layouts/Doc.astro
+title: Tabs
+description: Switches between panels in the same place.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import TabsBasic from '../../demos/tabs-basic';
+import TabsVertical from '../../demos/tabs-vertical';
+
+<PlatformDemo component="tabs" file="tabs-basic"><TabsBasic client:load /></PlatformDemo>
+
+Use tabs when people need one panel at a time. If they compare panels, show both. If each panel has its own address, use links.
+
+## Vertical, with manual activation
+
+By default, arrow keys select a tab as they move. If showing a panel is slow, set `activationMode="manual"` so the panel changes only on <kbd>Enter</kbd> or <kbd>Space</kbd>.
+
+<Demo file="tabs-vertical"><TabsVertical client:visible /></Demo>
+
+## Panels stay mounted
+
+Hidden panels keep their state, so a half-filled form survives a switch. To load a panel only when it is needed, control `value` and render its `content` conditionally.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the selected tab, then into its panel. |
+| <kbd>←</kbd> <kbd>→</kbd> | Moves between tabs. Vertical tabs use <kbd>↑</kbd> <kbd>↓</kbd>. |
+| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the first or last tab. |
+
+## On other platforms
+
+Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts every attribute of an HTML `div`, including `ref`.
+
+<Props of="TabsProps" />
+
+### Item
+
+<Props of="TabOption" />

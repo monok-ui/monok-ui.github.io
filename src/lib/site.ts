@@ -1,0 +1,79 @@
+export interface ComponentEntry {
+  slug: string;
+  name: string;
+  /** One sentence: what it is for. */
+  summary: string;
+}
+
+/** The twelve listed components. A component only goes here once it passes `pnpm run check`. */
+export const components: ComponentEntry[] = [
+  { slug: 'button', name: 'Button', summary: 'Runs an action, and shows progress while it runs.' },
+  { slug: 'input', name: 'Input', summary: 'One line of text with a label, help and error text.' },
+  { slug: 'checkbox', name: 'Checkbox', summary: 'Turns one option on or off inside a form.' },
+  { slug: 'switch', name: 'Switch', summary: 'Changes a setting that applies right away.' },
+  { slug: 'select', name: 'Select', summary: 'Picks one option from a short list.' },
+  { slug: 'combobox', name: 'Combobox', summary: 'Picks one option from a long list by typing.' },
+  { slug: 'dropdown-menu', name: 'DropdownMenu', summary: 'Opens a list of actions from a button.' },
+  { slug: 'popover', name: 'Popover', summary: 'Shows interactive content next to a button.' },
+  { slug: 'tooltip', name: 'Tooltip', summary: 'Names a control on hover or keyboard focus.' },
+  { slug: 'dialog', name: 'Dialog', summary: 'Asks for a decision or input before anything else.' },
+  { slug: 'tabs', name: 'Tabs', summary: 'Switches between panels in the same place.' },
+  { slug: 'toast', name: 'Toast', summary: 'Confirms what just happened, then leaves.' },
+];
+
+export interface NavItem {
+  title: string;
+  href: string;
+}
+
+export interface Section {
+  title: string;
+  href: string;
+  items: NavItem[];
+}
+
+export const sections: Section[] = [
+  {
+    title: 'Start',
+    href: '/start/',
+    items: [
+      { title: 'Get started', href: '/start/' },
+      { title: 'Platforms', href: '/start/platforms/' },
+      { title: 'Build a form', href: '/start/forms/' },
+      { title: 'Languages and RTL', href: '/start/languages/' },
+    ],
+  },
+  {
+    title: 'Components',
+    href: '/components/',
+    items: [
+      { title: 'All components', href: '/components/' },
+      ...components.map(({ name, slug }) => ({ title: name, href: `/components/${slug}/` })),
+    ],
+  },
+  {
+    title: 'Theming',
+    href: '/theming/',
+    items: [
+      { title: 'Themes and dark mode', href: '/theming/' },
+      { title: 'Tokens', href: '/theming/tokens/' },
+    ],
+  },
+  {
+    title: 'Advanced',
+    href: '/advanced/',
+    items: [
+      { title: 'How it fits together', href: '/advanced/' },
+      { title: 'State machines', href: '/advanced/state-machines/' },
+      { title: 'Command line', href: '/advanced/cli/' },
+      { title: 'AI agents', href: '/advanced/mcp/' },
+    ],
+  },
+];
+
+export const repository = 'https://github.com/monok-ui/monok-ui';
+export const docsRepository = 'https://github.com/monok-ui/monok-ui.github.io';
+
+export function sectionFor(pathname: string): Section | undefined {
+  return sections.find((section) => pathname.startsWith(section.href));
+}

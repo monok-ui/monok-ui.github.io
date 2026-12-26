@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "monok-ui": {
+      "command": "node",
+      "args": [
+        "/path/to/monok-ui/packages/mcp/dist/server.js",
+        "--registry",
+        "/path/to/monok-ui/registry"
+      ]
+    }
+  }
+}

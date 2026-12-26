@@ -1,0 +1,39 @@
+---
+layout: ../../layouts/Doc.astro
+title: Get started
+description: Install the React package, load one stylesheet, and render your first component.
+---
+
+import Demo from '../../components/Demo.astro';
+import Shell from '../../components/Shell.astro';
+import StartApp from '../../demos/start-app';
+
+This page uses React 18 or 19, with any setup that can import CSS, such as Vite or Next.js. For Vue, Angular, React Native, uni-app or plain HTML, see [Platforms](/start/platforms/).
+
+## 1. Install
+
+**The package is not on npm yet.** Until the first release, build it from source. You need Git, Node.js 20 or newer, and [pnpm](https://pnpm.io/installation).
+
+<Shell file="start.sh" />
+
+The last command writes the packages to `artifacts` and prints an `npm install` line. Run that line in your own app.
+
+## 2. Render a component
+
+Import the stylesheet once and put `MonokProvider` around your app. The provider sets the theme, also for menus and dialogs that open on top of the page.
+
+<Demo file="start-app"><StartApp client:load /></Demo>
+
+## 3. Pick what you need
+
+Browse the [components](/components/). Every example on this site is a complete file that you can copy.
+
+Then [build a form](/start/forms/), [change the theme](/theming/), or [change the language](/start/languages/).
+
+## Next.js
+
+The components are client components. Import them from a server component as usual. Load the stylesheet and the provider in `app/layout.tsx`.
+
+## Browser support
+
+The components are tested in Chrome, Firefox and WebKit, the engine inside Safari. [Platforms](/start/platforms/) lists what is tested outside the browser.

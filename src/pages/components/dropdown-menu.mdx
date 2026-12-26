@@ -1,0 +1,50 @@
+---
+layout: ../../layouts/Doc.astro
+title: DropdownMenu
+description: Opens a list of actions from a button.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import MenuBasic from '../../demos/menu-basic';
+import MenuSections from '../../demos/menu-sections';
+
+<PlatformDemo component="dropdown-menu" file="menu-basic"><MenuBasic client:load /></PlatformDemo>
+
+Every item does something. To store a choice, use [Select](/components/select/). To show fields or text, use [Popover](/components/popover/).
+
+## Group the actions
+
+Mix `label` and `separator` entries into `items`. Each action can have its own `onSelect`.
+
+<Demo file="menu-sections"><MenuSections client:visible /></Demo>
+
+## The trigger
+
+Pass your own button as `trigger` and it becomes the trigger itself, without a wrapper. A custom component works if it forwards `ref` and the props it receives. Plain text is wrapped in a button.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> <kbd>Space</kbd> <kbd>↓</kbd> | Opens the menu on the first item. |
+| <kbd>↑</kbd> | Opens the menu on the last item. |
+| <kbd>↓</kbd> <kbd>↑</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Moves through the items. |
+| Any letter | Jumps to the next item that starts with what you type. |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Runs the item. |
+| <kbd>Esc</kbd> | Closes the menu and returns to the trigger. |
+
+`shortcut` only shows a hint. Listening for the shortcut is up to your app.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. There is no plain HTML version. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+<Props of="DropdownMenuProps" />
+
+### Item
+
+<Props of="DropdownMenuItem" />

@@ -1,0 +1,55 @@
+---
+layout: ../../layouts/Doc.astro
+title: Button
+description: Runs an action, and shows progress while it runs.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ButtonBasic from '../../demos/button-basic';
+import ButtonVariants from '../../demos/button-variants';
+import ButtonSizes from '../../demos/button-sizes';
+import ButtonLoading from '../../demos/button-loading';
+
+<PlatformDemo component="button" file="button-basic"><ButtonBasic client:load /></PlatformDemo>
+
+Return a promise from `onPress` and the button tracks it: it shows a spinner, ignores further clicks, then shows `doneLabel`. It keeps its width and its keyboard focus the whole time.
+
+Use `onClick` when you want the plain DOM event. You can pass both.
+
+## Variants
+
+Give each view one `primary` button. `ink` is a strong second choice, `surface` suits everyday actions, and `ghost` is for actions that should stay in the background.
+
+<Demo file="button-variants"><ButtonVariants client:visible /></Demo>
+
+## Sizes
+
+<Demo file="button-sizes"><ButtonSizes client:visible /></Demo>
+
+## Loading from your own state
+
+Set `loading` when the work happens somewhere else, such as a data library. Add `loadingLabel` if the wait is long enough to deserve words.
+
+<Demo file="button-loading"><ButtonLoading client:visible /></Demo>
+
+## Submit a form
+
+The default `type` is `button`, so a button inside a form does nothing until you ask. Pass `type="submit"` or `type="reset"`.
+
+## Accessibility
+
+- A button with only an icon needs an `aria-label`.
+- While loading, the button reports `aria-busy` and stays focusable.
+- If `onPress` rejects and there is no `onError`, the error goes to the browser's global error handler. It is never swallowed.
+
+## On other platforms
+
+Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts every attribute of an HTML `button`, including `ref`.
+
+<Props of="ButtonProps" />

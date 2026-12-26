@@ -1,0 +1,36 @@
+---
+layout: ../../layouts/Doc.astro
+title: Tooltip
+description: Names a control on hover or keyboard focus.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import TooltipBasic from '../../demos/tooltip-basic';
+import TooltipText from '../../demos/tooltip-text';
+
+<PlatformDemo component="tooltip" file="tooltip-basic"><TooltipBasic client:load /></PlatformDemo>
+
+Touch screens have no hover, so a tooltip may never be seen. Keep it to hints, and put anything people need on the page.
+
+## Explain a detail in text
+
+Plain text becomes focusable, so the keyboard can reach it too.
+
+<Demo file="tooltip-text"><TooltipText client:visible /></Demo>
+
+## Accessibility
+
+- The tooltip describes its element. It does not name it, so an icon button still needs its own `aria-label`.
+- It appears after a short hover, and at once on keyboard focus. <kbd>Esc</kbd> hides it.
+- It stays open while the pointer is over it, so people can read or zoom in on it.
+- A disabled button gets no focus and no tooltip. Explain nearby why it is disabled.
+
+## On other platforms
+
+Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+<Props of="TooltipProps" />

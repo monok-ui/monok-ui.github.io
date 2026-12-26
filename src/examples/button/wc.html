@@ -1,0 +1,9 @@
+<mk-wc-button>
+  <button type="button">Save changes</button>
+</mk-wc-button>
+
+<script type="module">
+  import '@monok-ui/wc/button/register';
+
+  document.querySelector('mk-wc-button').addEventListener('mk-press', () => console.log('save'));
+</script>

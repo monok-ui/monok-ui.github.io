@@ -1,0 +1,32 @@
+---
+layout: ../../layouts/Doc.astro
+title: Languages and RTL
+description: Translate the built-in text and support right-to-left layouts.
+---
+
+import Demo from '../../components/Demo.astro';
+import Props from '../../components/Props.astro';
+import Source from '../../components/Source.astro';
+import Language from '../../demos/language';
+
+## Built-in languages
+
+The components carry a few words of their own, such as placeholders and the names of close buttons. They are in English until you choose another language. Simplified Chinese and Arabic are included.
+
+<Demo file="language"><Language client:load /></Demo>
+
+## Add your own
+
+Pass `messages` for any other language, or to change the wording. Text you leave out stays in English.
+
+<Source file="language-messages" />
+
+Labels, options and errors are always yours, so they are not part of this.
+
+## Right to left
+
+Set `dir="rtl"` on your `html` element. Layouts, menus and popovers mirror by themselves.
+
+## Props
+
+<Props of="MonokI18nProviderProps" />

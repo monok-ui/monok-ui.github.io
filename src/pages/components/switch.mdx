@@ -1,0 +1,40 @@
+---
+layout: ../../layouts/Doc.astro
+title: Switch
+description: Changes a setting that applies right away.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SwitchBasic from '../../demos/switch-basic';
+import SwitchStates from '../../demos/switch-states';
+
+<PlatformDemo component="switch" file="switch-basic"><SwitchBasic client:load /></PlatformDemo>
+
+The change should happen the moment the switch moves. If people have to press Save afterwards, use [Checkbox](/components/checkbox/).
+
+## States
+
+<Demo file="switch-states"><SwitchStates client:visible /></Demo>
+
+## Writing the label
+
+Name the setting, not the state: “Quiet hours”, not “Quiet hours on”. Use `description` to say what the current state means.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the switch. |
+| <kbd>Space</kbd> <kbd>Enter</kbd> | Turns it on or off. |
+
+## On other platforms
+
+Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="SwitchProps" />

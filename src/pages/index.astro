@@ -1,0 +1,46 @@
+---
+import HomeBoard from '../components/HomeBoard';
+import Base from '../layouts/Base.astro';
+import { components } from '../lib/site';
+import '../styles/home.css';
+---
+
+<Base
+  title="Monok UI"
+  description="Twelve accessible components for React, Vue, Angular, React Native, uni-app and plain HTML, built on one shared core."
+  bodyClass="home"
+>
+  <main id="content">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Twelve components for every platform you ship</h1>
+        <div>
+          <p>
+            React, Vue, Angular, React Native, uni-app and plain HTML share one core, so a menu behaves
+            the same in all of them. This booking board runs on all twelve components.
+          </p>
+          <div class="hero-links">
+            <a href="/start/">Get started</a>
+            <a href="/components/">Browse components</a>
+          </div>
+        </div>
+      </div>
+      <HomeBoard client:load />
+    </div>
+    <section class="home-list" aria-labelledby="home-list-title">
+      <h2 id="home-list-title">Try each one, then copy the code</h2>
+      <ul>
+        {
+          components.map((component) => (
+            <li>
+              <a href={`/components/${component.slug}/`}>
+                <strong>{component.name}</strong>
+                <span>{component.summary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</Base>

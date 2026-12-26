@@ -1,0 +1,42 @@
+---
+layout: ../../layouts/Doc.astro
+title: Checkbox
+description: Turns one option on or off inside a form.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import CheckboxBasic from '../../demos/checkbox-basic';
+import CheckboxGroup from '../../demos/checkbox-group';
+
+<PlatformDemo component="checkbox" file="checkbox-basic"><CheckboxBasic client:load /></PlatformDemo>
+
+Use a checkbox when the choice takes effect on submit. For a setting that applies right away, use [Switch](/components/switch/).
+
+## Select all
+
+`indeterminate` shows a dash. Use it for a parent whose children are only partly chosen.
+
+<Demo file="checkbox-group"><CheckboxGroup client:visible /></Demo>
+
+## In a form
+
+Give it a `name` and it submits like a native checkbox. With `required`, the browser blocks the form until it is checked and shows its own message. A form reset restores `defaultChecked`.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the checkbox. |
+| <kbd>Space</kbd> | Checks or unchecks it. |
+
+## On other platforms
+
+Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
+
+<Props of="CheckboxProps" />

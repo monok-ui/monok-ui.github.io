@@ -1,0 +1,45 @@
+---
+layout: ../../layouts/Doc.astro
+title: Dialog
+description: Asks for a decision or input before anything else.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import DialogBasic from '../../demos/dialog-basic';
+import DialogConfirm from '../../demos/dialog-confirm';
+import DialogSheet from '../../demos/dialog-sheet';
+
+<PlatformDemo component="dialog" file="dialog-basic"><DialogBasic client:load /></PlatformDemo>
+
+Pass a `trigger` and the dialog manages itself. To open it from code, use `open` and `onOpenChange` instead.
+
+## Confirm something serious
+
+Say what will happen in the title, and repeat the verb on the button. Turn off `closeOnBackdrop` so a stray click does not dismiss the question. Focus starts on the first button, so put the safe choice first.
+
+<Demo file="dialog-confirm"><DialogConfirm client:visible /></Demo>
+
+## Open from the bottom
+
+`presentation="sheet"` attaches the panel to the bottom edge, within reach of a thumb.
+
+<Demo file="dialog-sheet"><DialogSheet client:visible /></Demo>
+
+## Accessibility
+
+- <kbd>Tab</kbd> stays inside the dialog, and the page behind it cannot be reached or scrolled.
+- Focus returns to the trigger on close.
+- `onOpenChange` receives the reason: `escape`, `backdrop` or `close-trigger`.
+- Without a `title`, pass an `aria-label`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts every attribute of an HTML `div` for the panel, including `ref`.
+
+<Props of="DialogProps" />
