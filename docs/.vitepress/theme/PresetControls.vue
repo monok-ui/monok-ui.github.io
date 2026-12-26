@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 
-const presets = ['crisp', 'matte', 'warm'] as const;
-type Preset = (typeof presets)[number];
+const themes = [
+  { id: 'crisp', label: 'Crisp', swatch: '#0062D6' },
+  { id: 'matte', label: 'Matte', swatch: '#1D54D4' },
+  { id: 'warm', label: 'Warm', swatch: '#C4341E' },
+] as const;
+type ThemeId = (typeof themes)[number]['id'];
 
-const preset = ref<Preset>('crisp');
+const theme = ref<ThemeId>('crisp');
 const dir = ref<'ltr' | 'rtl'>('ltr');
 
-function setPreset(next: Preset) {
-  preset.value = next;
+function setTheme(next: ThemeId) {
+  theme.value = next;
   if (typeof document !== 'undefined') {
     document.documentElement.setAttribute('data-mk-design', 'solid');
     document.documentElement.setAttribute('data-mk-preset', next);
@@ -26,9 +30,9 @@ function toggleDir() {
 }
 
 onMounted(() => {
-  const savedPreset = window.localStorage.getItem('mk-docs-preset');
-  if (savedPreset === 'crisp' || savedPreset === 'matte' || savedPreset === 'warm') {
-    preset.value = savedPreset;
+  const saved = window.localStorage.getItem('mk-docs-preset');
+  if (saved === 'crisp' || saved === 'matte' || saved === 'warm') {
+    theme.value = saved;
   }
   const savedDir = window.localStorage.getItem('mk-docs-dir');
   if (savedDir === 'ltr' || savedDir === 'rtl') {
@@ -38,17 +42,20 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="mk-nav-controls" role="group" aria-label="Design preset and text direction">
-    <div class="mk-preset-group">
+  <div class="mk-nav-controls" role="group" aria-label="Color theme and text direction">
+    <div class="mk-preset-group" role="radiogroup" aria-label="Sculpted Solid color theme">
       <button
-        v-for="item in presets"
-        :key="item"
+        v-for="item in themes"
+        :key="item.id"
         type="button"
+        role="radio"
         class="mk-pill-btn"
-        :aria-pressed="preset === item"
-        @click="setPreset(item)"
+        :aria-checked="theme === item.id"
+        :title="`Theme: ${item.label} (Sculpted Solid)`"
+        @click="setTheme(item.id)"
       >
-        {{ item }}
+        <span class="mk-theme-dot" :style="{ backgroundColor: item.swatch }" aria-hidden="true" />
+        {{ item.label }}
       </button>
     </div>
     <button

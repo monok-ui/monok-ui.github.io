@@ -14,13 +14,15 @@ Monok UI isolates visual tokens into three layers:
 2. **Design Pack tokens (`--mk-<design>-*`)**: open bundles defined by [`DesignPackTokenDefinition`](/reference/tokens#DesignPackTokenDefinition) with zero closed design-language enums.
 3. **Component tokens**: local aliases derived from the active Design Pack scope (`data-mk-design`, `data-mk-preset`, `data-mk-mode`).
 
-## Built-in Design Packs & Presets {#presets}
+## Built-in Design Packs & Color Themes {#presets}
 
-| Design Pack | `designId` | Characteristics |
+Design Packs change material, elevation, typography, corner geometry, and motion. Inside `Sculpted Solid`, `crisp`, `matte`, and `warm` share identical spacing, typography, elevation formulas, and motion springs — they differ mainly in color palette and minor radii (`card: 22 / 18 / 24`, `button: 9999 / 12 / 9999`), so they act as **color themes** stored under `presets`.
+
+| Design Pack | `designId` | Structural difference |
 | --- | --- | --- |
-| **Sculpted Solid** | `solid` | Official zero-blur default with three presets: `crisp`, `matte`, and `warm` |
-| **Editorial** | `editorial` | Zero-blur two-layer roll-up aesthetic |
-| **Liquid Glass** | `glass` | Optical blur surfaces with `@supports`, `prefers-reduced-transparency`, and `forced-colors` fallbacks |
+| **Sculpted Solid** | `solid` | Zero-blur multi-layer shadows, sans-serif typography, 3 color themes: `crisp` (blue), `matte` (slate-blue), `warm` (coral) |
+| **Editorial** | `editorial` | Zero-blur flat monochrome surfaces, `0px` sharp corners, serif display typography |
+| **Liquid Glass** | `glass` | `26px` optical lens radii, translucent `rgba()` surfaces with `blur(20px)`, specular highlights, and solid fallbacks |
 
 ## Compiling one source to four targets
 

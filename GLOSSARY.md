@@ -17,7 +17,7 @@ Canonical terms used across the Monok UI documentation site. Use each term in th
 - **Mode**: A distinct way to use Monok UI, such as CLI, React, Vue, Angular, React Native, uni-app, Web Components, or MCP.
 - **Native Service**: A data-driven OS capability (`Haptics`, `ActionSheet`, `Semver`, and 35 sibling modules) shared in pure Swift and Kotlin inside `MonokNativeCore`.
 - **Overlay Manager**: The per-document coordinator in `@monok-ui/dom` handling Escape routing, ref-counted scroll locking, focus trapping, and background `inert`.
-- **Preset**: A named visual variant inside a Design Pack, such as `crisp`, `matte`, or `warm` in `Sculpted Solid`.
+- **Preset**: A named color theme (with optional corner-radius tweaks) inside a single Design Pack, such as `crisp`, `matte`, or `warm` in `Sculpted Solid`. Presets share the parent Design Pack's typography, spacing, elevation model, and motion curves.
 - **Registry**: The Git-driven directory of MIT manifests (`registry/manifests/`), generated `registry/index.json`, and `registry/llms.txt`.
 - **Tier 1 Target**: An official first-class framework target: React Web, Vue Web, Angular Signals, React Native, and uni-app.
 - **Tier 2 Target**: The non-destructive Light DOM Web Components compatibility layer (`@monok-ui/wc`) for Svelte 5, SolidJS, Astro, and Vanilla HTML.

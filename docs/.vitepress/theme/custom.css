@@ -75,6 +75,9 @@ html.dark {
 }
 
 .mk-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 0;
   background: transparent;
   color: var(--vp-c-text-2);
@@ -84,15 +87,22 @@ html.dark {
   padding: 5px 9px;
   border-radius: 9999px;
   cursor: pointer;
-  text-transform: capitalize;
   transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.mk-theme-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
 }
 
 .mk-pill-btn:hover {
   color: var(--vp-c-text-1);
 }
 
-.mk-pill-btn[aria-pressed='true'] {
+.mk-pill-btn[aria-pressed='true'],
+.mk-pill-btn[aria-checked='true'] {
   background: var(--vp-c-bg-elv);
   color: var(--vp-c-text-1);
   box-shadow: var(--mk-solid-shadow-thumb, 0 1px 3px rgba(0, 0, 0, 0.14));
@@ -201,7 +211,8 @@ html[dir='rtl'] .VPDoc .aside {
   .VPFeature,
   details.mk-aside,
   details.mk-fold,
-  .mk-pill-btn[aria-pressed='true'] {
+  .mk-pill-btn[aria-pressed='true'],
+  .mk-pill-btn[aria-checked='true'] {
     border: 1px solid CanvasText !important;
     box-shadow: none !important;
   }
