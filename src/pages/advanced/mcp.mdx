@@ -1,0 +1,31 @@
+---
+layout: ../../layouts/Doc.astro
+title: AI agents
+description: Let a coding agent search the component registry through MCP.
+---
+
+import Shell from '../../components/Shell.astro';
+
+The MCP server gives an agent read-only access to the registry, so it can look up what exists instead of guessing.
+
+**The registry lists everything in the repository**, including components that are not ready. Tell your agent to stay with the twelve on this site.
+
+## Set it up
+
+Clone and build the repository, then add this to your agent's MCP settings. Use absolute paths.
+
+<Shell file="advanced-mcp.json" />
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search_components` | Finds entries by words, framework or platform. |
+| `get_component_manifest` | Returns one entry in full. |
+| `plan_install` | Shows the packages and files an entry needs. |
+| `validate_manifest` | Checks a manifest. |
+| `compare_design_packs` | Compares the available looks. |
+
+## Without MCP
+
+Give the agent the page of the component it should use. Each page has complete code and every prop.

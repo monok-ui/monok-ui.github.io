@@ -1,0 +1,33 @@
+---
+/** Token names here are checked against the published stylesheet by scripts/check-site.ts. */
+const colors = [
+  ['canvas', 'Page background'],
+  ['surface', 'Panels and fields'],
+  ['well', 'Hover and tracks'],
+  ['fg-primary', 'Text'],
+  ['fg-secondary', 'Secondary text'],
+  ['fg-muted', 'Placeholders'],
+  ['action-background', 'Primary action'],
+  ['action-text', 'Links and checks'],
+  ['action-soft', 'Focus ring'],
+  ['accent', 'Focus outline'],
+  ['danger', 'Errors'],
+  ['success-background', 'Success'],
+  ['control-border', 'Field outline'],
+  ['border', 'Panel outline'],
+] as const;
+---
+
+<ul class="swatches">
+  {
+    colors.map(([token, use]) => (
+      <li>
+        <i style={`background: var(--mk-solid-${token})`} />
+        <span>
+          <code>--mk-solid-{token}</code>
+          <small>{use}</small>
+        </span>
+      </li>
+    ))
+  }
+</ul>

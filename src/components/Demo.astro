@@ -1,0 +1,12 @@
+---
+import Source from './Source.astro';
+
+interface Props {
+  file: string;
+}
+---
+
+<div class="demo">
+  <div class="demo-stage"><slot /></div>
+  <Source file={Astro.props.file} />
+</div>

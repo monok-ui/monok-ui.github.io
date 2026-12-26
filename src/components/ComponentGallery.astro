@@ -1,0 +1,20 @@
+---
+import { components } from '../lib/site';
+import GalleryPreview from './Gallery';
+---
+
+<div class="gallery">
+  {
+    components.map((component) => (
+      <article>
+        <div class="demo-stage">
+          <GalleryPreview slug={component.slug} client:visible />
+        </div>
+        <h2>
+          <a href={`/components/${component.slug}/`}>{component.name}</a>
+        </h2>
+        <p>{component.summary}</p>
+      </article>
+    ))
+  }
+</div>

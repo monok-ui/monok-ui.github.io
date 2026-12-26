@@ -1,0 +1,79 @@
+---
+layout: ../../layouts/Doc.astro
+title: Platforms
+description: Set up Vue, Angular, React Native, uni-app or plain HTML, and see what each one covers.
+---
+
+import Shell from '../../components/Shell.astro';
+
+All platforms use the same state machines, so a component opens, closes and selects by the same rules everywhere. Each [component page](/components/) has code for every platform it supports. Pick yours once and the site remembers it.
+
+## What each platform covers
+
+| Platform | Components | How it is tested |
+| --- | --- | --- |
+| React 18 and 19 | All 12 | Chrome, Firefox and WebKit, mouse and keyboard |
+| Vue 3.5 | All 12 | The same tests as React |
+| Angular 17.1 and newer | All 12 | The same tests as React, on Angular 19 |
+| React Native 0.73 and newer | All 12 | On an Android 15 emulator with React Native 0.79, and in Chrome through react-native-web |
+| uni-app with Vue 3 | All 12 | As a phone web page. The WeChat build is compiled, not run |
+| Plain HTML | 6 of 12 | Chrome, Firefox and WebKit, mouse and keyboard |
+
+WebKit is the engine inside Safari, not Safari itself. Nothing has been tested on iOS, in WeChat itself, or on a physical phone.
+
+## Install
+
+**No package is on npm yet.** Build them from source, and swap `react` for your platform in the last line: `vue`, `angular`, `react-native`, `mp` or `wc`.
+
+<Shell file="platforms.sh" />
+
+## Vue
+
+Import the stylesheet once and wrap your app in `MonokProvider`. Components start with `Mk`.
+
+<Shell file="platforms-vue.ts" />
+
+- Values use `v-model`, and open states use `v-model:open`.
+- React's render props are slots: `#trigger`, `#footer`, `#icon`.
+- `onPress` is called `action` when it returns a promise, and `@press` when it does not.
+
+## Angular
+
+Add the stylesheet to `styles` in `angular.json`, then put `monokProvider` on an element around your app.
+
+<Shell file="platforms-angular.html" />
+
+- Fields work with `[(ngModel)]`, reactive forms, or `[(value)]` and `[(checked)]`.
+- Mark the opening button with `mkTrigger`.
+- Put the content of dialogs and popovers in `<ng-template mkSlot="content">`, so it is created only when needed.
+- Change the language with `provideMonokI18n('zh-CN')` in your providers.
+
+## React Native
+
+No stylesheet is needed. The provider holds the theme, the language, and the layer that popups open in.
+
+<Shell file="platforms-react-native.tsx" />
+
+- Tooltips open on a long press.
+- The Android back button closes the popup that opened last.
+- Pass your safe area inset to `<Toaster offset={...} />`.
+
+## uni-app
+
+Register the components with easycom, and import the stylesheet in `App.vue`. Your build must also compile the package, which easycom takes care of.
+
+<Shell file="platforms-uni-app.json" />
+
+<Shell file="platforms-uni-app.css" />
+
+- Wrap each page in `<mk-provider>`, because mini-programs have no element around all pages.
+- Select, combobox and menu open as a sheet from the bottom, as people expect on a phone.
+- Each page that shows toasts needs its own `<mk-toaster />`.
+
+## Plain HTML
+
+The elements add behavior to markup you write yourself. They never move or replace your elements, so they also fit Svelte, Solid and Astro.
+
+<Shell file="platforms-wc.html" />
+
+Input, Select, Combobox, DropdownMenu, Popover and Toast are missing on purpose. They create and remove elements, and doing that inside another framework's markup breaks its updates. Use that framework's own package, or the [state machines](/advanced/state-machines/) directly.

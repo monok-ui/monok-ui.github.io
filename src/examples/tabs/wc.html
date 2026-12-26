@@ -1,0 +1,12 @@
+<mk-wc-tabs default-value="summary">
+  <div data-part="list" role="tablist" aria-label="Invoice">
+    <button id="tab-1" data-part="trigger" data-value="summary">Summary</button>
+    <button id="tab-2" data-part="trigger" data-value="items">Items</button>
+  </div>
+  <div id="panel-1" data-part="panel" data-value="summary">Invoice 1042, due 14 January.</div>
+  <div id="panel-2" data-part="panel" data-value="items">Two workshops at $240.00 each.</div>
+</mk-wc-tabs>
+
+<script type="module">
+  import '@monok-ui/wc/tabs/register';
+</script>

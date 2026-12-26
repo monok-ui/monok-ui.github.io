@@ -1,0 +1,251 @@
+@layer site {
+  /* The first screen is the logo at full size: one tall block, two short ones, on blue. */
+  .home .site-header {
+    position: static;
+    border-color: transparent;
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .home .brand,
+  .home .site-nav a,
+  .home .site-nav a:hover {
+    color: #ffffff;
+  }
+
+  .home .site-nav a:hover {
+    border-block-end-color: #ffffff;
+  }
+
+  .home .icon-button:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  .home .site-header :focus-visible,
+  .hero :is(.hero-copy a):focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .hero {
+    padding: clamp(28px, 5vw, 60px) var(--gutter) clamp(28px, 5vw, 64px);
+    background: var(--brand);
+  }
+
+  .hero-copy,
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  .hero-copy {
+    align-items: end;
+    margin-block-end: clamp(28px, 4vw, 48px);
+    color: #ffffff;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.375rem, 5.2vw, 4rem);
+    font-stretch: 118%;
+    font-weight: 760;
+    letter-spacing: -0.028em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .hero-copy > div {
+    padding-inline-start: 24px;
+  }
+
+  .hero-copy p {
+    max-width: 46ch;
+    margin-block-end: 22px;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+  }
+
+  .hero-links a {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .hero-links a:first-child {
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding-inline: 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0055bf;
+    text-decoration: none;
+  }
+
+  .hero-links a:first-child:hover {
+    background: #e6f0fd;
+  }
+
+  .board {
+    grid-template-rows: auto 1fr;
+    font-size: 0.9375rem;
+  }
+
+  .block {
+    padding: clamp(18px, 2.4vw, 28px);
+    border-radius: 26px;
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+  }
+
+  .block > h2 {
+    margin-block-end: 18px;
+    font-size: 1.1875rem;
+    font-stretch: 108%;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .block-tall {
+    grid-row: span 2;
+  }
+
+  .booking-form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .booking-form .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .booking-form .actions {
+    margin-block-start: 6px;
+  }
+
+  .bookings {
+    min-height: 110px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bookings li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    border-block-end: 1px solid var(--mk-solid-border);
+    line-height: 1.35;
+  }
+
+  .bookings li:last-child {
+    border: 0;
+  }
+
+  .bookings time {
+    font-weight: 600;
+  }
+
+  .bookings small {
+    display: block;
+    color: var(--mk-solid-fg-secondary);
+    font-size: 0.8125rem;
+  }
+
+  .bookings .nothing {
+    display: block;
+    padding-block: 16px;
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  .room-settings {
+    display: grid;
+    gap: 20px;
+  }
+
+  .home-list {
+    max-width: calc(1120px + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: clamp(56px, 8vw, 96px) var(--gutter);
+  }
+
+  .home-list > h2 {
+    max-width: 24ch;
+    margin-block-end: 28px;
+    font-size: clamp(1.75rem, 3.4vw, 2.375rem);
+    font-stretch: 114%;
+    font-weight: 740;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .home-list ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-list li {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .home-list li a {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 15px;
+    color: var(--quiet);
+    text-decoration: none;
+  }
+
+  .home-list li strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  .home-list li a:hover strong {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .hero-copy,
+    .board,
+    .home-list ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-copy > div {
+      padding: 0;
+    }
+
+    .block {
+      border-radius: 22px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .home-list li a {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+}

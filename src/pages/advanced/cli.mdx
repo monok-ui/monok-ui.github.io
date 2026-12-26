@@ -1,0 +1,32 @@
+---
+layout: ../../layouts/Doc.astro
+title: Command line
+description: Look up what the repository contains with the monok command.
+---
+
+import Shell from '../../components/Shell.astro';
+
+The `monok` command reads the component registry in the repository. It is useful for exploring, but **it cannot install the twelve components yet**. Use the [install steps](/start/) instead.
+
+## Run it
+
+It works from a clone of the repository, because it reads the registry from disk.
+
+<Shell file="advanced-cli.sh" />
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `search <words>` | Finds entries by name or description. |
+| `list` | Lists every entry. |
+| `inspect <id>` | Shows one entry with its platforms and files. |
+| `add <id> --dry-run` | Shows what an install would write. |
+| `validate <file>` | Checks a manifest you are writing. |
+| `stats` | Counts entries by platform. |
+
+Add `--json` to `search`, `list` and `stats` for output that a script can read.
+
+## What add does today
+
+For entries that ship source files, `add` copies them into your app and records a checksum in `monok.lock`. For entries that point to a package, it only writes the lock file and installs nothing. The twelve components are in the second group.

@@ -1,0 +1,45 @@
+---
+layout: ../../layouts/Doc.astro
+title: Themes and dark mode
+description: Pick one of three color themes, in light or dark, for the whole app or one part of it.
+---
+
+import Demo from '../../components/Demo.astro';
+import Props from '../../components/Props.astro';
+import Shell from '../../components/Shell.astro';
+import Source from '../../components/Source.astro';
+import ThemePicker from '../../demos/theme-picker';
+
+<Demo file="theme-picker"><ThemePicker client:load /></Demo>
+
+`preset` changes the colors and corners. `mode` is `light`, `dark` or `system`. Everything inside the provider follows, including popups.
+
+## Follow the operating system
+
+<Source file="theme-system" />
+
+With `system`, the server renders light and the browser switches after loading. To avoid that flash, set the mode before the first paint, as described next.
+
+## Without the provider
+
+The theme is three attributes, so you can set them on `html` yourself. This site does that with a short script in the `head`, before anything is drawn.
+
+<Shell file="theming.css" />
+
+## Theme one part of the page
+
+Providers can be nested. A dark sidebar in a light app is a second `MonokProvider` with `mode="dark"`.
+
+## Change single values
+
+Override a [token](/theming/tokens/) to change one color, corner or font.
+
+## Other looks
+
+The repository also holds two experiments, Editorial and Liquid Glass. They style only some of the twelve components, so they are not ready to use.
+
+## Props
+
+Also accepts every attribute of an HTML `div`, including `ref`.
+
+<Props of="MonokProviderProps" />

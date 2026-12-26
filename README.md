@@ -1,41 +1,34 @@
-# Monok UI Documentation Site
+# Monok UI documentation
 
-Official documentation site and GitHub Pages host for **Monok UI** (`https://monok-ui.github.io/`).
+The site at [monok-ui.github.io](https://monok-ui.github.io/). It is built with Astro, and every demo runs the real components from [monok-ui](https://github.com/monok-ui/monok-ui).
 
-- Main monorepo: [github.com/monok-ui/monok-ui](https://github.com/monok-ui/monok-ui)
-- Live marketplace prototype: [`/marketplace/website/`](https://monok-ui.github.io/marketplace/website/)
-- Terminology: [`GLOSSARY.md`](./GLOSSARY.md)
+## Run it
 
-## Structure
-
-This site follows three strictly separated sections plus Quick Starts for every mode of use:
-
-1. **Quick Starts** — Shortest path from install to working code for CLI, React, Vue, Angular, React Native, uni-app, Web Components, and MCP.
-2. **Learn** — Problem-first conceptual journey ordered by the learning graph, with collapsible Asides for depth.
-3. **Guides** — Task-focused walkthroughs titled the way developers search for them.
-4. **Reference** — Hand-written entries covering every public export of `@monok-ui/core/kernel`, `@monok-ui/tokens`, `@monok-ui/dom`, `@monok-ui/registry-schema`, `@monok-ui/cli`, `@monok-ui/mcp`, all 10 CLI commands, and all 5 MCP tools.
-
-## Local Development
-
-Clone `monok-ui` next to this repository (or set `MONOK_UI_DIR`):
+Clone `monok-ui` next to this folder and build the React package first. You need Node.js 22.23.4 or newer and pnpm.
 
 ```sh
-pnpm install
-pnpm run docs:dev      # Syncs Sculpted Solid CSS + marketplace assets, starts VitePress dev server
-pnpm run verify        # Runs all 5 automated checks (examples, coverage, cross-links, links, redirects)
-pnpm run docs:build    # Builds docs + generates static redirects
+cd ../monok-ui && pnpm install && pnpm run build:react
+cd ../monok-ui-docs && pnpm install && pnpm run dev
 ```
 
-## Automated Checks (CI)
+## Where things are
 
-Every pull request and push to `master` checks out `monok-ui/monok-ui`, builds the workspace packages, and runs `pnpm run verify`:
+| Folder | Contents |
+| --- | --- |
+| `src/pages` | The pages, in MDX |
+| `src/demos` | One file per example. The page runs it and shows its source |
+| `src/snippets` | Shell, CSS and JSON examples |
+| `src/lib/site.ts` | The navigation and the list of components |
+| `redirects.mjs` | Old addresses. Never remove one |
 
-1. **Examples** — Every TypeScript/JavaScript code block compiles with `tsc --noEmit` against the real `monok-ui` declarations.
-2. **Coverage** — Bidirectional TypeScript Compiler API check between public exports and hand-written Reference entries (plus CLI commands and MCP tools).
-3. **Cross-links** — Every inline-code mention of a covered export in Learn and Guides links to its Reference entry; every Reference entry links to Learn.
-4. **Links** — Every internal link and `#anchor` resolves to an existing page and heading.
-5. **Redirects** — Regenerates `url-list.json` and requires a redirect or alias in `redirects.json` for every removed page or anchor.
+Props tables come from the comments and types in `monok-ui/packages/react/src`. Edit them there.
 
-## License
+## Before you push
 
-MIT — see [`LICENSE`](./LICENSE).
+`pnpm run verify` builds the site and runs every check: types, completeness, links, old addresses, accessibility in light and dark, and phone layout.
+
+## Add a component
+
+1. Bring it through the browser tests in `monok-ui/packages/react/e2e`.
+2. Add it to `src/lib/site.ts`, `src/components/Gallery.tsx` and `scripts/generate-props.ts`.
+3. Write its page in `src/pages/components`, with at least one demo.

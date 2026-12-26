@@ -1,0 +1,6 @@
+/* <html data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="dark"> */
+
+body {
+  background: var(--mk-solid-canvas);
+  color: var(--mk-solid-fg-primary);
+}

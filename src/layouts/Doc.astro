@@ -1,0 +1,69 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { docsRepository, sectionFor, sections } from '../lib/site';
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: { title: string; description: string };
+  headings: MarkdownHeading[];
+  file?: string;
+}
+
+const { frontmatter, headings, file } = Astro.props;
+const path = Astro.url.pathname;
+const section = sectionFor(path);
+const order = sections.flatMap((entry) => entry.items);
+const index = order.findIndex((item) => item.href === path);
+const previous = order[index - 1];
+const next = order[index + 1];
+const toc = headings.filter((heading) => heading.depth === 2);
+const source = file?.replaceAll('\\', '/').split('/src/')[1];
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <div class="doc">
+    <nav class="doc-nav" aria-label={section?.title}>
+      <ul>
+        {
+          section?.items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+                {item.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <main class="prose" id="content">
+      <h1>{frontmatter.title}</h1>
+      <p class="lead">{frontmatter.description}</p>
+      <slot />
+      <nav class="pager" aria-label="Previous and next page">
+        {previous && <a href={previous.href} rel="prev">Previous: {previous.title}</a>}
+        {next && <a href={next.href} rel="next">Next: {next.title}</a>}
+      </nav>
+      {
+        source && (
+          <p class="edit-link">
+            <a href={`${docsRepository}/edit/master/src/${source}`}>Edit this page on GitHub</a>
+          </p>
+        )
+      }
+    </main>
+    {
+      toc.length > 1 && (
+        <aside class="doc-toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+            {toc.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
+</Base>
