@@ -21,19 +21,19 @@ hero:
 
 features:
   - title: Zero-DOM Behavior Core
-    details: 138 named subpaths in @monok-ui/core powered by createStoreMachine with React StrictMode recovery, delayed Spinner, InputGroup, deterministic SSR IDs, and IME-safe contracts.
+    details: 141 named subpaths in @monok-ui/core powered by createStoreMachine with React StrictMode recovery, ButtonGroup (WCAG 2.2), delayed Spinner, InputGroup, HTTP Header/ETag guards, and IME-safe contracts.
     link: /learn/headless-core
   - title: Three Coexisting Design Packs
     details: "Sculpted Solid (zero-blur default: crisp, matte, warm), Editorial, and Liquid Glass coexist on one page via scoped --mk-<design>-* tokens."
     link: /learn/tokens-and-design-packs
   - title: Tier 1 & Tier 2 Adapters
-    details: React 18/19, Vue 3.5+, Angular 17–19 Signals (102 standalone), React Native, uni-app (53 modules, 126 SFCs), and 76 non-destructive Light DOM Web Components.
+    details: React 18/19, Vue 3.5+, Angular 17–19 Signals (104 standalone), React Native, uni-app (55 modules, 130 SFCs), and 78 non-destructive Light DOM Web Components.
     link: /learn/cross-platform-adapters
-  - title: 39/39 Shared Native Modules
-    details: Pure Swift (MonokNativeCore) and pure Kotlin (monok.core) services bridged identically across Expo Modules and uni-app UTS plugins.
+  - title: 40/40 Shared Native Modules
+    details: Pure Swift (MonokNativeCore) and pure Kotlin (monok.core) services bridged identically across Expo Modules and uni-app UTS plugins (Tahoe Swift 41/41, JVM 241/241).
     link: /learn/native-services
   - title: Declarative Registry & CLI
-    details: 222 MIT manifests, 40 community templates, SHA-256 lockfiles, zero install scripts, and 7 mechanical verification gates.
+    details: 226 MIT manifests, 41 community templates, SHA-256 lockfiles, zero install scripts, and 7 mechanical verification gates.
     link: /learn/registry-and-ai
   - title: AI-Native by Default
     details: Read-only stdio MCP server (@monok-ui/mcp), generated llms.txt, and official Agent Skills (monok-use, monok-author).

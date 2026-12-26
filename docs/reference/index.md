@@ -12,12 +12,17 @@ Every package below is checked bidirectionally in CI using the TypeScript Compil
 | [`@monok-ui/core/primitives/presence`](/reference/core-presence) | 6 | — |
 | [`@monok-ui/core/input-group`](/reference/core-input-group) | 6 | — |
 | [`@monok-ui/core/spinner`](/reference/core-spinner) | 7 | — |
+| [`@monok-ui/core/button-group`](/reference/core-button-group) | 7 | — |
+| [`@monok-ui/core/http-header`](/reference/core-http-header) | 4 | — |
+| [`@monok-ui/core/etag`](/reference/core-etag) | 4 | — |
+| [`@monok-ui/core/semver-2`](/reference/core-semver-2) | 3 | — |
+| [`@monok-ui/core/json-pointer`](/reference/core-json-pointer) | 5 | — |
 | [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
 | [`@monok-ui/dom`](/reference/dom) | 38 | — |
 | [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
 | [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
 | [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
-| **Total** | **171** | **15** |
+| **Total** | **194** | **15** |
 
 For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
 
