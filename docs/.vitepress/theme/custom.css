@@ -1,0 +1,217 @@
+/* Monok UI Documentation Theme — Sculpted Solid (zero blur, logical CSS, full light/dark + preset + RTL) */
+
+:root {
+  --vp-c-brand-1: var(--mk-solid-action-background, #0062D6);
+  --vp-c-brand-2: var(--mk-solid-action-top, #0B6BE0);
+  --vp-c-brand-3: var(--mk-solid-action-bottom, #0055BF);
+  --vp-c-brand-soft: var(--mk-solid-action-soft, #EBF4FF);
+
+  --vp-c-bg: var(--mk-solid-canvas, #F2F3F7);
+  --vp-c-bg-alt: var(--mk-solid-well, #ECEEF2);
+  --vp-c-bg-elv: var(--mk-solid-surface, #FFFFFF);
+  --vp-c-bg-soft: var(--mk-solid-surface, #FFFFFF);
+
+  --vp-c-text-1: var(--mk-solid-fg-primary, #111318);
+  --vp-c-text-2: var(--mk-solid-fg-secondary, #5D6472);
+  --vp-c-text-3: var(--mk-solid-fg-muted, #767D8C);
+
+  --vp-c-divider: var(--mk-solid-border, rgba(17, 19, 24, 0.08));
+  --vp-c-gutter: var(--mk-solid-hairline, rgba(17, 19, 24, 0.065));
+
+  --vp-font-family-base: var(--mk-solid-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Inter", "PingFang SC", sans-serif);
+  --vp-button-brand-bg: var(--mk-solid-action-background, #0062D6);
+  --vp-button-brand-hover-bg: var(--mk-solid-action-top, #0B6BE0);
+  --vp-button-brand-active-bg: var(--mk-solid-action-bottom, #0055BF);
+  --vp-button-brand-text: #FFFFFF;
+
+  --vp-home-hero-name-color: var(--mk-solid-fg-primary, #111318);
+  --vp-home-hero-name-background: linear-gradient(125deg, #111318 0%, #0062D6 72%);
+}
+
+html.dark {
+  --vp-c-brand-1: #5AA9FF;
+  --vp-c-brand-2: #7BBBFF;
+  --vp-c-brand-3: #3D94FA;
+  --vp-c-brand-soft: var(--mk-solid-action-soft, #172B47);
+
+  --vp-c-bg: var(--mk-solid-canvas, #111216);
+  --vp-c-bg-alt: #16181E;
+  --vp-c-bg-elv: var(--mk-solid-surface, #1B1D24);
+  --vp-c-bg-soft: var(--mk-solid-surface, #1B1D24);
+
+  --vp-c-text-1: var(--mk-solid-fg-primary, #F5F6FA);
+  --vp-c-text-2: var(--mk-solid-fg-secondary, #9EA5B5);
+  --vp-c-text-3: var(--mk-solid-fg-muted, #7D8496);
+
+  --vp-c-divider: rgba(245, 246, 250, 0.1);
+  --vp-c-gutter: rgba(245, 246, 250, 0.08);
+  --vp-home-hero-name-background: linear-gradient(125deg, #F5F6FA 0%, #5AA9FF 78%);
+}
+
+/* Zero-blur sculpted navbar */
+.VPNavBar,
+.VPNavBar.has-sidebar .content-body {
+  background-color: var(--vp-c-bg-elv) !important;
+  backdrop-filter: none !important;
+  border-block-end: 1px solid var(--vp-c-divider);
+}
+
+/* Preset & RTL switcher inside navbar */
+.mk-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 12px;
+}
+
+.mk-preset-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 9999px;
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: var(--mk-solid-shadow-groove, inset 0 1px 2px rgba(17, 19, 24, 0.08));
+}
+
+.mk-pill-btn {
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 9999px;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.mk-pill-btn:hover {
+  color: var(--vp-c-text-1);
+}
+
+.mk-pill-btn[aria-pressed='true'] {
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-1);
+  box-shadow: var(--mk-solid-shadow-thumb, 0 1px 3px rgba(0, 0, 0, 0.14));
+}
+
+.mk-dir-btn {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-elv);
+  text-transform: uppercase;
+  padding: 6px 10px;
+}
+
+@media (max-width: 1100px) {
+  .mk-preset-group {
+    display: none;
+  }
+}
+
+/* Sculpted cards on Home page */
+.VPFeature {
+  background-color: var(--vp-c-bg-elv) !important;
+  border: 1px solid var(--vp-c-divider) !important;
+  border-radius: var(--mk-solid-radius-card, 20px) !important;
+  box-shadow: var(--mk-solid-shadow-card, 0 2px 6px rgba(17, 19, 24, 0.04), 0 12px 24px -12px rgba(17, 19, 24, 0.09)) !important;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease !important;
+}
+
+.VPFeature:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1) !important;
+}
+
+/* Sculpted action buttons on Hero */
+.VPButton.brand {
+  box-shadow: var(--mk-solid-shadow-primary-button, 0 1px 2px rgba(0, 60, 140, 0.22), 0 6px 14px -4px rgba(0, 98, 214, 0.4));
+}
+
+/* Collapsible Asides & Code Folds */
+details.mk-aside,
+details.mk-fold {
+  margin-block: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: var(--mk-solid-shadow-card, 0 1px 3px rgba(17, 19, 24, 0.04));
+  overflow: hidden;
+}
+
+details.mk-aside > summary,
+details.mk-fold > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-alt);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+details.mk-aside > summary::before,
+details.mk-fold > summary::before {
+  content: '▸';
+  color: var(--vp-c-brand-1);
+  transition: transform 180ms ease;
+}
+
+details.mk-aside[open] > summary::before,
+details.mk-fold[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+details.mk-aside > div,
+details.mk-aside > p {
+  padding-inline: 16px;
+}
+
+details.mk-aside > *:last-child {
+  padding-block-end: 14px;
+}
+
+details.mk-fold div[class*='language-'] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Reference entry anchor styling */
+.vp-doc h2 code {
+  font-size: 0.92em;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+/* Logical spacing adjustments for RTL */
+html[dir='rtl'] .VPDoc .aside {
+  padding-inline-start: 32px;
+  padding-inline-end: 0;
+}
+
+/* Forced-colors / high contrast compliance */
+@media (forced-colors: active) {
+  .VPFeature,
+  details.mk-aside,
+  details.mk-fold,
+  .mk-pill-btn[aria-pressed='true'] {
+    border: 1px solid CanvasText !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPFeature,
+  .mk-pill-btn,
+  details.mk-aside > summary::before,
+  details.mk-fold > summary::before {
+    transition: none !important;
+  }
+}

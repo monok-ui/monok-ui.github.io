@@ -1,0 +1,26 @@
+{
+  "name": "monok-ui-docs",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Official documentation site and automated verification suite for Monok UI",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "sync:assets": "tsx scripts/sync-assets.ts",
+    "docs:dev": "pnpm run sync:assets && vitepress dev docs",
+    "docs:build": "pnpm run sync:assets && vitepress build docs && tsx scripts/generate-redirects.ts",
+    "docs:preview": "vitepress preview docs",
+    "verify": "tsx scripts/verify-docs.ts",
+    "verify:update-urls": "tsx scripts/verify-docs.ts --update-urls"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "vitepress": "^1.6.3"
+  }
+}

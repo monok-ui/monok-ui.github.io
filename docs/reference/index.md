@@ -1,0 +1,21 @@
+# Reference
+
+Hand-written entries for Monok UI's foundational runtime, token compiler, DOM accessibility helpers, registry schemas, CLI, and MCP server.
+
+## Coverage contract
+
+Every package below is checked bidirectionally in CI using the TypeScript Compiler API: every public export has a hand-written entry, and every entry matches a live public export.
+
+| Module | Exports covered | Extra entries |
+| --- | ---: | --- |
+| [`@monok-ui/core/kernel`](/reference/core-kernel) | 6 | — |
+| [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
+| [`@monok-ui/dom`](/reference/dom) | 38 | — |
+| [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
+| [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
+| [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
+| **Total** | **152** | **15** |
+
+For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
+
+For conceptual explanations, start in [Learn](/learn/).
