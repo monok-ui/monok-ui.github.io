@@ -21,7 +21,7 @@ Naive wrapper layers hit framework-specific bugs: double-firing events in Vue, l
 
 ## Angular (`@monok-ui/angular`) {#angular}
 
-- Ships 104 standalone Angular 17–19 Signals components.
+- Ships 106 standalone Angular 17–19 Signals components.
 - `ControlValueAccessor.writeValue()` updates the [Machine](/learn/headless-core#store-machine) model-to-view without invoking `onChange`, even while `disabled` is true.
 - Machines initialize inside `ngOnInit`, after `@Input` assignment.
 

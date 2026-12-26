@@ -17,12 +17,17 @@ Every package below is checked bidirectionally in CI using the TypeScript Compil
 | [`@monok-ui/core/etag`](/reference/core-etag) | 4 | — |
 | [`@monok-ui/core/semver-2`](/reference/core-semver-2) | 3 | — |
 | [`@monok-ui/core/json-pointer`](/reference/core-json-pointer) | 5 | — |
+| [`@monok-ui/core/mime-type`](/reference/core-mime-type) | 3 | — |
+| [`@monok-ui/core/drawer-mode`](/reference/core-drawer-mode) | 8 | — |
+| [`@monok-ui/core/external-link-rel`](/reference/core-external-link-rel) | 2 | — |
+| [`@monok-ui/core/base64-url`](/reference/core-base64-url) | 2 | — |
+| [`@monok-ui/core/csp-nonce`](/reference/core-csp-nonce) | 2 | — |
 | [`@monok-ui/tokens`](/reference/tokens) | 19 | — |
 | [`@monok-ui/dom`](/reference/dom) | 38 | — |
 | [`@monok-ui/registry-schema`](/reference/registry-schema) | 42 | — |
 | [`@monok-ui/cli`](/reference/cli) | 31 | 10 CLI commands |
 | [`@monok-ui/mcp`](/reference/mcp) | 16 | 5 MCP tools |
-| **Total** | **194** | **15** |
+| **Total** | **211** | **15** |
 
 For component manifests across React, Vue, Angular, React Native, uni-app, Light DOM Web Components, and native Swift/Kotlin services, browse the live [Marketplace Catalog ↗](https://monok-ui.github.io/marketplace/website/).
 
