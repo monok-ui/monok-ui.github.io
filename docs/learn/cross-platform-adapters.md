@@ -21,18 +21,18 @@ Naive wrapper layers hit framework-specific bugs: double-firing events in Vue, l
 
 ## Angular (`@monok-ui/angular`) {#angular}
 
-- Ships 108 standalone Angular 17–19 Signals components.
+- Ships 110 standalone Angular 17–19 Signals components.
 - `ControlValueAccessor.writeValue()` updates the [Machine](/learn/headless-core#store-machine) model-to-view without invoking `onChange`, even while `disabled` is true.
 - Machines initialize inside `ngOnInit`, after `@Input` assignment.
 
 ## Web Components (`@monok-ui/wc`) {#web-components}
 
-- [Tier 2](/learn/architecture#two-tier-targets) non-destructive Light DOM enhancers (78 elements with `/register` side-effect entries).
+- [Tier 2](/learn/architecture#two-tier-targets) non-destructive Light DOM enhancers (82 elements with `/register` side-effect entries).
 - Without Shadow DOM, elements never delete, move, or rewrite framework-owned child nodes inside `connectedCallback`. This preserves Angular, Svelte 5, and SolidJS hydration.
 
 ## uni-app & Mini-Programs (`@monok-ui/mp`) {#uni-app}
 
-- 55 pure zero-DOM modules and 130 easycom Vue 3 SFCs.
+- 59 pure zero-DOM modules and 138 easycom Vue 3 SFCs.
 - Routes every sheet and dialog through a single page-level `OverlayHost` to obey WeChat's hard limit of one `<page-container>` per page.
 - Keeps `virtualHost: true` off measured and multi-root components.
 

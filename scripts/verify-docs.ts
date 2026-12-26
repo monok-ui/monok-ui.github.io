@@ -117,6 +117,18 @@ const COVERED_MODULES: ModuleSpec[] = [
     refRoute: '/reference/core-accept-language',
   },
   {
+    id: '@monok-ui/core/fieldset',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'fieldset.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-fieldset.md'),
+    refRoute: '/reference/core-fieldset',
+  },
+  {
+    id: '@monok-ui/core/safe-origin',
+    dtsEntry: path.join(monokUiRoot, 'packages', 'core', 'dist', 'machines', 'safe-origin.d.ts'),
+    refPage: path.join(docsDir, 'reference', 'core-safe-origin.md'),
+    refRoute: '/reference/core-safe-origin',
+  },
+  {
     id: '@monok-ui/tokens',
     dtsEntry: path.join(monokUiRoot, 'packages', 'tokens', 'dist', 'index.d.ts'),
     refPage: path.join(docsDir, 'reference', 'tokens.md'),
@@ -401,6 +413,8 @@ function checkExamples(mdFiles: string[]): CheckReport {
     '@monok-ui/core/csp-nonce': [`${monokRootPosix}/packages/core/dist/machines/csp-nonce.d.ts`],
     '@monok-ui/core/number-field': [`${monokRootPosix}/packages/core/dist/machines/number-field.d.ts`],
     '@monok-ui/core/accept-language': [`${monokRootPosix}/packages/core/dist/machines/accept-language.d.ts`],
+    '@monok-ui/core/fieldset': [`${monokRootPosix}/packages/core/dist/machines/fieldset.d.ts`],
+    '@monok-ui/core/safe-origin': [`${monokRootPosix}/packages/core/dist/machines/safe-origin.d.ts`],
     '@monok-ui/core/*': [`${monokRootPosix}/packages/core/dist/machines/*.d.ts`, `${monokRootPosix}/packages/core/dist/*.d.ts`],
     '@monok-ui/tokens': [`${monokRootPosix}/packages/tokens/dist/index.d.ts`],
     '@monok-ui/dom': [`${monokRootPosix}/packages/dom/dist/index.d.ts`],
