@@ -408,6 +408,8 @@ const previews: Record<string, () => React.ReactElement> = {
       <p style={{ margin: 0, padding: 12 }}>Note 2</p>
       <p style={{ margin: 0, padding: 12 }}>Note 3</p>
       <ScrollEdge side="top" size={40} />
+    </div>
+  ),
   chip: () => (
     <div className="row">
       <Chip selected>Design</Chip>
