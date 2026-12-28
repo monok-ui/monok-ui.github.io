@@ -3,13 +3,19 @@
 </template>
 
 <script setup lang="ts">
-const items = [
+import { computed, ref } from 'vue';
+
+const pressed = ref(['bold']);
+const items = computed(() => [
   [
-    { id: 'bold', label: 'Bold', pressed: true },
-    { id: 'italic', label: 'Italic', pressed: false },
+    { id: 'bold', label: 'Bold', pressed: pressed.value.includes('bold') },
+    { id: 'italic', label: 'Italic', pressed: pressed.value.includes('italic') },
   ],
-  'spacer',
+  'spacer' as const,
   [{ id: 'share', label: 'Share' }],
-];
-const run = (id: string) => console.log(id);
+]);
+const run = (id: string) => {
+  if (id === 'share') return;
+  pressed.value = pressed.value.includes(id) ? pressed.value.filter((it) => it !== id) : [...pressed.value, id];
+};
 </script>

@@ -36,7 +36,7 @@ Give it a `name` and the files are submitted like those of a native file field. 
 
 Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
 
-On React Native, pass `onPick` to open the app's own file picker and return file descriptors; there is no drag and drop or built-in picker, and `onFilesChange` receives those descriptors instead of `File` objects. An optional `progress` map shows a bar per file. On uni-app, the component uses the browser file dialog on H5 and files from chats in WeChat and QQ; in apps, pass `pick` or tapping it throws an error. `required` and `name` are not available on React Native or uni-app.
+On React Native, pass `onPick` to open the app's own file picker and return file descriptors; there is no drag and drop or built-in picker, and `onFilesChange` receives those descriptors instead of `File` objects. An optional `progress` map shows a bar per file. On uni-app, the component uses the browser file dialog on H5 and files from chats in WeChat and QQ; apps have no built-in picker, so pass `pick` there. `required` and `name` are not available on React Native or uni-app.
 
 ## Props
 
