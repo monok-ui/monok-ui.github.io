@@ -1,0 +1,45 @@
+---
+layout: ../../layouts/Doc.astro
+title: NavigationBar
+description: Names the page and leads back.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import NavigationBarBasic from '../../demos/navigation-bar-basic';
+
+<PlatformDemo component="navigation-bar" file="navigation-bar-basic"><NavigationBarBasic client:load /></PlatformDemo>
+
+Use `NavigationBar` at the top of a page to show its title, an optional subtitle, and actions on either side. Controls passed to `leading` or `trailing` share one piece of Liquid Glass each.
+
+Put a `BackButton` in `leading` to return to the previous page. Give it a `label` to show text beside the arrow, or leave `label` out for an icon-only button whose accessible name defaults to `Back`.
+
+## Large title and extra rows
+
+Set `largeTitle` to show the heading below the bar. As the nearest scrolling container scrolls down, the large title shrinks into the bar and updates `--mk-collapsed` from `0` to `1`. Use `below` to place a row such as a [SearchField](/components/search-field/) under the bar.
+
+## Accessibility
+
+- With `largeTitle`, the large heading holds the semantic heading element (`h1` to `h6` from `headingLevel`), and the small title in the bar has `aria-hidden="true"`.
+- `BackButton` renders as an `<a>` when `href` is set and a `<button>` otherwise.
+- When `iconOnly` is true (the default without `label`), `BackButton` sets `aria-label` to its resolved text.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue and Angular use slots (`#leading`, `#trailing`, `#below`, and `#title` in Vue) instead of element props.
+- React Native has no `headingLevel` prop and does not read scroll position automatically. Pass `scrollOffset` from `useScrollOffset()` (or a number) to animate the large title and top edge fade. Its `BackButton` has no `href` and takes `onPress` and `disabled`.
+- uni-app takes a `scrollTop` number prop to drive the large title collapse. Its `mk-back-button` declares `href` but does not render a link; listen for `@press` instead.
+
+## Props
+
+`NavigationBar` also accepts the attributes of an HTML `header`, including `ref`.
+
+<Props of="NavigationBarProps" />
+
+### BackButton
+
+Also accepts the attributes of an HTML button or link, including `ref`.
+
+<Props of="BackButtonProps" />

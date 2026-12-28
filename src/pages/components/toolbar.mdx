@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/Doc.astro
+title: Toolbar
+description: Floats groups of buttons over the page.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ToolbarBasic from '../../demos/toolbar-basic';
+
+<PlatformDemo component="toolbar" file="toolbar-basic"><ToolbarBasic client:load /></PlatformDemo>
+
+Use `Toolbar` for a compact row of page actions. Each array inside `items` forms one group sharing a single piece of Liquid Glass.
+
+Put `'spacer'` between entries to push groups apart. You can also place a custom element directly inside `items`. Set `placement` to `'top'` or `'bottom'` to fix the bar to an edge of the screen.
+
+## Toggle and link buttons
+
+Give an item `pressed` (`true` or `false`) to mark it as a toggle button with `aria-pressed`. Give it `href` to render it as a link. Passing `onSelect` on the bar runs after the item's own `onSelect`.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves focus into and between enabled buttons. |
+| <kbd>→</kbd> <kbd>←</kbd> | Moves to the next or previous enabled button. Reversed in RTL. |
+| <kbd>Home</kbd> <kbd>End</kbd> | Moves to the first or last enabled button. |
+
+## Accessibility
+
+- The bar has `role="toolbar"` and defaults its `aria-label` to `Toolbar` when none is passed.
+- Each group has `role="group"`.
+- Items with an `icon` hide the visible text and use `label` as `aria-label`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue and Angular replace custom elements in `items` with `{ slot: string }` and supply icons through the `icon` slot. Angular sets `icon: true` on items that should show the template slot.
+- React Native items have no `href`.
+- uni-app only renders a custom slot named `extra` (`{ slot: 'extra' }`). Its `href` prop is declared on items but renders a button role view, not a link. Providing an `#icon` slot replaces labels with the slot for every item in the bar.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="ToolbarProps" />
+
+### ToolbarItem
+
+<Props of="ToolbarItem" />

@@ -4,6 +4,7 @@ import {
   Alert,
   AlertDialog,
   Avatar,
+  BackButton,
   Badge,
   Breadcrumb,
   Button,
@@ -19,25 +20,38 @@ import {
   FileUpload,
   HoverCard,
   Input,
+  List,
+  ListIndex,
+  ListItem,
+  NavigationBar,
   NumberInput,
+  PageControl,
   Pagination,
   PinInput,
   Popover,
   Progress,
+  PullToRefresh,
   RadioGroup,
+  ReorderList,
+  ScrollEdge,
+  SearchField,
   Select,
   Separator,
   Sheet,
+  Sidebar,
   Skeleton,
   Slider,
   Spinner,
   Stepper,
+  SwipeActions,
   Switch,
+  TabBar,
   Table,
   Tabs,
   Textarea,
   Toaster,
   ToggleGroup,
+  Toolbar,
   Tooltip,
   toast,
 } from '@monok-ui/react';
@@ -269,6 +283,119 @@ const previews: Record<string, () => React.ReactElement> = {
           { id: 'count', header: 'Left', accessor: (row) => row.count, align: 'end' },
         ]}
       />
+    </div>
+  ),
+  'navigation-bar': () => (
+    <div className="stack">
+      <NavigationBar title="Inbox" subtitle="3 unread" leading={<BackButton label="Home" />} />
+    </div>
+  ),
+  toolbar: () => (
+    <Toolbar
+      aria-label="Formatting"
+      items={[
+        [
+          { id: 'bold', label: 'Bold', pressed: true },
+          { id: 'italic', label: 'Italic' },
+        ],
+        'spacer',
+        [{ id: 'share', label: 'Share' }],
+      ]}
+    />
+  ),
+  'tab-bar': () => (
+    <div className="stack">
+      <TabBar
+        aria-label="App"
+        defaultValue="home"
+        items={[
+          { value: 'home', label: 'Home' },
+          { value: 'inbox', label: 'Inbox', badge: 3 },
+          { value: 'account', label: 'Account' },
+        ]}
+      />
+    </div>
+  ),
+  sidebar: () => (
+    <Sidebar
+      label="Mailboxes"
+      defaultOpen={false}
+      groups={[
+        {
+          label: 'Mailboxes',
+          items: [
+            { value: 'inbox', label: 'Inbox', badge: 4 },
+            { value: 'drafts', label: 'Drafts' },
+          ],
+        },
+      ]}
+    >
+      <Button variant="surface" size="sm">Open menu</Button>
+    </Sidebar>
+  ),
+  'search-field': () => (
+    <div className="stack">
+      <SearchField placeholder="Search cities" aria-label="Search cities" />
+    </div>
+  ),
+  list: () => (
+    <div className="stack">
+      <List header="Settings">
+        <ListItem title="Wi-Fi" value="Studio" chevron />
+        <ListItem title="Sign out" destructive />
+      </List>
+    </div>
+  ),
+  'list-index': () => (
+    <ListIndex
+      aria-label="Sections"
+      items={['A', 'B', 'C', 'D'].map((letter) => ({ id: letter.toLowerCase(), label: letter }))}
+      onSelect={() => {}}
+      style={{ height: 96 }}
+    />
+  ),
+  'swipe-actions': () => (
+    <div className="stack">
+      <div role="list" aria-label="Messages" style={{ borderRadius: 16, overflow: 'hidden' }}>
+        <div role="listitem">
+          <SwipeActions
+            leading={[{ id: 'pin', label: 'Pin', onAction: () => {} }]}
+            trailing={[{ id: 'delete', label: 'Delete', destructive: true, onAction: () => {} }]}
+          >
+            <div style={{ padding: '12px 14px' }}>Budget — swipe row</div>
+          </SwipeActions>
+        </div>
+      </div>
+    </div>
+  ),
+  'reorder-list': () => (
+    <div className="stack">
+      <ReorderList
+        aria-label="Routine"
+        items={[
+          { id: 'coffee', label: 'Make coffee' },
+          { id: 'inbox', label: 'Read inbox' },
+        ]}
+      />
+    </div>
+  ),
+  'pull-to-refresh': () => (
+    <PullToRefresh onRefresh={() => {}} style={{ width: '100%', height: 72 }}>
+      <p style={{ margin: 0, padding: 12 }}>Pull down to refresh</p>
+    </PullToRefresh>
+  ),
+  'page-control': () => <PageControl aria-label="Slides" count={5} defaultPage={1} />,
+  'scroll-edge': () => (
+    <div
+      role="region"
+      aria-label="Notes"
+      tabIndex={0}
+      style={{ display: 'flex', flexDirection: 'column', width: '100%', height: 72, overflowY: 'auto' }}
+    >
+      <p style={{ margin: 0, padding: 12 }}>Note 1</p>
+      <p style={{ margin: 0, padding: 12 }}>Note 2</p>
+      <p style={{ margin: 0, padding: 12 }}>Note 3</p>
+      <ScrollEdge side="top" size={40} />
     </div>
   ),
 };
