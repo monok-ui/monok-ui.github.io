@@ -41,6 +41,9 @@ const registry = path.resolve(root, '../monok-ui/registry');
 /** Stands for the `src` folder of an app. Only its `components` folder is generated. */
 const app = path.join(root, 'src/market');
 fs.rmSync(path.join(app, 'components'), { recursive: true, force: true });
+/** The same files for readers. `.txt` makes every server send them as text. */
+const published = path.join(root, 'public/market/source');
+fs.rmSync(published, { recursive: true, force: true });
 
 const facts: Record<string, MarketFacts> = {};
 for (const { slug, name } of market) {
@@ -53,10 +56,12 @@ for (const { slug, name } of market) {
   for (const { source, target, sha256 } of react.files) {
     const contents = fs.readFileSync(path.join(registry, source));
     if (crypto.createHash('sha256').update(contents).digest('hex') !== sha256) throw new Error(`${source} does not match its checksum`);
-    if (!target.startsWith('src/components/')) throw new Error(`${target} is outside src/components`);
-    const copy = path.join(app, target.slice('src/'.length));
-    fs.mkdirSync(path.dirname(copy), { recursive: true });
-    fs.writeFileSync(copy, contents);
+    // The same rule as in the CLI: no way out of the folder.
+    if (!/^src\/components\/(?:[\w-][\w.-]*\/)*[\w-][\w.-]*$/.test(target)) throw new Error(`${target} is not a plain path in src/components`);
+    for (const copy of [path.join(app, target.slice('src/'.length)), path.join(published, `${target.slice('src/components/'.length)}.txt`)]) {
+      fs.mkdirSync(path.dirname(copy), { recursive: true });
+      fs.writeFileSync(copy, contents);
+    }
   }
   facts[slug] = {
     version: manifest.version,

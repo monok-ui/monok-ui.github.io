@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { TrackList } from './components/monok/nocturne/TrackList';
 import { tracks } from './tracks';
 
@@ -9,11 +10,11 @@ export default function TrackListBasic() {
   const track = tracks.find((item) => item.id === id)!;
 
   const press = (next: string) => {
-    if (next !== id) {
-      setId(next);
-      setPlaying(true);
-    } else if (playing) audio.current!.pause();
-    else audio.current!.play();
+    if (next === id && playing) return audio.current!.pause();
+    // The audio element needs its new address before it can play.
+    flushSync(() => setId(next));
+    // The browser may refuse to play, or stop because the track changed.
+    audio.current!.play().catch(() => setPlaying(!audio.current?.paused));
   };
 
   return (
@@ -25,14 +26,7 @@ export default function TrackListBasic() {
         playing={playing}
         onTrackPress={press}
       />
-      <audio
-        ref={audio}
-        src={track.src}
-        preload="none"
-        autoPlay={playing}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
+      <audio ref={audio} src={track.src} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     </>
   );
 }

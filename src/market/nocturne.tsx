@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { GlowTile } from './components/monok/nocturne/GlowTile';
 import { PlayerCard } from './components/monok/nocturne/PlayerCard';
 import { TrackList } from './components/monok/nocturne/TrackList';
@@ -26,12 +27,17 @@ export default function Nocturne() {
   const index = tracks.findIndex((item) => item.id === id);
   const track = tracks[index]!;
 
-  const change = (next: string) => {
-    setId(next);
-    setPosition(0);
+  // The browser may refuse to play, or stop because the track changed.
+  const start = () => audio.current!.play().catch(() => setPlaying(!audio.current?.paused));
+  const change = (next: string, play: boolean) => {
+    // The audio element needs its new address before it can play.
+    flushSync(() => {
+      setId(next);
+      setPosition(0);
+    });
+    if (play) start();
   };
-  const skip = (step: number) => change(tracks[(index + step + tracks.length) % tracks.length]!.id);
-  const play = (on: boolean) => (on ? audio.current!.play() : audio.current!.pause());
+  const skip = (step: number) => change(tracks[(index + step + tracks.length) % tracks.length]!.id, playing);
 
   return (
     <div
@@ -52,7 +58,7 @@ export default function Nocturne() {
           setPosition(seconds);
         }}
         playing={playing}
-        onPlayingChange={play}
+        onPlayingChange={(play) => (play ? start() : audio.current!.pause())}
         onPrevious={() => skip(-1)}
         onNext={() => skip(1)}
       />
@@ -62,9 +68,9 @@ export default function Nocturne() {
         currentId={id}
         playing={playing}
         onTrackPress={(next) => {
-          if (next === id) return play(!playing);
-          change(next);
-          setPlaying(true);
+          if (next !== id) change(next, true);
+          else if (playing) audio.current!.pause();
+          else start();
         }}
       />
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16 }}>
@@ -81,7 +87,6 @@ export default function Nocturne() {
         ref={audio}
         src={track.src}
         preload="none"
-        autoPlay={playing}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)}

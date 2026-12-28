@@ -39,4 +39,4 @@ Props tables come from the comments and types in `monok-ui/packages/react/src`. 
 1. Add its source and manifest to `monok-ui/registry`.
 2. Add it to `src/lib/market.ts` and `scripts/generate-props.ts`.
 3. Write an example in `src/market`, named like the component, and its page in `src/pages/market`.
-4. Build and preview the site, then run `pnpm run pictures <name>`. People choose by the picture, so the example has to show the component open and filled, not only the button that opens it.
+4. Build and preview the site, then run `pnpm run pictures <name>`, also after a change to the component or its example. People choose by the picture, so the example has to show the component open and filled, not only the button that opens it.

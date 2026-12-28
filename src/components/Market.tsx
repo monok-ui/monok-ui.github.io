@@ -1,9 +1,6 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties } from 'react';
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import MiniSearch from 'minisearch';
 import type { MarketItem, MarketList } from '../lib/market-list';
-
-/** Loaded one by one, when someone points at a card. */
-const examples = import.meta.glob<{ default: ComponentType }>('../market/*.tsx');
 
 const facets = [
   { id: 'purpose', title: 'Purpose', list: 'purposes' },
@@ -22,31 +19,56 @@ const automatic = 240;
 const has = (item: MarketItem, facet: Facet, value: string) =>
   facet === 'platform' ? item.platforms.includes(value) : item[facet] === value;
 
-function Card({ item, collection }: { item: MarketItem; collection?: MarketList['collections'][number] }) {
-  const [live, setLive] = useState<{ Example: ComponentType; scale: number } | null>(null);
+/** The picture of a component. Under a resting mouse it becomes the running component, in a frame of its own. */
+function Card({ item, live, onLive }: { item: MarketItem; live: boolean; onLive: (slug: string) => void }) {
+  const [scale, setScale] = useState(1);
+  const [ready, setReady] = useState(false);
   const timer = useRef(0);
-  const load = examples[`../market/${item.slug}.tsx`];
   const href = `/market/${item.slug}/`;
+
+  useEffect(() => {
+    if (!live) setReady(false);
+  }, [live]);
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      timer.current = 0;
+    },
+    []
+  );
 
   return (
     <article className="market-card">
       <div
         className="market-picture"
-        {...collection?.stage}
-        onPointerEnter={(event) => {
-          if (!load || live || event.pointerType !== 'mouse') return;
-          const scale = event.currentTarget.clientWidth / item.frame;
-          timer.current = window.setTimeout(async () => setLive({ Example: (await load()).default, scale }), 150);
+        // Not `onPointerEnter`: the mouse may already be here when this script gets ready.
+        onPointerMove={(event) => {
+          if (event.pointerType !== 'mouse' || live || timer.current) return;
+          setScale(event.currentTarget.clientWidth / item.frame);
+          timer.current = window.setTimeout(() => {
+            timer.current = 0;
+            onLive(item.slug);
+          }, 150);
         }}
-        onPointerLeave={() => clearTimeout(timer.current)}
+        onPointerLeave={() => {
+          clearTimeout(timer.current);
+          timer.current = 0;
+        }}
       >
         <a href={href} tabIndex={-1} aria-hidden="true">
           <img src={`/market/pictures/${item.slug}.webp`} alt="" width="640" height="480" loading="lazy" decoding="async" />
         </a>
         {live ? (
-          <div className="market-live" style={{ width: item.frame, scale: live.scale } as CSSProperties}>
-            <live.Example />
-          </div>
+          // For the mouse only. Keyboard and screen readers get the same example on the page of the component.
+          <iframe
+            src={`/market/preview/${item.slug}/`}
+            title={`${item.name} preview`}
+            tabIndex={-1}
+            aria-hidden="true"
+            data-ready={ready ? '' : undefined}
+            onLoad={() => setReady(true)}
+            style={{ width: item.frame, height: item.frame * 0.75, scale: String(scale) }}
+          />
         ) : null}
       </div>
       <h3>
@@ -57,10 +79,23 @@ function Card({ item, collection }: { item: MarketItem; collection?: MarketList[
   );
 }
 
+const isList = (value: unknown): value is MarketList =>
+  typeof value === 'object' && value !== null && Array.isArray((value as MarketList).items) && Array.isArray((value as MarketList).collections);
+
+/** Where the reader was, for when they come back from the page of a component. */
+interface Place {
+  limit: number;
+  scroll: number;
+}
+
 /** The market. `first` is in the page itself, and the whole list follows as a file. */
 export default function Market({ first }: { first: MarketList }) {
   const [list, setList] = useState(first);
-  const [complete, setComplete] = useState(false);
+  /** `first` alone must never look like everything there is. */
+  const [state, setState] = useState<'loading' | 'complete' | 'failed'>('loading');
+  const complete = state === 'complete';
+  const [live, setLive] = useState<string | null>(null);
+  const place = useRef<Place | null>(null);
   const [chosen, setChosen] = useState(nothing);
   const [limit, setLimit] = useState(batch);
   const [everyCollection, setEveryCollection] = useState(false);
@@ -69,16 +104,33 @@ export default function Market({ first }: { first: MarketList }) {
   const endRef = useRef<HTMLDivElement>(null);
   const query = useDeferredValue(chosen.q.trim());
 
+  const load = useCallback(async () => {
+    setState('loading');
+    try {
+      const response = await fetch('/market/list.json');
+      const all: unknown = response.ok ? await response.json() : null;
+      if (!isList(all)) throw new Error('No list');
+      // A filter in a shared link may be gone by now.
+      setChosen((now) => {
+        const next = { ...now };
+        for (const { id, list: name } of facets) if (next[id] && !all[name].some((option) => option.id === next[id])) next[id] = '';
+        return next;
+      });
+      setList(all);
+      setState('complete');
+    } catch {
+      setState('failed');
+    }
+  }, []);
+
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    setChosen({ q: params.get('q') ?? '', purpose: params.get('purpose') ?? '', collection: params.get('collection') ?? '', platform: params.get('platform') ?? '' });
-    fetch('/market/list.json')
-      .then((response) => response.json())
-      .then((all: MarketList) => {
-        setList(all);
-        setComplete(true);
-      })
-      .catch(() => setComplete(true));
+    // Someone may have typed before this script was ready.
+    const typed = searchRef.current?.value;
+    setChosen({ q: typed || (params.get('q') ?? ''), purpose: params.get('purpose') ?? '', collection: params.get('collection') ?? '', platform: params.get('platform') ?? '' });
+    place.current = (history.state as { market?: Place } | null)?.market ?? null;
+    if (place.current) setLimit(place.current.limit);
+    void load();
     const focusOnSlash = (event: KeyboardEvent) => {
       if (event.key !== '/' || (event.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
       event.preventDefault();
@@ -86,7 +138,21 @@ export default function Market({ first }: { first: MarketList }) {
     };
     document.addEventListener('keydown', focusOnSlash);
     return () => document.removeEventListener('keydown', focusOnSlash);
-  }, []);
+  }, [load]);
+
+  // Back to the same place, once the cards are there again.
+  useLayoutEffect(() => {
+    if (!complete || !place.current) return;
+    scrollTo({ top: place.current.scroll, behavior: 'instant' });
+    place.current = null;
+  }, [complete]);
+
+  // Remember the place when the reader leaves.
+  useEffect(() => {
+    const remember = () => history.replaceState({ ...(history.state as object | null), market: { limit, scroll: scrollY } satisfies Place }, '');
+    addEventListener('pagehide', remember);
+    return () => removeEventListener('pagehide', remember);
+  }, [limit]);
 
   const collections = useMemo(() => new Map(list.collections.map((entry) => [entry.id, entry])), [list]);
   const bySlug = useMemo(() => new Map(list.items.map((item) => [item.slug, item])), [list]);
@@ -161,13 +227,7 @@ export default function Market({ first }: { first: MarketList }) {
   }
 
   return (
-    <div
-      className="market"
-      onPlayCapture={(event) => {
-        // One sound at a time.
-        for (const audio of event.currentTarget.querySelectorAll('audio')) if (audio !== event.target) audio.pause();
-      }}
-    >
+    <div className="market">
       <div className="market-search">
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="9.5" cy="9.5" r="6" />
@@ -254,6 +314,14 @@ export default function Market({ first }: { first: MarketList }) {
               {current.summary} <a href={`/market/${current.id}/`}>See {current.name} in use</a>
             </p>
           ) : null}
+          {state === 'failed' ? (
+            <p className="market-about" role="alert">
+              The full list did not load, so some components are missing here.{' '}
+              <button type="button" className="text-button" onClick={() => void load()}>
+                Try again
+              </button>
+            </p>
+          ) : null}
           {complete && shown.length === 0 ? (
             <p className="market-about">
               Nothing matches. Try fewer words or filters, or <a href="https://github.com/monok-ui/monok-ui/issues/new/choose">suggest a component</a>.
@@ -262,7 +330,7 @@ export default function Market({ first }: { first: MarketList }) {
 
           <div className="market-grid">
             {visible.map((item) => (
-              <Card key={item.slug} item={item} collection={collections.get(item.collection ?? '')} />
+              <Card key={item.slug} item={item} live={live === item.slug} onLive={setLive} />
             ))}
           </div>
           <div ref={endRef}>

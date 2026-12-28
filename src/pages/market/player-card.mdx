@@ -29,7 +29,7 @@ import PlayerCardWidths from '../../market/player-card-widths';
 
 ## It follows its container
 
-Below 260 pixels only the cover and the play button are left. From 480 pixels the player sits beside its cover. The width of the window does not matter, so the same card works in a page and in a sidebar.
+Below 260 pixels the title and the play button lie on the cover. From 480 pixels the player sits beside its cover. The width of the window does not matter, so the same card works in a page and in a sidebar.
 
 <MarketDemo file="player-card-widths" collection="nocturne"><PlayerCardWidths client:visible /></MarketDemo>
 
@@ -37,7 +37,7 @@ Below 260 pixels only the cover and the play button are left. From 480 pixels th
 
 - The card is a region named after the track. Pass `aria-label` for another name.
 - The seek bar is a [Waveform](/market/waveform/) with the same keys.
-- Pass `labels` to translate the names of the buttons.
+- Pass `labels` to translate the names of the buttons, and `formatValueText` for the position that screen readers say.
 - The small layout leaves out the seek bar and the skip buttons. Offer them somewhere else if people need them.
 
 ## Props

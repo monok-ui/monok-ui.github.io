@@ -15,7 +15,7 @@ import WaveformBasic from '../../market/waveform';
 
 <MarketDemo file="waveform" collection="nocturne"><WaveformBasic client:load /></MarketDemo>
 
-Press or drag anywhere on the bars. `Waveform` draws the heights you pass and reports the new position. It does not load or play audio.
+Press or drag anywhere on the bars. `Waveform` draws the heights you pass and reports the new position. It does not load or play audio. It has no background of its own: put it on a dark one, or in light mode.
 
 <MarketFacts slug="waveform" />
 
@@ -47,7 +47,7 @@ Screen readers hear a slider with the position as time, such as "0:09 of 0:24". 
 
 ## Props
 
-Also accepts the attributes of an HTML `input`, including `ref`.
+Also accepts the attributes of an HTML `div`. `ref` is the range input inside.
 
 <Props of="WaveformProps" />
 

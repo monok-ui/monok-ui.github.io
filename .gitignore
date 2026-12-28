@@ -3,6 +3,8 @@ dist/
 .astro/
 src/generated/
 src/market/components/
+src/pages/market/preview/
+public/market/source/
 test-results/
 .DS_Store
 *.log
