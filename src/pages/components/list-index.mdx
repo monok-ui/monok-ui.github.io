@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Doc.astro
+title: ListIndex
+description: Jumps to a letter in a long list.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ListIndexBasic from '../../demos/list-index-basic';
+
+<PlatformDemo component="list-index" file="list-index-basic"><ListIndexBasic client:load /></PlatformDemo>
+
+Use `ListIndex` along the trailing edge of a long list so people can scrub directly to a section letter. Press or drag along the rail to call `onSelect` with each entry's `id` and show the active letter bubble.
+
+When the rail is too short to fit every label at 14 pixels per entry, some entries collapse into dots automatically.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↓</kbd> <kbd>↑</kbd> | Moves to the next or previous entry. |
+| <kbd>PageDown</kbd> <kbd>PageUp</kbd> | Jumps forward or backward by 5 entries. |
+| <kbd>Home</kbd> <kbd>End</kbd> | Moves to the first or last entry. |
+
+## Accessibility
+
+- Uses `role="slider"` with `aria-orientation="vertical"`, `tabindex="0"`, and `aria-label` defaulting to `Index`.
+- Sets `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext` to the active entry label.
+- Individual letters, dots, and the scrub bubble are marked `aria-hidden="true"`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue and Angular emit `select` with the entry `id`.
+- React Native uses `PanResponder` for scrubbing, triggers selection haptics when available, and handles `increment` and `decrement` accessibility actions.
+- uni-app scrubs with touch events and only renders the floating bubble while dragging.
+
+## Props
+
+Also accepts the attributes of an HTML `div` (except `onSelect` and `children`), including `ref`.
+
+<Props of="ListIndexProps" />

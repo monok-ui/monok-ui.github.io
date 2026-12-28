@@ -1,0 +1,46 @@
+---
+layout: ../../layouts/Doc.astro
+title: TabBar
+description: Switches between the main places of an app.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import TabBarBasic from '../../demos/tab-bar-basic';
+
+<PlatformDemo component="tab-bar" file="tab-bar-basic"><TabBarBasic client:load /></PlatformDemo>
+
+Use `TabBar` to move between the top-level views of an app. Three to five tabs fit well. For panels that share the same page, use [Tabs](/components/tabs/).
+
+Set `fixed` to pin the bar to the bottom of the screen. Pass an element to `action` to place a separate circular button beside the bar, such as search.
+
+## Shrinking on scroll and reselect
+
+Set `minimizeOnScroll` to shrink the bar after scrolling down more than 20 pixels, and expand it after scrolling up more than 12 pixels or returning to the top. Focus moving into the bar also expands it.
+
+`onReselect` runs when the user taps the already active tab, which is useful for scrolling back to the top of that view.
+
+## Accessibility
+
+- Renders as a `<nav>` landmark with `aria-label` when provided.
+- The active tab carries `aria-current="page"`.
+- Icons are marked `aria-hidden="true"`.
+- Items with `href` render as links; modifier clicks that open a new tab do not call `onValueChange`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue uses `v-model` and Angular uses `[(value)]`. Both supply icons through an `icon` slot (Angular also sets `icon: true` on the item) and the trailing button through an `action` slot.
+- React Native items have no `href`, and `minimizeOnScroll` is not available. It uses `role="tablist"` with `role="tab"` items and supports dragging horizontally across the pill with haptic selection.
+- uni-app declares `href` on items but does not navigate links. It supports dragging across the pill, and `minimizeOnScroll` only shrinks when you control the `minimized` boolean prop.
+
+## Props
+
+Also accepts the attributes of an HTML `nav`, including `ref`.
+
+<Props of="TabBarProps" />
+
+### TabBarItem
+
+<Props of="TabBarItem" />
