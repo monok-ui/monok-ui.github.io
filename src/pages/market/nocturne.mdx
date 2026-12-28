@@ -1,0 +1,33 @@
+---
+layout: ../../layouts/Doc.astro
+title: Nocturne
+description: Graphite panels, thin lit edges and colored light, for music and other media.
+---
+
+import MarketDemo from '../../components/MarketDemo.astro';
+import Nocturne from '../../market/nocturne';
+
+<MarketDemo file="nocturne" full><Nocturne client:load /></MarketDemo>
+
+A collection is a set of components that share a look. Take one of them or all.
+
+- [PlayerCard](/market/player-card/): a music player that fits the width it gets.
+- [Waveform](/market/waveform/): a seek bar drawn as the sound itself.
+- [TrackList](/market/track-list/): tracks to choose from.
+- [GlowTile](/market/glow-tile/): an icon button lit in its own color.
+
+## Change the light
+
+The components work without any setup, in dark mode with a blue light. To change that, put three attributes on an element around them:
+
+| Attribute | Values |
+| --- | --- |
+| `data-mk-design` | `nocturne` |
+| `data-mk-preset` | `azure`, `amber` or `jade` |
+| `data-mk-mode` | `dark` or `light` |
+
+Use `var(--mk-nocturne-canvas)` as the background behind them, as this example does.
+
+## Origin
+
+The look was inspired by a short motion clip. The code, covers and music are our own.

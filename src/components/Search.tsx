@@ -29,7 +29,7 @@ export default function Search() {
       placeholder="Search"
       emptyLabel="Nothing matches"
       align="end"
-      items={query ? entries : pages}
+      items={query ? [...entries, { value: `/market/?q=${encodeURIComponent(query)}`, label: `Search the market for “${query}”`, description: '', page: true }] : pages}
       value=""
       inputValue={query}
       onInputValueChange={setQuery}

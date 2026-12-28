@@ -9,6 +9,8 @@ import ts from 'typescript';
 const root = path.resolve(import.meta.dirname, '..');
 const source = path.resolve(root, '../monok-ui/packages/react/src');
 const output = path.join(root, 'src/generated/props.json');
+/** Market components, copied here by generate-market.ts. */
+const nocturne = path.join(root, 'src/market/components/monok/nocturne');
 
 /** Interfaces documented on the site, and the component whose defaults apply. */
 const targets: Array<{ name: string; file: string; component?: string }> = [
@@ -99,6 +101,11 @@ const targets: Array<{ name: string; file: string; component?: string }> = [
   { name: 'MessageBarProps', file: 'message-bar.tsx', component: 'MessageBar' },
   { name: 'MonokProviderProps', file: 'provider.tsx', component: 'MonokProvider' },
   { name: 'MonokI18nProviderProps', file: 'i18n.tsx', component: 'MonokI18nProvider' },
+  { name: 'PlayerCardProps', file: `${nocturne}/PlayerCard.tsx`, component: 'PlayerCard' },
+  { name: 'WaveformProps', file: `${nocturne}/Waveform.tsx`, component: 'Waveform' },
+  { name: 'TrackListProps', file: `${nocturne}/TrackList.tsx`, component: 'TrackList' },
+  { name: 'Track', file: `${nocturne}/TrackList.tsx` },
+  { name: 'GlowTileProps', file: `${nocturne}/GlowTile.tsx`, component: 'GlowTile' },
 ];
 
 export interface PropDoc {
@@ -110,7 +117,7 @@ export interface PropDoc {
 }
 
 const program = ts.createProgram(
-  [...new Set(targets.map((target) => path.join(source, target.file)))],
+  [...new Set(targets.map((target) => path.resolve(source, target.file)))],
   {
     jsx: ts.JsxEmit.ReactJSX,
     module: ts.ModuleKind.ESNext,
@@ -171,7 +178,7 @@ const result: Record<string, PropDoc[]> = {};
 const missing: string[] = [];
 
 for (const target of targets) {
-  const file = program.getSourceFile(path.join(source, target.file));
+  const file = program.getSourceFile(path.resolve(source, target.file));
   if (!file) throw new Error(`Cannot read ${target.file}. Clone monok-ui next to this repository.`);
   const declaration = findInterface(file, target.name);
   const defaults = target.component ? readDefaults(file, target.component) : new Map();

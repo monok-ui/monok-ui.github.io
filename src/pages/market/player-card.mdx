@@ -1,0 +1,49 @@
+---
+layout: ../../layouts/Doc.astro
+title: PlayerCard
+description: A music player that fits the width it gets.
+---
+
+import MarketDemo from '../../components/MarketDemo.astro';
+import MarketFacts from '../../components/MarketFacts.astro';
+import MarketFit from '../../components/MarketFit.astro';
+import MarketInstall from '../../components/MarketInstall.astro';
+import MarketMore from '../../components/MarketMore.astro';
+import Props from '../../components/Props.astro';
+import PlayerCardBasic from '../../market/player-card';
+import PlayerCardWidths from '../../market/player-card-widths';
+
+<MarketDemo file="player-card" collection="nocturne"><PlayerCardBasic client:load /></MarketDemo>
+
+`PlayerCard` plays no sound itself. Connect it to an audio element, as in this example, or to the player your app already has. `tracks` is a list with the title, artist, length, addresses and bar heights of each track.
+
+<MarketFacts slug="player-card" />
+
+## When to use it
+
+<MarketFit slug="player-card" />
+
+## Add it to your app
+
+<MarketInstall slug="player-card" />
+
+## It follows its container
+
+Below 260 pixels only the cover and the play button are left. From 480 pixels the player sits beside its cover. The width of the window does not matter, so the same card works in a page and in a sidebar.
+
+<MarketDemo file="player-card-widths" collection="nocturne"><PlayerCardWidths client:visible /></MarketDemo>
+
+## Accessibility
+
+- The card is a region named after the track. Pass `aria-label` for another name.
+- The seek bar is a [Waveform](/market/waveform/) with the same keys.
+- Pass `labels` to translate the names of the buttons.
+- The small layout leaves out the seek bar and the skip buttons. Offer them somewhere else if people need them.
+
+## Props
+
+Also accepts the attributes of an HTML `section`, including `ref`.
+
+<Props of="PlayerCardProps" />
+
+<MarketMore slug="player-card" />

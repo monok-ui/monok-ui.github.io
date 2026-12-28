@@ -1,8 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { market } from '../src/lib/market';
 import { components, sections } from '../src/lib/site';
 
-const urls = ['/', ...sections.flatMap((section) => section.items.map((item) => item.href))];
+const urls = ['/', ...sections.flatMap((section) => section.items.map((item) => item.href)), ...market.map(({ slug }) => `/market/${slug}/`)];
 
 for (const url of urls) {
   test(`${url} is accessible, fits a phone and logs no errors`, async ({ page }) => {
@@ -114,12 +115,32 @@ test('forms submit real values', async ({ page }) => {
   await expect(hook.getByLabel('Email')).toBeFocused();
 });
 
+test('the market finds one component among thousands', async ({ page }) => {
+  await page.route('**/market/list.json', async (route) => {
+    const list = await (await route.fetch()).json();
+    const copies = Array.from({ length: 5000 }, (_, index) => ({ ...list.items[index % list.items.length], slug: `copy-${index}`, name: `Filler ${index}` }));
+    await route.fulfill({ json: { ...list, items: [...copies, ...list.items] } });
+  });
+  await page.goto('/market/', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('status')).toHaveText('5,004 components');
+  expect(await page.locator('.market-card').count()).toBeLessThan(200);
+  await page.keyboard.press('/');
+  await page.keyboard.type('playr card');
+  await expect(page.locator('.market-card h3').first()).toHaveText('PlayerCard');
+  await expect(page).toHaveURL('/market/?q=playr+card');
+  await page.reload();
+  await expect(page.locator('.market-card h3').first()).toHaveText('PlayerCard');
+  await page.locator('.market-picture').first().hover();
+  await page.getByRole('button', { name: 'Next track' }).click();
+  await expect(page.getByRole('region', { name: 'Tidal Room' })).toBeVisible();
+});
+
 test('old addresses still work', async ({ page }) => {
   for (const [from, to] of [
     ['/quick-start/react/', '/start/'],
     ['/reference/core-etag/', '/advanced/'],
     ['/quick-start/vue/', '/start/platforms/'],
-    ['/marketplace/website/', '/components/'],
+    ['/marketplace/website/', '/market/'],
   ] as const) {
     await page.goto(from);
     await expect(page).toHaveURL(to);

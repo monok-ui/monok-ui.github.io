@@ -1,0 +1,44 @@
+---
+/** The command that adds a market component, and its files for copying by hand. */
+import { Code } from 'astro:components';
+import facts from '../generated/market.json';
+
+interface Props {
+  slug: keyof typeof facts;
+}
+
+const { slug } = Astro.props;
+const sources = import.meta.glob<string>('../market/components/**/*', { query: '?raw', import: 'default', eager: true });
+const files = facts[slug].files.map((file) => {
+  const code = sources[file.replace(/^src\//, '../market/')];
+  if (code === undefined) throw new Error(`${file} was not copied`);
+  return { file, code, lang: file.split('.').at(-1) as 'tsx' | 'ts' | 'css' };
+});
+const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } as const;
+---
+
+<p>
+  Run this in a clone of the repository, as described under <a href="/advanced/cli/">Command line</a>. The files are then
+  yours to change.
+</p>
+
+<div class="code">
+  <Code code={`node packages/cli/dist/bin.js add ${slug} --cwd ../my-app`} lang="sh" themes={themes} defaultColor={false} />
+  <button type="button" class="copy-button" data-copy>Copy</button>
+</div>
+
+<p>Or copy the files yourself:</p>
+
+<div class="files">
+  {
+    files.map(({ file, code, lang }) => (
+      <details>
+        <summary><code>{file}</code></summary>
+        <div class="code">
+          <Code code={code.trim()} lang={lang} themes={themes} defaultColor={false} />
+          <button type="button" class="copy-button" data-copy>Copy</button>
+        </div>
+      </details>
+    ))
+  }
+</div>

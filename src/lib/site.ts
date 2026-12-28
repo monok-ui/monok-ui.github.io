@@ -1,3 +1,5 @@
+import { collections } from './market.ts';
+
 export interface ComponentEntry {
   slug: string;
   name: string;
@@ -97,6 +99,16 @@ export const sections: Section[] = [
       { title: 'Platforms', href: '/start/platforms/' },
       { title: 'Build a form', href: '/start/forms/' },
       { title: 'Languages and RTL', href: '/start/languages/' },
+    ],
+  },
+  {
+    title: 'Market',
+    href: '/market/',
+    items: [
+      { title: 'Overview', href: '/market/' },
+      { title: 'How it works', href: '/market/about/' },
+      // The components are left out: they are found on the overview.
+      ...collections.map(({ id, name }) => ({ title: name, href: `/market/${id}/` })),
     ],
   },
   {
