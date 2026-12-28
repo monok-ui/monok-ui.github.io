@@ -43,7 +43,9 @@ Pass `renderLink` to use the link component of your router. Spread the props it 
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On uni-app, pressing an item emits `select` with `(item, index)`; the app opens `item.href` itself. On React Native, items take `onPress` instead of `href`. `renderLink` is not available on either platform.
 
 ## Props
 

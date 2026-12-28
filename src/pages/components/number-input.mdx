@@ -34,7 +34,9 @@ The step buttons are for pointers, so <kbd>Tab</kbd> skips them.
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On uni-app, the value is always a `number` (default `0`, not `null`), and leaving the field empty keeps the previous number; use `precision` instead of `decimalSeparator`. `invalid`, `required`, and `placeholder` are not available on uni-app. On React Native, `name` is omitted.
 
 ## Props
 

@@ -35,7 +35,9 @@ Pass `onSelectionChange`, `selectedKeys` or `defaultSelectedKeys` and a column w
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On uni-app, `cell` returns a string only; use the `cell` slot (`#cell="{ row, column, value, index }"`) for other content. Pass `selectedKeys` or `defaultSelectedKeys` to show the checkbox column (there is no `onSelectionChange` prop). On React Native, each column accepts a numeric `width` (default `128`).
 
 ## Props
 

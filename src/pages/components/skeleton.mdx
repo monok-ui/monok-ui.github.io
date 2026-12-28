@@ -20,7 +20,9 @@ Screen readers skip it. Put `aria-busy` on the section while it loads, as in the
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On React Native, an optional `label` marks the placeholder as non-decorative with `aria-busy`, and there is no shimmer animation. On uni-app, the API is different: pass `loading` (renders the default slot when false), `rows` (default `3`), `title`, `avatar`, `animated`, `round`, and `label`; `shape`, `lines`, `width`, and `height` are not available.
 
 ## Props
 
