@@ -329,21 +329,23 @@ const previews: Record<string, () => React.ReactElement> = {
     </div>
   ),
   sidebar: () => (
-    <Sidebar
-      label="Mailboxes"
-      defaultOpen={false}
-      groups={[
-        {
-          label: 'Mailboxes',
-          items: [
-            { value: 'inbox', label: 'Inbox', badge: 4 },
-            { value: 'drafts', label: 'Drafts' },
-          ],
-        },
-      ]}
-    >
-      <Button variant="surface" size="sm">Open menu</Button>
-    </Sidebar>
+    <div style={{ width: '100%', height: 120 }}>
+      <Sidebar
+        label="Mailboxes"
+        defaultOpen={false}
+        groups={[
+          {
+            label: 'Mailboxes',
+            items: [
+              { value: 'inbox', label: 'Inbox', badge: 4 },
+              { value: 'drafts', label: 'Drafts' },
+            ],
+          },
+        ]}
+      >
+        <Button variant="surface" size="sm">Open menu</Button>
+      </Sidebar>
+    </div>
   ),
   'search-field': () => (
     <div className="stack">
@@ -434,7 +436,7 @@ const previews: Record<string, () => React.ReactElement> = {
   ),
   tip: () => (
     <div className="stack">
-      <Tip inline title="Quick search" description="Press slash to jump to search." />
+      <Tip inline style={{ inlineSize: '100%' }} title="Quick search" description="Press slash to jump to search." />
     </div>
   ),
   notification: () => (
