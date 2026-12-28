@@ -1,0 +1,41 @@
+---
+layout: ../../layouts/Doc.astro
+title: ColorWell
+description: Picks a color from swatches or the system picker.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ColorWellBasic from '../../demos/color-well-basic';
+
+<PlatformDemo component="color-well" file="color-well-basic"><ColorWellBasic client:load /></PlatformDemo>
+
+Use `ColorWell` when a setting needs a hex color from a small palette or the browser's color picker.
+
+Values are normalized to uppercase `#RRGGBB` (`#RGB` is expanded). Without `swatches`, it displays ten built-in preset colors. Pressing the swatch circle opens a [Popover](/components/popover/) containing the swatch grid and a custom color input.
+
+## Keyboard
+
+Inside the swatch grid (`role="radiogroup"`):
+
+| Key | What it does |
+| --- | --- |
+| <kbd>→</kbd> <kbd>←</kbd> | Selects the next or previous swatch (reversed in right-to-left text). |
+| <kbd>↓</kbd> <kbd>↑</kbd> | Moves down or up by one row (5 columns by default). |
+| <kbd>Home</kbd> <kbd>End</kbd> | Selects the first or last swatch. |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Selects the focused swatch. |
+| <kbd>Esc</kbd> | Closes the popover and returns focus to the color well button. |
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue and uni-app use `v-model` (`modelValue` and `update:modelValue`).
+- React Native uses a hex text field (`#RRGGBB`) instead of the system color picker input.
+- uni-app also uses a hex `<input type="text">` and closes the popover immediately after choosing a preset swatch.
+
+## Props
+
+Also accepts the attributes of an HTML `button` for the trigger (except `value`, `defaultValue` and `onChange`), including `ref`.
+
+<Props of="ColorWellProps" />

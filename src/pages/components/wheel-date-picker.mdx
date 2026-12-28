@@ -1,0 +1,41 @@
+---
+layout: ../../layouts/Doc.astro
+title: WheelDatePicker
+description: Picks a date or a time on wheels.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import WheelDatePickerBasic from '../../demos/wheel-date-picker-basic';
+import WheelDatePickerTime from '../../demos/wheel-date-picker-time';
+
+<PlatformDemo component="wheel-date-picker" file="wheel-date-picker-basic"><WheelDatePickerBasic client:load /></PlatformDemo>
+
+`WheelDatePicker` builds its columns on top of [WheelPicker](/components/wheel-picker/) from a locale-aware date and time model. For a calendar grid on desktop, use [DatePicker](/components/date-picker/).
+
+The value is an ISO string matching `mode`: `YYYY-MM-DD` for `'date'`, `HH:mm` for `'time'`, or `YYYY-MM-DDTHH:mm` for `'datetime'`. Month names, column order, digits and 12/24-hour cycle follow `locale` (or `MonokI18nProvider` when omitted).
+
+## Time mode
+
+Set `mode="time"` and `minuteStep` to pick a time on hour and minute wheels (with a day period wheel in 12-hour locales).
+
+<Demo file="wheel-date-picker-time"><WheelDatePickerTime client:visible /></Demo>
+
+## Keyboard
+
+Uses the same column keyboard controls as [WheelPicker](/components/wheel-picker/): <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>, and typeahead within each column.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue and uni-app use `v-model` (`modelValue` and `update:modelValue`) and `ariaLabel`.
+- React Native defaults `locale` to `'en-US'` instead of reading the provider's locale.
+- uni-app renders through `<mk-wheel-picker>`, which uses `<picker-view>` at a fixed 216 px height.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the root group (except `defaultValue` and `onChange`), including `ref`.
+
+<Props of="WheelDatePickerProps" />
