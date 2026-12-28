@@ -29,7 +29,9 @@ Use it when the steps need more explanation, or in a narrow column. On a phone, 
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On uni-app, steps use `value` instead of `id` and may set `disabled`; pass `interactive` and listen for `select` with `(index, value)` instead of `onStepClick` (any non-disabled step can be tapped). The accessible name prop is `label` instead of `aria-label`. On React Native, a horizontal stepper does not switch to vertical automatically on narrow screens.
 
 ## Props
 

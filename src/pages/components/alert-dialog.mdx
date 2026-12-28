@@ -31,7 +31,9 @@ Return a promise from `onConfirm` and the question stays open until it resolves.
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On uni-app, pass the async handler to the `action` prop instead of `onConfirm`, and listen for `confirm` and `error` events; `confirm` fires before `action` finishes. On React Native and uni-app, `title`, `confirmLabel`, and `cancelLabel` are plain strings.
 
 ## Props
 
