@@ -1,6 +1,7 @@
 import type * as React from 'react';
 import {
   Accordion,
+  ActionSheet,
   Alert,
   AlertDialog,
   Avatar,
@@ -10,20 +11,28 @@ import {
   Button,
   Card,
   Checkbox,
+  Chip,
+  ColorWell,
   Combobox,
   CommandPalette,
   ContextMenu,
   DatePicker,
   Dialog,
   DropdownMenu,
+  EditMenu,
   EmptyState,
+  Fab,
   FileUpload,
   HoverCard,
   Input,
   List,
   ListIndex,
   ListItem,
+  Message,
+  MessageBar,
+  MessageList,
   NavigationBar,
+  Notification,
   NumberInput,
   PageControl,
   Pagination,
@@ -49,10 +58,13 @@ import {
   Table,
   Tabs,
   Textarea,
+  Tip,
   Toaster,
   ToggleGroup,
   Toolbar,
   Tooltip,
+  WheelDatePicker,
+  WheelPicker,
   toast,
 } from '@monok-ui/react';
 
@@ -396,6 +408,71 @@ const previews: Record<string, () => React.ReactElement> = {
       <p style={{ margin: 0, padding: 12 }}>Note 2</p>
       <p style={{ margin: 0, padding: 12 }}>Note 3</p>
       <ScrollEdge side="top" size={40} />
+  chip: () => (
+    <div className="row">
+      <Chip selected>Design</Chip>
+      <Chip>Motion</Chip>
+    </div>
+  ),
+  fab: () => <Fab label="New note" extended position={null} />,
+  'action-sheet': () => (
+    <ActionSheet
+      trigger={<Button variant="surface">Share note</Button>}
+      title="Meeting notes"
+      items={[
+        { id: 'copy', label: 'Copy link' },
+        { id: 'delete', label: 'Delete', destructive: true },
+      ]}
+    />
+  ),
+  'edit-menu': () => (
+    <EditMenu items={[{ id: 'copy', label: 'Copy', onSelect: () => {} }]}>
+      <p style={{ margin: 0, fontSize: 13 }}>Select text here</p>
+    </EditMenu>
+  ),
+  tip: () => (
+    <div className="stack">
+      <Tip inline title="Quick search" description="Press slash to jump to search." />
+    </div>
+  ),
+  notification: () => (
+    <>
+      <Button variant="surface">Show banner</Button>
+      <Notification title="Dana" time="now" description="Draft is ready." />
+    </>
+  ),
+  'wheel-picker': () => (
+    <div className="stack" style={{ maxHeight: 150, overflow: 'hidden' }}>
+      <WheelPicker
+        aria-label="Duration"
+        columns={[
+          {
+            id: 'h',
+            label: 'Hours',
+            items: ['1', '2', '3'].map((v) => ({ value: v, label: `${v} h` })),
+          },
+        ]}
+        defaultValue={{ h: '2' }}
+      />
+    </div>
+  ),
+  'wheel-date-picker': () => (
+    <div className="stack" style={{ maxHeight: 150, overflow: 'hidden' }}>
+      <WheelDatePicker aria-label="Date" mode="date" defaultValue="2027-01-15" />
+    </div>
+  ),
+  'color-well': () => <ColorWell label="Accent color" defaultValue="#007AFF" />,
+  'message-list': () => (
+    <div className="stack">
+      <MessageList aria-label="Chat">
+        <Message from="other">Ready to ship?</Message>
+        <Message from="me">Sending now.</Message>
+      </MessageList>
+    </div>
+  ),
+  'message-bar': () => (
+    <div className="stack">
+      <MessageBar placeholder="Write a message" />
     </div>
   ),
 };
