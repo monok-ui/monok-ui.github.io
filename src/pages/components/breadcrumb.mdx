@@ -27,7 +27,7 @@ Pass `renderLink` to use the link component of your router. Spread the props it 
 ```tsx
 <Breadcrumb
   items={items}
-  renderLink={(item, { href, ...props }) => (
+  renderLink={(item, { href = '', ...props }) => (
     <Link to={href} {...props}>
       {item.label}
     </Link>
