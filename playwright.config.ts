@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Runs against the built site. */
 /** Set `PORT` to test two copies at once. */
 const port = Number(process.env.PORT ?? 4322);
 const origin = `http://127.0.0.1:${port}`;
 
+/** Runs against the built site. */
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
