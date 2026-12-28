@@ -1,0 +1,38 @@
+---
+layout: ../../layouts/Doc.astro
+title: Chip
+description: Marks a filter or a choice that can be removed.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ChipBasic from '../../demos/chip-basic';
+
+<PlatformDemo component="chip" file="chip-basic"><ChipBasic client:load /></PlatformDemo>
+
+Use a chip to toggle a filter, show a selected tag, or list values the reader can remove one by one.
+
+Without `onSelectedChange` or `onRemove`, a chip is static text. Pass `onSelectedChange` to turn it into a toggle button with `aria-pressed`, and pass `onRemove` to add a trailing remove button.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Toggles the chip when `onSelectedChange` is passed. |
+| <kbd>Backspace</kbd> <kbd>Delete</kbd> | Calls `onRemove` while the chip or its remove button has focus. |
+
+A non-interactive chip that has `onRemove` stays focusable (`tabIndex={0}`) unless `disabled`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue uses `onSelectedChange` and `onRemove` as props (not emits), plus a `label` prop and an `icon` slot.
+- Angular uses `(selectedChange)` and `(remove)` outputs, a `label` input, and `<ng-template mkSlot="icon">`. It enables toggle or remove mode when those outputs have listeners.
+- uni-app accepts `interactive` and `removable` booleans in addition to `onSelectedChange` and `onRemove` props. It emits `update:selected` on toggle; it does not emit `selected-change` or `remove`.
+
+## Props
+
+Also accepts the attributes of an HTML `span` for the root element (except `onSelect`), including `ref`.
+
+<Props of="ChipProps" />

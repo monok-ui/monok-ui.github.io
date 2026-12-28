@@ -1,0 +1,48 @@
+---
+layout: ../../layouts/Doc.astro
+title: Tip
+description: Points at something new, with a short hint.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import TipBasic from '../../demos/tip-basic';
+import TipInline from '../../demos/tip-inline';
+
+<PlatformDemo component="tip" file="tip-basic"><TipBasic client:load /></PlatformDemo>
+
+Use a tip to explain a control or shortcut the first time a reader encounters it. Give it a close button so they can dismiss it.
+
+A floating tip defaults to `defaultOpen={true}` and positions itself next to `target`, which can be a React element or a mounted `HTMLElement`. It flips to the opposite side when space runs out and draws its rounded card and arrow as a single SVG path.
+
+## Inline tip
+
+Pass `inline` to render the tip as a plain card inside the page layout with no arrow or `target`.
+
+<Demo file="tip-inline"><TipInline client:visible /></Demo>
+
+## Accessibility
+
+- The tip panel has `role="region"` and points `aria-labelledby` at its title when one is set.
+- Pressing <kbd>Esc</kbd> closes a floating tip.
+- The close button uses the built-in close label from `MonokI18nProvider`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue uses `#target` and `#icon` slots, and `v-model:open`.
+- Angular uses `[mkTrigger]` and `<ng-template mkSlot="icon">`, with `[(open)]`.
+- React Native toggles a floating tip on press of `target`, and renders the floating panel with `role="dialog"` instead of `role="region"`.
+- uni-app takes no `target` prop; pass `#target` and `#icon` slots. It emits `update:open` and `action` (with the action `id`).
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the panel (except `title` and `children`), including `ref`.
+
+<Props of="TipProps" />
+
+### Action
+
+<Props of="TipAction" />

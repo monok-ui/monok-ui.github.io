@@ -1,0 +1,44 @@
+---
+layout: ../../layouts/Doc.astro
+title: EditMenu
+description: Shows actions above selected text.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import EditMenuBasic from '../../demos/edit-menu-basic';
+
+<PlatformDemo component="edit-menu" file="edit-menu-basic"><EditMenuBasic client:load /></PlatformDemo>
+
+Wrap selectable text with `EditMenu` to show a floating toolbar of actions above the selection, or below when there is no room above.
+
+Actions that do not fit within the maximum bar width (356 px, or viewport width minus 16 px) move behind a chevron button that opens a [DropdownMenu](/components/dropdown-menu/). Pressing a button keeps the current text selection alive.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Alt</kbd> <kbd>F10</kbd> | Opens the bar (or moves focus into it if already open) for the current selection or focused area. |
+| <kbd>→</kbd> <kbd>←</kbd> | Moves between buttons in the bar (reversed in right-to-left text). |
+| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the first or last visible button. |
+| <kbd>Esc</kbd> | Closes the bar and returns focus to where it was. |
+
+The bar has `role="toolbar"` and stays open while its overflow menu is open.
+
+## On other platforms
+
+Available for Vue, Angular and React Native. It is not in uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue uses `v-model:open` and passes item icons through `#icon="{ item }"`.
+- Angular uses `[(open)]`, `(openChange)`, and `<ng-template mkSlot="icon" let-item="item">` with `icon: true` on items that have an icon.
+- React Native opens on a 300 ms long press of its child wrapper rather than text selection. When there are more than four items, it shows three inline and pages the rest behind chevron and back buttons instead of a dropdown menu.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the wrapped area (except `children`), including `ref`.
+
+<Props of="EditMenuProps" />
+
+### Item
+
+<Props of="EditMenuItem" />

@@ -1,0 +1,32 @@
+---
+layout: ../../layouts/Doc.astro
+title: ScrollEdge
+description: Softens what scrolls under a floating bar.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import ScrollEdgeBasic from '../../demos/scroll-edge-basic';
+
+<PlatformDemo component="scroll-edge" file="scroll-edge-basic"><ScrollEdgeBasic client:load /></PlatformDemo>
+
+Use `ScrollEdge` inside a scrollable area to blur content softly as it passes beneath a floating [NavigationBar](/components/navigation-bar/), [Toolbar](/components/toolbar/), or [TabBar](/components/tab-bar/).
+
+Place it last inside the scrolling container. It uses `position: sticky` with zero height and `pointer-events: none`, stacking four progressive blur layers (`1px`, `2px`, `4px`, and `8px`). Set `side="bottom"` for content scrolling under a bottom bar.
+
+## Accessibility
+
+- Marked `aria-hidden="true"` so assistive technologies ignore the decorative edge layers.
+- Pointer events pass straight through to the content underneath.
+
+## On other platforms
+
+Available for Vue, Angular and React Native. Not available for uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- React Native only accepts a numeric `size` and defaults it to `80` (instead of `96` on the web). It draws stacked translucent strips of the canvas color with absolute positioning instead of CSS blur layers.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="ScrollEdgeProps" />

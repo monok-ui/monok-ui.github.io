@@ -28,7 +28,9 @@ Pass `onClose` and a close button appears. The alert then hides itself. To decid
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On React Native and uni-app, both `danger` and `warning` alerts use `role="alert"` (on React, only `danger` does). On uni-app, use `dismissible` and the `dismiss` event instead of `closable` and `onClose`, and pass `description` or the default slot for body text; `open` and `closeLabel` are not available.
 
 ## Props
 

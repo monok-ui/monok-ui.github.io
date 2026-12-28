@@ -31,7 +31,9 @@ On a sheet at the start or end, the footer stays in view while the content scrol
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+Both React Native and uni-app support `detents`, `detent`, `defaultDetent`, and `draggable` for snapping a bottom sheet between heights. On React Native, the sheet always opens from the bottom, has no `trigger`, `footer`, `side`, or `size` props, and takes `dismissThresholdPx` (default `56`) and `onDetentChange`. On uni-app, `side` is declared in the props, but the popup always uses the bottom sheet placement; `size` is not available, and the open detent updates through `v-model:detent`.
 
 ## Props
 

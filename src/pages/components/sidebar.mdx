@@ -1,0 +1,55 @@
+---
+layout: ../../layouts/Doc.astro
+title: Sidebar
+description: Lists the places of an app beside the page.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SidebarBasic from '../../demos/sidebar-basic';
+
+<PlatformDemo component="sidebar" file="sidebar-basic"><SidebarBasic client:load /></PlatformDemo>
+
+Use `Sidebar` for navigation lists that sit beside the main page content. Organize rows into `groups`, with optional `header` and `footer` slots inside the panel.
+
+Set `collapsible` on a group so its heading folds and unfolds its rows. Set `defaultCollapsed` to start a group folded. Set `side="end"` to place the panel at the reading end.
+
+## Narrow screens
+
+At `max-width: 767px`, the sidebar switches to an overlay panel over the page and closes automatically. Choosing an item or clicking the scrim closes the overlay.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↓</kbd> <kbd>↑</kbd> | Moves focus between visible rows and collapsible group headings. |
+| <kbd>Home</kbd> <kbd>End</kbd> | Moves focus to the first or last visible row or heading. |
+| <kbd>Esc</kbd> | Closes the sidebar when it is open as an overlay. |
+
+## Accessibility
+
+- The panel is a `<nav>` landmark named by the required `label` prop.
+- The active item sets `aria-current="page"`.
+- Collapsible group headings set `aria-expanded` and `aria-controls`.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue uses `v-model`, `v-model:open`, and slots (`#header`, `#footer`, `#icon`). Angular uses `[(value)]`, `[(open)]`, and `mkSlot` templates (with `icon: true` on items).
+- React Native always renders the sidebar as an overlay drawer in a portal, so `defaultOpen` defaults to `false`. It closes after choosing an item, and items have no `href`.
+- uni-app also always renders as an overlay with `defaultOpen` set to `false`. Its `href` prop is declared on items but does not render a link.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="SidebarProps" />
+
+### SidebarGroup
+
+<Props of="SidebarGroup" />
+
+### SidebarItem
+
+<Props of="SidebarItem" />

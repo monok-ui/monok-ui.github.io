@@ -19,7 +19,9 @@ All parts are optional. Put the main content between the tags, and leave out wha
 
 ## On other platforms
 
-Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+On React Native, `Card` only accepts `title` (string), `description` (string), `elevation`, and `children`; `actions`, `footer`, and `headingLevel` are not available. On uni-app, the header action slot is named `extra` instead of `actions`, `interactive` and `disabled` make the card tappable with a `press` event, and `headingLevel` and `elevation` are not available.
 
 ## Props
 

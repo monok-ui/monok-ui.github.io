@@ -1,0 +1,39 @@
+---
+layout: ../../layouts/Doc.astro
+title: MessageBar
+description: Takes the next message of a chat.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import MessageBarBasic from '../../demos/message-bar-basic';
+
+<PlatformDemo component="message-bar" file="message-bar-basic"><MessageBarBasic client:load /></PlatformDemo>
+
+Use `MessageBar` below a [MessageList](/components/message-list/) to draft and send chat messages.
+
+The input grows with its text up to five lines, then scrolls inside the field. The round send button stays disabled and hidden while the draft is empty or only whitespace.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> | Sends the message on fine pointers (desktop) when not composing with an IME. |
+| <kbd>Shift</kbd> <kbd>Enter</kbd> | Inserts a new line. |
+
+On coarse pointers (touch screens), pressing Enter inserts a new line and the reader uses the send button. After sending, focus returns to the text input.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue uses `v-model` (`modelValue` and `update:modelValue`), emits `send`, and provides `#leading` and `#trailing` slots.
+- Angular uses `[(value)]` or `value` / `(valueChange)`, emits `(send)`, and uses `mkSlot="leading"` and `mkSlot="trailing"`.
+- React Native shifts the bar upward when the on-screen keyboard would cover it.
+- uni-app uses `auto-height` with no five-line cap and sets `confirm-type="send"` so the keyboard confirm key sends the message.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the root container (except `onChange`), including `ref`.
+
+<Props of="MessageBarProps" />

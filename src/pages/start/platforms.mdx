@@ -15,11 +15,11 @@ All platforms use the same state machines, so a component opens, closes and sele
 | React 18 and 19 | All | Chrome, Firefox and WebKit, mouse and keyboard |
 | Vue 3.5 | All | The same tests as React |
 | Angular 17.1 and newer | All | The same tests as React, on Angular 19 |
-| React Native 0.73 and newer | 12 | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, both with React Native 0.79, and in Chrome through react-native-web |
-| uni-app with Vue 3 | 12 | As a phone web page. The WeChat build is compiled, not run |
+| React Native 0.73 and newer | All but HoverCard | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, and in Chrome through react-native-web |
+| uni-app with Vue 3 | All but HoverCard, CommandPalette, ScrollEdge and EditMenu | As a phone web page. The WeChat build is compiled, not run |
 | Plain HTML | 6 | Chrome, Firefox and WebKit, mouse and keyboard |
 
-Components added after the first twelve are so far only on the web. Each component page lists its platforms. WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
+Each component page lists its platforms and says what differs there. WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
 
 ## Install
 
@@ -67,7 +67,7 @@ Register the components with easycom, and import the stylesheet in `App.vue`. Yo
 <Shell file="platforms-uni-app.css" />
 
 - Wrap each page in `<mk-provider>`, because mini-programs have no element around all pages.
-- Select, combobox and menu open as a sheet from the bottom, as people expect on a phone.
+- Select, Combobox, DropdownMenu and DatePicker open as a sheet from the bottom, as people expect on a phone.
 - Each page that shows toasts needs its own `<mk-toaster />`.
 
 ## Plain HTML

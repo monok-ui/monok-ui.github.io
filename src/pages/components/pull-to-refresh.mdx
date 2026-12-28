@@ -1,0 +1,35 @@
+---
+layout: ../../layouts/Doc.astro
+title: PullToRefresh
+description: Loads a scrolling area again when it is pulled down.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import PullToRefreshBasic from '../../demos/pull-to-refresh-basic';
+
+<PlatformDemo component="pull-to-refresh" file="pull-to-refresh-basic"><PullToRefreshBasic client:load /></PlatformDemo>
+
+Use `PullToRefresh` around content that people can reload from the top. Pull down past 44 pixels (with power-0.85 resistance) and release to call `onRefresh`.
+
+If `onRefresh` returns a promise, the spinner stays visible until the promise settles.
+
+## Accessibility
+
+- Renders a `Refresh` button so keyboard and assistive-technology users can trigger a reload without dragging.
+- Announces loading state through a `role="status"` live region with `aria-live="polite"`.
+- The button and gesture are disabled while refreshing or when `disabled` is true.
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue and Angular pass `onRefresh` as a required callback prop (`:on-refresh` in Vue, `[onRefresh]` in Angular), not an event.
+- React Native wraps children in a `ScrollView` with a `refresh` accessibility action instead of a visible button, triggers light impact haptics on refresh, and mounts a hidden `RefreshControl` on Android to catch fast pulls.
+- uni-app adds a `height` prop (default `'320px'`) for its inner `scroll-view` and passes `onRefresh` as a required callback prop.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="PullToRefreshProps" />

@@ -1,0 +1,41 @@
+---
+layout: ../../layouts/Doc.astro
+title: SwipeActions
+description: Hides actions beside a row until it is swiped.
+---
+
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import SwipeActionsBasic from '../../demos/swipe-actions-basic';
+
+<PlatformDemo component="swipe-actions" file="swipe-actions-basic"><SwipeActionsBasic client:load /></PlatformDemo>
+
+Use `SwipeActions` around a row's content to keep secondary actions out of sight until the user drags horizontally. On the web, place `SwipeActions` inside each list item (`role="listitem"` or `<li>`) rather than wrapping a `ListItem` directly inside `List`, so the `role="list"` structure stays valid. `leading` actions appear when swiping toward the inline end; `trailing` actions appear when swiping toward the inline start.
+
+With `fullSwipe` enabled (the default), dragging past 65% of the row width runs the outermost action: `leading[0]` or the last item in `trailing`. Only one row stays open at a time inside the same list container, and pressing outside closes it.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Focuses a hidden action button and opens its side automatically. |
+| <kbd>Esc</kbd> | Closes the open side and returns focus to the row content. |
+
+## On other platforms
+
+Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+- Vue supports `v-model:open` and emits `openChange`.
+- Angular uses `[(open)]` and accepts `SwipeActionRef` items without an `icon` slot or field, so action buttons render labels only.
+- React Native adds light impact haptics on full swipe and relies on a parent `List` to close other open rows.
+- uni-app renders labels only (no icons), adds an `@action` event with `(id, side)`, emits `open-change` (kebab-case), and toggles actions on long press.
+
+## Props
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+<Props of="SwipeActionsProps" />
+
+### SwipeAction
+
+<Props of="SwipeAction" />
