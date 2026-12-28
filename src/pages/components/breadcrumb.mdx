@@ -1,0 +1,56 @@
+---
+layout: ../../layouts/Doc.astro
+title: Breadcrumb
+description: Shows where a page belongs and leads back.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import BreadcrumbBasic from '../../demos/breadcrumb-basic';
+import BreadcrumbLong from '../../demos/breadcrumb-long';
+
+<PlatformDemo component="breadcrumb" file="breadcrumb-basic"><BreadcrumbBasic client:load /></PlatformDemo>
+
+The last item is the current page, so it is not a link.
+
+## Long paths
+
+With `maxItems`, the middle of the path folds into a button that shows it in place.
+
+<Demo file="breadcrumb-long"><BreadcrumbLong client:visible /></Demo>
+
+## Router links
+
+Pass `renderLink` to use the link component of your router. Spread the props it receives, so the link keeps its look.
+
+```tsx
+<Breadcrumb
+  items={items}
+  renderLink={(item, { href = '', ...props }) => (
+    <Link to={href} {...props}>
+      {item.label}
+    </Link>
+  )}
+/>
+```
+
+## Accessibility
+
+- Screen readers find it as a navigation area, with a list inside.
+- The current page is marked, and the arrows between the items are skipped.
+- After the folded items open, focus moves to the first one that appeared.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `nav`, including `ref`.
+
+<Props of="BreadcrumbProps" />
+
+### Item
+
+<Props of="BreadcrumbItem" />

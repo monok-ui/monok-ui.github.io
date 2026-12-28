@@ -1,0 +1,37 @@
+---
+layout: ../../layouts/Doc.astro
+title: Pagination
+description: Splits a long list into numbered pages.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import PaginationBasic from '../../demos/pagination-basic';
+import PaginationLinks from '../../demos/pagination-links';
+
+<PlatformDemo component="pagination" file="pagination-basic"><PaginationBasic client:load /></PlatformDemo>
+
+Give it `totalItems` and `pageSize`, and it works out the pages. It does not cut your list, so show the right part of it yourself.
+
+## Pages with their own address
+
+With `getHref`, the pages and the arrows are real links. People can then open a page in a new tab, and search engines can follow them.
+
+<Demo file="pagination-links"><PaginationLinks client:visible /></Demo>
+
+## Accessibility
+
+- Every page is announced as "Page 3", and the current one is marked.
+- The arrows keep focus at the first and last page, so the keyboard never loses its place.
+- Numbers follow the [language](/start/languages/).
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `nav`, including `ref`.
+
+<Props of="PaginationProps" />

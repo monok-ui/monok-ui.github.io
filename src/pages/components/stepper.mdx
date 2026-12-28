@@ -1,0 +1,42 @@
+---
+layout: ../../layouts/Doc.astro
+title: Stepper
+description: Shows how far a task with several steps has come.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import StepperBasic from '../../demos/stepper-basic';
+import StepperVertical from '../../demos/stepper-vertical';
+
+<PlatformDemo component="stepper" file="stepper-basic"><StepperBasic client:load /></PlatformDemo>
+
+It only shows progress. Which step is current, and what each step contains, is up to your app.
+
+Pass `onStepClick` and people can go back to a finished step. Steps that are still to come are never clickable.
+
+## Vertical
+
+Use it when the steps need more explanation, or in a narrow column. On a phone, a horizontal stepper turns vertical by itself.
+
+<Demo file="stepper-vertical"><StepperVertical client:visible /></Demo>
+
+## Accessibility
+
+- Screen readers find it as a numbered list with the current step marked.
+- The state of every step is also there as text, not only as a color or an icon.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `ol`, including `ref`.
+
+<Props of="StepperProps" />
+
+### Step
+
+<Props of="StepperStep" />

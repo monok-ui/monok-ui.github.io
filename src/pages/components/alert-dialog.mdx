@@ -1,0 +1,40 @@
+---
+layout: ../../layouts/Doc.astro
+title: AlertDialog
+description: Asks before something that cannot be undone.
+---
+
+import Demo from '../../components/Demo.astro';
+import PlatformDemo from '../../components/PlatformDemo.astro';
+import Props from '../../components/Props.astro';
+import AlertDialogBasic from '../../demos/alert-dialog-basic';
+import AlertDialogAsync from '../../demos/alert-dialog-async';
+
+<PlatformDemo component="alert-dialog" file="alert-dialog-basic"><AlertDialogBasic client:load /></PlatformDemo>
+
+Say what will happen in the title, and repeat the verb on the button. "Delete" is clearer than "OK".
+
+Ask only when there is no way back. If people can undo the action, do it at once and offer undo in a [Toast](/components/toast/).
+
+## Wait for the action
+
+Return a promise from `onConfirm` and the question stays open until it resolves. When the promise rejects, the question stays, so people can try again. `onError` receives the reason.
+
+<Demo file="alert-dialog-async"><AlertDialogAsync client:visible /></Demo>
+
+## Accessibility
+
+- Focus starts on the cancel button, so <kbd>Enter</kbd> never confirms by accident.
+- <kbd>Esc</kbd> means cancel. A press beside the question does nothing.
+- Screen readers announce it as an alert, with the title and the description.
+- Focus returns to the trigger on close.
+
+## On other platforms
+
+Available for Vue and Angular. React Native and uni-app follow. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+
+## Props
+
+Also accepts the attributes of an HTML `div` for the panel, including `ref`.
+
+<Props of="AlertDialogProps" />
