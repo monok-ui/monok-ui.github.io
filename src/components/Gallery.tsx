@@ -1,9 +1,11 @@
 import type * as React from 'react';
 import {
+  Accordion,
   Alert,
   AlertDialog,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Card,
   Checkbox,
@@ -18,6 +20,7 @@ import {
   HoverCard,
   Input,
   NumberInput,
+  Pagination,
   PinInput,
   Popover,
   Progress,
@@ -28,7 +31,9 @@ import {
   Skeleton,
   Slider,
   Spinner,
+  Stepper,
   Switch,
+  Table,
   Tabs,
   Textarea,
   Toaster,
@@ -225,6 +230,46 @@ const previews: Record<string, () => React.ReactElement> = {
     >
       <Checkbox label="Only mine" />
     </Sheet>
+  ),
+  accordion: () => (
+    <div className="stack">
+      <Accordion
+        items={[
+          { value: 'a', title: 'Shipping', content: 'Within two days.' },
+          { value: 'b', title: 'Returns', content: 'For 30 days.' },
+        ]}
+      />
+    </div>
+  ),
+  breadcrumb: () => (
+    <Breadcrumb aria-label="Example path" items={[{ label: 'Home', href: '/' }, { label: 'Orders', href: '/components/' }, { label: '204' }]} />
+  ),
+  pagination: () => <Pagination aria-label="Example pages" totalItems={40} defaultPage={2} />,
+  stepper: () => (
+    <Stepper
+      orientation="vertical"
+      current={1}
+      steps={[
+        { id: 'cart', label: 'Cart' },
+        { id: 'payment', label: 'Payment' },
+      ]}
+    />
+  ),
+  table: () => (
+    <div className="stack">
+      <Table
+        caption="Stock"
+        rows={[
+          { name: 'Pens', count: 12 },
+          { name: 'Paper', count: 4 },
+        ]}
+        rowKey={(row) => row.name}
+        columns={[
+          { id: 'name', header: 'Item', accessor: (row) => row.name },
+          { id: 'count', header: 'Left', accessor: (row) => row.count, align: 'end' },
+        ]}
+      />
+    </div>
   ),
 };
 
