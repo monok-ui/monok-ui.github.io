@@ -11,38 +11,65 @@
   },
   "scripts": {
     "dev": "pnpm run generate && astro dev --port 4321",
-    "build": "pnpm run generate && astro build",
+    "build": "pnpm run generate && pnpm run build:frames && astro build",
+    "build:frames": "node scripts/build-elements.ts && node scripts/build-uni-app.ts",
     "preview": "astro preview --host 127.0.0.1 --port 4322",
-    "generate": "node scripts/generate-props.ts && node scripts/generate-search.ts",
+    "generate": "node scripts/generate-props.ts && node scripts/generate-examples.ts && node scripts/generate-search.ts",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-site.ts",
     "test": "playwright test",
     "verify": "pnpm run build && pnpm run typecheck && pnpm run check && pnpm run test"
   },
   "dependencies": {
+    "@angular/animations": "^21.2.0",
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/platform-server": "^21.2.0",
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/react": "^7.1.11",
+    "@astrojs/vue": "^7.1.7",
     "@fontsource-variable/mona-sans": "^6.0.0",
     "@fontsource/commit-mono": "^6.0.0",
+    "@monok-ui/angular": "link:../monok-ui/packages/angular",
     "@monok-ui/core": "link:../monok-ui/packages/core",
     "@monok-ui/react": "link:../monok-ui/packages/react",
+    "@monok-ui/react-native": "link:../monok-ui/packages/react-native",
+    "@monok-ui/vue": "link:../monok-ui/packages/vue",
+    "@monok-ui/wc": "link:../monok-ui/packages/wc",
     "astro": "^7.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-hook-form": "^7.94.0"
+    "react-hook-form": "^7.94.0",
+    "react-native-web": "^0.22.0",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.8.1",
+    "vee-validate": "^4.15.0",
+    "vue": "^3.5.24"
   },
   "devDependencies": {
+    "@analogjs/astro-angular": "^3.2.1",
+    "@angular/build": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0",
+    "@angular/language-service": "^21.2.0",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.3"
+    "@types/react-native-web": "^0.19.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "react-native": "npm:react-native-web@^0.22.0"
+    }
   }
 }

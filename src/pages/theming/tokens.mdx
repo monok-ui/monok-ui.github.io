@@ -4,8 +4,17 @@ title: Tokens
 description: CSS variables behind every color, corner and shadow. Override them to match your brand.
 ---
 
+import Only from '../../components/Only.astro';
 import Shell from '../../components/Shell.astro';
 import Swatches from '../../components/Swatches.astro';
+
+<Only on="react-native">
+
+React Native has no CSS variables. `useMonokNative()` returns the same values as `tokens`, for your own views. To change them, pass your own design to the provider.
+
+</Only>
+
+<Only on="!react-native">
 
 ## Override a token
 
@@ -14,6 +23,14 @@ Set the variable on the same attribute the theme uses. Your rule wins because th
 <Shell file="theming-tokens.css" />
 
 If you support dark mode, add a second rule for `[data-mk-design="solid"][data-mk-mode="dark"]`. Keep text at a contrast of 4.5 to 1 or more.
+
+<Only on="uni-app">
+
+In a mini-program, the theme is a class instead of an attribute: `.mk-design-solid`, with `.mk-mode-dark` for dark mode.
+
+</Only>
+
+</Only>
 
 ## Colors
 
@@ -32,4 +49,20 @@ These follow the light or dark setting of this site.
 
 ## Style one component
 
-Every component accepts `className`. Because of the cascade layer, a plain class is enough and you never need `!important`. State is available as attributes, such as `data-state="open"` on the Select button.
+<Only on="react vue angular wc">
+
+Every component accepts <code data-only="react">className</code><code data-only="vue angular wc">class</code>. Because of the cascade layer, a plain class is enough and you never need `!important`. State is available as attributes, such as `data-state="open"` on the Select button.
+
+</Only>
+
+<Only on="react-native">
+
+Most layout components accept `style`. The others take their look from the design of the provider.
+
+</Only>
+
+<Only on="uni-app">
+
+Wrap the component in a `view` of your own to place it. State is available as classes, such as `mk-state-checked`.
+
+</Only>

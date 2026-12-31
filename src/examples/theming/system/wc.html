@@ -1,0 +1,9 @@
+<script>
+  // Put this in the head, so the page never flashes the wrong mode.
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const follow = () => {
+    document.documentElement.dataset.mkMode = dark.matches ? 'dark' : 'light';
+  };
+  follow();
+  dark.addEventListener('change', follow);
+</script>

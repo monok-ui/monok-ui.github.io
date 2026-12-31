@@ -4,15 +4,18 @@ title: ListIndex
 description: Jumps to a letter in a long list.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ListIndexBasic from '../../demos/list-index-basic';
 
-<PlatformDemo component="list-index" file="list-index-basic"><ListIndexBasic client:load /></PlatformDemo>
+<Example of="list-index/basic" />
 
-Use `ListIndex` along the trailing edge of a long list so people can scrub directly to a section letter. Press or drag along the rail to call `onSelect` with each entry's `id` and show the active letter bubble.
+Put it at the end of a long list, and people jump to a letter with one press or by dragging along it. <Name of="ListIndexProps.onSelect" /> gives you the `id` of the entry, and scrolling there is up to you. A bubble shows the letter <span data-only="!uni-app">under the finger</span><span data-only="uni-app">while people drag</span>.
 
-When the rail is too short to fit every label at 14 pixels per entry, some entries collapse into dots automatically.
+When there is no room for every letter, some of them turn into dots.
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -22,22 +25,31 @@ When the rail is too short to fit every label at 14 pixels per entry, some entri
 | <kbd>PageDown</kbd> <kbd>PageUp</kbd> | Jumps forward or backward by 5 entries. |
 | <kbd>Home</kbd> <kbd>End</kbd> | Moves to the first or last entry. |
 
+</Only>
+
 ## Accessibility
 
-- Uses `role="slider"` with `aria-orientation="vertical"`, `tabindex="0"`, and `aria-label` defaulting to `Index`.
-- Sets `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext` to the active entry label.
-- Individual letters, dots, and the scrub bubble are marked `aria-hidden="true"`.
+- Screen readers announce one slider with the current letter, not every letter.
+- It is called "Index" unless you pass an `aria-label`.
 
-## On other platforms
+<Only on="react-native">
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+- Swiping up or down with the screen reader on moves to the next letter.
 
-- Vue and Angular emit `select` with the entry `id`.
-- React Native uses `PanResponder` for scrubbing, triggers selection haptics when available, and handles `increment` and `decrement` accessibility actions.
-- uni-app scrubs with touch events and only renders the floating bubble while dragging.
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` (except `onSelect` and `children`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="ListIndexProps" />

@@ -1,0 +1,25 @@
+<div data-scope="switch" data-part="root">
+  <mk-wc-switch aria-labelledby="quiet-label" aria-describedby="quiet-help">
+    <span data-part="thumb"></span>
+  </mk-wc-switch>
+  <div data-scope="field" data-part="text">
+    <span id="quiet-label" data-scope="switch" data-part="label">Quiet hours</span>
+    <span id="quiet-help" data-scope="field" data-part="description">Alerts arrive at any time</span>
+  </div>
+</div>
+
+<script type="module">
+  import '@monok-ui/wc/switch/register';
+
+  // A press on the text also works, like on a native label.
+  document.addEventListener('click', (event) => {
+    const label = event.target.closest('[data-part="label"][id]');
+    if (label) document.querySelector(`[aria-labelledby="${label.id}"]`)?.click();
+  });
+
+  document.querySelector('mk-wc-switch').addEventListener('mk-change', (event) => {
+    document.querySelector('#quiet-help').textContent = event.detail.checked
+      ? 'No alerts from 22:00 to 07:00'
+      : 'Alerts arrive at any time';
+  });
+</script>

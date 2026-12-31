@@ -1,27 +1,114 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Build a form
-description: Use the browser's own form handling, or connect a form library.
+description: Read a form with what your platform offers, or connect a form library.
 ---
 
-import Demo from '../../components/Demo.astro';
-import FormNative from '../../demos/form-native';
-import FormHook from '../../demos/form-hook';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
+
+<Only on="react vue">
 
 ## With plain HTML
 
 Give each field a `name`. The fields then submit, validate and reset like native ones, so `FormData` holds every value.
 
-<Demo file="form-native"><FormNative client:load /></Demo>
+</Only>
+
+<Only on="angular">
+
+## With ngModel
+
+The fields work with `[(ngModel)]` like native ones. `ngNativeValidate` keeps the messages of the browser.
+
+</Only>
+
+<Only on="uni-app">
+
+## With the form of uni-app
+
+`<form>` collects the values of the fields that have a `name`, and `form-type` on a button submits or resets it.
+
+</Only>
+
+<Only on="react-native wc">
+
+## Keep the values yourself
+
+<Only on="react-native">
+
+React Native has no form element. Keep the values in state, or let a form library do it, as shown below.
+
+</Only>
+
+<Only on="wc">
+
+Use native fields in a native `<form>`, with a [Button](/components/button/) to send it. `mk-wc-checkbox` and `mk-wc-switch` do not take part in forms, so read their `checked` property when you send, or keep a hidden `<input>` in step with `mk-change`.
+
+</Only>
+
+</Only>
+
+<Only on="react vue angular uni-app">
+
+<Example of="forms/native" />
+
+</Only>
+
+<Only on="react vue">
 
 The browser checks `required` on [Input](/components/input/) and [Checkbox](/components/checkbox/). It cannot check a [Select](/components/select/) or [Combobox](/components/combobox/), so set their `error` yourself.
 
+</Only>
+
+<Only on="!wc">
+
+<Only on="react react-native">
+
 ## With React Hook Form
+
+</Only>
+
+<Only on="react">
 
 [Input](/components/input/) works with `register`. Wrap the others in `Controller`, and pass the message to `error`. This library is only an example: any other works the same way through `value`, `onValueChange` and `ref`.
 
-<Demo file="form-hook"><FormHook client:load /></Demo>
+</Only>
+
+<Only on="react-native">
+
+Wrap each field in `Controller`, and pass the message to `error`. This library is only an example: any other works the same way through `value` and `onValueChange`.
+
+</Only>
+
+<Only on="vue">
+
+## With VeeValidate
+
+`defineField` gives you a value for `v-model`, and `errors` the message for `error`. This library is only an example: any other works the same way.
+
+</Only>
+
+<Only on="angular">
+
+## With reactive forms
+
+Every field is a form control, so `formControlName` works on all of them. Pass the message to `error`.
+
+</Only>
+
+<Only on="uni-app">
+
+## With rules
+
+`validateForm` from `@monok-ui/mp/form-validation` checks all values against rules and returns the messages for `error`.
+
+</Only>
+
+<Example of="forms/hook" />
+
+</Only>
 
 ## Where errors go
 
-Show an error next to its field, and say how to fix it. “Enter an email address” helps, “Invalid input” does not. After a failed submit, focus the first field with an error. React Hook Form does this for you.
+Show an error next to its field, and say how to fix it. “Enter an email address” helps, “Invalid input” does not. After a failed submit, move to the first field with an error<span data-only="react react-native">. React Hook Form does this for you where a field can take the focus</span>.

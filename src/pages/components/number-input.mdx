@@ -4,23 +4,56 @@ title: NumberInput
 description: Takes an exact number, with buttons to step it.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import NumberInputBasic from '../../demos/number-input-basic';
-import NumberInputDecimals from '../../demos/number-input-decimals';
 
-<PlatformDemo component="number-input" file="number-input-basic"><NumberInputBasic client:load /></PlatformDemo>
+<Example of="number-input/basic" />
 
 Use it for amounts, such as quantities and prices. For digits that are not a number, such as a phone number, use [Input](/components/input/).
 
-People can type freely. `onValueChange` runs after a step, on <kbd>Enter</kbd> and when they leave the field. A number outside `min` and `max` moves to the nearest limit, and text that is not a number goes back to the last value.
+<Only on="react vue angular">
+
+People can type freely. <Name of="NumberInputProps.onValueChange" except="react-native uni-app" /> changes after a step, on <kbd>Enter</kbd> and when they leave the field. A number outside `min` and `max` moves to the nearest limit, and text that is not a number goes back to the last value.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+People can type freely. <Name of="NumberInputProps.onValueChange" except="react vue angular" /> changes after a step and when they leave the field. A number outside `min` and `max` moves to the nearest limit, and text that is not a number goes back to the last value.
+
+</Only>
+
+<Only on="uni-app">
+
+The value is always a number and starts at 0. An empty field goes back to the last value.
+
+</Only>
 
 ## Decimals
 
-Steps stay exact, so three steps of 0.1 give 0.3. `decimalSeparator` sets the character people see and type. The form still submits a plain number, such as `2.5`.
+<Only on="!uni-app">
 
-<Demo file="number-input-decimals"><NumberInputDecimals client:visible /></Demo>
+Steps stay exact, so three steps of 0.1 give 0.3. `decimalSeparator` sets the character people see and type.
+
+</Only>
+
+<Only on="react vue angular">
+
+The form still submits a plain number, such as `2.5`.
+
+</Only>
+
+<Only on="uni-app">
+
+Steps stay exact, so three steps of 0.1 give 0.3. `precision` sets how many decimals the field keeps.
+
+</Only>
+
+<Example of="number-input/decimals" />
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -32,14 +65,29 @@ Steps stay exact, so three steps of 0.1 give 0.3. `decimalSeparator` sets the ch
 
 The step buttons are for pointers, so <kbd>Tab</kbd> skips them.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-On uni-app, the value is always a `number` (default `0`, not `null`), and leaving the field empty keeps the previous number; use `precision` instead of `decimalSeparator`. `invalid`, `required`, and `placeholder` are not available on uni-app. On React Native, `name` is omitted.
+## Accessibility
+
+- The number keyboard opens on focus.
+- Without a visible `label`, pass an `aria-label`.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `input`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="NumberInputProps" />

@@ -4,38 +4,52 @@ title: WheelDatePicker
 description: Picks a date or a time on wheels.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import WheelDatePickerBasic from '../../demos/wheel-date-picker-basic';
-import WheelDatePickerTime from '../../demos/wheel-date-picker-time';
 
-<PlatformDemo component="wheel-date-picker" file="wheel-date-picker-basic"><WheelDatePickerBasic client:load /></PlatformDemo>
+<Example of="wheel-date-picker/basic" />
 
-`WheelDatePicker` builds its columns on top of [WheelPicker](/components/wheel-picker/) from a locale-aware date and time model. For a calendar grid on desktop, use [DatePicker](/components/date-picker/).
+It is a [WheelPicker](/components/wheel-picker/) with the right columns for a date or a time. On a large screen, a [DatePicker](/components/date-picker/) is faster.
 
-The value is an ISO string matching `mode`: `YYYY-MM-DD` for `'date'`, `HH:mm` for `'time'`, or `YYYY-MM-DDTHH:mm` for `'datetime'`. Month names, column order, digits and 12/24-hour cycle follow `locale` (or `MonokI18nProvider` when omitted).
+The value is plain text without a time zone: `YYYY-MM-DD` for a date, `HH:mm` for a time, and `YYYY-MM-DDTHH:mm` for both. Month names, the order of the columns and the 12-hour clock follow `locale`<span data-only="!react-native">, or the <a href="/start/languages/">language</a> of the app</span>.
 
 ## Time mode
 
-Set `mode="time"` and `minuteStep` to pick a time on hour and minute wheels (with a day period wheel in 12-hour locales).
+Set `mode="time"` for hours and minutes. <Name of="WheelDatePickerProps.minuteStep" /> leaves out minutes, such as all but every fifth.
 
-<Demo file="wheel-date-picker-time"><WheelDatePickerTime client:visible /></Demo>
+<Example of="wheel-date-picker/time" />
+
+<Only on="react vue angular">
 
 ## Keyboard
 
-Uses the same column keyboard controls as [WheelPicker](/components/wheel-picker/): <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>, and typeahead within each column.
+Each column works with the same keys as [WheelPicker](/components/wheel-picker/#keyboard).
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-- Vue and uni-app use `v-model` (`modelValue` and `update:modelValue`) and `ariaLabel`.
-- React Native defaults `locale` to `'en-US'` instead of reading the provider's locale.
-- uni-app renders through `<mk-wheel-picker>`, which uses `<picker-view>` at a fixed 216 px height.
+## Accessibility
+
+- Screen readers announce each column with its name and value.
+- Without a visible label, pass an `aria-label`.
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the root group (except `defaultValue` and `onChange`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="WheelDatePickerProps" />

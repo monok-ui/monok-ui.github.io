@@ -1,4 +1,5 @@
 ---
+import { platforms } from '../lib/platforms';
 import { components } from '../lib/site';
 import GalleryPreview from './Gallery';
 ---
@@ -14,6 +15,13 @@ import GalleryPreview from './Gallery';
           <a href={`/components/${component.slug}/`}>{component.name}</a>
         </h2>
         <p>{component.summary}</p>
+        {platforms
+          .filter((platform) => !component.platforms.includes(platform.id))
+          .map((platform) => (
+            <p class="absent" data-only={platform.id}>
+              Not in {platform.name}
+            </p>
+          ))}
       </article>
     ))
   }

@@ -4,41 +4,75 @@ title: Textarea
 description: Several lines of text with a label, help and error text.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import TextareaBasic from '../../demos/textarea-basic';
-import TextareaError from '../../demos/textarea-error';
 
-<PlatformDemo component="textarea" file="textarea-basic"><TextareaBasic client:load /></PlatformDemo>
+<Example of="textarea/basic" />
+
+<Only on="react vue angular">
 
 It grows with its text, up to 320 pixels, and then scrolls. `rows` sets how many lines it shows at least. Set `autoResize` to false for a fixed height that people can drag.
 
 With `maxLength` it also shows how many characters are used.
 
+</Only>
+
+<Only on="react-native">
+
+It grows with its text. `rows` sets how many lines it shows at least. Set `autoResize` to false for a fixed height.
+
+With `maxLength` it also shows how many characters are used.
+
+</Only>
+
+<Only on="uni-app">
+
+It has a fixed height and scrolls inside. Set `auto-height` to let it grow with its text.
+
+</Only>
+
 ## Errors
 
 `error` puts the message under the field, links it for screen readers and marks the field invalid.
 
-<Demo file="textarea-error"><TextareaError client:visible /></Demo>
+<Example of="textarea/error" />
+
+<Only on="react vue angular uni-app">
 
 ## In a form
 
+<Only on="react vue angular">
+
 Give it a `name` and it submits like a native text area. `required` works too, and a form reset restores `defaultValue`.
+
+</Only>
+
+<Only on="uni-app">
+
+Give it a `name` and its text is in the values of the `<form>` around it.
+
+</Only>
+
+</Only>
 
 ## Accessibility
 
 - Without a visible `label`, pass an `aria-label`.
-- Screen readers read the help text and the character count when the field gets focus, not after every key.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-On uni-app, automatic growth is called `autoHeight` and is off by default; `rows`, `invalid`, `readOnly`, and `required` are not available. On React Native, `name` is omitted because there is no HTML form submission.
+- Screen readers read the help text when the field gets focus, not after every key.
 
 ## Props
 
+<Only on="react">
+
 Also accepts every attribute of an HTML `textarea`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts every attribute and event of an HTML `textarea`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="TextareaProps" />

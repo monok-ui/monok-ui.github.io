@@ -1,0 +1,17 @@
+---
+/** Content for some platforms only: `<Only on="vue angular">`. */
+import { platformIds } from '../lib/platforms';
+
+interface Props {
+  /** Ids of the platforms, separated by spaces. A `!` in front means all others. */
+  on: string;
+}
+
+const { on } = Astro.props;
+const named = on.replace(/^!/, '').split(' ').filter(Boolean);
+const unknown = named.filter((id) => !platformIds.includes(id));
+if (unknown.length > 0) throw new Error(`Only: no platform called ${unknown.join(', ')}`);
+const ids = on.startsWith('!') ? platformIds.filter((id) => !named.includes(id)) : named;
+---
+
+<div class="only" data-only={ids.join(' ')}><slot /></div>

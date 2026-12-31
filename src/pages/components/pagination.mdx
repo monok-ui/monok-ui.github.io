@@ -4,36 +4,42 @@ title: Pagination
 description: Splits a long list into numbered pages.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import PaginationBasic from '../../demos/pagination-basic';
-import PaginationLinks from '../../demos/pagination-links';
 
-<PlatformDemo component="pagination" file="pagination-basic"><PaginationBasic client:load /></PlatformDemo>
+<Example of="pagination/basic" />
 
 Give it `totalItems` and `pageSize`, and it works out the pages. It does not cut your list, so show the right part of it yourself.
+
+<Only on="react vue angular">
 
 ## Pages with their own address
 
 With `getHref`, the pages and the arrows are real links. People can then open a page in a new tab, and search engines can follow them.
 
-<Demo file="pagination-links"><PaginationLinks client:visible /></Demo>
+<Example of="pagination/links" />
+
+</Only>
 
 ## Accessibility
 
 - Every page is announced as "Page 3", and the current one is marked.
-- The arrows keep focus at the first and last page, so the keyboard never loses its place.
+- The arrows stay in place at the first and last page.
 - Numbers follow the [language](/start/languages/).
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-`getHref` is not available on React Native or uni-app. On uni-app, the accessible name prop is `label` instead of `aria-label`.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `nav`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `nav`.
+
+</Only>
 
 <Props of="PaginationProps" />

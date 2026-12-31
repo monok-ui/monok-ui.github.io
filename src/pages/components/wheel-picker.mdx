@@ -4,56 +4,62 @@ title: WheelPicker
 description: Picks values on columns that turn like a wheel.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import WheelPickerBasic from '../../demos/wheel-picker-basic';
 
-<PlatformDemo component="wheel-picker" file="wheel-picker-basic"><WheelPickerBasic client:load /></PlatformDemo>
+<Example of="wheel-picker/basic" />
 
 Use a wheel picker when several short lists belong together, such as hours and minutes or size and color. For dates and times, use [WheelDatePicker](/components/wheel-date-picker/).
 
-Each column scrolls independently and snaps to the nearest enabled row when scrolling settles (120 ms after scroll stops, or on `scrollend`). Disabled items are shown but skipped by both scrolling and keyboard navigation.
+Each column turns by itself and stops at the nearest row that can be chosen. Disabled rows are shown, but the wheel skips them.
+
+<Only on="react vue angular">
 
 ## Keyboard
 
-Each column is focusable (`role="listbox"` with `aria-activedescendant`):
+<kbd>Tab</kbd> moves between the columns.
 
 | Key | What it does |
 | --- | --- |
 | <kbd>↑</kbd> <kbd>↓</kbd> | Moves to the previous or next enabled row. |
 | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Moves 5 rows toward the start or end, skipping disabled rows. |
 | <kbd>Home</kbd> <kbd>End</kbd> | Moves to the first or last enabled row. |
-| Any letter or digit | Jumps to the next matching label (buffer resets after 500 ms). |
+| Any letter or digit | Jumps to the next row that starts with what you type. |
 
-The wheel omits 3D rotation transforms when the reader prefers reduced motion.
+The wheel stays flat for people who prefer less motion.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-- Vue uses `v-model` (`modelValue` and `update:modelValue`) and `ariaLabel`.
-- Angular uses `[(value)]` or `value` / `(valueChange)`.
-- uni-app wraps `<picker-view>` with a fixed height of 216 px and does not render `column.suffix`.
+## Accessibility
+
+- Screen readers announce each column with its name and value.<span data-only="react-native"> Swiping up or down turns it.</span>
+- Give every column a clear `label`, such as "Hours".
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the root group (except `defaultValue` and `onChange`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="WheelPickerProps" />
 
 ### Column
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | required | Identifies the column in the value map. |
-| `label` | `string` | required | Accessible name for this column. |
-| `items` | `readonly WheelItem[]` | required | Rows from top to bottom. |
-| `suffix` | `string` | — | Optional unit or suffix shown beside the column. |
+<Props of="WheelColumn" />
 
 ### Item
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `string` | required | Value reported when this row is chosen. |
-| `label` | `string` | required | Text of the row. |
-| `disabled` | `boolean` | — | Shows the row, but the wheel skips it. |
+<Props of="WheelItem" />

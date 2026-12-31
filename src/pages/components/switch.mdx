@@ -4,23 +4,23 @@ title: Switch
 description: Changes a setting that applies right away.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SwitchBasic from '../../demos/switch-basic';
-import SwitchStates from '../../demos/switch-states';
 
-<PlatformDemo component="switch" file="switch-basic"><SwitchBasic client:load /></PlatformDemo>
+<Example of="switch/basic" />
 
 The change should happen the moment the switch moves. If people have to press Save afterwards, use [Checkbox](/components/checkbox/).
 
 ## States
 
-<Demo file="switch-states"><SwitchStates client:visible /></Demo>
+<Example of="switch/states" />
 
 ## Writing the label
 
-Name the setting, not the state: “Quiet hours”, not “Quiet hours on”. Use `description` to say what the current state means.
+Name the setting, not the state: “Quiet hours”, not “Quiet hours on”. Use a second line to say what the current state means.
+
+<Only on="react vue angular wc">
 
 ## Keyboard
 
@@ -29,12 +29,35 @@ Name the setting, not the state: “Quiet hours”, not “Quiet hours on”. Us
 | <kbd>Tab</kbd> | Moves to the switch. |
 | <kbd>Space</kbd> <kbd>Enter</kbd> | Turns it on or off. |
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
+
+## Accessibility
+
+- The label is part of the switch, so a tap on the text works too.
+- Without a visible `label`, pass an `aria-label`.
+
+</Only>
+
+<Only on="wc">
+
+The element is only the track. Put the text next to it, name the switch with `aria-labelledby`, and pass presses on the text on, as in the example.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `button`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="SwitchProps" />

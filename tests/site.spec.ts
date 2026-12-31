@@ -91,23 +91,24 @@ test('copy puts the whole example on the clipboard', async ({ page, context }) =
 
 test('the chosen platform follows you to the next page', async ({ page }) => {
   await page.goto('/components/select/', { waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Vue', exact: true }).click();
-  await expect(page.getByRole('tabpanel').filter({ hasText: "from '@monok-ui/vue'" })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Platform' }).click();
+  await page.getByRole('option', { name: 'Vue', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
+  await expect(page.locator('.variant[data-only="vue"]').first()).toContainText("from '@monok-ui/vue'");
   await page.goto('/components/dialog/', { waitUntil: 'networkidle' });
-  await expect(page.getByRole('tab', { name: 'Vue', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('Tab');
-  await page.getByRole('tab', { name: 'Vue', exact: true }).press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'Angular' })).toBeFocused();
+  await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
+  await expect(page.getByRole('combobox', { name: 'Platform' })).toContainText('Vue');
+  await expect(page.locator('.variant[data-only="vue"]').first()).toContainText("from '@monok-ui/vue'");
 });
 
 test('forms submit real values', async ({ page }) => {
   await page.goto('/start/forms/', { waitUntil: 'networkidle' });
-  const form = page.locator('form').first();
+  const form = page.locator('[data-example="forms/native"][data-only="react"] form');
   await form.getByLabel('Name').fill('Ada');
   await form.getByText('I read the help page').click();
   await form.getByRole('button', { name: 'Send' }).click();
   await expect(form.locator('output')).toContainText('"topic": "bug"');
-  const hook = page.locator('form').nth(1);
+  const hook = page.locator('[data-example="forms/hook"][data-only="react"] form');
   await hook.scrollIntoViewIfNeeded();
   await hook.getByRole('button', { name: 'Join' }).click();
   await expect(hook.getByText('Choose a team')).toBeVisible();
@@ -116,9 +117,9 @@ test('forms submit real values', async ({ page }) => {
 
 test('old addresses still work', async ({ page }) => {
   for (const [from, to] of [
-    ['/quick-start/react/', '/start/'],
+    ['/quick-start/react/', '/start/?platform=react'],
     ['/reference/core-etag/', '/advanced/'],
-    ['/quick-start/vue/', '/start/platforms/'],
+    ['/quick-start/vue/', '/start/?platform=vue'],
     ['/marketplace/website/', '/components/'],
   ] as const) {
     await page.goto(from);

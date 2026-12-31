@@ -4,42 +4,71 @@ title: NavigationBar
 description: Names the page and leads back.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import NavigationBarBasic from '../../demos/navigation-bar-basic';
 
-<PlatformDemo component="navigation-bar" file="navigation-bar-basic"><NavigationBarBasic client:load /></PlatformDemo>
+<Example of="navigation-bar/basic" />
 
-Use `NavigationBar` at the top of a page to show its title, an optional subtitle, and actions on either side. Controls passed to `leading` or `trailing` share one piece of Liquid Glass each.
+Put it at the top of a page, with its title, a second line if you need one, and actions on both sides: <Name of="NavigationBarProps.leading" /> and <Name of="NavigationBarProps.trailing" />.
 
-Put a `BackButton` in `leading` to return to the previous page. Give it a `label` to show text beside the arrow, or leave `label` out for an icon-only button whose accessible name defaults to `Back`.
+Put a <Name of="BackButtonProps" /> first to lead back. With a `label` it shows text next to the arrow. Without one it is only an arrow, and screen readers say "Back".
 
 ## Large title and extra rows
 
-Set `largeTitle` to show the heading below the bar. It moves into the bar while the nearest scrolling container scrolls down. Use `below` to place a row such as a [SearchField](/components/search-field/) under the bar.
+Set `largeTitle` to show the title large below the bar. <span data-only="react vue angular">It moves into the bar while the page scrolls.</span><span data-only="react-native">It moves into the bar while people scroll: pass the <code>scrollOffset</code> from <code>useScrollOffset()</code>, and its <code>onScroll</code> to your <code>ScrollView</code>.</span><span data-only="uni-app">It moves into the bar while people scroll: pass the position from <code>onPageScroll</code> as <code>scroll-top</code>.</span> <Name of="NavigationBarProps.below" /> holds a row under the bar, such as a [SearchField](/components/search-field/).
 
 ## Accessibility
 
-- With `largeTitle`, the large heading holds the semantic heading element (`h1` to `h6` from `headingLevel`), and the small title in the bar has `aria-hidden="true"`.
-- `BackButton` renders as an `<a>` when `href` is set and a `<button>` otherwise.
-- When `iconOnly` is true (the default without `label`), `BackButton` sets `aria-label` to its resolved text.
+- The title is a heading, and it is read only once, also when it shows twice.
 
-## On other platforms
+<Only on="!react-native">
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+- Set `headingLevel` so that it fits the headings of the page.
 
-- Vue and Angular use slots (`#leading`, `#trailing`, `#below`, and `#title` in Vue) instead of element props.
-- React Native has no `headingLevel` prop and does not read scroll position automatically. Pass `scrollOffset` from `useScrollOffset()` (or a number) to animate the large title and top edge fade. Its `BackButton` has no `href` and takes `onPress` and `disabled`.
-- uni-app takes a `scrollTop` number prop to drive the large title collapse. Its `mk-back-button` declares `href` but does not render a link; listen for `@press` instead.
+</Only>
+
+<Only on="react vue angular">
+
+- The back button is a link when it has an `href`, and a button otherwise.
+
+</Only>
+
+<Only on="uni-app">
+
+- The back button sends `@press`, also when it has an `href`. Go back there, for example with `uni.navigateBack`.
+
+</Only>
 
 ## Props
 
-`NavigationBar` also accepts the attributes of an HTML `header`, including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `header`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `header`.
+
+</Only>
 
 <Props of="NavigationBarProps" />
 
 ### BackButton
 
+<Only on="react">
+
 Also accepts the attributes of an HTML button or link, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML button or link.
+
+</Only>
 
 <Props of="BackButtonProps" />

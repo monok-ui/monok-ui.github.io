@@ -4,20 +4,20 @@ title: State machines
 description: Write behavior once with the store that powers every component.
 ---
 
-import Demo from '../../components/Demo.astro';
-import Machine from '../../demos/machine';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 
-<Demo file="machine"><Machine client:load /></Demo>
+<Example of="state-machines/counter" />
 
-A machine holds state and takes events. `reduce` returns the next state for each event. In React, `useMachine` connects it to a component.
+A machine holds state and takes events. `reduce` returns the next state for each event. <span data-only="react vue">`useMachine` connects it to a component.</span><span data-only="react-native">`useRnMachine` connects it to a component.</span><span data-only="angular">`createMachineSignal` turns its state into a signal.</span><span data-only="uni-app wc">`subscribe` tells you about every new state.</span>
 
 ## Rules that prevent bugs
 
 - **`reduce` stays pure.** Run callbacks through `effects.defer`. They run after the new state is visible, so a callback can safely send another event.
-- **Timers have names.** `effects.schedule('close', fn, 200)` replaces an earlier timer with the same name, and all timers stop on unmount.
-- **Props win over state.** For a controlled value, add `projectSnapshot(state, props)` and return the prop when it is set. React then never shows an outdated frame.
+- **Timers have names.** `effects.schedule('close', fn, 200)` replaces an earlier timer with the same name, and all timers stop when the machine is destroyed.
+- **Props win over state.** For a value that is set from outside, add `projectSnapshot(state, props)` and return the prop when it is set, so nobody ever sees an outdated state.
 
-## Use it without React
+## Use it without a framework
 
 `createStoreMachine` comes from `@monok-ui/core/kernel` and runs anywhere JavaScript runs.
 

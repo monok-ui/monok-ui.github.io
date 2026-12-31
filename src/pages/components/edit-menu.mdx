@@ -4,15 +4,27 @@ title: EditMenu
 description: Shows actions above selected text.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import EditMenuBasic from '../../demos/edit-menu-basic';
 
-<PlatformDemo component="edit-menu" file="edit-menu-basic"><EditMenuBasic client:load /></PlatformDemo>
+<Example of="edit-menu/basic" />
 
-Wrap selectable text with `EditMenu` to show a floating toolbar of actions above the selection, or below when there is no room above.
+<Only on="react vue angular">
 
-Actions that do not fit within the maximum bar width (356 px, or viewport width minus 16 px) move behind a chevron button that opens a [DropdownMenu](/components/dropdown-menu/). Pressing a button keeps the current text selection alive.
+Put it around text, and a bar of actions appears above what people select, or below when there is no room above.
+
+Actions that do not fit move into a [menu](/components/dropdown-menu/) at the end of the bar. A press on an action keeps the selection.
+
+</Only>
+
+<Only on="react-native">
+
+Put it around content, and a bar of actions appears above it on a long press. With more than four actions, the bar shows three at a time and arrows to the rest.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -23,19 +35,32 @@ Actions that do not fit within the maximum bar width (356 px, or viewport width 
 | <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the first or last visible button. |
 | <kbd>Esc</kbd> | Closes the bar and returns focus to where it was. |
 
-The bar has `role="toolbar"` and stays open while its overflow menu is open.
+The bar stays open while the menu at its end is open.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular and React Native. It is not in uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native">
 
-- Vue uses `v-model:open` and passes item icons through `#icon="{ item }"`.
-- Angular uses `[(open)]`, `(openChange)`, and `<ng-template mkSlot="icon" let-item="item">` with `icon: true` on items that have an icon.
-- React Native opens on a 300 ms long press of its child wrapper rather than text selection. When there are more than four items, it shows three inline and pages the rest behind chevron and back buttons instead of a dropdown menu.
+## Accessibility
+
+- Pressing and holding is hard for some people. Offer the same actions in a visible menu.
+- The Android back button closes the bar.
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the wrapped area (except `children`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div` for the area, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the area.
+
+</Only>
 
 <Props of="EditMenuProps" />
 

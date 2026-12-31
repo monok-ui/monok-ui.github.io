@@ -1,6 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { docsRepository, sectionFor, sections } from '../lib/site';
+import { listNames, platforms } from '../lib/platforms';
+import { components, docsRepository, sectionFor, sections } from '../lib/site';
 import Base from './Base.astro';
 
 interface Props {
@@ -17,6 +18,9 @@ const index = order.findIndex((item) => item.href === path);
 const previous = order[index - 1];
 const next = order[index + 1];
 const toc = headings.filter((heading) => heading.depth === 2);
+/** A component page on a platform that does not have the component. */
+const component = components.find((entry) => `/components/${entry.slug}/` === path);
+const without = component ? platforms.filter(({ id }) => !component.platforms.includes(id)) : [];
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
 
@@ -27,7 +31,11 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
         {
           section?.items.map((item) => (
             <li>
-              <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+              <a
+                href={item.href}
+                aria-current={item.href === path ? 'page' : undefined}
+                data-only={item.platforms?.join(' ')}
+              >
                 {item.title}
               </a>
             </li>
@@ -38,6 +46,18 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
     <main class="prose" id="content">
       <h1>{frontmatter.title}</h1>
       <p class="lead">{frontmatter.description}</p>
+      {
+        without.map((platform) => (
+          <p class="notice" data-only={platform.id}>
+            <strong>
+              {platform.name} has no {component!.name}.
+            </strong>{' '}
+            {platform.id === 'wc'
+              ? `The HTML elements only add behavior to markup you write, so a component that builds its own markup needs a framework. This page shows the React version. It also exists for ${listNames(component!.platforms.filter((id) => id !== 'react'))}.`
+              : `This page shows the React version. It also exists for ${listNames(component!.platforms.filter((id) => id !== 'react'))}.`}
+          </p>
+        ))
+      }
       <slot />
       <nav class="pager" aria-label="Previous and next page">
         {previous && <a href={previous.href} rel="prev">Previous: {previous.title}</a>}
@@ -67,3 +87,18 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
     }
   </div>
 </Base>
+
+<script>
+  import { subscribeToPlatform } from '../runtime/platform';
+
+  /** Hides links to sections that are not there on the chosen platform. */
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.doc-toc a')];
+  const update = () => {
+    for (const link of links) {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      link.parentElement!.hidden = heading?.offsetParent === null;
+    }
+  };
+  subscribeToPlatform(update);
+  update();
+</script>

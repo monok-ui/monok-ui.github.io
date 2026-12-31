@@ -1,0 +1,96 @@
+---
+/**
+ * An example on every platform that has it: the running component and its file below. The header
+ * selector picks the one on screen.
+ */
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import frames from '../generated/frames.json';
+import { htmlPage } from '../lib/frame';
+import { listNames, platforms } from '../lib/platforms';
+import CodeBlock from './CodeBlock.astro';
+
+interface Props {
+  /** `<component>/<example>`, a folder in `src/examples`. */
+  of: `${string}/${string}`;
+  /** Shows only the code, for a file that has nothing to see. */
+  code?: boolean;
+  /** Height of the screen around it on phones and in the HTML page, when the default is too low. */
+  tall?: boolean;
+}
+
+const { of, code: codeOnly = false, tall = false } = Astro.props;
+const files = import.meta.glob<string>('../examples/*/*/*', { query: '?raw', import: 'default', eager: true });
+const runners = import.meta.glob<{ default: AstroComponentFactory }>('../generated/examples/*/*.astro');
+const load = runners[`../generated/examples/${of}.astro`];
+if (!load && !codeOnly) throw new Error(`No example src/examples/${of}`);
+const Run = load ? (await load()).default : null;
+
+const shown = platforms.flatMap((platform) => {
+  const code = files[`../examples/${of}/${platform.file}`];
+  return code ? [{ ...platform, code }] : [];
+});
+const available = shown.map((platform) => platform.id);
+const missing = platforms.filter((platform) => !available.includes(platform.id)).map((platform) => platform.id);
+const title = of.replace('/', ' ').replaceAll('-', ' ');
+---
+
+{
+  shown.map((platform) => (
+    <div class:list={[codeOnly ? null : 'demo', 'variant']} data-only={platform.id} data-example={of}>
+      {!codeOnly && (platform.phone || platform.id === 'wc') ? (
+        <div class="demo-stage framed">
+          <div class:list={['screen', platform.phone && 'phone', tall && 'tall']}>
+            {platform.id === 'react-native' && Run && <Run platform={platform.id} />}
+            {platform.id === 'uni-app' && (
+              <iframe title={`${title}, uni-app`} data-src={`/uni-app/#/pages/${of.replace('/', '-')}`} loading="lazy" />
+            )}
+            {platform.id === 'wc' && (
+              <iframe title={`${title}, HTML`} srcdoc={htmlPage((frames as Record<string, string>)[of]!, title)} loading="lazy" />
+            )}
+          </div>
+        </div>
+      ) : null}
+      {!codeOnly && !platform.phone && platform.id !== 'wc' ? (
+        <div class="demo-stage">
+          {Run && <Run platform={platform.id} />}
+        </div>
+      ) : null}
+      <CodeBlock code={platform.code} lang={platform.lang} />
+    </div>
+  ))
+}
+{
+  missing.map((id) => (
+    <p class="variant missing" data-only={id}>
+      {codeOnly ? 'This is not needed here.' : `This example needs ${listNames(available)}.`}
+    </p>
+  ))
+}
+
+<script>
+  import { readPlatform, subscribeToPlatform } from '../runtime/platform';
+
+  /**
+   * Starts the uni-app examples of this page once their platform is chosen and they come near the
+   * screen. An `iframe` inside something hidden would otherwise load a whole app nobody looks at.
+   */
+  const frames = [...document.querySelectorAll<HTMLIFrameElement>('iframe[data-src]')];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        const frame = target as HTMLIFrameElement;
+        frame.src = frame.dataset.src!;
+        observer.unobserve(frame);
+      }
+    },
+    { rootMargin: '300px' }
+  );
+  const start = () => {
+    if (readPlatform() !== 'uni-app') return;
+    for (const frame of frames) observer.observe(frame);
+    stop();
+  };
+  const stop = subscribeToPlatform(start);
+  start();
+</script>

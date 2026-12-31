@@ -4,19 +4,38 @@ title: Sidebar
 description: Lists the places of an app beside the page.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SidebarBasic from '../../demos/sidebar-basic';
 
-<PlatformDemo component="sidebar" file="sidebar-basic"><SidebarBasic client:load /></PlatformDemo>
+<Example of="sidebar/basic" />
 
-Use `Sidebar` for navigation lists that sit beside the main page content. Organize rows into `groups`, with optional `header` and `footer` slots inside the panel.
+Use it for the places of an app, sorted into `groups`. <Name of="SidebarProps.header" /> and <Name of="SidebarProps.footer" /> hold what stays above and below them, and the page itself goes between the tags.
 
-Set `collapsible` on a group so its heading folds and unfolds its rows. Set `defaultCollapsed` to start a group folded. Set `side="end"` to place the panel at the reading end.
+With `collapsible`, the heading of a group folds its rows away, and `defaultCollapsed` starts it folded. `side="end"` puts the panel on the other side.
 
-## Narrow screens
+## On a phone
 
-At `max-width: 767px`, the sidebar switches to an overlay panel over the page and closes automatically. Choosing an item or clicking the scrim closes the overlay.
+<Only on="react vue angular">
+
+On screens narrower than 768 pixels, it covers the page instead of sitting beside it, and starts closed. A press on a place or beside the panel closes it.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+It covers the page and starts closed. Open it from a button with <Name of="SidebarProps.open" except="react vue angular" />. A press on a place or beside the panel closes it.
+
+</Only>
+
+<Only on="uni-app">
+
+`href` on a place does not open a page. Navigate when `v-model` changes, for example with `uni.navigateTo`.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -26,23 +45,27 @@ At `max-width: 767px`, the sidebar switches to an overlay panel over the page an
 | <kbd>Home</kbd> <kbd>End</kbd> | Moves focus to the first or last visible row or heading. |
 | <kbd>Esc</kbd> | Closes the sidebar when it is open as an overlay. |
 
+</Only>
+
 ## Accessibility
 
-- The panel is a `<nav>` landmark named by the required `label` prop.
-- The active item sets `aria-current="page"`.
-- Collapsible group headings set `aria-expanded` and `aria-controls`.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-- Vue uses `v-model`, `v-model:open`, and slots (`#header`, `#footer`, `#icon`). Angular uses `[(value)]`, `[(open)]`, and `mkSlot` templates (with `icon: true` on items).
-- React Native always renders the sidebar as an overlay drawer in a portal, so `defaultOpen` defaults to `false`. It closes after choosing an item, and items have no `href`.
-- uni-app also always renders as an overlay with `defaultOpen` set to `false`. Its `href` prop is declared on items but does not render a link.
+- Screen readers find it as a navigation area with the name in `label`.
+- The current place is announced as the current page.
+- Headings that fold say whether they are open.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="SidebarProps" />
 

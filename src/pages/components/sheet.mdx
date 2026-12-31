@@ -4,39 +4,78 @@ title: Sheet
 description: Slides in from an edge of the screen.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SheetBasic from '../../demos/sheet-basic';
-import SheetSides from '../../demos/sheet-sides';
 
-<PlatformDemo component="sheet" file="sheet-basic"><SheetBasic client:load /></PlatformDemo>
+<Example of="sheet/basic" />
 
 Use it for filters, details or a longer form that belongs to the page behind it. For a short question, use [AlertDialog](/components/alert-dialog/).
 
+<Only on="react vue angular">
+
 On a sheet at the start or end, the footer stays in view while the content scrolls.
+
+</Only>
+
+<Only on="react-native">
+
+It opens from the bottom of the screen, and people can drag it down to close it. Control it with `open` and `onOpenChange`.
+
+</Only>
+
+<Only on="uni-app">
+
+It opens from the bottom of the screen, and people can drag it down to close it when `draggable` is on.
+
+</Only>
+
+## Heights to stop at
+
+With `detents`, a sheet at the bottom stops at several heights while people drag it: parts of the screen up to 1, or pixels. <Name of="SheetProps.detent" /> is the position in that list.
+
+<Only on="react vue angular">
 
 ## Choose an edge
 
 `start` and `end` follow the reading direction, so a sheet at the end opens on the left in Arabic. On a phone, `bottom` is easiest to reach.
 
-<Demo file="sheet-sides"><SheetSides client:visible /></Demo>
+<Example of="sheet/sides" />
+
+</Only>
 
 ## Accessibility
+
+<Only on="react vue angular">
 
 - <kbd>Tab</kbd> stays inside the sheet, and the page behind it cannot be reached or scrolled.
 - <kbd>Esc</kbd> and a press beside the sheet close it. Focus returns to the trigger.
 - It appears without sliding for people who prefer less motion.
 - Without a `title`, pass an `aria-label`.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-Both React Native and uni-app support `detents`, `detent`, `defaultDetent`, and `draggable` for snapping a bottom sheet between heights. On React Native, the sheet always opens from the bottom, has no `trigger`, `footer`, `side`, or `size` props, and takes `dismissThresholdPx` (default `56`) and `onDetentChange`. On uni-app, `side` is declared in the props, but the popup always uses the bottom sheet placement; `size` is not available, and the open detent updates through `v-model:detent`.
+- Screen readers cannot reach the page behind the sheet.
+- A press beside the sheet closes it<span data-only="react-native">, and so does the Android back button</span>.
+- It can always be closed without dragging, because dragging is hard for some people.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div` for the panel, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the panel.
+
+</Only>
 
 <Props of="SheetProps" />

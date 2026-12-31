@@ -4,13 +4,15 @@ title: Badge
 description: Marks something with a short status.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import BadgeBasic from '../../demos/badge-basic';
 
-<PlatformDemo component="badge" file="badge-basic"><BadgeBasic client:load /></PlatformDemo>
+<Example of="badge/basic" />
 
 Keep it to one or two words. It is only a label, so for something people can press, use a [Button](/components/button/).
+
+<Only on="!react-native">
 
 | Tone | Use it for |
 | --- | --- |
@@ -20,18 +22,35 @@ Keep it to one or two words. It is only a label, so for something people can pre
 | `warning` | Needs attention soon |
 | `danger` | Failed or blocked |
 
+</Only>
+
+<Only on="react-native">
+
+| Tone | Use it for |
+| --- | --- |
+| `neutral` | A plain fact, such as Draft |
+| `accent` | Something new or selected |
+| `success` | Finished or healthy |
+| `solid` `ink` | Something that has to stand out |
+
+</Only>
+
 ## Accessibility
 
 Screen readers read the text and not the color. Write "Failed", not only a red "3".
 
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-On React Native, `Badge` only accepts `tone` (`neutral`, `accent`, `success`, `solid`, or `ink`, not `warning` or `danger`) and `children`. On uni-app, it accepts `tone`, `label`, and a default slot.
-
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `span`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `span`.
+
+</Only>
 
 <Props of="BadgeProps" />

@@ -4,15 +4,33 @@ title: Chip
 description: Marks a filter or a choice that can be removed.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ChipBasic from '../../demos/chip-basic';
 
-<PlatformDemo component="chip" file="chip-basic"><ChipBasic client:load /></PlatformDemo>
+<Example of="chip/basic" />
 
 Use a chip to toggle a filter, show a selected tag, or list values the reader can remove one by one.
 
-Without `onSelectedChange` or `onRemove`, a chip is static text. Pass `onSelectedChange` to turn it into a toggle button with `aria-pressed`, and pass `onRemove` to add a trailing remove button.
+<Only on="!angular uni-app">
+
+Without `onSelectedChange` or `onRemove`, a chip is static text. Pass `onSelectedChange` to turn it into a toggle button, and pass `onRemove` to add a remove button at its end.
+
+</Only>
+
+<Only on="angular">
+
+Without a listener for `(selectedChange)` or `(remove)`, a chip is static text. Listen to `(selectedChange)` to turn it into a toggle button, and to `(remove)` to add a remove button at its end.
+
+</Only>
+
+<Only on="uni-app">
+
+A chip is static text until you set `interactive` for a toggle button, or `removable` for a remove button at its end. `v-model:selected` holds whether it is on, and `on-remove` runs when it is removed.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -21,18 +39,31 @@ Without `onSelectedChange` or `onRemove`, a chip is static text. Pass `onSelecte
 | <kbd>Enter</kbd> <kbd>Space</kbd> | Toggles the chip when `onSelectedChange` is passed. |
 | <kbd>Backspace</kbd> <kbd>Delete</kbd> | Calls `onRemove` while the chip or its remove button has focus. |
 
-A non-interactive chip that has `onRemove` stays focusable (`tabIndex={0}`) unless `disabled`.
+A chip that can only be removed takes the focus too, unless it is `disabled`.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-- Vue uses `onSelectedChange` and `onRemove` as props (not emits), plus a `label` prop and an `icon` slot.
-- Angular uses `(selectedChange)` and `(remove)` outputs, a `label` input, and `<ng-template mkSlot="icon">`. It enables toggle or remove mode when those outputs have listeners.
-- uni-app accepts `interactive` and `removable` booleans in addition to `onSelectedChange` and `onRemove` props. It emits `update:selected` on toggle; it does not emit `selected-change` or `remove`.
+## Accessibility
+
+- Screen readers announce a chip that can be toggled as a button, and whether it is on.
+- The remove button is named after its chip.
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `span` for the root element (except `onSelect`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `span`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `span`.
+
+</Only>
 
 <Props of="ChipProps" />

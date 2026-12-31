@@ -5,6 +5,7 @@ import '@fontsource/commit-mono/700.css';
 import '@monok-ui/react/styles.css';
 import '../styles/site.css';
 import MobileMenu from '../components/MobileMenu';
+import PlatformSelect from '../components/PlatformSelect';
 import Search from '../components/Search';
 import { docsRepository, repository, sectionFor, sections } from '../lib/site';
 
@@ -21,7 +22,7 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
 ---
 
 <!doctype html>
-<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" data-platform="react">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,6 +63,7 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
           }
         </nav>
         <div class="site-tools">
+          <PlatformSelect client:load />
           <Search client:load />
           <button type="button" class="icon-button" data-mode-toggle aria-label="Switch between light and dark">
             <svg class="mode-light" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">

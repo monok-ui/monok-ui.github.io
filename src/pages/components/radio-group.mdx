@@ -4,27 +4,32 @@ title: RadioGroup
 description: Picks one option from a few that all stay visible.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import RadioGroupBasic from '../../demos/radio-group-basic';
-import RadioGroupRow from '../../demos/radio-group-row';
 
-<PlatformDemo component="radio-group" file="radio-group-basic"><RadioGroupBasic client:load /></PlatformDemo>
+<Example of="radio-group/basic" />
 
 Use it for two to six options that people should compare. For a longer list, use [Select](/components/select/).
 
-Nothing is selected until you pass `value` or `defaultValue`. Choose a default when one option suits most people.
+Nothing is selected until you pass <Name of="RadioGroupProps.value" /> or `defaultValue`. Choose a default when one option suits most people.
 
 ## In a row
 
 Short labels fit next to each other. They wrap when there is no room.
 
-<Demo file="radio-group-row"><RadioGroupRow client:visible /></Demo>
+<Example of="radio-group/row" />
+
+<Only on="react vue angular">
 
 ## In a form
 
 Give it a `name` and it submits like native radio buttons. With `required`, the browser blocks the form until an option is selected. A form reset restores `defaultValue`.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -34,15 +39,30 @@ Give it a `name` and it submits like native radio buttons. With `required`, the 
 | <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Selects the next or previous option. |
 | <kbd>Space</kbd> | Selects the focused option. |
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-On uni-app, group-level `description`, `error`, `required`, and `name` are not available; each option still accepts `description` and `disabled`. On React Native, `name` is omitted.
+## Accessibility
+
+- Screen readers announce every option with its position in the group.
+- Without a visible `label`, pass an `aria-label`.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="RadioGroupProps" />
 

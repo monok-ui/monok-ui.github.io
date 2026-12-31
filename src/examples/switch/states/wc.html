@@ -1,0 +1,24 @@
+<div style="display: grid; gap: 16px">
+  <div data-scope="switch" data-part="root">
+    <mk-wc-switch aria-labelledby="wifi" default-checked><span data-part="thumb"></span></mk-wc-switch>
+    <span id="wifi" data-scope="switch" data-part="label">Sync over Wi-Fi</span>
+  </div>
+  <div data-scope="switch" data-part="root">
+    <mk-wc-switch aria-labelledby="mobile"><span data-part="thumb"></span></mk-wc-switch>
+    <span id="mobile" data-scope="switch" data-part="label">Sync over mobile data</span>
+  </div>
+  <div data-scope="switch" data-part="root" data-disabled="true">
+    <mk-wc-switch aria-labelledby="company" default-checked disabled><span data-part="thumb"></span></mk-wc-switch>
+    <span id="company" data-scope="switch" data-part="label">Managed by your company</span>
+  </div>
+</div>
+
+<script type="module">
+  import '@monok-ui/wc/switch/register';
+
+  // A press on the text also works, like on a native label.
+  document.addEventListener('click', (event) => {
+    const label = event.target.closest('[data-part="label"][id]');
+    if (label) document.querySelector(`[aria-labelledby="${label.id}"]`)?.click();
+  });
+</script>

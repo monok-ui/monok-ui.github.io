@@ -4,42 +4,76 @@ title: FileUpload
 description: Takes files by drop or from the file dialog.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import FileUploadBasic from '../../demos/file-upload-basic';
-import FileUploadLimits from '../../demos/file-upload-limits';
 
-<PlatformDemo component="file-upload" file="file-upload-basic"><FileUploadBasic client:load /></PlatformDemo>
+<Example of="file-upload/basic" />
 
-It collects files and does not send them. `onFilesChange` gives you the chosen `File` objects, and the upload is up to you.
+<Only on="react vue angular">
+
+It collects files and does not send them. <Name of="FileUploadProps.onFilesChange" except="react-native uni-app" /> gives you the chosen `File` objects, and the upload is up to you.
+
+</Only>
+
+<Only on="react-native">
+
+React Native has no file dialog of its own. Pass `onPick`, open the picker of your app there, and return what was chosen. `onFilesChange` then gives you the files, and the upload is up to you. `progress` shows a bar for each file while it is sent.
+
+</Only>
+
+<Only on="uni-app">
+
+It collects files and does not send them. `@change` gives you the chosen files, and the upload is up to you. In the browser it opens the file dialog, in WeChat and QQ it takes files from chats. Apps have no built-in picker, so pass `pick` there.
+
+</Only>
 
 ## Limit the files
 
-`accept`, `maxSize` and `maxFiles` turn away files that do not fit. The field says which file was refused and why. `onReject` gives you the same list.
+`accept`, `maxSize` and `maxFiles` turn away files that do not fit. The field says which file was refused and why. <Name of="FileUploadProps.onReject" /> gives you the same list.
 
-<Demo file="file-upload-limits"><FileUploadLimits client:visible /></Demo>
+<Example of="file-upload/limits" />
 
 These limits help people, but they do not protect a server. Check the files again there.
+
+<Only on="react vue angular">
 
 ## In a form
 
 Give it a `name` and the files are submitted like those of a native file field. With `required`, the browser blocks the form until a file is chosen.
 
+</Only>
+
 ## Accessibility
+
+<Only on="react vue angular">
 
 - <kbd>Tab</kbd> reaches the field, and <kbd>Space</kbd> opens the file dialog. Dropping a file is never the only way.
 - Every remove button carries the name of its file.
 - The reason for a refused file is linked to the field, so screen readers read both together.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-On React Native, pass `onPick` to open the app's own file picker and return file descriptors; there is no drag and drop or built-in picker, and `onFilesChange` receives those descriptors instead of `File` objects. An optional `progress` map shows a bar per file. On uni-app, the component uses the browser file dialog on H5 and files from chats in WeChat and QQ; apps have no built-in picker, so pass `pick` there. `required` and `name` are not available on React Native or uni-app.
+- Every remove button carries the name of its file.
+- The reason for a refused file is shown as text below the field.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `input`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="FileUploadProps" />

@@ -4,15 +4,17 @@ title: PageControl
 description: Shows which of a few swiped pages is on screen.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import PageControlBasic from '../../demos/page-control-basic';
 
-<PlatformDemo component="page-control" file="page-control-basic"><PageControlBasic client:load /></PlatformDemo>
+<Example of="page-control/basic" />
 
-Use `PageControl` beneath a horizontal pager or carousel to show how many pages exist and which one is active. Click or tap the first half to step back, or the second half to step forward. Drag horizontally across the dots to scrub directly to a page.
+Put it below pages that people swipe through, to show how many there are and which one is on screen. A press on the first half goes one page back, and on the second half one page forward. Dragging across the dots jumps to a page.
 
-When `count` exceeds 9, at most 9 dots render and edge dots shrink to show more pages beyond either side.
+With more than 9 pages, 9 dots are shown, and smaller ones at the edges say that there are more.
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -22,22 +24,31 @@ When `count` exceeds 9, at most 9 dots render and edge dots shrink to show more 
 | <kbd>↑</kbd> <kbd>↓</kbd> | Steps to the next or previous page. |
 | <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the first or last page. |
 
+</Only>
+
 ## Accessibility
 
-- Uses `role="slider"` with 1-based `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`.
-- `aria-label` defaults to `Pagination`, and `aria-valuetext` reports `Page {page} of {pageCount}`.
-- The dot track is marked `aria-hidden="true"`.
+- Screen readers announce "Page 2 of 5", not every dot.
+- It is called "Pagination" unless you pass an `aria-label`.
 
-## On other platforms
+<Only on="react-native">
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+- Swiping up or down with the screen reader on moves to the next page.
 
-- Vue uses `v-model:page` and Angular uses `[(page)]`.
-- React Native triggers selection haptics when changing pages, handles `increment` and `decrement` accessibility actions, and commits drag scrubs when the finger lifts rather than continuously during the drag.
-- uni-app uses `v-model:page` and updates continuously as you scrub with touch.
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` (except `children`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="PageControlProps" />

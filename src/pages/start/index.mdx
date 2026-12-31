@@ -1,28 +1,125 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Get started
-description: Install the React package, load one stylesheet, and render your first component.
+description: Install the package for your platform, set it up once, and render your first component.
 ---
 
-import Demo from '../../components/Demo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Shell from '../../components/Shell.astro';
-import StartApp from '../../demos/start-app';
 
-This page uses React 18 or 19, with any setup that can import CSS, such as Vite or Next.js. For Vue, Angular, React Native, uni-app or plain HTML, see [Platforms](/start/platforms/).
+Pick your platform at the top of the page. This page, every example and every table on the site then follow it, and the site remembers your choice.
+
+<Only on="react">
+
+You need React 18 or 19, with any setup that can import CSS, such as Vite or Next.js.
+
+</Only>
+
+<Only on="vue">
+
+You need Vue 3.5, with any setup that can import CSS, such as Vite or Nuxt.
+
+</Only>
+
+<Only on="angular">
+
+You need Angular 17.1 or newer. The components are standalone and work with and without zone.js.
+
+</Only>
+
+<Only on="react-native">
+
+You need React Native 0.73 or newer, with or without Expo.
+
+</Only>
+
+<Only on="uni-app">
+
+You need a uni-app project with Vue 3.
+
+</Only>
+
+<Only on="wc">
+
+The elements work in any page, and also inside Svelte, Solid and Astro. They add behavior to markup you write yourself, and never move or replace your elements.
+
+</Only>
 
 ## 1. Install
 
-**The package is not on npm yet.** Until the first release, build it from source. You need Git, Node.js 20 or newer, and [pnpm](https://pnpm.io/installation).
+**The packages are not on npm yet.** Until the first release, build yours from source. You need Git, Node.js 20 or newer, and [pnpm](https://pnpm.io/installation).
 
-<Shell file="start.sh" />
+<Only on="react"><Shell file="install-react.sh" /></Only>
+<Only on="vue"><Shell file="install-vue.sh" /></Only>
+<Only on="angular"><Shell file="install-angular.sh" /></Only>
+<Only on="react-native"><Shell file="install-react-native.sh" /></Only>
+<Only on="uni-app"><Shell file="install-uni-app.sh" /></Only>
+<Only on="wc"><Shell file="install-wc.sh" /></Only>
 
 The last command writes the packages to `artifacts` and prints an `npm install` line. Run that line in your own app.
 
 ## 2. Render a component
 
+<Only on="react">
+
 Import the stylesheet once and put `MonokProvider` around your app. The provider sets the theme, also for menus and dialogs that open on top of the page.
 
-<Demo file="start-app"><StartApp client:load /></Demo>
+</Only>
+
+<Only on="vue">
+
+Import the stylesheet once and put `MonokProvider` around your app. The provider sets the theme, also for menus and dialogs that open on top of the page. Every component starts with `Mk`.
+
+</Only>
+
+<Only on="angular">
+
+Add `@monok-ui/angular/styles.css` to `styles` in `angular.json`, and put `monokProvider` on an element around your app. It sets the theme, also for menus and dialogs that open on top of the page.
+
+</Only>
+
+<Only on="react-native">
+
+There is no stylesheet. `MonokNativeProvider` around your app holds the theme, the language, and the layer that popups open in.
+
+</Only>
+
+<Only on="uni-app">
+
+Register the components in `pages.json`, and import the stylesheet in `App.vue`:
+
+<Shell file="setup-uni-app.json" />
+
+<Shell file="setup-uni-app.css" />
+
+Then put `mk-provider` around each page, because mini-programs have no element around all pages.
+
+</Only>
+
+<Only on="wc">
+
+Three attributes on `html` set the theme. Without a bundler, an import map tells the browser where the files are.
+
+</Only>
+
+<Example of="start/app" />
+
+<Only on="vue">
+
+To cover the whole app, do the same in `main.ts`:
+
+<Shell file="setup-vue.ts" />
+
+</Only>
+
+<Only on="react-native">
+
+In a real app, pass the safe area on, so that bars, sheets and toasts stay clear of the notch and the home bar:
+
+<Shell file="setup-react-native.tsx" />
+
+</Only>
 
 ## 3. Pick what you need
 
@@ -30,10 +127,38 @@ Browse the [components](/components/). Every example on this site is a complete 
 
 Then [build a form](/start/forms/), [change the theme](/theming/), or [change the language](/start/languages/).
 
+<Only on="react">
+
 ## Next.js
 
 The components are client components. Import them from a server component as usual. Load the stylesheet and the provider in `app/layout.tsx`.
 
-## Browser support
+</Only>
 
-The components are tested in Chrome, Firefox and WebKit, the engine inside Safari. [Platforms](/start/platforms/) lists what is tested outside the browser.
+<Only on="vue">
+
+## Nuxt
+
+Add the stylesheet to `css` in `nuxt.config.ts`, and put `MonokProvider` in `app.vue`. The components render on the server.
+
+</Only>
+
+<Only on="angular">
+
+## Server rendering
+
+The components render on the server and hydrate. The examples on this site run that way.
+
+</Only>
+
+<Only on="wc">
+
+## Inside a framework
+
+The elements never create or remove yours, so Svelte, Solid, Astro and others can render the markup around and inside them. For React, Vue and Angular, use the package of that platform instead: it has every component.
+
+</Only>
+
+## Where it is tested
+
+[Platforms](/start/platforms/) lists what each platform covers and how it is tested.

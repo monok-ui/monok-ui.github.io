@@ -4,27 +4,57 @@ title: Slider
 description: Picks a number from a range by dragging.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SliderBasic from '../../demos/slider-basic';
-import SliderCommit from '../../demos/slider-commit';
 
-<PlatformDemo component="slider" file="slider-basic"><SliderBasic client:load /></PlatformDemo>
+<Example of="slider/basic" />
 
 Use a slider when the exact number does not matter and the effect is visible right away. For exact numbers, use [NumberInput](/components/number-input/).
 
+<Only on="!uni-app">
+
 `formatValue` sets the text of the value, on screen and for screen readers.
+
+</Only>
+
+<Only on="uni-app">
+
+`show-value` puts the value next to the `label`.
+
+</Only>
 
 ## Wait for the end
 
+<Only on="react react-native">
+
 `onValueChange` runs all the time while people drag. For slow work, such as a search, use `onValueCommit`. It runs once, when they let go.
 
-<Demo file="slider-commit"><SliderCommit client:visible /></Demo>
+</Only>
+
+<Only on="vue uni-app">
+
+`v-model` changes all the time while people drag. For slow work, such as a search, listen to `@commit`. It fires once, when they let go.
+
+</Only>
+
+<Only on="angular">
+
+`[(value)]` changes all the time while people drag. For slow work, such as a search, listen to `(valueCommit)`. It fires once, when they let go.
+
+</Only>
+
+<Example of="slider/commit" />
+
+<Only on="react vue angular">
 
 ## In a form
 
 Give it a `name` and it submits its number. A form reset restores `defaultValue`.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -35,14 +65,29 @@ Give it a `name` and it submits its number. A form reset restores `defaultValue`
 | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | A larger step. The browser decides how large. |
 | <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the lowest or highest value. |
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-On uni-app, the final-value event is `commit`, `showValue` only shows when `label` is set, and `description`, `formatValue`, `readOnly`, and `name` are not available. On React Native, `name` is omitted.
+## Accessibility
+
+- Without a visible `label`, pass an `aria-label`.
+- For an exact number, offer a [NumberInput](/components/number-input/) as well. Dragging to one value is hard for some people.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML range `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML range `input`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="SliderProps" />

@@ -5,3 +5,6 @@ src/generated/
 test-results/
 .DS_Store
 *.log
+
+public/uni-app/
+public/elements/
