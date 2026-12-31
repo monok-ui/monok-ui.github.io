@@ -4,35 +4,79 @@ title: SwipeActions
 description: Hides actions beside a row until it is swiped.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SwipeActionsBasic from '../../demos/swipe-actions-basic';
 
-<PlatformDemo component="swipe-actions" file="swipe-actions-basic"><SwipeActionsBasic client:load /></PlatformDemo>
+<Example of="swipe-actions/basic" />
 
-Use `SwipeActions` around a row's content to keep secondary actions out of sight until the user drags horizontally. On the web, place `SwipeActions` inside each list item (`role="listitem"` or `<li>`) rather than wrapping a `ListItem` directly inside `List`, so the `role="list"` structure stays valid. `leading` actions appear when swiping toward the inline end; `trailing` actions appear when swiping toward the inline start.
+Put it around the content of a row, and its actions stay out of sight until people swipe. `leading` actions sit at the start of the row and `trailing` actions at the end.
 
-With `fullSwipe` enabled (the default), dragging past 65% of the row width runs the outermost action: `leading[0]` or the last item in `trailing`. Only one row stays open at a time inside the same list container, and pressing outside closes it.
+<Only on="react vue angular">
+
+In a list, put it inside each list item, not around it, so that the list still counts its rows.
+
+</Only>
+
+A swipe across most of the row runs the outermost action at once. Set <Name of="SwipeActionsProps.fullSwipe" is="false" /> for actions that should never run by accident, such as deleting.
+
+<Only on="react vue angular">
+
+Only one row of a list is open at a time, and a press elsewhere closes it.
+
+</Only>
+
+<Only on="react-native">
+
+Inside a [List](/components/list/), only one row is open at a time.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
 | Key | What it does |
 | --- | --- |
 | <kbd>Tab</kbd> | Focuses a hidden action button and opens its side automatically. |
-| <kbd>Esc</kbd> | Closes the open side and returns focus to the row content. |
+| <kbd>Esc</kbd> | Closes the open side and returns focus to the row. |
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-- Vue supports `v-model:open` and emits `openChange`.
-- Angular uses `[(open)]` and accepts `SwipeActionRef` items without an `icon` slot or field, so action buttons render labels only.
-- React Native adds light impact haptics on full swipe and relies on a parent `List` to close other open rows.
-- uni-app renders labels only (no icons), adds an `@action` event with `(id, side)`, emits `open-change` (kebab-case), and toggles actions on long press.
+## Accessibility
+
+<Only on="react-native">
+
+- Screen readers offer every action on the row itself, so nobody has to swipe.
+
+</Only>
+
+<Only on="uni-app">
+
+- A long press opens the actions too, for people who cannot swipe.
+
+</Only>
+
+- Few people try to swipe. Offer the same actions on the page behind the row.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="SwipeActionsProps" />
 

@@ -4,26 +4,36 @@ title: Spinner
 description: Shows that something is loading.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SpinnerBasic from '../../demos/spinner-basic';
 
-<PlatformDemo component="spinner" file="spinner-basic"><SpinnerBasic client:load /></PlatformDemo>
+<Example of="spinner/basic" />
 
 Use it for short waits. While a whole section loads, [Skeleton](/components/skeleton/) keeps the layout still. A [Button](/components/button/) shows its own spinner while its action runs.
 
 ## Accessibility
 
+<Only on="uni-app">
+
+`:loading="false"` hides the spinner, and `show-label` writes the label next to it.
+
+</Only>
+
 Screen readers announce the label. It says "Loading" in the current [language](/start/languages/) until you pass a more exact `label`.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-On uni-app, `loading` (default `true`) toggles visibility and `showLabel` displays the label beside the spinner.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `span`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `span`.
+
+</Only>
 
 <Props of="SpinnerProps" />

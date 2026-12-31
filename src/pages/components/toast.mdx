@@ -4,42 +4,51 @@ title: Toast
 description: Confirms what just happened, then leaves.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ToastBasic from '../../demos/toast-basic';
-import ToastTones from '../../demos/toast-tones';
-import ToastPromise from '../../demos/toast-promise';
 
-<PlatformDemo component="toast" file="toast-basic"><ToastBasic client:load /></PlatformDemo>
+<Example of="toast/basic" />
 
-Render one `Toaster` near the root of your app. Then call `toast()` from anywhere, including code outside React.
+<Only on="!uni-app">
+
+Render one <Name of="ToasterProps" except="uni-app" /> near the root of your app. Then call `toast()` from anywhere, including code outside your components.
+
+</Only>
+
+<Only on="uni-app">
+
+Put one `mk-toaster` on every page that shows toasts, because mini-programs have no element around all pages. Then call `toast()` from anywhere.
+
+</Only>
 
 A toast disappears, so never put the only copy of an error or a decision in it. Show form errors next to their fields.
 
 ## Success, error and info
 
-<Demo file="toast-tones"><ToastTones client:visible /></Demo>
+<Example of="toast/tones" />
 
 ## Follow a promise
 
 `toast.promise` updates one toast from start to finish. It returns the same promise, so you still handle the error where you need to.
 
-<Demo file="toast-promise"><ToastPromise client:visible /></Demo>
+<Example of="toast/promise" />
 
 ## Timing
 
-A toast stays for 4 seconds. It waits while the pointer or focus is on it, and while the browser tab is hidden. Pass `durationMs: 0` to keep it until someone dismisses it. `toast()` returns an id for `toast.dismiss(id)`.
+A toast stays for 4 seconds.<span data-only="react vue angular"> It waits while the pointer or focus is on it, and while the browser tab is hidden.</span> Pass `durationMs: 0` to keep it until someone dismisses it. `toast()` returns an id for `toast.dismiss(id)`.
 
 ## Accessibility
 
 - New toasts are read out when the screen reader is free. Errors interrupt.
-- <kbd>Alt</kbd> <kbd>T</kbd> moves focus to the toasts.
 - Give an action enough time: raise `durationMs` when a toast has a button.
 
-## On other platforms
+<Only on="react vue angular">
 
-Available for Vue, Angular, React Native and uni-app. There is no plain HTML version. The options are the same everywhere. [Platforms](/start/platforms/) explains the rest.
+- <kbd>Alt</kbd> <kbd>T</kbd> moves focus to the toasts.
+
+</Only>
 
 ## Options
 

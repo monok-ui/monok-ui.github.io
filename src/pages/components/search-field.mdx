@@ -4,41 +4,45 @@ title: SearchField
 description: Takes a search, with Clear and Cancel.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SearchFieldBasic from '../../demos/search-field-basic';
 
-<PlatformDemo component="search-field" file="search-field-basic"><SearchFieldBasic client:load /></PlatformDemo>
+<Example of="search-field/basic" />
 
-Use `SearchField` to filter a list or run a search query. It shows a Clear button whenever the field has text and is not disabled.
+Use it to filter a list or to search. A clear button appears once there is text.
 
-Set `cancelable` to show a Cancel button while the field is focused or holds text. Pressing Cancel clears the field, blurs it, and calls `onCancel`.
+With `cancelable`, a Cancel button appears while people search. It clears the field, leaves it, and runs <Name of="SearchFieldProps.onCancel" />. <span data-only="react-native uni-app">The search key of the keyboard runs </span><span data-only="react-native uni-app"><code data-only="react-native">onSubmit</code><code data-only="uni-app">@submit</code>.</span>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
 | Key | What it does |
 | --- | --- |
-| <kbd>Enter</kbd> | Calls `onSubmit` with the current text. |
+| <kbd>Enter</kbd> | Runs <Name of="SearchFieldProps.onSubmit" except="react-native uni-app" /> with the text. |
 | <kbd>Esc</kbd> | Clears the field when it has text and keeps focus in it. |
+
+</Only>
 
 ## Accessibility
 
-- Wrapped in a `role="search"` container with an `input type="search"`.
-- Pressing anywhere on the field icon or padding focuses the input.
-- The `aria-label` and `placeholder` default to `Search`.
-- The Clear button has `tabindex="-1"` and is labeled `Clear`.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-- Vue uses `v-model` and emits `@submit` and `@cancel`.
-- Angular uses `[(value)]`, supports Angular forms, and emits `(submitted)` and `(cancelled)`.
-- React Native uses `role="searchbox"` with `returnKeyType="search"` and has no `id` or `name` props.
-- uni-app maps the input's confirm action to `@submit`. Tapping Clear empties the field without refocusing it.
+- Screen readers find it as a search area.
+- It is called "Search" unless you pass an `aria-label` or a `placeholder`.
 
 ## Props
 
-Also accepts the attributes of an HTML `input` (except `value`, `defaultValue`, `type`, `size`, and `onSubmit`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `input`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `input`.
+
+</Only>
 
 <Props of="SearchFieldProps" />

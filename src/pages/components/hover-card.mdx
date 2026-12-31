@@ -4,11 +4,10 @@ title: HoverCard
 description: Previews what a link leads to.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
 import Props from '../../components/Props.astro';
-import HoverCardBasic from '../../demos/hover-card-basic';
 
-<PlatformDemo component="hover-card" file="hover-card-basic"><HoverCardBasic client:load /></PlatformDemo>
+<Example of="hover-card/basic" />
 
 Touch screens have no hover, so the card may never be seen. Show only what the page behind the link says too. For content people need, use [Popover](/components/popover/). For one line of text, use [Tooltip](/components/tooltip/).
 
@@ -18,10 +17,6 @@ Touch screens have no hover, so the card may never be seen. Show only what the p
 - It stays open while the pointer is over it, so people can read, select text and use links in it.
 - It never takes focus. <kbd>Esc</kbd> hides it.
 - Screen readers do not announce it, because the link leads to the same content.
-
-## On other platforms
-
-Available for Vue and Angular only. HoverCard stays on the web because touch screens have no hover. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
 
 ## Props
 

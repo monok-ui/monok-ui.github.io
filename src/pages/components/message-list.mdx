@@ -4,34 +4,46 @@ title: MessageList
 description: Shows a chat in bubbles, with the newest at the end.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import MessageListBasic from '../../demos/message-list-basic';
 
-<PlatformDemo component="message-list" file="message-list-basic"><MessageListBasic client:load /></PlatformDemo>
+<Example of="message-list/basic" />
 
-Use `MessageList` and `Message` together to show a conversation. Pair them with [MessageBar](/components/message-bar/) to take new replies.
+Use <Name of="MessageListProps" /> and <Name of="MessageProps" /> together to show a conversation, with a [MessageBar](/components/message-bar/) below it for replies.
 
-On the web, `MessageList` watches its children and marks consecutive messages with the same `from` and `author` as one group so CSS tightens their spacing and puts the tail on the last bubble. It stays pinned to the bottom when new messages arrive if the reader is within 24 px of the end, and leaves the scroll position alone if they scrolled up.
+<Only on="!uni-app">
+
+Messages in a row from the same <span data-only="react vue angular">person</span><span data-only="react-native">side</span> move together, and only the last one has a tail. The list stays at the newest message, unless people scrolled up to read.
+
+</Only>
+
+<Only on="uni-app">
+
+Set `group-first` and `group-last` on each message, so that messages in a row move together and only the last one has a tail. The list does not scroll by itself: raise `scroll-top` when a message arrives. `height` sets its height.
+
+</Only>
 
 ## Accessibility
 
-- The list has `role="log"`, `tabIndex={0}`, `aria-live="polite"`, and `aria-relevant="additions text"`.
-- Passing `typing` appends a typing bubble with a screen-reader label from `MonokI18nProvider`.
-- Set `aria-label` to name the conversation; otherwise it falls back to the built-in messages label.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-- Vue accepts `avatar` as a string prop or `#avatar` slot on `MkMessage`, and `ariaLabel` on `MkMessageList`.
-- Angular accepts `avatar` as a string input or `<ng-template mkSlot="avatar">` on `mk-message`.
-- React Native groups consecutive messages by `from` only (ignoring `author`), and uses an 80 px threshold to stay pinned to the bottom.
-- uni-app takes explicit `height` (default `'320px'`) and `scrollTop` (default `0`) props on `mk-message-list` with no auto-scroll. `mk-message` does not auto-group; pass `groupFirst` and `groupLast` explicitly (both default `true`).
+- Screen readers read new messages when they are free.<span data-only="react vue angular"> <kbd>Tab</kbd> reaches the list, and the arrow keys scroll it.</span>
+- `typing` shows a bubble with moving dots, which is announced in the current [language](/start/languages/).
+- Name the conversation with an `aria-label`.
 
 ## Props
 
-Both components also accept the attributes of an HTML `div`, including `ref`.
+<Only on="react">
+
+Both also accept the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Both also accept the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="MessageListProps" />
 

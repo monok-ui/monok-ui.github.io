@@ -4,15 +4,17 @@ title: MessageBar
 description: Takes the next message of a chat.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import MessageBarBasic from '../../demos/message-bar-basic';
 
-<PlatformDemo component="message-bar" file="message-bar-basic"><MessageBarBasic client:load /></PlatformDemo>
+<Example of="message-bar/basic" />
 
-Use `MessageBar` below a [MessageList](/components/message-list/) to draft and send chat messages.
+Put it below a [MessageList](/components/message-list/) to write and send messages.
 
-The input grows with its text up to five lines, then scrolls inside the field. The round send button stays disabled and hidden while the draft is empty or only whitespace.
+It grows with its text<span data-only="!uni-app"> up to five lines, then scrolls inside</span>. The send button appears once there is something to send.<span data-only="react-native"> The bar moves up when the keyboard would cover it.</span>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -21,19 +23,36 @@ The input grows with its text up to five lines, then scrolls inside the field. T
 | <kbd>Enter</kbd> | Sends the message on fine pointers (desktop) when not composing with an IME. |
 | <kbd>Shift</kbd> <kbd>Enter</kbd> | Inserts a new line. |
 
-On coarse pointers (touch screens), pressing Enter inserts a new line and the reader uses the send button. After sending, focus returns to the text input.
+On a touch screen <kbd>Enter</kbd> starts a new line, and people use the send button. After sending, the focus stays in the field.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-- Vue uses `v-model` (`modelValue` and `update:modelValue`), emits `send`, and provides `#leading` and `#trailing` slots.
-- Angular uses `[(value)]` or `value` / `(valueChange)`, emits `(send)`, and uses `mkSlot="leading"` and `mkSlot="trailing"`.
-- React Native shifts the bar upward when the on-screen keyboard would cover it.
-- uni-app uses `auto-height` with no five-line cap and sets `confirm-type="send"` so the keyboard confirm key sends the message.
+## Accessibility
+
+- The send button is named for screen readers, and it is only there when it works.
+
+<Only on="uni-app">
+
+- The confirm key of the keyboard sends the message too.
+
+</Only>
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the root container (except `onChange`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="MessageBarProps" />

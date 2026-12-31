@@ -4,19 +4,40 @@ title: Toolbar
 description: Floats groups of buttons over the page.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ToolbarBasic from '../../demos/toolbar-basic';
 
-<PlatformDemo component="toolbar" file="toolbar-basic"><ToolbarBasic client:load /></PlatformDemo>
+<Example of="toolbar/basic" />
 
-Use `Toolbar` for a compact row of page actions. Each array inside `items` forms one group sharing a single piece of Liquid Glass.
+Use it for the actions of a page. Each list inside `items` is a group of buttons that belong together, and `'spacer'` pushes groups apart.
 
-Put `'spacer'` between entries to push groups apart. You can also place a custom element directly inside `items`. Set `placement` to `'top'` or `'bottom'` to fix the bar to an edge of the screen.
+<Only on="react react-native">
 
-## Toggle and link buttons
+An element of your own can stand between them too.
 
-Give an item `pressed` (`true` or `false`) to mark it as a toggle button with `aria-pressed`. Give it `href` to render it as a link. Passing `onSelect` on the bar runs after the item's own `onSelect`.
+</Only>
+
+<Only on="vue angular">
+
+For an element of your own, put `{ slot: 'name' }` in the list and fill that slot.
+
+</Only>
+
+<Only on="uni-app">
+
+For an element of your own, put `{ slot: 'extra' }` in the list and fill the `#extra` slot.
+
+</Only>
+
+`placement` keeps the bar at the top or bottom of the screen.
+
+## Buttons that stay on
+
+With `pressed`, true or false, a button shows that it is on or off, such as Bold.<span data-only="react vue angular"> With <code>href</code> it is a link.</span> <Name of="ToolbarProps.onSelect" /> on the bar gives you the `id` of every pressed button.
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -26,23 +47,26 @@ Give an item `pressed` (`true` or `false`) to mark it as a toggle button with `a
 | <kbd>→</kbd> <kbd>←</kbd> | Moves to the next or previous enabled button. Reversed in RTL. |
 | <kbd>Home</kbd> <kbd>End</kbd> | Moves to the first or last enabled button. |
 
+</Only>
+
 ## Accessibility
 
-- The bar has `role="toolbar"` and defaults its `aria-label` to `Toolbar` when none is passed.
-- Each group has `role="group"`.
-- Items with an `icon` hide the visible text and use `label` as `aria-label`.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-- Vue and Angular replace custom elements in `items` with `{ slot: string }` and supply icons through the `icon` slot. Angular sets `icon: true` on items that should show the template slot.
-- React Native items have no `href`.
-- uni-app only renders a custom slot named `extra` (`{ slot: 'extra' }`). Its `href` prop is declared on items but renders a button role view, not a link. Providing an `#icon` slot replaces labels with the slot for every item in the bar.
+- It is called "Toolbar" unless you pass an `aria-label`.
+- A button with an icon shows no text, but screen readers read its `label`.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="ToolbarProps" />
 

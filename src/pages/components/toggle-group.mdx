@@ -4,13 +4,11 @@ title: ToggleGroup
 description: Switches a view or a format with a row of buttons.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ToggleGroupBasic from '../../demos/toggle-group-basic';
-import ToggleGroupMultiple from '../../demos/toggle-group-multiple';
 
-<PlatformDemo component="toggle-group" file="toggle-group-basic"><ToggleGroupBasic client:load /></PlatformDemo>
+<Example of="toggle-group/basic" />
 
 Use it when the change shows right away, such as a layout or an alignment. For an answer in a form, use [RadioGroup](/components/radio-group/). To switch between panels, use [Tabs](/components/tabs/).
 
@@ -20,7 +18,9 @@ The value is always a list, even when only one button can be pressed. With `requ
 
 With `multiple`, each button turns on and off by itself.
 
-<Demo file="toggle-group-multiple"><ToggleGroupMultiple client:visible /></Demo>
+<Example of="toggle-group/multiple" />
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -32,15 +32,30 @@ With `multiple`, each button turns on and off by itself.
 
 Give every button that only shows an icon an `aria-label`.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-On uni-app, each option takes a plain string `label` and has no `aria-label` prop.
+## Accessibility
+
+- Screen readers announce which buttons are pressed.
+- Without a visible `label`, pass an `aria-label` for the group.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="ToggleGroupProps" />
 

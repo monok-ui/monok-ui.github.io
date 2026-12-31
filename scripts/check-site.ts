@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { redirects } from '../redirects.mjs';
-import { platforms, withoutHtml } from '../src/lib/platforms.ts';
+import { platforms } from '../src/lib/platforms.ts';
 import { market } from '../src/lib/market.ts';
 import { pictureOf } from './picture-of.ts';
 import { components, sections } from '../src/lib/site.ts';
@@ -18,18 +18,39 @@ if (!fs.existsSync(dist)) {
   process.exit(1);
 }
 
-// 1. Every listed component has a page with a live demo, props and accessibility or keyboard notes.
+// 1. Every listed component has a page with a live example on each of its platforms, props and notes on use.
+const examples = list('src/examples').map((file) => file.replaceAll('\\', '/')).filter((file) => /\.\w+$/.test(file));
+const exists = (file: string) => examples.includes(file);
+/** Examples a platform cannot show, and why. The page hides that part for it. */
+const impossible: Record<string, string> = {
+  'select/scroll react-native': 'the open list covers the screen, so nothing behind it scrolls',
+  'select/scroll uni-app': 'the list opens as a sheet, so nothing behind it scrolls',
+  'sheet/sides react-native': 'a sheet always opens from the bottom',
+  'sheet/sides uni-app': 'a sheet always opens from the bottom',
+  'tabs/vertical react-native': 'tabs are always in a row',
+  'tabs/vertical uni-app': 'tabs are always in a row',
+  'pagination/links react-native': 'there are no links',
+  'pagination/links uni-app': 'there are no links',
+  'combobox/remote uni-app': 'the component keeps the typed text to itself',
+  'forms/native react-native': 'there is no form element',
+  'forms/native wc': 'the page explains it in words',
+  'forms/hook wc': 'the elements do not take part in forms',
+  'languages/picker wc': 'the elements have no text',
+  'languages/messages wc': 'the elements have no text',
+};
 for (const { slug, name, platforms: available } of components) {
   const page = read(`src/pages/components/${slug}.mdx`);
-  const demo = /<PlatformDemo component="[\w-]+" file="([\w-]+)">/.exec(page)?.[1];
-  if (!demo) problems.push(`${name}: the page has no live demo`);
-  else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/demos/${demo}.tsx`))) {
-    problems.push(`${name}: the first demo does not use the component`);
+  if (!page.includes(`<Example of="${slug}/basic"`)) problems.push(`${name}: the page does not start with its basic example`);
+  else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/examples/${slug}/basic/react.tsx`))) {
+    problems.push(`${name}: the first example does not use the component`);
   }
-  for (const platform of platforms) {
-    if (!platform.file || (available && !available.includes(platform.id)) || (platform.id === 'wc' && withoutHtml.includes(slug))) continue;
-    if (!fs.existsSync(path.join(root, 'src/examples', slug, platform.file))) {
-      problems.push(`${name}: no ${platform.name} example`);
+  for (const example of new Set(examples.filter((file) => file.startsWith(`${slug}/`)).map((file) => file.split('/')[1]!))) {
+    for (const { id, file } of platforms) {
+      const has = exists(`${slug}/${example}/${file}`);
+      const reason = impossible[`${slug}/${example} ${id}`];
+      if (available.includes(id) && !has && !reason) problems.push(`${slug}/${example}: no ${id} example`);
+      if (has && reason) problems.push(`${slug}/${example}: has a ${id} example, so take it off the list of impossible ones`);
+      if (!available.includes(id) && has) problems.push(`${slug}/${example}: has a ${id} example, but ${name} is not on ${id}`);
     }
   }
   if (!/<Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
@@ -48,15 +69,30 @@ for (const { slug, name } of market) {
   else if (pictures[slug] !== pictureOf(slug)) problems.push(`${name}: the picture is out of date. Run \`pnpm run pictures ${slug}\``);
 }
 
-// 2. Demos import only the public package, use no site styles, and each one is shown somewhere.
+// 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
-for (const file of list('src/demos')) {
-  const code = read(`src/demos/${file}`);
-  for (const [, from] of code.matchAll(/from '([^']+)'/g)) {
-    if (!/^(react|react-hook-form|@monok-ui\/(react|core)(\/.+)?)$/.test(from!)) problems.push(`${file}: imports ${from}`);
+const allowed: Record<string, RegExp> = {
+  react: /^(react|react-hook-form|@monok-ui\/(react|core)(\/.+)?)$/,
+  vue: /^(vue|vee-validate|@monok-ui\/(vue|core)(\/.+)?)$/,
+  angular: /^(@angular\/(core|forms|common)|@monok-ui\/(angular|core)(\/.+)?)$/,
+  'react-native': /^(react|react-native|react-hook-form|@monok-ui\/(react-native|core)(\/.+)?)$/,
+  'uni-app': /^(vue|@dcloudio\/uni-app|@monok-ui\/(mp|core)(\/.+)?)$/,
+  wc: /^@monok-ui\/(wc|core)(\/.+)?$/,
+};
+for (const file of examples) {
+  const code = read(`src/examples/${file}`);
+  const platform = platforms.find((it) => file.endsWith(`/${it.file}`));
+  if (!platform) {
+    problems.push(`${file}: belongs to no platform`);
+    continue;
   }
-  if (/className=/.test(code)) problems.push(`${file}: depends on a class name from this site`);
-  if (!sources.includes(`file="${file.replace('.tsx', '')}"`)) problems.push(`${file}: not used on any page`);
+  for (const [, from, alone] of code.matchAll(/\bfrom '([^']+)'|^\s*import '([^']+)'/gm)) {
+    const name = (from ?? alone)!;
+    if (!allowed[platform.id]!.test(name)) problems.push(`${file}: imports ${name}`);
+  }
+  if (/className=|\bclass="/.test(code)) problems.push(`${file}: depends on a class name from this site`);
+  const example = file.split('/').slice(0, 2).join('/');
+  if (!sources.includes(`of="${example}"`)) problems.push(`${example}: not used on any page`);
 }
 
 // 3. CSS variables named on the site exist in the published stylesheet.
@@ -75,8 +111,8 @@ for (const file of fs.readdirSync(dist, { recursive: true, encoding: 'utf8' })) 
   if (url.endsWith('/index.html')) pages.set(url.replace(/index\.html$/, ''), fs.readFileSync(path.join(dist, file), 'utf8'));
 }
 const isRedirect = (html: string) => /http-equiv="refresh"/i.test(html);
-// Previews are shown in a frame and have no links to follow.
-const real = [...pages].filter(([url, html]) => !isRedirect(html) && !url.startsWith('/market/preview/'));
+// The uni-app examples and market previews are shown in frames, not visited as site pages.
+const real = [...pages].filter(([url, html]) => !isRedirect(html) && url !== '/uni-app/' && !url.startsWith('/market/preview/'));
 let links = 0;
 for (const [url, html] of real) {
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
@@ -99,7 +135,7 @@ for (const [url] of real) if (url !== '/' && !navigation.has(url)) problems.push
 for (const [from, to] of Object.entries(redirects)) {
   const html = pages.get(`${from}/`);
   if (!html || !isRedirect(html)) problems.push(`${from} has no redirect page`);
-  if (!pages.has(to)) problems.push(`${from} redirects to missing ${to}`);
+  if (!pages.has(to.replace(/\?.*$/, ''))) problems.push(`${from} redirects to missing ${to}`);
 }
 
 if (problems.length > 0) {

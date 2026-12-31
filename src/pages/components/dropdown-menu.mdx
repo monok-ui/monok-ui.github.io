@@ -4,25 +4,63 @@ title: DropdownMenu
 description: Opens a list of actions from a button.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import MenuBasic from '../../demos/menu-basic';
-import MenuSections from '../../demos/menu-sections';
 
-<PlatformDemo component="dropdown-menu" file="menu-basic"><MenuBasic client:load /></PlatformDemo>
+<Example of="dropdown-menu/basic" />
 
 Every item does something. To store a choice, use [Select](/components/select/). To show fields or text, use [Popover](/components/popover/).
 
 ## Group the actions
 
+<Only on="!uni-app">
+
 Mix `label` and `separator` entries into `items`. Each action can have its own `onSelect`.
 
-<Demo file="menu-sections"><MenuSections client:visible /></Demo>
+</Only>
+
+<Only on="uni-app">
+
+Mix `label` and `separator` entries into `items`. `@select` gives you the `id` of the chosen action.
+
+</Only>
+
+<Example of="dropdown-menu/sections" />
 
 ## The trigger
 
+<Only on="react">
+
 Pass your own button as `trigger` and it becomes the trigger itself, without a wrapper. A custom component works if it forwards `ref` and the props it receives. Plain text is wrapped in a button.
+
+</Only>
+
+<Only on="vue">
+
+Put your own button in the `#trigger` slot and it becomes the trigger itself, without a wrapper. A custom component works if it passes its attributes on to one element.
+
+</Only>
+
+<Only on="angular">
+
+Put `mkTrigger` on your own button and it becomes the trigger itself, without a wrapper.
+
+</Only>
+
+<Only on="react-native">
+
+Pass your own button as `trigger`. A press on it opens the menu.
+
+</Only>
+
+<Only on="uni-app">
+
+Put your own button in the `#trigger` slot. A tap on it opens the menu as a sheet from the bottom of the screen.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -37,9 +75,16 @@ Pass your own button as `trigger` and it becomes the trigger itself, without a w
 
 `shortcut` only shows a hint. Listening for the shortcut is up to your app.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. There is no plain HTML version. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
+
+## Accessibility
+
+- Screen readers announce a menu and its items.
+- Use `destructive` for an action that deletes something. Its color alone says nothing, so say it in the label too.
+
+</Only>
 
 ## Props
 

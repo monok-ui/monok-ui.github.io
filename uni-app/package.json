@@ -1,0 +1,19 @@
+{
+  "name": "monok-ui-docs-uni-app",
+  "private": true,
+  "type": "module",
+  "description": "Runs the uni-app examples of the documentation as a phone web page",
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/uni-components": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5040120261223001",
+    "@monok-ui/design-sculpted-solid": "link:../../monok-ui/design-packs/sculpted-solid",
+    "@monok-ui/mp": "link:../../monok-ui/packages/mp",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5040120261223001",
+    "vite": "^5.2.8"
+  }
+}

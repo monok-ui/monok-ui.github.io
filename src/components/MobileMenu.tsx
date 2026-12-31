@@ -1,5 +1,6 @@
 import { Dialog } from '@monok-ui/react';
 import type { Section } from '../lib/site';
+import PlatformSelect from './PlatformSelect';
 import Search from './Search';
 
 export default function MobileMenu({ sections, current }: { sections: Section[]; current: string }) {
@@ -18,13 +19,19 @@ export default function MobileMenu({ sections, current }: { sections: Section[];
       {({ close }) => (
         <nav className="menu-links" aria-label="All pages">
           <Search />
+          <PlatformSelect label="Platform" />
           {sections.map((section) => (
             <div key={section.href}>
               <h3>{section.title}</h3>
               <ul>
                 {section.items.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} aria-current={item.href === current ? 'page' : undefined} onClick={close}>
+                    <a
+                      href={item.href}
+                      aria-current={item.href === current ? 'page' : undefined}
+                      data-only={item.platforms?.join(' ')}
+                      onClick={close}
+                    >
                       {item.title}
                     </a>
                   </li>

@@ -4,29 +4,72 @@ title: Languages and RTL
 description: Translate the built-in text and support right-to-left layouts.
 ---
 
-import Demo from '../../components/Demo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import Source from '../../components/Source.astro';
-import Language from '../../demos/language';
+
+<Only on="wc">
+
+## All text is yours
+
+The elements bring no text of their own, so there is nothing to translate. Write the labels in the language of your page, and set `lang` on `html`.
+
+</Only>
+
+<Only on="!wc">
 
 ## Built-in languages
 
 The components carry a few words of their own, such as placeholders and the names of close buttons. They are in English until you choose another language. Simplified Chinese and Arabic are included.
 
-<Demo file="language"><Language client:load /></Demo>
+<Only on="react vue">
+
+`MonokI18nProvider` sets the language of everything inside it.
+
+</Only>
+
+<Only on="angular">
+
+`provideMonokI18n` sets the language of a component and everything inside it. For the whole app, put it in the providers of `bootstrapApplication`. To change it while the app runs, set a new translator on `MONOK_I18N`.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+`locale` on the provider sets the language of everything inside it.
+
+</Only>
+
+<Example of="languages/picker" tall />
 
 ## Add your own
 
 Pass `messages` for any other language, or to change the wording. Text you leave out stays in English.
 
-<Source file="language-messages" />
+<Example of="languages/messages" code />
 
 Labels, options and errors are always yours, so they are not part of this.
 
+</Only>
+
 ## Right to left
 
+<Only on="react vue angular wc uni-app">
+
 Set `dir="rtl"` on your `html` element. Layouts, menus and popovers mirror by themselves.
+
+</Only>
+
+<Only on="react-native">
+
+The components follow `I18nManager`, so they mirror when the app runs right to left.
+
+</Only>
+
+<Only on="react vue">
 
 ## Props
 
 <Props of="MonokI18nProviderProps" />
+
+</Only>

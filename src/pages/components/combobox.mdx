@@ -4,13 +4,12 @@ title: Combobox
 description: Picks one option from a long list by typing.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ComboboxBasic from '../../demos/combobox-basic';
-import ComboboxRemote from '../../demos/combobox-remote';
 
-<PlatformDemo component="combobox" file="combobox-basic"><ComboboxBasic client:load /></PlatformDemo>
+<Example of="combobox/basic" />
 
 Search looks at `label`, `value` and `keywords`. Put other names and spellings in `keywords` and people find the option without seeing them.
 
@@ -18,9 +17,21 @@ Only listed options can be chosen. Text that was never picked goes back to the l
 
 ## Search on a server
 
-Control `inputValue`, fetch as it changes, and pass the results as `items`. Ignore answers that arrive late, as the cleanup function does here.
+<Only on="!uni-app">
 
-<Demo file="combobox-remote"><ComboboxRemote client:visible /></Demo>
+Control <Name of="ComboboxProps.inputValue" except="uni-app" />, fetch as it changes, and pass the results as `items`. Ignore answers that arrive late, as the example does.
+
+</Only>
+
+<Only on="uni-app">
+
+The component keeps what people type to itself, so it cannot search on a server. Load the options first, or build the search with [SearchField](/components/search-field/) and [List](/components/list/).
+
+</Only>
+
+<Example of="combobox/remote" />
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -34,13 +45,30 @@ Control `inputValue`, fetch as it changes, and pass the results as `items`. Igno
 
 Typing with a Chinese, Japanese or Korean input method is safe: Enter confirms the characters and does not pick an option.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. There is no plain HTML version. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
+
+## Accessibility
+
+- Screen readers announce the field with its label and the chosen option.
+- Without a visible `label`, pass an `aria-label`.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `input`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="ComboboxProps" />
 

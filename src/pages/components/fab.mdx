@@ -4,11 +4,11 @@ title: Fab
 description: Keeps the main action of a page in reach.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import FabBasic from '../../demos/fab-basic';
 
-<PlatformDemo component="fab" file="fab-basic"><FabBasic client:load /></PlatformDemo>
+<Example of="fab/basic" />
 
 Use a floating action button for the one action a reader returns to most on a screen, such as composing a note.
 
@@ -16,7 +16,9 @@ Pass `extended` to show `label` beside the icon. Pass `items` to turn the button
 
 ## Placement
 
-`position` accepts `'bottom-end'`, `'bottom-start'`, `'bottom-center'`, or `null` (the default). Leave it as `null` to keep the button in normal page flow inside a demo or container.
+`position` pins it to the bottom of the screen: `bottom-end`, `bottom-start` or `bottom-center`. Without it, the button stays where you put it.
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -28,19 +30,32 @@ When `items` are given:
 | <kbd>Home</kbd> <kbd>End</kbd> | Moves to the top item (`Home`) or bottom item (`End`). |
 | <kbd>Esc</kbd> | Closes the menu and returns focus to the trigger. |
 
-Pressing outside the button closes an open menu.
+A press outside closes the menu.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-- Vue and Angular emit `press` and `update:open` (or `openChange` in Angular). Pass icons through the `icon` and `item-icon` slots.
-- On Angular, set `icon: true` on an item when you provide an `<ng-template mkSlot="item-icon" let-item="item">`.
-- uni-app emits `press`, `select` (with the item `id`), and `update:open`. It passes icons through `#icon` and `#item-icon`.
+## Accessibility
+
+- `label` names the button, also when only the icon is shown.
+- A press outside closes the menu<span data-only="react-native">, and so does the Android back button</span>.
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the root element (except `children`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="FabProps" />
 

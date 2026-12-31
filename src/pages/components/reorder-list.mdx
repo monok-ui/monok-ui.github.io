@@ -4,15 +4,18 @@ title: ReorderList
 description: Puts rows into another order by dragging.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ReorderListBasic from '../../demos/reorder-list-basic';
 
-<PlatformDemo component="reorder-list" file="reorder-list-basic"><ReorderListBasic client:load /></PlatformDemo>
+<Example of="reorder-list/basic" />
 
-Use `ReorderList` when the user needs to change the order of rows. Drag the grip handle at the end of a row to lift it, move siblings out of the way, and edge-scroll when inside a scrollable container.
+People drag a row by the grip at its end, and the others make room. Near the edge of a scrolling area, the area scrolls along.
 
-When a row is dropped in a new position, `onReorder` receives the updated array of item ids. Set `disabled` on an item or on the list to prevent moving.
+When a row is dropped in a new place, <Name of="ReorderListProps.onReorder" /> gives you the ids in their new order. `disabled` on an item or on the list keeps it in place.
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -22,22 +25,48 @@ When a row is dropped in a new position, `onReorder` receives the updated array 
 | <kbd>↓</kbd> <kbd>↑</kbd> | Moves the picked-up row down or up. |
 | <kbd>Esc</kbd> | Cancels the move and returns the row to its starting position. |
 
+</Only>
+
 ## Accessibility
 
-- Each grip is a `<button>` with `aria-pressed` and instructions linked via `aria-describedby`.
-- Position changes are announced through a `role="status"` live region.
-- Always pass `aria-label` to name the list. Without it, the default label falls back to `Actions`.
+<Only on="react vue angular">
 
-## On other platforms
+- Every grip is a button that explains how to use it.
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+</Only>
 
-- Vue and Angular emit `reorder` with the new id array and offer an `item` slot instead of `renderItem`. Angular types item `icon` as a plain string rather than a template.
-- React Native triggers selection haptics as a dragged row crosses neighbors and supports accessibility move actions.
-- uni-app shows up and down move buttons beside each grip instead of keyboard pickup, and items do not support `icon` or a custom row slot.
+<Only on="react-native">
+
+- Screen readers offer "Move up" and "Move down" as actions on every row.
+
+</Only>
+
+<Only on="uni-app">
+
+- Every row has buttons to move it up and down, so nobody has to drag.
+
+</Only>
+
+<Only on="!uni-app">
+
+- Screen readers hear the new position after each move.
+
+</Only>
+
+- Always name the list with an `aria-label`.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="ReorderListProps" />

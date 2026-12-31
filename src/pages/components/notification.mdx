@@ -4,39 +4,58 @@ title: Notification
 description: Slides in a message from the top of the screen.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import NotificationBasic from '../../demos/notification-basic';
 
-<PlatformDemo component="notification" file="notification-basic"><NotificationBasic client:load /></PlatformDemo>
+<Example of="notification/basic" />
 
 Use a notification for an incoming message or alert that slides in at the top of the screen and leaves after a short delay. For a short confirmation of an action the reader just took, use [Toast](/components/toast/).
 
-It renders outside inert backdrops so it stays readable while a dialog is open. Set `durationMs={0}` to keep it on screen until dismissed.
+It stays readable while a dialog is open. Set <Name of="NotificationProps.durationMs" is="0" /> to keep it on screen until people close it.
 
 ## Dismiss and press
 
-- A non-zero `durationMs` (default `4000`) closes the banner automatically.
-- Dragging upward dismisses it when pulled past half its height, or flicked at least 10 px within 300 ms. Pulling down applies resistance.
-- Pass `onPress` to turn the banner body into a button. A drag suppresses the trailing click.
+- It leaves by itself after 4 seconds, or after `durationMs`.
+- People can swipe it away upward.<span data-only="uni-app"> It also has a close button.</span>
+- Use <Name of="NotificationProps.onPress" /> and a press on it opens what it is about.
 
 ## Accessibility
 
-- The banner has `role="status"`, `aria-live="polite"`, and `aria-atomic="true"`.
-- Hovering with a mouse or focusing inside pauses the auto-dismiss timer, and resumes with the remaining time when you leave.
-- On the web, there is no visible close button and <kbd>Esc</kbd> does not dismiss the banner.
+- Screen readers read it when they are free.
 
-## On other platforms
+<Only on="react vue angular">
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+- It waits while the pointer or the focus is on it.
+- There is no visible close button, and <kbd>Esc</kbd> does not close it. Set a time that is long enough to read it.
 
-- Vue takes `onPress` as a prop function (not an emit) and offers `#icon`, `#title`, `#time` and `#description` slots.
-- Angular uses `(press)` as an output and enables button mode when it has a listener. Pass an icon through `<ng-template mkSlot="icon">`.
-- React Native does not pause the auto-dismiss timer on hover or focus (only while dragging). It adds an accessibility `dismiss` action and also dismisses on fast upward flicks (`speed < -300`).
-- uni-app renders a visible dismiss button, uses `onPress` as a prop, and only pauses the timer while dragging.
+</Only>
+
+<Only on="react-native uni-app">
+
+- It waits while people drag it. Set a time that is long enough to read it.
+
+</Only>
+
+<Only on="react-native">
+
+- Screen readers can close it with their dismiss gesture.
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the banner root (except `title` and `children`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="NotificationProps" />

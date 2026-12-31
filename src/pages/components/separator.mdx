@@ -4,13 +4,12 @@ title: Separator
 description: Divides groups of content with a line.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import SeparatorBasic from '../../demos/separator-basic';
-import SeparatorVertical from '../../demos/separator-vertical';
 
-<PlatformDemo component="separator" file="separator-basic"><SeparatorBasic client:load /></PlatformDemo>
+<Example of="separator/basic" />
 
 Space alone often separates well enough. Use a line when two groups would otherwise read as one.
 
@@ -18,20 +17,24 @@ Space alone often separates well enough. Use a line when two groups would otherw
 
 A vertical line is as tall as the row it is in.
 
-<Demo file="separator-vertical"><SeparatorVertical client:visible /></Demo>
+<Example of="separator/vertical" />
 
 ## Accessibility
 
-The line is decoration, and screen readers skip it. Set `decorative={false}` when it marks a real change of topic.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-On uni-app, the label can also be passed through the default slot. On React Native, vertical separators do not render `label`.
+The line is decoration, and screen readers skip it. Set <Name of="SeparatorProps.decorative" is="false" /> when it marks a real change of topic.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="SeparatorProps" />

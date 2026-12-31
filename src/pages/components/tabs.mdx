@@ -4,25 +4,46 @@ title: Tabs
 description: Switches between panels in the same place.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import TabsBasic from '../../demos/tabs-basic';
-import TabsVertical from '../../demos/tabs-vertical';
 
-<PlatformDemo component="tabs" file="tabs-basic"><TabsBasic client:load /></PlatformDemo>
+<Example of="tabs/basic" />
 
 Use tabs when people need one panel at a time. If they compare panels, show both. If each panel has its own address, use links.
 
+<Only on="react vue angular wc">
+
 ## Vertical, with manual activation
 
-By default, arrow keys select a tab as they move. If showing a panel is slow, set `activationMode="manual"` so the panel changes only on <kbd>Enter</kbd> or <kbd>Space</kbd>.
+By default, arrow keys select a tab as they move. If showing a panel is slow, set <code data-only="react angular">activationMode="manual"</code><code data-only="vue wc">activation-mode="manual"</code> so the panel changes only on <kbd>Enter</kbd> or <kbd>Space</kbd>.
 
-<Demo file="tabs-vertical"><TabsVertical client:visible /></Demo>
+<Example of="tabs/vertical" />
 
-## Panels stay mounted
+</Only>
 
-Hidden panels keep their state, so a half-filled form survives a switch. To load a panel only when it is needed, control `value` and render its `content` conditionally.
+## What happens to hidden panels
+
+<Only on="react wc vue angular">
+
+Hidden panels keep their state, so a half-filled form survives a switch.
+
+</Only>
+
+<Only on="react vue angular">
+
+To load a panel only when it is needed, control <Name of="TabsProps.value" except="react-native uni-app wc" /> and render its content conditionally.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+Only the selected panel is there, so it starts again after a switch. Keep what people typed in your own state.
+
+</Only>
+
+<Only on="react vue angular wc">
 
 ## Keyboard
 
@@ -32,13 +53,30 @@ Hidden panels keep their state, so a half-filled form survives a switch. To load
 | <kbd>←</kbd> <kbd>→</kbd> | Moves between tabs. Vertical tabs use <kbd>↑</kbd> <kbd>↓</kbd>. |
 | <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the first or last tab. |
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native, uni-app and plain HTML. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
+
+## Accessibility
+
+- Screen readers announce every tab with its position and the selected one.
+- Keep the labels short, so that all tabs fit on the screen.
+
+</Only>
 
 ## Props
 
-Also accepts every attribute of an HTML `div`, including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
 
 <Props of="TabsProps" />
 

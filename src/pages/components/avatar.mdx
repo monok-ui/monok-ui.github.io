@@ -4,28 +4,42 @@ title: Avatar
 description: Shows a person as a picture or initials.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import AvatarBasic from '../../demos/avatar-basic';
 
-<PlatformDemo component="avatar" file="avatar-basic"><AvatarBasic client:load /></PlatformDemo>
+<Example of="avatar/basic" />
 
 The initials stay until the picture has loaded, and they come back when it fails. There is no empty circle in between.
 
+<Only on="!uni-app">
+
 `name` is always needed. It supplies the initials and the text for screen readers.
+
+</Only>
+
+<Only on="uni-app">
+
+Always give a `name`. It supplies the initials and the text for screen readers, unless you set `initials` and `alt`.
+
+</Only>
 
 ## Accessibility
 
-Screen readers read the avatar as an image with the person's name. When the name is written next to it, pass `aria-hidden` so it is not read twice.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-On React Native, `imgProps` is not available. On uni-app, `name` is optional, `size` also accepts `xl`, and `alt`, `initials`, `shape` (`circle` or `rounded`), `status`, and the `click` and `error` events are available.
+Screen readers read the avatar as an image with the person's name. <span data-only="react vue angular">When the name is written next to it, pass <code>aria-hidden</code> so it is not read twice.</span>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `span`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `span`.
+
+</Only>
 
 <Props of="AvatarProps" />

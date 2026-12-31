@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Platforms
-description: Set up Vue, Angular, React Native, uni-app or plain HTML, and see what each one covers.
+description: What each platform covers, how it is tested, and how its names differ.
 ---
 
-import Shell from '../../components/Shell.astro';
+import Only from '../../components/Only.astro';
 
-All platforms use the same state machines, so a component opens, closes and selects by the same rules everywhere. Each [component page](/components/) has code for every platform it supports. Pick yours once and the site remembers it.
+All platforms use the same state machines, so a component opens, closes and selects by the same rules everywhere. Pick yours at the top of the page, and the site shows its code, its names and its own version of each component.
 
 ## What each platform covers
 
@@ -17,63 +17,71 @@ All platforms use the same state machines, so a component opens, closes and sele
 | Angular 17.1 and newer | All | The same tests as React, on Angular 19 |
 | React Native 0.73 and newer | All but HoverCard | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, and in Chrome through react-native-web |
 | uni-app with Vue 3 | All but HoverCard, CommandPalette, ScrollEdge and EditMenu | As a phone web page. The WeChat build is compiled, not run |
-| Plain HTML | 6 | Chrome, Firefox and WebKit, mouse and keyboard |
+| Plain HTML | Button, Checkbox, Switch, Dialog, Tabs and Tooltip | Chrome, Firefox and WebKit, mouse and keyboard |
 
-Each component page lists its platforms and says what differs there. WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
+WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
 
-## Install
+## How the examples run here
 
-**No package is on npm yet.** Build them from source, and swap `react` for your platform in the last line: `vue`, `angular`, `react-native`, `mp` or `wc`.
+Each example is one file, and the code you copy is the code that runs above it.
 
-<Shell file="platforms.sh" />
+- React, Vue and Angular run in the page.
+- React Native runs through react-native-web, on a phone screen. A real phone adds its own scrolling, keyboard and haptics.
+- uni-app runs as its web build, on a phone screen. A mini-program looks the same but has its own limits.
+- HTML runs in a page of its own.
 
-## Vue
+## How names differ
 
-Import the stylesheet once and wrap your app in `MonokProvider`. Components start with `Mk`.
+<Only on="react">
 
-<Shell file="platforms-vue.ts" />
+React names are used as they are.
 
-- Values use `v-model`, and open states use `v-model:open`.
-- React's render props are slots: `#trigger`, `#footer`, `#icon`.
-- `onPress` is called `action` when it returns a promise, and `@press` when it does not.
+- Values come in pairs: `value` with `onValueChange`, `open` with `onOpenChange`. Leave both out and the component keeps the value itself.
+- Parts such as `trigger`, `footer` and `icon` take elements.
 
-## Angular
+</Only>
 
-Add the stylesheet to `styles` in `angular.json`, then put `monokProvider` on an element around your app.
+<Only on="vue">
 
-<Shell file="platforms-angular.html" />
+- Values use `v-model`, and open states use `v-model:open`. Leave them out and the component keeps the value itself.
+- Parts such as the trigger, the footer and icons are slots: `#trigger`, `#footer`, `#icon`.
+- Work that takes time goes in `action`, which can return a promise. `@press` and `@confirm` only tell you that it happened.
 
-- Fields work with `[(ngModel)]`, reactive forms, or `[(value)]` and `[(checked)]`.
-- Mark the opening button with `mkTrigger`.
-- Put the content of dialogs and popovers in `<ng-template mkSlot="content">`, so it is created only when needed.
-- Change the language with `provideMonokI18n('zh-CN')` in your providers.
+</Only>
 
-## React Native
+<Only on="angular">
 
-No stylesheet is needed. The provider holds the theme, the language, and the layer that popups open in.
+- Fields work with `[(ngModel)]`, reactive forms, or `[(value)]` and `[(checked)]`. Open states use `[(open)]`.
+- Mark the button that opens something with `mkTrigger`.
+- Put the content of dialogs and popovers in `<ng-template mkSlot="content">`, so it is created only when needed. Other parts, such as icons and footers, have a `mkSlot` too.
+- Work that takes time goes in `[action]`, which can return a promise.
 
-<Shell file="platforms-react-native.tsx" />
+</Only>
 
-- Tooltips open on a long press.
-- The Android back button closes the popup that opened last.
-- Pass your safe area inset to `<Toaster offset={...} />`.
+<Only on="react-native">
 
-## uni-app
+- Names are the same as in React, with `onPress` instead of `onClick`.
+- Tooltips open on a long press, and menus and dialogs close with the Android back button.
+- `useRnMachine` connects a [state machine](/advanced/state-machines/) to a component.
+- Props that only mean something in a browser, such as `name` and `required` on a checkbox, are accepted and do nothing.
 
-Register the components with easycom, and import the stylesheet in `App.vue`. Your build must also compile the package, which easycom takes care of.
+</Only>
 
-<Shell file="platforms-uni-app.json" />
+<Only on="uni-app">
 
-<Shell file="platforms-uni-app.css" />
-
-- Wrap each page in `<mk-provider>`, because mini-programs have no element around all pages.
+- Values use `v-model`, and open states use `v-model:open`. In a template, write names with dashes: `done-label`.
 - Select, Combobox, DropdownMenu and DatePicker open as a sheet from the bottom, as people expect on a phone.
-- Each page that shows toasts needs its own `<mk-toaster />`.
+- `href` never opens a page by itself. Listen to the event and navigate with `uni.navigateTo` or `uni.switchTab`.
+- Work that takes time goes in `action`, which can return a promise.
 
-## Plain HTML
+</Only>
 
-The elements add behavior to markup you write yourself. They never move or replace your elements, so they also fit Svelte, Solid and Astro.
+<Only on="wc">
 
-<Shell file="platforms-wc.html" />
+- You write the markup, with `data-part` on each part. The element adds roles, state and keyboard support to it.
+- Attributes that start with `default-` set the state at the start. Without that word, they set it for good, and you change it yourself.
+- Everything that happens is an event: `mk-press`, `mk-change` and `mk-open-change`.
 
 Input, Select, Combobox, DropdownMenu, Popover and Toast are missing on purpose. They create and remove elements, and doing that inside another framework's markup breaks its updates. Use that framework's own package, or the [state machines](/advanced/state-machines/) directly.
+
+</Only>

@@ -93,6 +93,27 @@
     --mk-nocturne-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   }
 
+  /* Content for one or more platforms. `public/theme.js` sets the chosen one before the page is drawn. */
+  [data-platform='react'] [data-only]:not([data-only~='react']),
+  [data-platform='vue'] [data-only]:not([data-only~='vue']),
+  [data-platform='angular'] [data-only]:not([data-only~='angular']),
+  [data-platform='react-native'] [data-only]:not([data-only~='react-native']),
+  [data-platform='uni-app'] [data-only]:not([data-only~='uni-app']),
+  [data-platform='wc'] [data-only]:not([data-only~='wc']) {
+    display: none;
+  }
+
+  /* Links to a page the chosen platform does not have stay, so the list never changes under the reader. */
+  [data-platform='react'] a[data-only]:not([data-only~='react']),
+  [data-platform='vue'] a[data-only]:not([data-only~='vue']),
+  [data-platform='angular'] a[data-only]:not([data-only~='angular']),
+  [data-platform='react-native'] a[data-only]:not([data-only~='react-native']),
+  [data-platform='uni-app'] a[data-only]:not([data-only~='uni-app']),
+  [data-platform='wc'] a[data-only]:not([data-only~='wc']) {
+    display: revert-layer;
+    opacity: 0.55;
+  }
+
   .skip-link {
     position: absolute;
     inset-block-start: -60px;
@@ -177,6 +198,16 @@
     margin-inline-end: 6px;
   }
 
+  .platform-select {
+    width: 136px;
+    margin-inline-end: 6px;
+  }
+
+  .menu-links .platform-select {
+    width: 100%;
+    margin: 0;
+  }
+
   .icon-button {
     display: inline-flex;
     align-items: center;
@@ -245,6 +276,7 @@
   @media (max-width: 960px) {
     .site-nav,
     .site-tools .site-search,
+    .site-tools > astro-island > .platform-select,
     .site-tools .repo-link {
       display: none;
     }
@@ -348,7 +380,7 @@
     text-wrap: pretty;
   }
 
-  .prose > h2 {
+  :is(.prose, .prose .only) > h2 {
     margin-block: 60px 12px;
     font-size: 1.5rem;
     font-stretch: 108%;
@@ -357,27 +389,27 @@
     line-height: 1.25;
   }
 
-  .prose > h3 {
+  :is(.prose, .prose .only) > h3 {
     margin-block: 36px 8px;
     font-size: 1.125rem;
     font-weight: 650;
     line-height: 1.35;
   }
 
-  .prose > :is(p, ul, ol) {
+  :is(.prose, .prose .only) > :is(p, ul, ol) {
     max-width: 68ch;
     margin-block: 0 18px;
   }
 
-  .prose > :is(ul, ol) {
+  :is(.prose, .prose .only) > :is(ul, ol) {
     padding-inline-start: 22px;
   }
 
-  .prose > :is(ul, ol) > li {
+  :is(.prose, .prose .only) > :is(ul, ol) > li {
     margin-block: 6px;
   }
 
-  .prose > :is(p, ul, ol, table) code,
+  :is(.prose, .prose .only) > :is(p, ul, ol, table) code,
   .props code {
     padding: 2px 5px;
     border-radius: 5px;
@@ -386,27 +418,27 @@
     overflow-wrap: anywhere;
   }
 
-  .prose > table {
+  :is(.prose, .prose .only) > table {
     width: 100%;
     margin-block: 8px 24px;
     border-collapse: collapse;
     font-size: 0.9375rem;
   }
 
-  .prose > table :is(th, td) {
+  :is(.prose, .prose .only) > table :is(th, td) {
     padding: 11px 16px 11px 0;
     border-block-end: 1px solid var(--line);
     text-align: start;
     vertical-align: top;
   }
 
-  .prose > table th {
+  :is(.prose, .prose .only) > table th {
     color: var(--quiet);
     font-size: 0.8125rem;
     font-weight: 600;
   }
 
-  .prose > table td:first-child {
+  :is(.prose, .prose .only) > table td:first-child {
     width: 38%;
   }
 
@@ -491,42 +523,64 @@
     border-radius: 0;
   }
 
-  .platform-tabs {
+  /* Phones and plain HTML run in a frame of their own. */
+  .demo-stage.framed {
+    padding-block: 28px;
+  }
+
+  .screen {
     display: flex;
-    gap: 2px;
-    overflow-x: auto;
-    padding: 6px 12px 0;
-    border-block-start: 1px solid var(--line);
-    background: var(--code-bg);
+    width: 100%;
+    height: 300px;
   }
 
-  .platform-tabs button {
-    flex: none;
-    min-height: 40px;
-    padding: 0 12px;
+  .screen.phone {
+    width: min(100%, 360px);
+    height: 360px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--mk-solid-canvas);
+    box-shadow: 0 0 0 6px var(--page), 0 0 0 7px var(--line);
+  }
+
+  .screen.tall {
+    height: 620px;
+  }
+
+  .screen > astro-island,
+  .screen iframe {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
     border: 0;
-    border-block-end: 2px solid transparent;
-    background: transparent;
+  }
+
+  .screen > astro-island {
+    display: flex;
+  }
+
+  .notice {
+    max-width: 68ch;
+    margin-block: 0 28px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--mk-solid-action-soft);
+    font-size: 0.9375rem;
+  }
+
+  .variant.missing {
+    margin-block: 14px 26px;
+    padding: 18px 20px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
     color: var(--quiet);
-    font: 500 0.875rem / 1 var(--sans);
-    cursor: pointer;
+    font-size: 0.9375rem;
   }
 
-  .platform-tabs button:hover {
-    color: var(--text);
-  }
-
-  .platform-tabs button[aria-selected='true'] {
-    border-block-end-color: var(--link);
-    color: var(--text);
-  }
-
-  .platform-tabs button:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .code[hidden] {
-    display: none;
+  .api-title {
+    margin-block: 26px 4px;
+    font-weight: 650;
   }
 
   .code pre {
@@ -687,6 +741,13 @@
     color: var(--quiet);
     font-size: 0.9375rem;
     line-height: 1.5;
+  }
+
+  .gallery .absent {
+    margin-block-start: 4px;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
   }
 
   .gallery .demo-stage {

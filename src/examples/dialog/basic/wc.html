@@ -1,0 +1,42 @@
+<div style="display: grid; gap: 16px; justify-items: center">
+  <mk-wc-button><button type="button" id="invite">Invite</button></mk-wc-button>
+  <span id="invited" role="status"></span>
+</div>
+
+<mk-wc-dialog>
+  <div data-part="backdrop">
+    <div data-part="content" aria-labelledby="title" aria-describedby="description">
+      <h2 id="title" data-scope="dialog" data-part="title">Invite a teammate</h2>
+      <p id="description" data-scope="dialog" data-part="description">
+        They get an email with a link to this project.
+      </p>
+      <form method="dialog" style="display: grid; gap: 16px">
+        <label style="display: grid; gap: 6px">
+          <span data-scope="field" data-part="label">Email</span>
+          <input name="email" type="email" required autofocus style="padding: 8px 12px; font: inherit" />
+        </label>
+        <mk-wc-button style="display: grid"><button type="submit">Send invite</button></mk-wc-button>
+      </form>
+      <button type="button" data-part="close-trigger" data-scope="dialog" aria-label="Close">×</button>
+    </div>
+  </div>
+</mk-wc-dialog>
+
+<script type="module">
+  import '@monok-ui/wc/button/register';
+  import '@monok-ui/wc/dialog/register';
+
+  const dialog = document.querySelector('mk-wc-dialog');
+  const invited = document.querySelector('#invited');
+
+  document.querySelector('#invite').addEventListener('click', () => {
+    invited.textContent = '';
+    dialog.showModal();
+  });
+  dialog.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    invited.textContent = `Invited ${new FormData(event.target).get('email')}`;
+    event.target.reset();
+    dialog.close();
+  });
+</script>

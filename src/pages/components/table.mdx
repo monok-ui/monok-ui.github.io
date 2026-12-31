@@ -4,23 +4,21 @@ title: Table
 description: Compares items by the same properties.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import TableBasic from '../../demos/table-basic';
-import TableSelection from '../../demos/table-selection';
 
-<PlatformDemo component="table" file="table-basic"><TableBasic client:load /></PlatformDemo>
+<Example of="table/basic" />
 
-`accessor` returns the value of a cell, which is shown and sorted. Use `cell` to show something else, such as a [Badge](/components/badge/).
+`accessor` returns the value of a cell, which is shown and sorted. <span data-only="react react-native">Use <code>cell</code> to show something else, such as a [Badge](/components/badge/).</span><span data-only="vue uni-app">Use the <code>#cell</code> slot to show something else, such as a [Badge](/components/badge/).</span><span data-only="angular">Use <code>&lt;ng-template mkSlot="cell"&gt;</code> to show something else, such as a [Badge](/components/badge/).</span>
 
 It has no virtual scrolling, so split long lists with [Pagination](/components/pagination/).
 
 ## Select rows
 
-Pass `onSelectionChange`, `selectedKeys` or `defaultSelectedKeys` and a column with checkboxes appears. "Select all" covers the rows that are shown and keeps the others as they are.
+Pass <span data-only="react react-native"><code>onSelectionChange</code>, </span><code>selectedKeys</code> or <code>defaultSelectedKeys</code> and a column with checkboxes appears. "Select all" covers the rows that are shown and keeps the others as they are.
 
-<Demo file="table-selection"><TableSelection client:visible /></Demo>
+<Example of="table/selection" />
 
 ## While it loads, and without rows
 
@@ -30,18 +28,27 @@ Pass `onSelectionChange`, `selectedKeys` or `defaultSelectedKeys` and a column w
 
 - The caption names the table.
 - Sortable headings are buttons, and screen readers hear the direction.
-- A table wider than the page scrolls inside its own area. <kbd>Tab</kbd> reaches that area, and the arrow keys scroll it.
+- A table wider than the page scrolls inside its own area.<span data-only="react vue angular"> <kbd>Tab</kbd> reaches that area, and the arrow keys scroll it.</span>
+
+<Only on="react vue angular">
+
 - With a fixed height, the headings stay in view.
 
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-On uni-app, `cell` returns a string only; use the `cell` slot (`#cell="{ row, column, value, index }"`) for other content. Pass `selectedKeys` or `defaultSelectedKeys` to show the checkbox column (there is no `onSelectionChange` prop). On React Native, each column accepts a numeric `width` (default `128`).
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `div` for the scrolling area, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the scrolling area.
+
+</Only>
 
 <Props of="TableProps" />
 

@@ -4,43 +4,71 @@ title: PinInput
 description: Takes a short code, such as one sent by text message.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import PinInputBasic from '../../demos/pin-input-basic';
-import PinInputLetters from '../../demos/pin-input-letters';
 
-<PlatformDemo component="pin-input" file="pin-input-basic"><PinInputBasic client:load /></PlatformDemo>
+<Example of="pin-input/basic" />
 
 Use it for codes that people copy from somewhere else. For a password, use [Input](/components/input/).
 
+<Only on="!uni-app">
+
 It is one text field drawn as several boxes. Pasting, autofill and deleting therefore work as in any other field. Characters that do not fit the code are dropped, so a pasted `123-456` becomes `123456`.
 
-`onComplete` runs once the last box is filled. Check the code there, and people do not need a button.
+</Only>
+
+<Only on="uni-app">
+
+Every box is a field of its own, and typing moves to the next one. Characters that do not fit the code are dropped. `length` is 4 unless you set it.
+
+</Only>
+
+<Name of="PinInputProps.onComplete" /> runs once the last box is filled. Check the code there, and people do not need a button.
 
 ## Letters and hidden characters
 
-Set `numericOnly={false}` to accept letters, and `mask` to hide what was typed.
+Set <Name of="PinInputProps.numericOnly" is="false" /> to accept letters, and `mask` to hide what was typed.
 
-<Demo file="pin-input-letters"><PinInputLetters client:visible /></Demo>
+<Example of="pin-input/letters" />
+
+<Only on="react vue angular">
 
 ## In a form
 
 Give it a `name` and it submits the code as one value. With `required`, the browser blocks the form until every box is filled.
 
+</Only>
+
 ## Accessibility
+
+<Only on="!uni-app">
 
 - Screen readers announce one field with its label, not one field for every box.
 - On a phone, the number keyboard opens and offers the code from a text message.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="uni-app">
 
-On uni-app, `length` defaults to `4` instead of `6`, each box is its own `<input>`, and `description`, `error`, `invalid`, `readOnly`, `required`, and `name` are not available. On React Native, `name` is omitted.
+- Screen readers announce every box with the label and its position.
+- The `label` is only read out. Write a visible one above the field.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `input`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="PinInputProps" />

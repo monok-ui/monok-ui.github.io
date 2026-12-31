@@ -1,0 +1,35 @@
+---
+/**
+ * A prop, event or component in the words of the chosen platform:
+ *
+ *   <Name of="SelectProps.onValueChange" />         onValueChange, @update:modelValue, (valueChange)
+ *   <Name of="SelectProps.multiple" is="false" />   multiple={false}, :multiple="false"
+ *   <Name of="SelectProps" />                       Select, MkSelect, mk-select
+ *
+ * Fails the build when a platform of the page has no such thing. `except` names those on purpose.
+ */
+import { componentOn, nameOn, writtenOn } from '../lib/names';
+import { platforms } from '../lib/platforms';
+import api from '../generated/api.json';
+
+interface Props {
+  of: string;
+  is?: string;
+  except?: string;
+}
+
+const { of, is, except = '' } = Astro.props;
+const [type = '', name] = of.split('.');
+if (!(type in api)) throw new Error(`<Name of="${of}">: no type ${type}`);
+const skipped = except.split(' ').filter(Boolean);
+const shown = platforms.flatMap(({ id }) => {
+  if (skipped.includes(id) || !(id in (api as Record<string, object>)[type]!)) return [];
+  const found = name ? nameOn(id, type, name) : componentOn(id, type);
+  if (!found) throw new Error(`<Name of="${of}">: ${id} has no ${name ?? type}. Put it in \`except\` and say it another way there.`);
+  return [{ id, text: name ? writtenOn(id, found, is) : found }];
+});
+// The same words on several platforms are written once.
+const groups = Map.groupBy(shown, (it) => it.text);
+---
+
+{[...groups].map(([text, group]) => (groups.size === 1 ? <code>{text}</code> : <code data-only={group.map((it) => it.id).join(' ')}>{text}</code>))}

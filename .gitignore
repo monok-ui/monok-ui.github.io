@@ -8,3 +8,6 @@ public/market/source/
 test-results/
 .DS_Store
 *.log
+
+public/uni-app/
+public/elements/

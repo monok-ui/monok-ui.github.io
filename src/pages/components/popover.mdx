@@ -4,15 +4,42 @@ title: Popover
 description: Shows interactive content next to a button.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import PopoverBasic from '../../demos/popover-basic';
-import PopoverSides from '../../demos/popover-sides';
 
-<PlatformDemo component="popover" file="popover-basic"><PopoverBasic client:load /></PlatformDemo>
+<Example of="popover/basic" />
+
+<Only on="react">
 
 Pass a function as the content to get `close`. The popover also closes on <kbd>Esc</kbd> and on a click outside. A [Select](/components/select/) opened inside it does not count as outside.
+
+</Only>
+
+<Only on="vue">
+
+The default slot receives `close`. The popover also closes on <kbd>Esc</kbd> and on a click outside. A [Select](/components/select/) opened inside it does not count as outside.
+
+</Only>
+
+<Only on="angular">
+
+Put the content in `<ng-template mkSlot="content" let-close="close">` to get `close`, and so that it is created only when needed. The popover also closes on <kbd>Esc</kbd> and on a click outside. A [Select](/components/select/) opened inside it does not count as outside.
+
+</Only>
+
+<Only on="react-native">
+
+Pass a function as the content to get `close`. The popover also closes on a touch outside and with the Android back button.
+
+</Only>
+
+<Only on="uni-app">
+
+Close it from the content with `v-model:open`. The popover also closes on a tap outside.
+
+</Only>
 
 For actions, use [DropdownMenu](/components/dropdown-menu/). When people must answer before going on, use [Dialog](/components/dialog/).
 
@@ -20,19 +47,41 @@ For actions, use [DropdownMenu](/components/dropdown-menu/). When people must an
 
 `side` is a preference. When there is no room, the popover opens on the opposite side and shifts to stay on screen.
 
-<Demo file="popover-sides"><PopoverSides client:visible /></Demo>
+<Example of="popover/sides" />
 
 ## Accessibility
 
-- Focus moves to the first field or button inside, and returns to the trigger on close. Use `initialFocusRef` to pick another element.
+<Only on="react vue angular">
+
+- Focus moves to the first field or button inside, and returns to the trigger on close. Use <Name of="PopoverProps.initialFocusRef" except="react-native uni-app" /> to pick another element.
 - The popover is named after its trigger. Pass `aria-label` to give it a better name.
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. There is no plain HTML version. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native">
+
+- Pass `aria-label` to name the popover for screen readers.
+
+</Only>
+
+<Only on="uni-app">
+
+- Pass `label` to name the popover for screen readers.
+
+</Only>
 
 ## Props
 
-Also accepts every attribute of an HTML `div` for the panel, including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div` for the panel, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the panel.
+
+</Only>
 
 <Props of="PopoverProps" />

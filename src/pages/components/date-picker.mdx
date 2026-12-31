@@ -4,13 +4,11 @@ title: DatePicker
 description: Picks one day from a calendar.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import DatePickerBasic from '../../demos/date-picker-basic';
-import DatePickerLimits from '../../demos/date-picker-limits';
 
-<PlatformDemo component="date-picker" file="date-picker-basic"><DatePickerBasic client:load /></PlatformDemo>
+<Example of="date-picker/basic" />
 
 Use it when the day of the week matters, such as for a booking. For a date people know by heart, such as a birthday, typing into an [Input](/components/input/) is faster.
 
@@ -20,15 +18,31 @@ Values are plain text in the form `YYYY-MM-DD`. They have no time and no time zo
 
 `min` and `max` set the range. `isDateDisabled` blocks single days, such as weekends.
 
-<Demo file="date-picker-limits"><DatePickerLimits client:visible /></Demo>
+<Example of="date-picker/limits" />
+
+<Only on="react vue angular">
 
 ## In a form
 
 Give it a `name` and it submits the day as `YYYY-MM-DD`. A form reset restores `defaultValue`. The browser cannot check `required` here, so check the value yourself and pass the message to `error`.
 
+</Only>
+
 ## Languages
 
+<Only on="!react-native">
+
 Month names, weekdays and the first day of the week follow the [language](/start/languages/). `weekStart` overrides the first day.
+
+</Only>
+
+<Only on="react-native">
+
+Weeks start on Sunday unless you set `weekStart`. Month and day names are in English.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -42,14 +56,40 @@ Month names, weekdays and the first day of the week follow the [language](/start
 | <kbd>Enter</kbd> <kbd>Space</kbd> | Picks the day and closes the calendar. |
 | <kbd>Esc</kbd> | Closes the calendar without a change. |
 
-## On other platforms
+</Only>
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+<Only on="react-native uni-app">
 
-On uni-app, the calendar opens in a sheet instead of an anchored popup; `side`, `align`, `required`, and `name` are not available. On React Native, the calendar opens in an anchored popup, `weekStart` defaults to `0`, and month and day labels always format in `en-US`; `name` is omitted.
+## Accessibility
+
+<Only on="react-native">
+
+- The calendar opens next to the field. A touch outside or the Android back button closes it without a change.
+
+</Only>
+
+<Only on="uni-app">
+
+- The calendar opens as a sheet from the bottom of the screen.
+
+</Only>
+
+- Screen readers announce every day with its full date.
+
+</Only>
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `button`. `class` and `style` apply to the wrapper.
+
+</Only>
 
 <Props of="DatePickerProps" />

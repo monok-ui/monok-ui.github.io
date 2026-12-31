@@ -4,42 +4,68 @@ title: Tip
 description: Points at something new, with a short hint.
 ---
 
-import Demo from '../../components/Demo.astro';
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import TipBasic from '../../demos/tip-basic';
-import TipInline from '../../demos/tip-inline';
 
-<PlatformDemo component="tip" file="tip-basic"><TipBasic client:load /></PlatformDemo>
+<Example of="tip/basic" />
 
-Use a tip to explain a control or shortcut the first time a reader encounters it. Give it a close button so they can dismiss it.
+Use it to explain something new the first time people see it. It has a close button, and showing it only once is up to your app.
 
-A floating tip defaults to `defaultOpen={true}` and positions itself next to `target`, which can be a React element or a mounted `HTMLElement`. It flips to the opposite side when space runs out and draws its rounded card and arrow as a single SVG path.
+<Only on="react vue angular">
+
+It opens by itself and points at <Name of="TipProps.target" except="react-native uni-app angular" /><span data-only="angular">the element with <code>mkTrigger</code> inside it, or at <code>target</code></span>, on the other side when there is no room.
+
+</Only>
+
+<Only on="react-native">
+
+It opens with a press on `target`, and points at it.
+
+</Only>
+
+<Only on="uni-app">
+
+It opens by itself and points at the `#target` slot.
+
+</Only>
 
 ## Inline tip
 
-Pass `inline` to render the tip as a plain card inside the page layout with no arrow or `target`.
+With `inline` it is a card in the page, without an arrow.
 
-<Demo file="tip-inline"><TipInline client:visible /></Demo>
+<Example of="tip/inline" />
 
 ## Accessibility
 
-- The tip panel has `role="region"` and points `aria-labelledby` at its title when one is set.
-- Pressing <kbd>Esc</kbd> closes a floating tip.
-- The close button uses the built-in close label from `MonokI18nProvider`.
+- Screen readers find it as an area named after its title.
 
-## On other platforms
+<Only on="react vue angular">
 
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
+- <kbd>Esc</kbd> closes a tip that points at something.
 
-- Vue uses `#target` and `#icon` slots, and `v-model:open`.
-- Angular uses `[mkTrigger]` and `<ng-template mkSlot="icon">`, with `[(open)]`.
-- React Native toggles a floating tip on press of `target`, and renders the floating panel with `role="dialog"` instead of `role="region"`.
-- uni-app takes no `target` prop; pass `#target` and `#icon` slots. It emits `update:open` and `action` (with the action `id`).
+</Only>
+
+<Only on="react-native">
+
+- The Android back button closes a tip that points at something.
+
+</Only>
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the panel (except `title` and `children`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div` for the panel, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the panel.
+
+</Only>
 
 <Props of="TipProps" />
 

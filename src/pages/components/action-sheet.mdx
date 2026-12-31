@@ -4,43 +4,57 @@ title: ActionSheet
 description: Offers a few choices from the bottom of the screen.
 ---
 
-import PlatformDemo from '../../components/PlatformDemo.astro';
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import ActionSheetBasic from '../../demos/action-sheet-basic';
 
-<PlatformDemo component="action-sheet" file="action-sheet-basic"><ActionSheetBasic client:load /></PlatformDemo>
+<Example of="action-sheet/basic" />
 
 Use an action sheet to offer two or more follow-up actions from a button, such as sharing, duplicating or deleting an item.
 
-It builds on [Dialog](/components/dialog/) with `presentation="sheet"`, no top close button, and a final cancel row. Choosing any enabled item calls its `onSelect`, calls the sheet's `onSelect` with the item `id`, and closes the sheet.
+It is a [Dialog](/components/dialog/) at the bottom of the screen with a final cancel row. Choosing an enabled item <span data-only="!uni-app">calls its <code>onSelect</code>, </span>sends its `id` to <Name of="ActionSheetProps.onSelect" />, and closes the sheet.
+
+<Only on="react-native">
+
+`nativePresenter` hands the sheet to the system, so iOS and Android draw their own.
+
+</Only>
 
 ## Accessibility
 
-- It uses the dialog sheet modal behavior: focus stays inside the panel and the page behind it cannot be reached.
-- <kbd>Esc</kbd>, pressing the backdrop, or pressing the cancel button closes it and returns focus to the trigger.
+<Only on="react vue angular">
+
+- Focus stays inside the panel, and the page behind it cannot be reached.
+- <kbd>Esc</kbd>, a press beside the panel, or the cancel button closes it and returns focus to the trigger.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+- Screen readers cannot reach the page behind it.
+- A press beside the panel or the cancel button closes it<span data-only="react-native">, and so does the Android back button</span>.
+
+</Only>
+
 - Set `destructive: true` on an item to style it as a warning action, and `disabled: true` to prevent selection.
-
-## On other platforms
-
-Available for Vue, Angular, React Native and uni-app. The rest of this page uses the React names. [Platforms](/start/platforms/) explains how they map.
-
-- Vue emits `select`, `update:open` and `openChange`. Pass the trigger through the `#trigger` slot.
-- Angular emits `itemSelect` (not `select`) for chosen items.
-- React Native also accepts `message` as an alias for `description`, and `nativePresenter` to hand the sheet off to a native driver.
-- uni-app emits `select`, `update:open` and `open-change`. It renders each row with `role="menuitem"` inside a `role="menu"` container.
 
 ## Props
 
-Also accepts the attributes of an HTML `div` for the dialog panel (except `title`, `children` and `onSelect`), including `ref`.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div` for the panel, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the panel.
+
+</Only>
 
 <Props of="ActionSheetProps" />
 
 ### Item
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | required | Identifies the action. |
-| `label` | `string` | required | Text of the action. |
-| `destructive` | `boolean` | — | Colors the action as a warning. |
-| `disabled` | `boolean` | — | Shows the action, but it cannot be chosen. |
-| `onSelect` | `() => void` | — | Called when the action is chosen. |
+<Props of="ActionSheetItem" />

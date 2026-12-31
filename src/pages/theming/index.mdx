@@ -4,21 +4,42 @@ title: Themes and dark mode
 description: Pick one of three color themes, in light or dark, for the whole app or one part of it.
 ---
 
-import Demo from '../../components/Demo.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
 import Shell from '../../components/Shell.astro';
-import Source from '../../components/Source.astro';
-import ThemePicker from '../../demos/theme-picker';
 
-<Demo file="theme-picker"><ThemePicker client:load /></Demo>
+<Example of="theming/picker" tall />
+
+<Only on="react vue angular">
 
 `preset` changes the colors and corners. `mode` is `light`, `dark` or `system`. Everything inside the provider follows, including popups.
 
+</Only>
+
+<Only on="react-native uni-app">
+
+`preset` changes the colors and corners. `mode` is `light` or `dark`. Everything inside the provider follows, including popups.
+
+</Only>
+
+<Only on="wc">
+
+The theme is three attributes on any element. `data-mk-preset` changes the colors and corners, and `data-mk-mode` is `light` or `dark`. Everything inside follows.
+
+</Only>
+
 ## Follow the operating system
 
-<Source file="theme-system" />
+<Example of="theming/system" code />
+
+<Only on="react vue angular">
 
 With `system`, the server renders light and the browser switches after loading. To avoid that flash, set the mode before the first paint, as described next.
+
+</Only>
+
+<Only on="react vue angular">
 
 ## Without the provider
 
@@ -26,20 +47,60 @@ The theme is three attributes, so you can set them on `html` yourself. This site
 
 <Shell file="theming.css" />
 
+</Only>
+
+<Only on="wc">
+
+## Page colors
+
+The page around the elements can use the same colors:
+
+<Shell file="theming.css" />
+
+</Only>
+
 ## Theme one part of the page
 
-Providers can be nested. A dark sidebar in a light app is a second `MonokProvider` with `mode="dark"`.
+<Only on="!wc">
+
+Providers can be nested. A dark sidebar in a light app is a second provider with `mode="dark"`.<span data-only="react-native"> A nested provider starts again from the defaults, so pass it the language too.</span>
+
+</Only>
+
+<Only on="wc">
+
+Put the attributes on any element inside. A dark sidebar in a light page is an element with `data-mk-mode="dark"` and the two others.
+
+</Only>
+
+<Only on="!react-native">
 
 ## Change single values
 
 Override a [token](/theming/tokens/) to change one color, corner or font.
 
+</Only>
+
 ## Other looks
 
 The repository also holds two experiments, Editorial and Liquid Glass. They style only some of the components, so they are not ready to use.
 
+<Only on="!wc">
+
 ## Props
+
+<Only on="react">
 
 Also accepts every attribute of an HTML `div`, including `ref`.
 
+</Only>
+
+<Only on="vue">
+
+Also accepts every attribute and event of an HTML `div`.
+
+</Only>
+
 <Props of="MonokProviderProps" />
+
+</Only>
