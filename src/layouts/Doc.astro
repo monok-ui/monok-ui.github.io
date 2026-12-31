@@ -14,8 +14,9 @@ const path = Astro.url.pathname;
 const section = sectionFor(path);
 const order = sections.flatMap((entry) => entry.items);
 const index = order.findIndex((item) => item.href === path);
-const previous = order[index - 1];
-const next = order[index + 1];
+// Market components are not in the navigation, so they have no neighbors.
+const previous = index < 0 ? undefined : order[index - 1];
+const next = index < 0 ? undefined : order[index + 1];
 const toc = headings.filter((heading) => heading.depth === 2);
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
@@ -39,10 +40,10 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
       <h1>{frontmatter.title}</h1>
       <p class="lead">{frontmatter.description}</p>
       <slot />
-      <nav class="pager" aria-label="Previous and next page">
+      {(previous || next) && <nav class="pager" aria-label="Previous and next page">
         {previous && <a href={previous.href} rel="prev">Previous: {previous.title}</a>}
         {next && <a href={next.href} rel="next">Next: {next.title}</a>}
-      </nav>
+      </nav>}
       {
         source && (
           <p class="edit-link">

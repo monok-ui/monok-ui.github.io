@@ -1,0 +1,32 @@
+---
+/** Other components to look at next: the same collection first, then the same purpose. */
+import { collections, market } from '../lib/market';
+
+interface Props {
+  slug: string;
+}
+
+const entry = market.find((item) => item.slug === Astro.props.slug)!;
+const collection = collections.find(({ id }) => id === entry.collection);
+const others = market.filter((item) => item !== entry && (collection ? item.collection === entry.collection : item.purpose === entry.purpose)).slice(0, 3);
+---
+
+{
+  others.length > 0 && (
+    <section class="market-others" aria-labelledby="market-others">
+      <h2 id="market-others">{collection ? `More from ${collection.name}` : 'Similar components'}</h2>
+      <div class="market-grid">
+        {others.map((item) => (
+          <article class="market-card">
+            <div class="market-picture" {...collection?.stage}>
+              <a href={`/market/${item.slug}/`} tabindex="-1" aria-hidden="true">
+                <img src={`/market/pictures/${item.slug}.webp`} alt="" width="640" height="480" loading="lazy" />
+              </a>
+            </div>
+            <h3><a href={`/market/${item.slug}/`}>{item.name}</a></h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}

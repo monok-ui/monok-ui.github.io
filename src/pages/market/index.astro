@@ -1,0 +1,18 @@
+---
+import Market from '../../components/Market';
+import Base from '../../layouts/Base.astro';
+import { marketList } from '../../lib/market-list';
+
+/** Enough to fill the first screen. The rest comes from list.json. */
+const first = { ...marketList, items: marketList.items.slice(0, 24) };
+---
+
+<Base title="Market" description="Components in styles of their own. Find one, try it, and copy it into your app." bodyClass="market-page">
+  <main id="content">
+    <div class="market-intro">
+      <h1>Market</h1>
+      <p>Components in styles of their own. <a href="/market/about/">How it works</a></p>
+    </div>
+    <Market client:load first={first} />
+  </main>
+</Base>
