@@ -65,6 +65,9 @@ importers:
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(esbuild@0.28.1)(sass@1.97.3)(yaml@2.9.1)
+      minisearch:
+        specifier: ^7.3.0
+        version: 7.3.0
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -123,6 +126,9 @@ importers:
       '@types/react-native-web':
         specifier: ^0.19.2
         version: 0.19.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.8)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -2885,6 +2891,9 @@ packages:
     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
     engines: {node: '>=18'}
 
+  minisearch@7.3.0:
+    resolution: {integrity: sha512-dFOn261UbRa6cNNnqBCclMQhxfsCKj1RoiYADll9z38mk0Usk791AASyc3iznUCXTmzRu7W0Gpd+tQJ6hlzKdQ==}
+
   mitt@3.0.1:
     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
 
@@ -4451,8 +4460,7 @@ snapshots:
   '@harperfast/extended-iterable@1.0.7':
     optional: true
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -6135,6 +6143,8 @@ snapshots:
 
   mimic-function@5.0.1: {}
 
+  minisearch@7.3.0: {}
+
   mitt@3.0.1: {}
 
   mri@1.2.0: {}
@@ -6604,7 +6614,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 22.20.8
-    optional: true
 
   shiki@4.8.2:
     dependencies:

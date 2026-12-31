@@ -58,6 +58,7 @@ function createHost(): ts.CompilerHost {
 }
 
 const inPackage = (name: string, ...rest: string[]) => path.join(packages, name, ...rest).replaceAll('\\', '/');
+const resolveInPackage = (name: string, file: string) => (path.isAbsolute(file) ? file.replaceAll('\\', '/') : inPackage(name, file));
 /** A file in the platform's own package, or `../../<package>/src/...` for a type it shares. */
 
 // ---------------------------------------------------------------------------------------------
@@ -551,7 +552,7 @@ export interface Target {
 export function openSources(targets: Target[]): void {
   const roots = new Set<string>();
   for (const target of targets) {
-    roots.add(inPackage('react/src', target.react.file));
+    roots.add(resolveInPackage('react/src', target.react.file));
     if (target.vue) roots.add(inPackage('vue/src', target.vue.file));
     if (target.angular) roots.add(inPackage('angular/src', target.angular.file));
     if (target['react-native']) roots.add(inPackage('react-native/src', target['react-native'].file));
@@ -580,7 +581,7 @@ export function readApi(target: Target, platform: string): Api | null {
   switch (platform) {
     case 'react': {
       const { file, name = target.name, component } = target.react;
-      return { name: component ?? name, tables: isType(readInterface(inPackage('react/src', file), name, component), 'Props') };
+      return { name: component ?? name, tables: isType(readInterface(resolveInPackage('react/src', file), name, component), 'Props') };
     }
     case 'react-native': {
       const at = target['react-native'];

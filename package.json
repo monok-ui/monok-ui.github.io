@@ -14,9 +14,10 @@
     "build": "pnpm run generate && pnpm run build:frames && astro build",
     "build:frames": "node scripts/build-elements.ts && node scripts/build-uni-app.ts",
     "preview": "astro preview --host 127.0.0.1 --port 4322",
-    "generate": "node scripts/generate-props.ts && node scripts/generate-examples.ts && node scripts/generate-search.ts",
+    "generate": "node scripts/generate-market.ts && node scripts/generate-previews.ts && node scripts/generate-props.ts && node scripts/generate-examples.ts && node scripts/generate-search.ts",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-site.ts",
+    "pictures": "node scripts/take-pictures.ts",
     "test": "playwright test",
     "verify": "pnpm run build && pnpm run typecheck && pnpm run check && pnpm run test"
   },
@@ -39,6 +40,7 @@
     "@monok-ui/vue": "link:../monok-ui/packages/vue",
     "@monok-ui/wc": "link:../monok-ui/packages/wc",
     "astro": "^7.5.3",
+    "minisearch": "^7.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.94.0",
@@ -60,6 +62,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/react-native-web": "^0.19.2",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vite": "^8.4.2"
   },

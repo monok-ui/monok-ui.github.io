@@ -21,6 +21,9 @@ interface Entry {
 
 const { of } = Astro.props;
 const entries = api[of] as Record<string, Entry>;
+const shown = Object.keys(entries).length === 1
+  ? [{ id: undefined as string | undefined, entry: Object.values(entries)[0]! }]
+  : platforms.flatMap((platform) => (entries[platform.id] ? [{ id: platform.id, entry: entries[platform.id]! }] : []));
 /** Splits a description so `code` can be marked up. Odd parts are code. */
 const parts = (text: string) => text.split('`');
 /** What the first and last columns hold differs: events carry values, markup has no default. */
@@ -37,11 +40,8 @@ const columns: Record<string, { type: string; fallback: string | null }> = {
 ---
 
 {
-  platforms.map((platform) => {
-    const entry = entries[platform.id];
-    if (!entry) return null;
-    return (
-      <div class="variant" data-only={platform.id}>
+  shown.map(({ id, entry }) => (
+    <div class="variant" data-only={id}>
         {entry.tables.map((table, index) => {
           const { fallback } = columns[table.title] ?? { fallback: null };
           // The section heading says "Props" already, so only another kind of table names itself.
@@ -81,6 +81,5 @@ const columns: Record<string, { type: string; fallback: string | null }> = {
           );
         })}
       </div>
-    );
-  })
+    ))
 }

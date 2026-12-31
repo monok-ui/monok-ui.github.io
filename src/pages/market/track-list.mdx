@@ -1,0 +1,47 @@
+---
+layout: ../../layouts/Doc.astro
+title: TrackList
+description: Tracks to choose from, with moving bars on the one that plays.
+---
+
+import MarketDemo from '../../components/MarketDemo.astro';
+import MarketFacts from '../../components/MarketFacts.astro';
+import MarketFit from '../../components/MarketFit.astro';
+import MarketInstall from '../../components/MarketInstall.astro';
+import MarketMore from '../../components/MarketMore.astro';
+import Props from '../../components/Props.astro';
+import TrackListBasic from '../../market/track-list';
+
+<MarketDemo file="track-list" collection="nocturne"><TrackListBasic client:load /></MarketDemo>
+
+Press a track to play it, and again to pause. `TrackList` reports the press and shows the state you pass. `tracks` in this example is the same list as for [PlayerCard](/market/player-card/).
+
+<MarketFacts slug="track-list" />
+
+## When to use it
+
+<MarketFit slug="track-list" />
+
+## Add it to your app
+
+<MarketInstall slug="track-list" />
+
+The space between the rows is the CSS variable `--mk-track-list-gap`.
+
+## Accessibility
+
+- It is a list of buttons, so screen readers say how many tracks there are.
+- Each button starts with what it does: "Play" or "Pause". Pass `labels` to translate both.
+- With reduced motion the bars stand still.
+
+## Props
+
+Also accepts the attributes of an HTML `ul`, including `ref`.
+
+<Props of="TrackListProps" />
+
+### Track
+
+<Props of="Track" />
+
+<MarketMore slug="track-list" />

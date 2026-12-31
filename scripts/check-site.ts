@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { redirects } from '../redirects.mjs';
 import { platforms } from '../src/lib/platforms.ts';
+import { market } from '../src/lib/market.ts';
+import { pictureOf } from './picture-of.ts';
 import { components, sections } from '../src/lib/site.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -55,6 +57,18 @@ for (const { slug, name, platforms: available } of components) {
   if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
 }
 
+const pictures: Record<string, string> = JSON.parse(read('public/market/pictures/taken.json'));
+for (const { slug, name } of market) {
+  const page = read(`src/pages/market/${slug}.mdx`);
+  for (const part of ['MarketDemo file', 'MarketFacts slug', 'MarketFit slug', 'MarketInstall slug']) {
+    if (!page.includes(`<${part}="${slug}"`)) problems.push(`${name}: the page has no ${part.split(' ')[0]}`);
+  }
+  if (!/<Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
+  if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
+  if (!fs.existsSync(path.join(root, `public/market/pictures/${slug}.webp`))) problems.push(`${name}: no picture. Run \`pnpm run pictures ${slug}\``);
+  else if (pictures[slug] !== pictureOf(slug)) problems.push(`${name}: the picture is out of date. Run \`pnpm run pictures ${slug}\``);
+}
+
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
 const allowed: Record<string, RegExp> = {
@@ -83,10 +97,11 @@ for (const file of examples) {
 
 // 3. CSS variables named on the site exist in the published stylesheet.
 const stylesheet = fs.readFileSync(path.join(root, 'node_modules/@monok-ui/react/dist/styles.css'), 'utf8');
+const marketStyles = list('src/market/components').filter((file) => file.endsWith('.css')).map((file) => read(`src/market/components/${file}`)).join('\n');
 const swatches = [...read('src/components/Swatches.astro').matchAll(/^ {2}\['([\w-]+)'/gm)].map(([, name]) => `--mk-solid-${name}`);
 const mentioned = [sources, ...list('src/snippets').map((file) => read(`src/snippets/${file}`))].join('\n').match(/--mk-[\w-]+/g) ?? [];
 for (const token of new Set([...swatches, ...mentioned])) {
-  if (!stylesheet.includes(`${token}:`)) problems.push(`${token} is not in styles.css`);
+  if (!stylesheet.includes(`${token}:`) && !marketStyles.includes(token)) problems.push(`${token} is not in a stylesheet`);
 }
 
 // 4. Internal links and anchors resolve, and every page is in the navigation.
@@ -96,8 +111,8 @@ for (const file of fs.readdirSync(dist, { recursive: true, encoding: 'utf8' })) 
   if (url.endsWith('/index.html')) pages.set(url.replace(/index\.html$/, ''), fs.readFileSync(path.join(dist, file), 'utf8'));
 }
 const isRedirect = (html: string) => /http-equiv="refresh"/i.test(html);
-// The uni-app examples are an app of their own, shown inside the pages.
-const real = [...pages].filter(([url, html]) => !isRedirect(html) && url !== '/uni-app/');
+// The uni-app examples and market previews are shown in frames, not visited as site pages.
+const real = [...pages].filter(([url, html]) => !isRedirect(html) && url !== '/uni-app/' && !url.startsWith('/market/preview/'));
 let links = 0;
 for (const [url, html] of real) {
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
@@ -105,6 +120,7 @@ for (const [url, html] of real) {
     links += 1;
     const target = new URL(href!.replaceAll('&amp;', '&'), `https://site.test${url}`);
     const html2 = pages.get(target.pathname);
+    if (!html2 && path.extname(target.pathname) && fs.existsSync(path.join(dist, target.pathname))) continue;
     if (!html2) problems.push(`${url} links to missing ${href}`);
     else if (isRedirect(html2)) problems.push(`${url} links to ${href}, which redirects`);
     else if (target.hash && !html2.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`)) {
@@ -112,7 +128,7 @@ for (const [url, html] of real) {
     }
   }
 }
-const navigation = new Set(sections.flatMap((section) => section.items.map((item) => item.href)));
+const navigation = new Set([...sections.flatMap((section) => section.items.map((item) => item.href)), ...market.map(({ slug }) => `/market/${slug}/`)]);
 for (const [url] of real) if (url !== '/' && !navigation.has(url)) problems.push(`${url} is not in the navigation`);
 
 // 5. Every URL the old site published still leads somewhere.

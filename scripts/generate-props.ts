@@ -6,12 +6,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { platforms } from '../src/lib/platforms.ts';
 import { components } from '../src/lib/site.ts';
-import { openSources, readApi, undocumented, type Api } from './lib/api.ts';
+import { openSources, readApi, undocumented, type Api, type Target } from './lib/api.ts';
 import { findTargets, isShared } from './lib/targets.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const output = path.join(root, 'src/generated/api.json');
 const all = platforms.map((platform) => platform.id);
+/** Market components, copied here by generate-market.ts. */
+const nocturne = path.join(root, 'src/market/components/monok/nocturne');
+
+const marketTargets: Target[] = [
+  { name: 'PlayerCardProps', react: { file: path.join(nocturne, 'PlayerCard.tsx'), component: 'PlayerCard' } },
+  { name: 'WaveformProps', react: { file: path.join(nocturne, 'Waveform.tsx'), component: 'Waveform' } },
+  { name: 'TrackListProps', react: { file: path.join(nocturne, 'TrackList.tsx'), component: 'TrackList' } },
+  { name: 'Track', react: { file: path.join(nocturne, 'TrackList.tsx') } },
+  { name: 'GlowTileProps', react: { file: path.join(nocturne, 'GlowTile.tsx'), component: 'GlowTile' } },
+];
+const marketNames = new Set(marketTargets.map((target) => target.name));
 
 /** Parts of another component, such as the items of a list, follow the platforms of their owner. */
 const owners: Record<string, string> = {
@@ -29,6 +40,7 @@ const providers: Record<string, string[]> = {
   MonokI18nProvider: ['react', 'vue'],
 };
 function platformsOf(name: string): string[] {
+  if (marketNames.has(name)) return ['react'];
   const base = name.replace(/Props$/, '');
   if (providers[base]) return providers[base];
   const component = components.find((it) => it.name === (owners[name] ?? owners[base] ?? base));
@@ -36,7 +48,7 @@ function platformsOf(name: string): string[] {
   return component.platforms ?? all;
 }
 
-const targets = findTargets(platformsOf);
+const targets = [...findTargets(platformsOf), ...marketTargets];
 openSources(targets);
 
 const api: Record<string, Record<string, Api>> = {};

@@ -66,8 +66,8 @@ export const redirects = {
   '/reference/mcp': '/advanced/mcp/',
   '/reference/registry-schema': '/advanced/cli/',
   '/reference/tokens': '/theming/tokens/',
-  '/marketplace': '/components/',
-  '/marketplace/website': '/components/',
+  '/marketplace': '/market/',
+  '/marketplace/website': '/market/',
   '/marketplace/examples/flagship-app.html': '/components/',
   '/marketplace/examples/marketplace-catalog.html': '/components/',
   '/marketplace/examples/compiled-css-demo.html': '/components/'

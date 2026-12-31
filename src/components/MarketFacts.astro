@@ -1,0 +1,25 @@
+---
+/** State, platforms, origin and license of a market component. */
+import facts from '../generated/market.json';
+import { collections, market } from '../lib/market';
+import { platforms } from '../lib/platforms';
+
+interface Props {
+  slug: keyof typeof facts;
+}
+
+const { slug } = Astro.props;
+const entry = market.find((item) => item.slug === slug)!;
+const collection = collections.find(({ id }) => id === entry.collection);
+const { maturity, license, needs, version, platforms: available } = facts[slug];
+const names: Record<string, string> = { react: 'React' };
+---
+
+<dl class="facts">
+  {collection && <div><dt>Collection</dt><dd><a href={`/market/${collection.id}/`}>{collection.name}</a></dd></div>}
+  <div><dt>Platforms</dt><dd>{platforms.filter(({ id }) => available.includes(id)).map(({ name }) => name).join(', ')}</dd></div>
+  <div><dt>State</dt><dd>{maturity[0]!.toUpperCase() + maturity.slice(1)}, version {version}</dd></div>
+  <div><dt>Needs</dt><dd>{needs.map((name) => names[name] ?? name).join(', ')}</dd></div>
+  <div><dt>Origin</dt><dd>{entry.origin}</dd></div>
+  <div><dt>License</dt><dd>{license}</dd></div>
+</dl>

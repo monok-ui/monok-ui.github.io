@@ -1,0 +1,37 @@
+---
+/** The area around a running example, without the rest of the site. Shown in a frame by the market. */
+import '@fontsource-variable/mona-sans/wdth.css';
+import '@monok-ui/react/styles.css';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  stage: Record<string, string>;
+}
+
+const { title, stage } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <style is:inline>
+      @layer base, monok.tokens, monok.components, site;
+    </style>
+    <script is:inline src="/theme.js"></script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class="demo-stage market-stage preview-stage" {...stage}><slot /></main>
+    <script>
+      // One sound at a time, also when several previews are open.
+      const channel = new BroadcastChannel('monok-preview');
+      const pause = () => document.querySelectorAll('audio').forEach((audio) => audio.pause());
+      document.addEventListener('play', () => channel.postMessage('play'), true);
+      channel.addEventListener('message', pause);
+    </script>
+  </body>
+</html>
