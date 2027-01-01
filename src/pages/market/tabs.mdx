@@ -13,11 +13,11 @@ import Props from '../../components/Props.astro';
 
 Use tabs when people need one panel at a time. If they compare panels, show both. If each panel has its own address, use links.
 
-<Only on="react vue angular wc">
+<Only on="react vue angular">
 
 ## Vertical, with manual activation
 
-By default, arrow keys select a tab as they move. If showing a panel is slow, set <code data-only="react angular">activationMode="manual"</code><code data-only="vue wc">activation-mode="manual"</code> so the panel changes only on <kbd>Enter</kbd> or <kbd>Space</kbd>.
+By default, arrow keys select a tab as they move. If showing a panel is slow, set <code data-only="react angular">activationMode="manual"</code><code data-only="vue">activation-mode="manual"</code> so the panel changes only on <kbd>Enter</kbd> or <kbd>Space</kbd>.
 
 <Example of="tabs/vertical" />
 
@@ -25,7 +25,7 @@ By default, arrow keys select a tab as they move. If showing a panel is slow, se
 
 ## What happens to hidden panels
 
-<Only on="react wc vue angular">
+<Only on="react vue angular">
 
 Hidden panels keep their state, so a half-filled form survives a switch.
 
@@ -33,17 +33,17 @@ Hidden panels keep their state, so a half-filled form survives a switch.
 
 <Only on="react vue angular">
 
-To load a panel only when it is needed, control <Name of="TabsProps.value" except="react-native uni-app wc" /> and render its content conditionally.
+To load a panel only when it is needed, control <Name of="TabsProps.value" except="react-native" /> and render its content conditionally.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 Only the selected panel is there, so it starts again after a switch. Keep what people typed in your own state.
 
 </Only>
 
-<Only on="react vue angular wc">
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -55,7 +55,7 @@ Only the selected panel is there, so it starts again after a switch. Keep what p
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 ## Accessibility
 

@@ -23,13 +23,7 @@ Pass `onClose` and a close button appears. The alert then hides itself. To decid
 
 <Only on="vue angular">
 
-Set `closable` and a close button appears. The alert then hides itself and sends <Name of="AlertProps.onClose" except="react react-native uni-app" />. To decide yourself when it hides, control it with `open`.
-
-</Only>
-
-<Only on="uni-app">
-
-Set `dismissible` and a close button appears. The alert then hides itself and sends `@dismiss`.
+Set `closable` and a close button appears. The alert then hides itself and sends <Name of="AlertProps.onClose" except="react react-native" />. To decide yourself when it hides, control it with `open`.
 
 </Only>
 
@@ -43,14 +37,14 @@ Set `dismissible` and a close button appears. The alert then hides itself and se
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 - `danger` and `warning` alerts interrupt the screen reader. The other tones wait until it is done talking.
 
 </Only>
 
 - Screen readers announce a message that appears after the page has loaded. One that is there from the start is read in its place.
-- The text has to carry the meaning.<span data-only="!uni-app"> The icon is decoration.</span>
+- The text has to carry the meaning. The icon is decoration.
 
 ## Props
 

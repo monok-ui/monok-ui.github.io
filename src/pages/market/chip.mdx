@@ -12,7 +12,7 @@ import Props from '../../components/Props.astro';
 
 Use a chip to toggle a filter, show a selected tag, or list values the reader can remove one by one.
 
-<Only on="!angular uni-app">
+<Only on="!angular">
 
 Without `onSelectedChange` or `onRemove`, a chip is static text. Pass `onSelectedChange` to turn it into a toggle button, and pass `onRemove` to add a remove button at its end.
 
@@ -21,12 +21,6 @@ Without `onSelectedChange` or `onRemove`, a chip is static text. Pass `onSelecte
 <Only on="angular">
 
 Without a listener for `(selectedChange)` or `(remove)`, a chip is static text. Listen to `(selectedChange)` to turn it into a toggle button, and to `(remove)` to add a remove button at its end.
-
-</Only>
-
-<Only on="uni-app">
-
-A chip is static text until you set `interactive` for a toggle button, or `removable` for a remove button at its end. `v-model:selected` holds whether it is on, and `on-remove` runs when it is removed.
 
 </Only>
 
@@ -43,7 +37,7 @@ A chip that can only be removed takes the focus too, unless it is `disabled`.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 ## Accessibility
 

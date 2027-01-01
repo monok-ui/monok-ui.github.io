@@ -19,9 +19,9 @@ Ask only when there is no way back. If people can undo the action, do it at once
 
 Return a promise from <Name of="AlertDialogProps.onConfirm" /> and the question stays open until it resolves. When the promise rejects, the question stays, so people can try again. <Name of="AlertDialogProps.onError" /> receives the reason.
 
-<Only on="vue angular uni-app">
+<Only on="vue angular">
 
-For an action that does not take time, listen to <span data-only="vue uni-app">`@confirm`</span><span data-only="angular">`(confirm)`</span>.
+For an action that does not take time, listen to <span data-only="vue">`@confirm`</span><span data-only="angular">`(confirm)`</span>.
 
 </Only>
 
@@ -38,7 +38,7 @@ For an action that does not take time, listen to <span data-only="vue uni-app">`
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 - A press beside the question does nothing.<span data-only="react-native"> The Android back button means cancel.</span>
 - Screen readers announce it as an alert, with the title and the description.

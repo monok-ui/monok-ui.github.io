@@ -23,7 +23,7 @@ export const designs: DesignStyle[] = [
     package: '@monok-ui/design-sculpted-solid',
     cssImport: '@monok-ui/react/styles.css',
     summary: 'Zero-blur tactile surfaces, inset hairlines, and calibrated contrast.',
-    platforms: ['react', 'vue', 'angular', 'react-native', 'uni-app', 'wc'],
+    platforms: ['react', 'vue', 'angular', 'react-native'],
   },
   {
     id: 'glass',
@@ -32,7 +32,7 @@ export const designs: DesignStyle[] = [
     package: '@monok-ui/design-liquid-glass',
     cssImport: '@monok-ui/design-liquid-glass/core.css',
     summary: 'Optical translucent glass for floating chrome with solid fallbacks.',
-    platforms: ['react', 'vue', 'angular', 'react-native', 'uni-app', 'wc'],
+    platforms: ['react', 'vue', 'angular', 'react-native'],
   },
   {
     id: 'nocturne',
@@ -41,7 +41,7 @@ export const designs: DesignStyle[] = [
     package: '@monok-ui/design-nocturne',
     cssImport: '@monok-ui/design-nocturne/index.css',
     summary: 'Opaque graphite panels, thin lit edges, and colored light.',
-    platforms: ['react', 'vue', 'angular', 'wc'],
+    platforms: ['react', 'vue', 'angular'],
     components: ['button'],
   },
 ];

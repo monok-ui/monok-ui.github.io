@@ -141,9 +141,7 @@
   [data-platform='react'] [data-only]:not([data-only~='react']),
   [data-platform='vue'] [data-only]:not([data-only~='vue']),
   [data-platform='angular'] [data-only]:not([data-only~='angular']),
-  [data-platform='react-native'] [data-only]:not([data-only~='react-native']),
-  [data-platform='uni-app'] [data-only]:not([data-only~='uni-app']),
-  [data-platform='wc'] [data-only]:not([data-only~='wc']) {
+  [data-platform='react-native'] [data-only]:not([data-only~='react-native']) {
     display: none;
   }
 
@@ -151,9 +149,7 @@
   [data-platform='react'] a[data-only]:not([data-only~='react']),
   [data-platform='vue'] a[data-only]:not([data-only~='vue']),
   [data-platform='angular'] a[data-only]:not([data-only~='angular']),
-  [data-platform='react-native'] a[data-only]:not([data-only~='react-native']),
-  [data-platform='uni-app'] a[data-only]:not([data-only~='uni-app']),
-  [data-platform='wc'] a[data-only]:not([data-only~='wc']) {
+  [data-platform='react-native'] a[data-only]:not([data-only~='react-native']) {
     display: revert-layer;
     opacity: 0.55;
   }
@@ -579,7 +575,7 @@
     border-radius: 0;
   }
 
-  /* Phones and plain HTML run in a frame of their own. */
+  /* Phone examples run in a frame of their own. */
   .demo-stage.framed {
     padding-block: 28px;
   }

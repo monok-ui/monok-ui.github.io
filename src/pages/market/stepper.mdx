@@ -13,21 +13,11 @@ import Props from '../../components/Props.astro';
 
 It only shows progress. Which step is current, and what each step contains, is up to your app.
 
-<Only on="!uni-app">
-
-Use <Name of="StepperProps.onStepClick" except="uni-app" /> and people can go back to a finished step. Steps that are still to come are never clickable.
-
-</Only>
-
-<Only on="uni-app">
-
-Set `interactive` and listen to `@select`, and people can tap a step. Every step without `disabled` can be tapped, so disable those that are still to come.
-
-</Only>
+Use <Name of="StepperProps.onStepClick" /> and people can go back to a finished step. Steps that are still to come are never clickable.
 
 ## Vertical
 
-Use it when the steps need more explanation, or in a narrow column. <span data-only="react vue angular uni-app">On a phone, a horizontal stepper turns vertical by itself.</span>
+Use it when the steps need more explanation, or in a narrow column. <span data-only="react vue angular">On a phone, a horizontal stepper turns vertical by itself.</span>
 
 <Example of="stepper/vertical" />
 

@@ -35,12 +35,6 @@ Pass a function as the content to get `close`. The popover also closes on a touc
 
 </Only>
 
-<Only on="uni-app">
-
-Close it from the content with `v-model:open`. The popover also closes on a tap outside.
-
-</Only>
-
 For actions, use [DropdownMenu](/market/dropdown-menu/). When people must answer before going on, use [Dialog](/market/dialog/).
 
 ## Choose a side
@@ -53,7 +47,7 @@ For actions, use [DropdownMenu](/market/dropdown-menu/). When people must answer
 
 <Only on="react vue angular">
 
-- Focus moves to the first field or button inside, and returns to the trigger on close. Use <Name of="PopoverProps.initialFocusRef" except="react-native uni-app" /> to pick another element.
+- Focus moves to the first field or button inside, and returns to the trigger on close. Use <Name of="PopoverProps.initialFocusRef" except="react-native" /> to pick another element.
 - The popover is named after its trigger. Pass `aria-label` to give it a better name.
 
 </Only>
@@ -61,12 +55,6 @@ For actions, use [DropdownMenu](/market/dropdown-menu/). When people must answer
 <Only on="react-native">
 
 - Pass `aria-label` to name the popover for screen readers.
-
-</Only>
-
-<Only on="uni-app">
-
-- Pass `label` to name the popover for screen readers.
 
 </Only>
 

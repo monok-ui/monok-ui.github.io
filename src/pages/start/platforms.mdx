@@ -16,10 +16,8 @@ All platforms use the same state machines, so a component opens, closes and sele
 | Vue 3.5 | All | The same tests as React |
 | Angular 17.1 and newer | All | The same tests as React, on Angular 19 |
 | React Native 0.73 and newer | All but HoverCard | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, and in Chrome through react-native-web |
-| uni-app with Vue 3 | All but HoverCard, CommandPalette, ScrollEdge and EditMenu | As a phone web page. The WeChat build is compiled, not run |
-| Plain HTML | Button, Checkbox, Switch, Dialog, Tabs and Tooltip | Chrome, Firefox and WebKit, mouse and keyboard |
 
-WebKit is the engine inside Safari, not Safari itself. Nothing has been tested in WeChat itself or on a physical phone.
+WebKit is the engine inside Safari, not Safari itself. Nothing has been tested on a physical phone.
 
 ## How the examples run here
 
@@ -27,8 +25,6 @@ Each example is one file, and the code you copy is the code that runs above it.
 
 - React, Vue and Angular run in the page.
 - React Native runs through react-native-web, on a phone screen. A real phone adds its own scrolling, keyboard and haptics.
-- uni-app runs as its web build, on a phone screen. A mini-program looks the same but has its own limits.
-- HTML runs in a page of its own.
 
 ## How names differ
 
@@ -64,24 +60,5 @@ React names are used as they are.
 - Tooltips open on a long press, and menus and dialogs close with the Android back button.
 - `useRnMachine` connects a [state machine](/advanced/state-machines/) to a component.
 - Props that only mean something in a browser, such as `name` and `required` on a checkbox, are accepted and do nothing.
-
-</Only>
-
-<Only on="uni-app">
-
-- Values use `v-model`, and open states use `v-model:open`. In a template, write names with dashes: `done-label`.
-- Select, Combobox, DropdownMenu and DatePicker open as a sheet from the bottom, as people expect on a phone.
-- `href` never opens a page by itself. Listen to the event and navigate with `uni.navigateTo` or `uni.switchTab`.
-- Work that takes time goes in `action`, which can return a promise.
-
-</Only>
-
-<Only on="wc">
-
-- You write the markup, with `data-part` on each part. The element adds roles, state and keyboard support to it.
-- Attributes that start with `default-` set the state at the start. Without that word, they set it for good, and you change it yourself.
-- Everything that happens is an event: `mk-press`, `mk-change` and `mk-open-change`.
-
-Input, Select, Combobox, DropdownMenu, Popover and Toast are missing on purpose. They create and remove elements, and doing that inside another framework's markup breaks its updates. Use that framework's own package, or the [state machines](/advanced/state-machines/) directly.
 
 </Only>

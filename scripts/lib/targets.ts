@@ -2,8 +2,8 @@
  * The components and types with a table on the site, and where each platform keeps them.
  *
  * Platforms follow one naming scheme: `SelectProps` in React is `MkSelect` in Vue,
- * `MkSelectComponent` in Angular, `NativeSelectProps` or `SelectProps` in React Native and
- * `mk-select` in uni-app. Only names that break it are written down here.
+ * `MkSelectComponent` in Angular and `NativeSelectProps` or `SelectProps` in React Native.
+ * Only names that break it are written down here.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,33 +121,19 @@ const react: Array<[name: string, file: string, component?: string]> = [
 ];
 
 /** Names that differ from the scheme. `null`: the platform has no such type. */
-const names: Record<string, Partial<Record<'vue' | 'angular' | 'react-native' | 'uni-app', string | null>>> = {
-  RadioOption: { 'uni-app': 'MkRadioItem' },
-  SelectItem: { 'uni-app': 'MkOption' },
-  ComboboxItem: { 'uni-app': 'MkOption' },
-  DropdownMenuItem: { vue: 'VueMenuItem', angular: 'MkMenuItem', 'react-native': 'NativeMenuItem', 'uni-app': 'MkMenuEntry' },
+const names: Record<string, Partial<Record<'vue' | 'angular' | 'react-native', string | null>>> = {
+  DropdownMenuItem: { vue: 'VueMenuItem', angular: 'MkMenuItem', 'react-native': 'NativeMenuItem' },
   CommandPaletteItem: { vue: 'VueCommandItem', angular: 'MkCommandItem' },
-  TabOption: { vue: 'VueTabItem', angular: 'MkTabItem', 'uni-app': 'MkTabItem' },
-  ToggleOption: { 'uni-app': 'MkToggleGroupItem' },
-  AccordionOption: { vue: 'VueAccordionItem', angular: 'MkAccordionItem', 'uni-app': 'MkAccordionItem' },
-  StepperStep: { 'uni-app': 'MkStepperItem' },
+  TabOption: { vue: 'VueTabItem', angular: 'MkTabItem' },
+  AccordionOption: { vue: 'VueAccordionItem', angular: 'MkAccordionItem' },
   SwipeAction: { angular: 'SwipeActionRef' },
   ActionSheetItem: { vue: 'ActionSheetItemRef', angular: 'ActionSheetItemRef' },
-  MonokProviderProps: { vue: 'MonokProvider', angular: 'MonokProviderDirective', 'react-native': 'MonokNativeProviderProps', 'uni-app': 'mk-provider' },
-  MonokI18nProviderProps: { vue: 'MonokI18nProvider', angular: null, 'react-native': null, 'uni-app': null },
+  MonokProviderProps: { vue: 'MonokProvider', angular: 'MonokProviderDirective', 'react-native': 'MonokNativeProviderProps' },
+  MonokI18nProviderProps: { vue: 'MonokI18nProvider', angular: null, 'react-native': null },
 };
 
 /** The same declaration on every platform. */
 const shared = new Set(['ToastOptions', 'ListIndexItem', 'WheelColumn', 'WheelItem']);
-/** Files of the custom elements for plain HTML. */
-const elements: Record<string, string> = {
-  ButtonProps: 'button.ts',
-  CheckboxProps: 'checkbox.ts',
-  SwitchProps: 'switch.ts',
-  DialogProps: 'dialog.ts',
-  TabsProps: 'tabs.ts',
-  TooltipProps: 'tooltip.ts',
-};
 
 type Files = Array<{ file: string; text: string }>;
 const read = (folder: string, pattern: RegExp): Files =>
@@ -173,7 +159,6 @@ export function findTargets(platformsOf: (name: string) => string[]): Target[] {
   const vue = [...read('vue/src', /\.ts$/), ...dom];
   const angular = [...read('angular/src', /\.ts$/), ...dom];
   const native = read('react-native/src', /\.tsx?$/);
-  const uni = read('mp/sfc', /\.(vue|ts)$/);
   const problems: string[] = [];
 
   const targets = react.map(([name, file, component]): Target => {
@@ -226,15 +211,6 @@ export function findTargets(platformsOf: (name: string) => string[]): Target[] {
       typed ? { ...typed, component: isProps ? nativeComponent : undefined } : written && { ...written, component: base },
       nativeNames
     );
-    const uniNames = pick('uni-app', [isProps ? `mk-${kebab(base)}` : `Mk${base}`]);
-    if (isProps) {
-      const tag = uniNames.find((it) => fs.existsSync(path.join(packages, 'mp/sfc', `${it}.vue`)));
-      target['uni-app'] = expect('uni-app', tag ? { tag } : undefined, uniNames);
-    } else {
-      const found = holds(uni, declared, uniNames);
-      target['uni-app'] = expect('uni-app', found ? { tag: found.file, type: found.name } : undefined, uniNames);
-    }
-    if (elements[name]) target.wc = { file: elements[name] };
     return target;
   });
   if (problems.length > 0) throw new Error(`Types that moved or were renamed:\n  ${problems.join('\n  ')}`);

@@ -22,19 +22,10 @@ const exists = (file: string) => examples.includes(file);
 /** Examples a platform cannot show, and why. The page hides that part for it. */
 const impossible: Record<string, string> = {
   'select/scroll react-native': 'the open list covers the screen, so nothing behind it scrolls',
-  'select/scroll uni-app': 'the list opens as a sheet, so nothing behind it scrolls',
   'sheet/sides react-native': 'a sheet always opens from the bottom',
-  'sheet/sides uni-app': 'a sheet always opens from the bottom',
   'tabs/vertical react-native': 'tabs are always in a row',
-  'tabs/vertical uni-app': 'tabs are always in a row',
   'pagination/links react-native': 'there are no links',
-  'pagination/links uni-app': 'there are no links',
-  'combobox/remote uni-app': 'the component keeps the typed text to itself',
   'forms/native react-native': 'there is no form element',
-  'forms/native wc': 'the page explains it in words',
-  'forms/hook wc': 'the elements do not take part in forms',
-  'languages/picker wc': 'the elements have no text',
-  'languages/messages wc': 'the elements have no text',
 };
 for (const { slug, name, platforms: available } of components) {
   const page = read(`src/pages/market/${slug}.mdx`);
@@ -62,8 +53,6 @@ const allowed: Record<string, RegExp> = {
   vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(vue|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
   angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(angular|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
   'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(react-native|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
-  'uni-app': /^(vue|@dcloudio\/uni-app|@monok-ui\/(mp|core|design-[\w-]+)(\/.+)?)$/,
-  wc: /^@monok-ui\/(wc|core|design-[\w-]+)(\/.+)?$/,
 };
 for (const file of examples) {
   const code = read(`src/examples/${file}`);
@@ -108,8 +97,7 @@ for (const file of fs.readdirSync(dist, { recursive: true, encoding: 'utf8' })) 
   if (url.endsWith('/index.html')) pages.set(url.replace(/index\.html$/, ''), fs.readFileSync(path.join(dist, file), 'utf8'));
 }
 const isRedirect = (html: string) => /http-equiv="refresh"/i.test(html);
-// The uni-app examples are shown in frames, not visited as site pages.
-const real = [...pages].filter(([url, html]) => !isRedirect(html) && url !== '/uni-app/');
+const real = [...pages].filter(([url, html]) => !isRedirect(html));
 let links = 0;
 for (const [url, html] of real) {
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {

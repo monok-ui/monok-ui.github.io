@@ -2,8 +2,6 @@
  * Turns the files in `src/examples` into what the pages need to run them:
  *
  * - `src/generated/examples/<component>/<example>.astro` starts the example of every platform.
- * - `uni-app/src` gets one page per uni-app example. `pnpm run build:uni-app` compiles them.
- * - `src/generated/frames.json` holds the pages around the plain HTML examples.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +10,6 @@ import { platforms } from '../src/lib/platforms.ts';
 const root = path.resolve(import.meta.dirname, '..');
 const examples = path.join(root, 'src/examples');
 const generated = path.join(root, 'src/generated');
-const uniApp = path.join(root, 'uni-app/src');
 const fileOf = Object.fromEntries(platforms.map(({ id, file }) => [id, file]));
 
 /** Writes only what changed, so the dev server does not reload everything. */
@@ -48,8 +45,6 @@ const pagesText = fs
   .join('\n');
 const codeOnly = (name: string) => pagesText.includes(`<Example of="${name}" code`);
 
-const pages: string[] = [];
-const frames: Record<string, string> = {};
 for (const { component, example, has } of all) {
   if (codeOnly(`${component}/${example}`)) continue;
   const from = `../../../examples/${component}/${example}`;
@@ -99,47 +94,7 @@ for (const { component, example, has } of all) {
     path.join(generated, 'examples', component, `${example}.astro`),
     `---\n${imports.join('\n')}\n\ninterface Props {\n  platform: string;\n}\n\nconst { platform } = Astro.props;\n---\n\n${markup.join('\n')}\n`
   );
-
-  if (has('uni-app')) {
-    const name = `${component}-${example}`;
-    pages.push(name);
-    // Copied, because uni-app only compiles components inside its own folder.
-    write(path.join(uniApp, 'examples', `${name}.vue`), fs.readFileSync(path.join(examples, component, example, fileOf['uni-app']!), 'utf8'));
-    write(
-      path.join(uniApp, 'pages', `${name}.vue`),
-      `<template>
-  <mk-provider :design="design" :mode="mode">
-    <view class="screen"><example /></view>
-  </mk-provider>
-</template>
-
-<script setup lang="ts">
-import Example from '../examples/${name}.vue';
-import { useSiteDesign, useSiteMode } from '../site-mode';
-
-const design = useSiteDesign();
-const mode = useSiteMode();
-</script>
-`
-    );
-  }
-  if (has('wc')) frames[`${component}/${example}`] = fs.readFileSync(path.join(examples, component, example, fileOf.wc!), 'utf8');
 }
 
-write(
-  path.join(uniApp, 'pages.json'),
-  `${JSON.stringify(
-    {
-      easycom: { autoscan: false, custom: { '^mk-(.*)': '@monok-ui/mp/sfc/mk-$1.vue' } },
-      globalStyle: { navigationStyle: 'custom' },
-      pages: pages.map((name) => ({ path: `pages/${name}` })),
-    },
-    null,
-    2
-  )}\n`
-);
-write(path.join(generated, 'frames.json'), `${JSON.stringify(frames, null, 2)}\n`);
 sweep(path.join(generated, 'examples'));
-sweep(path.join(uniApp, 'pages'));
-sweep(path.join(uniApp, 'examples'));
-console.log(`Prepared ${all.length} examples, ${pages.length} of them for uni-app and ${Object.keys(frames).length} for plain HTML.`);
+console.log(`Prepared ${all.length} examples.`);

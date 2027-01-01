@@ -50,9 +50,7 @@ jobs:
 
       - name: Install docs dependencies
         working-directory: monok-ui-docs
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm --dir uni-app install --ignore-workspace --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Install a browser for the tests
         working-directory: monok-ui-docs

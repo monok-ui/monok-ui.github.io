@@ -23,33 +23,15 @@ The fields work with `[(ngModel)]` like native ones. `ngNativeValidate` keeps th
 
 </Only>
 
-<Only on="uni-app">
-
-## With the form of uni-app
-
-`<form>` collects the values of the fields that have a `name`, and `form-type` on a button submits or resets it.
-
-</Only>
-
-<Only on="react-native wc">
+<Only on="react-native">
 
 ## Keep the values yourself
-
-<Only on="react-native">
 
 React Native has no form element. Keep the values in state, or let a form library do it, as shown below.
 
 </Only>
 
-<Only on="wc">
-
-Use native fields in a native `<form>`, with a [Button](/market/button/) to send it. `mk-wc-checkbox` and `mk-wc-switch` do not take part in forms, so read their `checked` property when you send, or keep a hidden `<input>` in step with `mk-change`.
-
-</Only>
-
-</Only>
-
-<Only on="react vue angular uni-app">
+<Only on="react vue angular">
 
 <Example of="forms/native" />
 
@@ -60,8 +42,6 @@ Use native fields in a native `<form>`, with a [Button](/market/button/) to send
 The browser checks `required` on [Input](/market/input/) and [Checkbox](/market/checkbox/). It cannot check a [Select](/market/select/) or [Combobox](/market/combobox/), so set their `error` yourself.
 
 </Only>
-
-<Only on="!wc">
 
 <Only on="react react-native">
 
@@ -97,17 +77,7 @@ Every field is a form control, so `formControlName` works on all of them. Pass t
 
 </Only>
 
-<Only on="uni-app">
-
-## With rules
-
-`validateForm` from `@monok-ui/mp/form-validation` checks all values against rules and returns the messages for `error`.
-
-</Only>
-
 <Example of="forms/hook" />
-
-</Only>
 
 ## Where errors go
 

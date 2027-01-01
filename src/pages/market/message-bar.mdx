@@ -12,7 +12,7 @@ import Props from '../../components/Props.astro';
 
 Put it below a [MessageList](/market/message-list/) to write and send messages.
 
-It grows with its text<span data-only="!uni-app"> up to five lines, then scrolls inside</span>. The send button appears once there is something to send.<span data-only="react-native"> The bar moves up when the keyboard would cover it.</span>
+It grows with its text up to five lines, then scrolls inside. The send button appears once there is something to send.<span data-only="react-native"> The bar moves up when the keyboard would cover it.</span>
 
 <Only on="react vue angular">
 
@@ -27,17 +27,12 @@ On a touch screen <kbd>Enter</kbd> starts a new line, and people use the send bu
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 ## Accessibility
 
 - The send button is named for screen readers, and it is only there when it works.
 
-<Only on="uni-app">
-
-- The confirm key of the keyboard sends the message too.
-
-</Only>
 
 </Only>
 

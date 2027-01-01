@@ -46,15 +46,8 @@ const options: ts.CompilerOptions = {
   experimentalDecorators: true,
 };
 
-/** uni-app components are read as TypeScript: only the script of the file, under a made-up name. */
-const scripts = new Map<string, string>();
 function createHost(): ts.CompilerHost {
-  const host = ts.createCompilerHost(options);
-  const { fileExists, readFile } = host;
-  const slashes = (file: string) => file.replaceAll('\\', '/');
-  host.fileExists = (file) => scripts.has(slashes(file)) || fileExists(file);
-  host.readFile = (file) => scripts.get(slashes(file)) ?? readFile(file);
-  return host;
+  return ts.createCompilerHost(options);
 }
 
 const inPackage = (name: string, ...rest: string[]) => path.join(packages, name, ...rest).replaceAll('\\', '/');
@@ -416,66 +409,6 @@ function readAngular(file: string, name: string): Drafted {
 }
 
 // ---------------------------------------------------------------------------------------------
-// uni-app: single file components
-
-const sfcScript = (file: string) => /<script setup[^>]*>([\s\S]*?)<\/script>/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? '';
-const sfcName = (tag: string) => inPackage('mp', 'sfc', `${tag}.vue`);
-const scriptName = (tag: string) => `${sfcName(tag)}.ts`;
-/** `mk-select`, or a file such as `mk-options.vue` or `internal/menu.ts` for a type. */
-const uniAppSource = (at: string) => (at.endsWith('.ts') ? inPackage('mp', 'sfc', at) : scriptName(at.replace(/\.vue$/, '')));
-
-function readUniApp(tag: string): Drafted {
-  const from = source(scriptName(tag));
-  let defaults: ts.ObjectLiteralExpression | ObjectRest | undefined;
-  let props: ApiRow[] = [];
-  const events: ApiRow[] = [];
-  const visit = (node: ts.Node): void => {
-    if (ts.isCallExpression(node)) {
-      const callee = node.expression.getText();
-      if (callee === 'withDefaults') defaults = objectOf(node.arguments[1]!);
-      if (callee === 'defineProps' && node.typeArguments?.[0]) {
-        const values = new Map<string, string>();
-        for (const it of defaults?.properties ?? []) {
-          if (!ts.isPropertyAssignment(it) || it.initializer.getText() === 'undefined') continue;
-          const value = ts.isArrowFunction(it.initializer) ? (it.initializer.body as ts.Expression) : it.initializer;
-          values.set(propertyName(it.name), literal(value));
-        }
-        props = readMembers(checker.getTypeFromTypeNode(node.typeArguments[0]), values);
-      } else if (callee === 'defineProps' && node.arguments[0]) {
-        for (const it of objectOf(node.arguments[0]).properties) {
-          if (ts.isPropertyAssignment(it)) props.push(vueOption(propertyName(it.name), it));
-        }
-      }
-      if (callee === 'defineEmits') {
-        const shape = node.typeArguments?.[0];
-        for (const it of shape && ts.isTypeLiteralNode(shape) ? shape.members : []) {
-          if (!ts.isCallSignatureDeclaration(it)) continue;
-          const [first, ...rest] = it.parameters;
-          const name = first?.type && ts.isLiteralTypeNode(first.type) ? (first.type.literal as ts.StringLiteral).text : undefined;
-          if (name) events.push(eventRow(name, commentOf(it), rest.map((one) => one.getText()).join(', ')));
-        }
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(from);
-  return { props: sorted(props), events, slots: [] };
-}
-
-/** Slots of a template, with the values they pass on. Described by the `@slot` lines of the component. */
-function uniAppSlots(tag: string): ApiRow[] {
-  const text = fs.readFileSync(sfcName(tag), 'utf8');
-  const template = text.slice(0, text.indexOf('<script'));
-  const rows = new Map<string, ApiRow>();
-  for (const [, attributes = ''] of template.matchAll(/<slot\b([^>]*?)\/?>/g)) {
-    const name = /\bname="([\w-]+)"/.exec(attributes)?.[1] ?? 'default';
-    const values = [...attributes.matchAll(/:([\w-]+)=/g)].map(([, value]) => value!);
-    if (!rows.has(name)) rows.set(name, slotRow(name, '', values.length > 0 ? `{ ${values.join(', ')} }` : ''));
-  }
-  return [...rows.values()];
-}
-
-// ---------------------------------------------------------------------------------------------
 // Slots and parts that no declaration describes: read from tags in the comment of the component.
 
 /** `@slot footer - Buttons at the bottom.` lines above a class, component or script. */
@@ -510,31 +443,6 @@ function withComments(rows: ApiRow[], comment: string, tag = 'slot'): ApiRow[] {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Plain HTML: custom elements
-
-function readElement(file: string): { name: string; tables: ApiTable[] } {
-  const from = source(file);
-  const node = from.statements.find((it): it is ts.ClassDeclaration => ts.isClassDeclaration(it));
-  const tag = /_TAG = '([\w-]+)'/.exec(from.text)?.[1];
-  if (!node || !tag) throw new Error(`${file} declares no element`);
-  const comment = rawComment(node);
-  const observed = [...(/observedAttributes[\s\S]*?return \[([^\]]*)\]/.exec(from.text)?.[1] ?? '').matchAll(/'([\w-]+)'/g)].map(([, name]) => name!);
-  const attributes = taggedRows(comment, 'attr');
-  for (const name of observed) if (!attributes.some((row) => row.name === name)) undocumented.push(`HTML ${tag}: attribute ${name}`);
-  const events = taggedRows(comment, 'fires');
-  for (const [, name] of from.text.matchAll(/CustomEvent<\w+>\('([\w-]+)'/g)) {
-    if (!events.some((row) => row.name === name)) undocumented.push(`HTML ${tag}: event ${name}`);
-  }
-  const tables: ApiTable[] = [
-    { title: 'Attributes', rows: attributes },
-    { title: 'Events', rows: events },
-    { title: 'Your markup', rows: taggedRows(comment, 'part') },
-    { title: 'Methods', rows: taggedRows(comment, 'method') },
-  ];
-  return { name: tag, tables: tables.filter((table) => table.rows.length > 0) };
-}
-
-// ---------------------------------------------------------------------------------------------
 // What the site asks for
 
 /** Where each platform keeps a component or type. */
@@ -545,8 +453,6 @@ export interface Target {
   vue?: { file: string; name: string };
   angular?: { file: string; name: string };
   'react-native'?: { file: string; name: string; component?: string };
-  'uni-app'?: { tag: string } | { tag: string; type: string };
-  wc?: { file: string };
 }
 
 export function openSources(targets: Target[]): void {
@@ -556,12 +462,6 @@ export function openSources(targets: Target[]): void {
     if (target.vue) roots.add(resolveInPackage('vue/src', target.vue.file));
     if (target.angular) roots.add(resolveInPackage('angular/src', target.angular.file));
     if (target['react-native']) roots.add(resolveInPackage('react-native/src', target['react-native'].file));
-    if (target.wc) roots.add(inPackage('wc/src', target.wc.file));
-    if (target['uni-app']) roots.add(uniAppSource(target['uni-app'].tag));
-  }
-  // Components import each other's types from the `.vue` files, so their scripts are read as well.
-  for (const file of fs.readdirSync(inPackage('mp', 'sfc'))) {
-    if (file.endsWith('.vue')) scripts.set(scriptName(file.replace(/\.vue$/, '')), sfcScript(inPackage('mp', 'sfc', file)));
   }
   program = ts.createProgram([...roots], options, createHost());
   checker = program.getTypeChecker();
@@ -626,24 +526,6 @@ export function readApi(target: Target, platform: string): Api | null {
         ],
       };
     }
-    case 'uni-app': {
-      const at = target['uni-app'];
-      if (!at) return null;
-      if ('type' in at) return { name: at.type, tables: isType(readInterface(uniAppSource(at.tag), at.type), 'Props') };
-      const { props, events } = readUniApp(at.tag);
-      const script = source(scriptName(at.tag));
-      const comment = script.statements.map(rawComment).find((it) => it.includes('@slot')) ?? '';
-      return {
-        name: at.tag,
-        tables: [
-          ...table('Props', props),
-          ...table('Events', events),
-          ...table('Slots', withComments(uniAppSlots(at.tag), comment)),
-        ],
-      };
-    }
-    case 'wc':
-      return target.wc ? readElement(inPackage('wc/src', target.wc.file)) : null;
     default:
       throw new Error(`No reader for ${platform}`);
   }

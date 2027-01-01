@@ -80,9 +80,6 @@ importers:
       '@monok-ui/waveform':
         specifier: link:../monok-ui/components/waveform
         version: link:../monok-ui/components/waveform
-      '@monok-ui/wc':
-        specifier: link:../monok-ui/packages/wc
-        version: link:../monok-ui/packages/wc
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(esbuild@0.28.1)(sass@1.97.3)(yaml@2.9.1)

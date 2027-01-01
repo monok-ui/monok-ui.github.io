@@ -13,17 +13,7 @@ import Props from '../../components/Props.astro';
 
 Use <Name of="MessageListProps" /> and <Name of="MessageProps" /> together to show a conversation, with a [MessageBar](/market/message-bar/) below it for replies.
 
-<Only on="!uni-app">
-
 Messages in a row from the same <span data-only="react vue angular">person</span><span data-only="react-native">side</span> move together, and only the last one has a tail. The list stays at the newest message, unless people scrolled up to read.
-
-</Only>
-
-<Only on="uni-app">
-
-Set `group-first` and `group-last` on each message, so that messages in a row move together and only the last one has a tail. The list does not scroll by itself: raise `scroll-top` when a message arrives. `height` sets its height.
-
-</Only>
 
 ## Accessibility
 

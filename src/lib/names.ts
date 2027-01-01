@@ -22,22 +22,20 @@ const directives = new Set(['mkTrigger']);
 
 /** Pairs that no rule covers: `<type>.<React name>`, then the name on each platform. */
 const exceptions: Record<string, Partial<Record<string, string>>> = {
-  'ButtonProps.onPress': { vue: 'action', angular: 'action', 'uni-app': 'action', wc: 'mk-press' },
-  'AlertDialogProps.onConfirm': { vue: 'action', angular: 'action', 'uni-app': 'action' },
-  'AlertDialogProps.onError': { 'uni-app': '@error' },
-  'AlertProps.onClose': { vue: '@close', angular: '(close)', 'uni-app': '@dismiss' },
-  'DialogProps.onOpenChange': { vue: '@openChange', angular: '(closed)', wc: 'mk-open-change' },
+  'ButtonProps.onPress': { vue: 'action', angular: 'action' },
+  'AlertDialogProps.onConfirm': { vue: 'action', angular: 'action' },
+  'AlertProps.onClose': { vue: '@close', angular: '(close)' },
+  'DialogProps.onOpenChange': { vue: '@openChange', angular: '(closed)' },
   'DialogProps.trigger': { angular: 'mkTrigger' },
   'PopoverProps.initialFocusRef': { vue: 'initialFocus', angular: 'initialFocus' },
   'InputProps.startSlot': { vue: '#start', angular: 'mkStart' },
   'InputProps.endSlot': { vue: '#end', angular: 'mkEnd' },
-  'StepperProps.onStepClick': { angular: '(stepClick)', 'uni-app': '@select' },
-  'SliderProps.onValueCommit': { vue: '@commit', angular: '(valueCommit)', 'uni-app': '@commit' },
-  'FileUploadProps.onFilesChange': { vue: '@change', 'uni-app': '@change' },
+  'StepperProps.onStepClick': { angular: '(stepClick)' },
+  'SliderProps.onValueCommit': { vue: '@commit', angular: '(valueCommit)' },
+  'FileUploadProps.onFilesChange': { vue: '@change' },
   'SearchFieldProps.onSubmit': { angular: '(submitted)' },
   'SearchFieldProps.onCancel': { angular: '(cancelled)' },
-  'CardProps.actions': { 'uni-app': '#extra' },
-  'TableProps.onSelectionChange': { vue: '@update:selectedKeys', angular: '(selectedKeysChange)', 'uni-app': '@update:selectedKeys' },
+  'TableProps.onSelectionChange': { vue: '@update:selectedKeys', angular: '(selectedKeysChange)' },
 };
 
 function names(entry: Entry | undefined, titles: string[]): string[] {
@@ -55,7 +53,7 @@ function eventName(platform: string, entry: Entry | undefined, react: string): s
       : [base, kebab(base), `update:${model}`, ...(model === 'value' ? ['update:modelValue', 'change'] : []), kebab(model)];
   const found = candidates.find((name) => events.includes(name));
   if (!found) return null;
-  return platform === 'angular' ? `(${found})` : platform === 'wc' ? found : `@${found}`;
+  return platform === 'angular' ? `(${found})` : `@${found}`;
 }
 
 /** `null` when the platform has nothing like it. */
@@ -73,7 +71,7 @@ export function nameOn(platform: string, type: string, react: string): string | 
   }
   const props = names(entry, ['Props', 'Inputs', 'Attributes']);
   const events = names(entry, ['Events', 'Outputs']);
-  if (platform === 'vue' || platform === 'uni-app') {
+  if (platform === 'vue') {
     if ((react === 'value' || react === 'checked') && props.includes('modelValue')) return 'v-model';
     if (/^on(Value|Checked)Change$/.test(react) && events.includes('update:modelValue')) return 'v-model';
     if (events.includes(`update:${react}`)) return `v-model:${react}`;
@@ -97,7 +95,6 @@ export function writtenOn(platform: string, name: string, value: string | undefi
   const bare = name.replace(/^v-model:|^[@([]+|[)\]]+$/g, '');
   if (platform === 'react' || platform === 'react-native') return plain !== undefined ? `${name}="${plain}"` : `${name}={${value}}`;
   if (platform === 'angular') return plain !== undefined ? `${bare}="${plain}"` : `[${bare}]="${value}"`;
-  if (platform === 'wc') return value === 'true' ? bare : `${bare}="${plain ?? value}"`;
   return plain !== undefined ? `${kebab(bare)}="${plain}"` : `:${kebab(bare)}="${value}"`;
 }
 

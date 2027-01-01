@@ -17,17 +17,7 @@ Only listed options can be chosen. Text that was never picked goes back to the l
 
 ## Search on a server
 
-<Only on="!uni-app">
-
-Control <Name of="ComboboxProps.inputValue" except="uni-app" />, fetch as it changes, and pass the results as `items`. Ignore answers that arrive late, as the example does.
-
-</Only>
-
-<Only on="uni-app">
-
-The component keeps what people type to itself, so it cannot search on a server. Load the options first, or build the search with [SearchField](/market/search-field/) and [List](/market/list/).
-
-</Only>
+Control <Name of="ComboboxProps.inputValue" />, fetch as it changes, and pass the results as `items`. Ignore answers that arrive late, as the example does.
 
 <Example of="combobox/remote" />
 
@@ -47,7 +37,7 @@ Typing with a Chinese, Japanese or Korean input method is safe: Enter confirms t
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 ## Accessibility
 

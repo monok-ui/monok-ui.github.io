@@ -13,7 +13,7 @@ import Props from '../../components/Props.astro';
 
 Use an action sheet to offer two or more follow-up actions from a button, such as sharing, duplicating or deleting an item.
 
-It is a [Dialog](/market/dialog/) at the bottom of the screen with a final cancel row. Choosing an enabled item <span data-only="!uni-app">calls its <code>onSelect</code>, </span>sends its `id` to <Name of="ActionSheetProps.onSelect" />, and closes the sheet.
+It is a [Dialog](/market/dialog/) at the bottom of the screen with a final cancel row. Choosing an enabled item calls its <code>onSelect</code>, sends its `id` to <Name of="ActionSheetProps.onSelect" />, and closes the sheet.
 
 <Only on="react-native">
 
@@ -30,7 +30,7 @@ It is a [Dialog](/market/dialog/) at the bottom of the screen with a final cance
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 - Screen readers cannot reach the page behind it.
 - A press beside the panel or the cancel button closes it<span data-only="react-native">, and so does the Android back button</span>.

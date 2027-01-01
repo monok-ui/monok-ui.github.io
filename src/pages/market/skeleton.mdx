@@ -10,17 +10,7 @@ import Props from '../../components/Props.astro';
 
 <Example of="skeleton/basic" />
 
-<Only on="!uni-app">
-
 Match the size of what will appear, so nothing jumps when it arrives. Numbers in `width` and `height` are pixels<span data-only="react vue angular">, and text can be any CSS length</span>.
-
-</Only>
-
-<Only on="uni-app">
-
-It stands in for its content: put that in the default slot, and it appears once `loading` is false. `rows`, `title` and `avatar` draw the shape of what will come.
-
-</Only>
 
 <Only on="!react-native">
 
@@ -39,12 +29,6 @@ Screen readers skip it. Put `aria-busy` on the section while it loads, as in the
 <Only on="react-native">
 
 Screen readers skip it. Give one of them a `label`, such as "Loading messages", and it is announced.
-
-</Only>
-
-<Only on="uni-app">
-
-Give it a `label`, such as "Loading messages", and screen readers announce it.
 
 </Only>
 

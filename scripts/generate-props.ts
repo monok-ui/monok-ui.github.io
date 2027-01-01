@@ -25,7 +25,7 @@ const owners: Record<string, string> = {
 };
 /** Provider types exist wherever the platform has a provider. */
 const providers: Record<string, string[]> = {
-  MonokProvider: ['react', 'vue', 'angular', 'react-native', 'uni-app'],
+  MonokProvider: ['react', 'vue', 'angular', 'react-native'],
   MonokI18nProvider: ['react', 'vue'],
 };
 function platformsOf(name: string): string[] {
@@ -46,7 +46,7 @@ for (const target of targets) {
   const available = platformsOf(target.name);
   for (const platform of all) {
     if (!available.includes(platform)) continue;
-    const found = isShared(target.name) ? (platform === 'wc' ? null : readApi(target, 'react')) : readApi(target, platform);
+    const found = isShared(target.name) ? readApi(target, 'react') : readApi(target, platform);
     if (!found) continue;
     (api[target.name] ??= {})[platform] = found;
     for (const table of found.tables) {

@@ -17,7 +17,7 @@ Pass a `trigger` and the dialog manages itself. To open it from code, use `open`
 
 </Only>
 
-<Only on="vue uni-app">
+<Only on="vue">
 
 Put a button in the `#trigger` slot and the dialog manages itself. To open it from code, use `v-model:open` instead.
 
@@ -29,41 +29,29 @@ Put `mkTrigger` on a button inside it and the dialog manages itself. To open it 
 
 </Only>
 
-<Only on="wc">
-
-Open it from your script with `showModal()`, and close it with `close()`. An element with `data-part="close-trigger"` closes it by itself.
-
-</Only>
-
 To ask before something that cannot be undone, use [AlertDialog](/market/alert-dialog/). For a panel at the side of the screen, use [Sheet](/market/sheet/).
 
 ## Accessibility
 
-<Only on="react vue angular wc">
+<Only on="react vue angular">
 
 - <kbd>Tab</kbd> stays inside the dialog, and the page behind it cannot be reached or scrolled.
 - Focus returns to the trigger on close.
-- <Name of="DialogProps.onOpenChange" except="react-native uni-app" /> gives the reason it closed, such as `escape` or `backdrop`.
+- <Name of="DialogProps.onOpenChange" except="react-native" /> gives the reason it closed, such as `escape` or `backdrop`.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 - Screen readers cannot reach the page behind the dialog.
 - A press beside the dialog closes it<span data-only="react-native">, and so does the Android back button</span>.
-- <Name of="DialogProps.onOpenChange" except="react vue angular wc" /> gives the reason it closed.
+- <Name of="DialogProps.onOpenChange" except="react vue angular" /> gives the reason it closed.
 
 </Only>
 
 <Only on="react vue angular">
 
 - Without a `title`, pass an `aria-label`.
-
-</Only>
-
-<Only on="wc">
-
-- Name the panel with `aria-labelledby` or `aria-label`.
 
 </Only>
 

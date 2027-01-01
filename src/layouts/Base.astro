@@ -25,7 +25,7 @@ interface Props {
 const { title, description, bodyClass } = Astro.props;
 const path = Astro.url.pathname;
 const current = sectionFor(path);
-const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-programs' : `${title} | Monok UI`;
+const fullTitle = path === '/' ? 'Monok UI: components for web and native' : `${title} | Monok UI`;
 ---
 
 <!doctype html>

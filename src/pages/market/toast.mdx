@@ -11,17 +11,7 @@ import Props from '../../components/Props.astro';
 
 <Example of="toast/basic" />
 
-<Only on="!uni-app">
-
-Render one <Name of="ToasterProps" except="uni-app" /> near the root of your app. Then call `toast()` from anywhere, including code outside your components.
-
-</Only>
-
-<Only on="uni-app">
-
-Put one `mk-toaster` on every page that shows toasts, because mini-programs have no element around all pages. Then call `toast()` from anywhere.
-
-</Only>
+Render one <Name of="ToasterProps" /> near the root of your app. Then call `toast()` from anywhere, including code outside your components.
 
 A toast disappears, so never put the only copy of an error or a decision in it. Show form errors next to their fields.
 

@@ -23,14 +23,6 @@ With `minimizeOnScroll`, the bar gets small while people scroll down, and comes 
 
 </Only>
 
-<Only on="uni-app">
-
-## Make room while people read
-
-With `minimize-on-scroll`, the bar gets small while `minimized` is true. Set that from `onPageScroll`, because a component in a mini-program cannot see the page scroll.
-
-</Only>
-
 ## A press on the current tab
 
 <Name of="TabBarProps.onReselect" /> runs when people press the tab they are on. Most apps scroll back to the top then.
@@ -43,12 +35,6 @@ With `minimize-on-scroll`, the bar gets small while `minimized` is true. Set tha
 <Only on="react vue angular">
 
 - Tabs with an `href` are real links, so people can open them in a new browser tab.
-
-</Only>
-
-<Only on="uni-app">
-
-- `href` on a tab does not open a page. Navigate when `v-model` changes, for example with `uni.switchTab`.
 
 </Only>
 

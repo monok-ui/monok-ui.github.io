@@ -1,5 +1,4 @@
 import { designsForComponent, type DesignStyle } from './designs.ts';
-import { htmlComponents } from './platforms.ts';
 
 export const categories = {
   forms: 'Forms & Inputs',
@@ -31,7 +30,7 @@ export interface ComponentEntry {
 
 const web = ['react', 'vue', 'angular'];
 const native = [...web, 'react-native'];
-const apps = [...native, 'uni-app'];
+const apps = native;
 
 /** The listed components in the Market. Without `platforms`, every app platform has it. */
 const list: Array<Omit<ComponentEntry, 'platforms' | 'designs'> & { platforms?: string[] }> = [
@@ -105,7 +104,7 @@ const list: Array<Omit<ComponentEntry, 'platforms' | 'designs'> & { platforms?: 
 
 export const components: ComponentEntry[] = list.map(({ platforms = apps, ...entry }) => ({
   ...entry,
-  platforms: htmlComponents.includes(entry.slug) ? [...platforms, 'wc'] : platforms,
+  platforms,
   designs: designsForComponent(entry.slug),
 }));
 

@@ -23,11 +23,11 @@ Pass `error` to mark the field invalid and explain how to fix it. Pass an empty 
 
 <Only on="react vue angular">
 
-<Name of="InputProps.startSlot" except="react-native uni-app" /> and <Name of="InputProps.endSlot" except="react-native uni-app" /> sit inside the field. With `clearable`, a clear button appears once there is text, and <kbd>Esc</kbd> does the same.
+<Name of="InputProps.startSlot" except="react-native" /> and <Name of="InputProps.endSlot" except="react-native" /> sit inside the field. With `clearable`, a clear button appears once there is text, and <kbd>Esc</kbd> does the same.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 With `clearable`, a clear button appears once there is text.
 
@@ -43,7 +43,7 @@ Without `value`, the browser owns the text. You can read and write it through `r
 
 </Only>
 
-<Only on="vue uni-app">
+<Only on="vue">
 
 With `v-model`, your state owns the text. Without it, the field keeps the text itself, starting with `defaultValue`. See [Build a form](/start/forms/).
 

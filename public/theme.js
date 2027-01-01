@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   var query = matchMedia('(prefers-color-scheme: dark)');
-  var platforms = ['react', 'vue', 'angular', 'react-native', 'uni-app', 'wc'];
+  var platforms = ['react', 'vue', 'angular', 'react-native'];
   var designs = ['solid', 'glass', 'nocturne'];
   var presets = { solid: 'crisp', glass: 'frost', nocturne: 'amber' };
   function read(key) {

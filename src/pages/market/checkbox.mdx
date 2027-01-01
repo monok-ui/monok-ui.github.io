@@ -15,17 +15,7 @@ Use a checkbox when the choice takes effect on submit. For a setting that applie
 
 ## Select all
 
-<Only on="!wc">
-
-<Name of="CheckboxProps.checked" except="wc" /> takes `'indeterminate'` besides true and false, and shows a dash. Use it for a parent whose children are only partly chosen.
-
-</Only>
-
-<Only on="wc">
-
-`indeterminate` shows a dash. Use it for a parent whose children are only partly chosen.
-
-</Only>
+<Name of="CheckboxProps.checked" /> takes `'indeterminate'` besides true and false, and shows a dash. Use it for a parent whose children are only partly chosen.
 
 <Example of="checkbox/group" />
 
@@ -37,15 +27,7 @@ Give it a `name` and it submits like a native checkbox. With `required`, the bro
 
 </Only>
 
-<Only on="wc">
-
-## In a form
-
-The element does not take part in forms. Read its `checked` property when you submit, or keep a hidden `<input>` in step with `mk-change`.
-
-</Only>
-
-<Only on="react vue angular wc">
+<Only on="react vue angular">
 
 ## Keyboard
 
@@ -56,18 +38,12 @@ The element does not take part in forms. Read its `checked` property when you su
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 ## Accessibility
 
 - The label is part of the checkbox, so a tap on the text works too.
 - Without a visible `label`, pass an `aria-label`.
-
-</Only>
-
-<Only on="wc">
-
-The element is only the box. Put the text next to it, name the box with `aria-labelledby`, and pass presses on the text on, as in the example.
 
 </Only>
 

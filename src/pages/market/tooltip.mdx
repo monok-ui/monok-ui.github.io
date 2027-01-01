@@ -10,13 +10,13 @@ import Props from '../../components/Props.astro';
 
 <Example of="tooltip/basic" />
 
-<Only on="!react-native uni-app">
+<Only on="!react-native">
 
 Touch screens have no hover, so a tooltip may never be seen. Keep it to hints, and put anything people need on the page.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 A long press shows it, and few people try that. Keep it to hints, and put anything people need on the screen.
 
@@ -30,13 +30,13 @@ Plain text becomes focusable, so the keyboard can reach it too.
 
 </Only>
 
-<Only on="angular wc">
+<Only on="angular">
 
 Give the text a `tabindex="0"`, so the keyboard can reach it too.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 Underline the text, so people see that there is more to it.
 
@@ -46,16 +46,16 @@ Underline the text, so people see that there is more to it.
 
 ## Accessibility
 
-<Only on="react vue angular wc">
+<Only on="react vue angular">
 
 - The tooltip describes its element. It does not name it, so an icon button still needs its own `aria-label`.
-- It appears <span data-only="react vue angular">after a short hover, and at once</span><span data-only="wc">at once, on hover and</span> on keyboard focus. <kbd>Esc</kbd> hides it.
+- It appears <span data-only="react vue angular">after a short hover, and at once</span> on keyboard focus. <kbd>Esc</kbd> hides it.
 - It stays open while the pointer is over it, so people can read or zoom in on it.
 - A disabled button gets no focus and no tooltip. Explain nearby why it is disabled.
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 - The tooltip describes its element. It does not name it, so an icon button still needs its own `aria-label`.
 - It hides by itself after a moment. `durationMs` sets how long it stays.

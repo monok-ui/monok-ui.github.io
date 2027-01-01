@@ -13,19 +13,13 @@ import Props from '../../components/Props.astro';
 
 <Only on="react vue angular">
 
-It collects files and does not send them. <Name of="FileUploadProps.onFilesChange" except="react-native uni-app" /> gives you the chosen `File` objects, and the upload is up to you.
+It collects files and does not send them. <Name of="FileUploadProps.onFilesChange" except="react-native" /> gives you the chosen `File` objects, and the upload is up to you.
 
 </Only>
 
 <Only on="react-native">
 
 React Native has no file dialog of its own. Pass `onPick`, open the picker of your app there, and return what was chosen. `onFilesChange` then gives you the files, and the upload is up to you. `progress` shows a bar for each file while it is sent.
-
-</Only>
-
-<Only on="uni-app">
-
-It collects files and does not send them. `@change` gives you the chosen files, and the upload is up to you. In the browser it opens the file dialog, in WeChat and QQ it takes files from chats. Apps have no built-in picker, so pass `pick` there.
 
 </Only>
 
@@ -55,7 +49,7 @@ Give it a `name` and the files are submitted like those of a native file field. 
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 - Every remove button carries the name of its file.
 - The reason for a refused file is shown as text below the field.

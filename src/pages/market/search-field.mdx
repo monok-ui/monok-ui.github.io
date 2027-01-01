@@ -13,7 +13,7 @@ import Props from '../../components/Props.astro';
 
 Use it to filter a list or to search. A clear button appears once there is text.
 
-With `cancelable`, a Cancel button appears while people search. It clears the field, leaves it, and runs <Name of="SearchFieldProps.onCancel" />. <span data-only="react-native uni-app">The search key of the keyboard runs </span><span data-only="react-native uni-app"><code data-only="react-native">onSubmit</code><code data-only="uni-app">@submit</code>.</span>
+With `cancelable`, a Cancel button appears while people search. It clears the field, leaves it, and runs <Name of="SearchFieldProps.onCancel" />. <span data-only="react-native">The search key of the keyboard runs <code>onSubmit</code>.</span>
 
 <Only on="react vue angular">
 
@@ -21,7 +21,7 @@ With `cancelable`, a Cancel button appears while people search. It clears the fi
 
 | Key | What it does |
 | --- | --- |
-| <kbd>Enter</kbd> | Runs <Name of="SearchFieldProps.onSubmit" except="react-native uni-app" /> with the text. |
+| <kbd>Enter</kbd> | Runs <Name of="SearchFieldProps.onSubmit" except="react-native" /> with the text. |
 | <kbd>Esc</kbd> | Clears the field when it has text and keeps focus in it. |
 
 </Only>

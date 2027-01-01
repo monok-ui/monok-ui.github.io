@@ -34,18 +34,6 @@ You need React Native 0.73 or newer, with or without Expo.
 
 </Only>
 
-<Only on="uni-app">
-
-You need a uni-app project with Vue 3.
-
-</Only>
-
-<Only on="wc">
-
-The elements work in any page, and also inside Svelte, Solid and Astro. They add behavior to markup you write yourself, and never move or replace your elements.
-
-</Only>
-
 ## 1. Install
 
 **The packages are not on npm yet.** Until the first release, build yours from source. You need Git, Node.js 20 or newer, and [pnpm](https://pnpm.io/installation).
@@ -54,8 +42,6 @@ The elements work in any page, and also inside Svelte, Solid and Astro. They add
 <Only on="vue"><Shell file="install-vue.sh" /></Only>
 <Only on="angular"><Shell file="install-angular.sh" /></Only>
 <Only on="react-native"><Shell file="install-react-native.sh" /></Only>
-<Only on="uni-app"><Shell file="install-uni-app.sh" /></Only>
-<Only on="wc"><Shell file="install-wc.sh" /></Only>
 
 The last command writes the packages to `artifacts` and prints an `npm install` line. Run that line in your own app.
 
@@ -82,24 +68,6 @@ Add `@monok-ui/angular/styles.css` to `styles` in `angular.json`, and put `monok
 <Only on="react-native">
 
 There is no stylesheet. `MonokNativeProvider` around your app holds the theme, the language, and the layer that popups open in.
-
-</Only>
-
-<Only on="uni-app">
-
-Register the components in `pages.json`, and import the stylesheet in `App.vue`:
-
-<Shell file="setup-uni-app.json" />
-
-<Shell file="setup-uni-app.css" />
-
-Then put `mk-provider` around each page, because mini-programs have no element around all pages.
-
-</Only>
-
-<Only on="wc">
-
-Three attributes on `html` set the theme. Without a bundler, an import map tells the browser where the files are.
 
 </Only>
 
@@ -148,14 +116,6 @@ Add the stylesheet to `css` in `nuxt.config.ts`, and put `MonokProvider` in `app
 ## Server rendering
 
 The components render on the server and hydrate. The examples on this site run that way.
-
-</Only>
-
-<Only on="wc">
-
-## Inside a framework
-
-The elements never create or remove yours, so Svelte, Solid, Astro and others can render the markup around and inside them. For React, Vue and Angular, use the package of that platform instead: it has every component.
 
 </Only>
 

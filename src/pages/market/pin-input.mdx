@@ -13,17 +13,7 @@ import Props from '../../components/Props.astro';
 
 Use it for codes that people copy from somewhere else. For a password, use [Input](/market/input/).
 
-<Only on="!uni-app">
-
 It is one text field drawn as several boxes. Pasting, autofill and deleting therefore work as in any other field. Characters that do not fit the code are dropped, so a pasted `123-456` becomes `123456`.
-
-</Only>
-
-<Only on="uni-app">
-
-Every box is a field of its own, and typing moves to the next one. Characters that do not fit the code are dropped. `length` is 4 unless you set it.
-
-</Only>
 
 <Name of="PinInputProps.onComplete" /> runs once the last box is filled. Check the code there, and people do not need a button.
 
@@ -43,19 +33,8 @@ Give it a `name` and it submits the code as one value. With `required`, the brow
 
 ## Accessibility
 
-<Only on="!uni-app">
-
 - Screen readers announce one field with its label, not one field for every box.
 - On a phone, the number keyboard opens and offers the code from a text message.
-
-</Only>
-
-<Only on="uni-app">
-
-- Screen readers announce every box with the label and its position.
-- The `label` is only read out. Write a visible one above the field.
-
-</Only>
 
 ## Props
 

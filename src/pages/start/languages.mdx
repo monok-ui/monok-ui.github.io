@@ -8,16 +8,6 @@ import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
 
-<Only on="wc">
-
-## All text is yours
-
-The elements bring no text of their own, so there is nothing to translate. Write the labels in the language of your page, and set `lang` on `html`.
-
-</Only>
-
-<Only on="!wc">
-
 ## Built-in languages
 
 The components carry a few words of their own, such as placeholders and the names of close buttons. They are in English until you choose another language. Simplified Chinese and Arabic are included.
@@ -34,7 +24,7 @@ The components carry a few words of their own, such as placeholders and the name
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 `locale` on the provider sets the language of everything inside it.
 
@@ -50,11 +40,9 @@ Pass `messages` for any other language, or to change the wording. Text you leave
 
 Labels, options and errors are always yours, so they are not part of this.
 
-</Only>
-
 ## Right to left
 
-<Only on="react vue angular wc uni-app">
+<Only on="react vue angular">
 
 Set `dir="rtl"` on your `html` element. Layouts, menus and popovers mirror by themselves.
 

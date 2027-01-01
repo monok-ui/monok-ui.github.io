@@ -17,15 +17,9 @@ import Shell from '../../components/Shell.astro';
 
 </Only>
 
-<Only on="react-native uni-app">
+<Only on="react-native">
 
 `design` picks the Design Pack (`solid` or `glass`). `preset` changes the colors and corners, and `mode` is `light` or `dark`. Everything inside the provider follows, including popups.
-
-</Only>
-
-<Only on="wc">
-
-The theme is three attributes on any element: `data-mk-design` picks the Design Pack (`solid`, `glass`, or `nocturne`), `data-mk-preset` picks the preset, and `data-mk-mode` is `light` or `dark`. Everything inside follows.
 
 </Only>
 
@@ -59,29 +53,9 @@ The theme is three attributes, so you can set them on `html` yourself. This site
 
 </Only>
 
-<Only on="wc">
-
-## Page colors
-
-The page around the elements can use the same colors:
-
-<Shell file="theming.css" />
-
-</Only>
-
 ## Theme one part of the page
 
-<Only on="!wc">
-
 Providers can be nested. A dark sidebar or a Nocturne media player inside a light Sculpted Solid page is simply a second provider with `design="nocturne" mode="dark"`.<span data-only="react-native"> A nested provider starts again from the defaults, so pass it the language too.</span>
-
-</Only>
-
-<Only on="wc">
-
-Put the attributes on any element inside. A dark sidebar in a light page is an element with `data-mk-mode="dark"` and the two others.
-
-</Only>
 
 <Only on="!react-native">
 
@@ -90,8 +64,6 @@ Put the attributes on any element inside. A dark sidebar in a light page is an e
 Override a [token](/theming/tokens/) to change one color, corner or font.
 
 </Only>
-
-<Only on="!wc">
 
 ## Props
 
@@ -108,5 +80,3 @@ Also accepts every attribute and event of an HTML `div`.
 </Only>
 
 <Props of="MonokProviderProps" />
-
-</Only>

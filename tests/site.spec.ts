@@ -129,13 +129,6 @@ test('the chosen design style switches live demos and follows you across pages',
   const activeBg = await activeTab.evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(activeBg).not.toBe('rgb(235, 244, 255)');
 
-  // HTML (WC) iframe adopts the Liquid Glass gradient backdrop.
-  await page.goto('/market/tooltip/?platform=wc&design=glass', { waitUntil: 'networkidle' });
-  const wcFrame = page.locator('.variant[data-only="wc"] iframe').first().contentFrame();
-  await expect
-    .poll(() => wcFrame.locator('body').evaluate((el) => getComputedStyle(el).backgroundImage))
-    .toContain('linear-gradient');
-
   // Angular Waveform host fills its stage container instead of collapsing to 0px.
   await page.goto('/market/waveform/?platform=angular&design=solid', { waitUntil: 'networkidle' });
   const waveformRoot = page.locator('.variant[data-only="angular"] .mk-waveform').first();

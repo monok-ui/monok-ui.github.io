@@ -1,5 +1,0 @@
-{
-  "easycom": {
-    "custom": { "^mk-(.*)": "@monok-ui/mp/sfc/mk-$1.vue" }
-  }
-}
