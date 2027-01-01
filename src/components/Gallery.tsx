@@ -23,6 +23,7 @@ import {
   EmptyState,
   Fab,
   FileUpload,
+  GlowTile,
   HoverCard,
   Input,
   List,
@@ -37,6 +38,7 @@ import {
   PageControl,
   Pagination,
   PinInput,
+  PlayerCard,
   Popover,
   Progress,
   PullToRefresh,
@@ -63,12 +65,17 @@ import {
   ToggleGroup,
   Toolbar,
   Tooltip,
+  TrackList,
+  Waveform,
   WheelDatePicker,
   WheelPicker,
   toast,
 } from '@monok-ui/react';
 
+import { DesignStage } from '../runtime/stage';
+
 const cities = ['Lisbon', 'Lagos', 'Lima', 'London'].map((city) => ({ value: city, label: city }));
+const samplePeaks = [0.39, 0.34, 0.29, 0.44, 0.46, 0.43, 0.49, 0.74, 0.64, 0.53, 0.57, 0.45, 0.39, 1, 0.88, 0.75, 0.72, 0.45, 0.5, 0.8, 0.87, 0.71, 0.65, 0.47, 0.79, 0.66, 0.55, 0.89, 0.85, 0.76];
 
 const previews: Record<string, () => React.ReactElement> = {
   button: () => <Button>Save changes</Button>,
@@ -237,7 +244,7 @@ const previews: Record<string, () => React.ReactElement> = {
     />
   ),
   'hover-card': () => (
-    <HoverCard trigger={<a href="/components/hover-card/">Ada Lovelace</a>}>Mathematician, London.</HoverCard>
+    <HoverCard trigger={<a href="/market/hover-card/">Ada Lovelace</a>}>Mathematician, London.</HoverCard>
   ),
   'alert-dialog': () => (
     <AlertDialog
@@ -268,7 +275,7 @@ const previews: Record<string, () => React.ReactElement> = {
     </div>
   ),
   breadcrumb: () => (
-    <Breadcrumb aria-label="Example path" items={[{ label: 'Home', href: '/' }, { label: 'Orders', href: '/components/' }, { label: '204' }]} />
+    <Breadcrumb aria-label="Example path" items={[{ label: 'Home', href: '/' }, { label: 'Orders', href: '/market/' }, { label: '204' }]} />
   ),
   pagination: () => <Pagination aria-label="Example pages" totalItems={40} defaultPage={2} />,
   stepper: () => (
@@ -479,10 +486,62 @@ const previews: Record<string, () => React.ReactElement> = {
       <MessageBar placeholder="Write a message" />
     </div>
   ),
+  'player-card': () => (
+    <div style={{ width: 'min(100%, 240px)' }}>
+      <PlayerCard
+        title="Slow Ember"
+        subtitle="Mira Vale"
+        cover={<img src="/market/ember.jpg" alt="" />}
+        playing={false}
+        onPlayingChange={() => {}}
+        position={48}
+        duration={184}
+        onSeek={() => {}}
+        peaks={samplePeaks}
+      />
+    </div>
+  ),
+  waveform: () => (
+    <div className="stack">
+      <Waveform peaks={samplePeaks} value={48} duration={120} onSeek={() => {}} aria-label="Track position" />
+    </div>
+  ),
+  'track-list': () => (
+    <div className="stack">
+      <TrackList
+        aria-label="Queue"
+        tracks={[
+          { id: 'ember', title: 'Slow Ember', artist: 'Mira Vale', duration: 184, cover: <img src="/market/ember.jpg" alt="" /> },
+          { id: 'tidal', title: 'Tidal Room', artist: 'North Pier', duration: 142, cover: <img src="/market/tidal.jpg" alt="" /> },
+        ]}
+        currentId="ember"
+        playing={false}
+        onTrackPress={() => {}}
+      />
+    </div>
+  ),
+  'glow-tile': () => (
+    <div className="row">
+      <GlowTile label="Listen" glow="#e0486e" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M3 10v4M7.5 7v10M12 4v16M16.5 7v10M21 10v4" />
+        </svg>
+      </GlowTile>
+      <GlowTile label="Mixer" glow="#26b492">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M3 6h10M17 6h4M15 4v4M3 12h4M11 12h10M9 10v4M3 18h10M17 18h4M15 16v4" />
+        </svg>
+      </GlowTile>
+    </div>
+  ),
 };
 
 export default function GalleryPreview({ slug }: { slug: string }) {
   const Preview = previews[slug];
   if (!Preview) throw new Error(`No preview for ${slug}`);
-  return <Preview />;
+  return (
+    <DesignStage slug={slug}>
+      <Preview />
+    </DesignStage>
+  );
 }

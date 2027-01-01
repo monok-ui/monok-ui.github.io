@@ -9,7 +9,7 @@ import { MkAvatarComponent, MkHoverCardComponent, MkSlotDirective, MkTriggerDire
     <p>
       Reviewed by
       <mk-hover-card>
-        <a mkTrigger href="/components/avatar/">Ada Lovelace</a>
+        <a mkTrigger href="/market/avatar/">Ada Lovelace</a>
         <ng-template mkSlot="content">
           <div style="display: flex; gap: 12px">
             <mk-avatar name="Ada Lovelace" />

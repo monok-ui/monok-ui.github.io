@@ -57,16 +57,25 @@ for (const { component, example, has } of all) {
   const markup: string[] = [];
   // `client:visible` waits until the example is on screen. Hidden platforms never are.
   if (has('react')) {
-    imports.push(`import ReactExample from '${from}/react';`);
-    markup.push('{platform === \'react\' && <ReactExample client:visible />}');
+    if (component === 'theming') {
+      imports.push(`import ReactExample from '${from}/react';`);
+    } else {
+      const stageSlug = ['forms', 'languages', 'start'].includes(component) ? undefined : component;
+      write(
+        path.join(generated, 'examples', component, `${example}.react.tsx`),
+        `import Example from '${from}/react';\nimport { onStage } from '../../../runtime/stage';\n\nexport default onStage(Example${stageSlug ? `, '${stageSlug}'` : ''});\n`
+      );
+      imports.push(`import ReactExample from './${example}.react';`);
+    }
+    markup.push("{platform === 'react' && <ReactExample client:visible />}");
   }
   if (has('vue')) {
     imports.push(`import VueExample from '${from}/vue.vue';`);
-    markup.push('{platform === \'vue\' && <VueExample client:visible />}');
+    markup.push("{platform === 'vue' && <VueExample client:visible />}");
   }
   if (has('angular')) {
     imports.push(`import { ExampleComponent as AngularExample } from '${from}/angular';`);
-    markup.push('{platform === \'angular\' && <AngularExample client:visible />}');
+    markup.push("{platform === 'angular' && <AngularExample client:visible />}");
   }
   if (has('react-native')) {
     // The screen around it brings the theme, which on the page itself comes from the stylesheet.
@@ -75,7 +84,7 @@ for (const { component, example, has } of all) {
       `import Example from '${from}/react-native';\nimport { onPhone } from '../../../runtime/native';\n\nexport default onPhone(Example);\n`
     );
     imports.push(`import NativeExample from './${example}.native';`);
-    markup.push('{platform === \'react-native\' && <NativeExample client:visible />}');
+    markup.push("{platform === 'react-native' && <NativeExample client:visible />}");
   }
   write(
     path.join(generated, 'examples', component, `${example}.astro`),
@@ -90,15 +99,16 @@ for (const { component, example, has } of all) {
     write(
       path.join(uniApp, 'pages', `${name}.vue`),
       `<template>
-  <mk-provider :mode="mode">
+  <mk-provider :design="design" :mode="mode">
     <view class="screen"><example /></view>
   </mk-provider>
 </template>
 
 <script setup lang="ts">
 import Example from '../examples/${name}.vue';
-import { useSiteMode } from '../site-mode';
+import { useSiteDesign, useSiteMode } from '../site-mode';
 
+const design = useSiteDesign();
 const mode = useSiteMode();
 </script>
 `

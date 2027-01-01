@@ -1,0 +1,69 @@
+---
+layout: ../../layouts/Doc.astro
+title: EditMenu
+description: Shows actions above selected text.
+---
+
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
+import Props from '../../components/Props.astro';
+
+<Example of="edit-menu/basic" />
+
+<Only on="react vue angular">
+
+Put it around text, and a bar of actions appears above what people select, or below when there is no room above.
+
+Actions that do not fit move into a [menu](/market/dropdown-menu/) at the end of the bar. A press on an action keeps the selection.
+
+</Only>
+
+<Only on="react-native">
+
+Put it around content, and a bar of actions appears above it on a long press. With more than four actions, the bar shows three at a time and arrows to the rest.
+
+</Only>
+
+<Only on="react vue angular">
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Alt</kbd> <kbd>F10</kbd> | Opens the bar (or moves focus into it if already open) for the current selection or focused area. |
+| <kbd>→</kbd> <kbd>←</kbd> | Moves between buttons in the bar (reversed in right-to-left text). |
+| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the first or last visible button. |
+| <kbd>Esc</kbd> | Closes the bar and returns focus to where it was. |
+
+The bar stays open while the menu at its end is open.
+
+</Only>
+
+<Only on="react-native">
+
+## Accessibility
+
+- Pressing and holding is hard for some people. Offer the same actions in a visible menu.
+- The Android back button closes the bar.
+
+</Only>
+
+## Props
+
+<Only on="react">
+
+Also accepts the attributes of an HTML `div` for the area, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div` for the area.
+
+</Only>
+
+<Props of="EditMenuProps" />
+
+### Item
+
+<Props of="EditMenuItem" />

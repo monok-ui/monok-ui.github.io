@@ -89,8 +89,41 @@
     --mk-solid-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   }
 
+  [data-mk-design='glass'] {
+    --mk-glass-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  }
+
   [data-mk-design='nocturne'] {
     --mk-nocturne-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  }
+
+  [data-design-stage][data-mk-design='glass'] {
+    background: linear-gradient(135deg, #e7edf8 0%, #f1eef9 50%, #e6f2f5 100%);
+    color: var(--mk-glass-fg-primary);
+  }
+
+  html[data-mk-mode='dark'] [data-design-stage][data-mk-design='glass'] {
+    background: linear-gradient(135deg, #131826 0%, #1d182b 50%, #112029 100%);
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-design-stage][data-mk-design='nocturne'] {
+    background: var(--mk-nocturne-canvas);
+    color: var(--mk-nocturne-fg-primary);
+  }
+
+  /* Design notices and visibility driven by the header Design Style selector. */
+  [data-site-design='solid'] [data-only-design]:not([data-only-design~='solid']),
+  [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']),
+  [data-site-design='nocturne'] [data-only-design]:not([data-only-design~='nocturne']) {
+    display: none;
+  }
+
+  [data-site-design='solid'] a[data-only-design]:not([data-only-design~='solid']),
+  [data-site-design='glass'] a[data-only-design]:not([data-only-design~='glass']),
+  [data-site-design='nocturne'] a[data-only-design]:not([data-only-design~='nocturne']) {
+    display: revert-layer;
+    opacity: 0.55;
   }
 
   /* Content for one or more platforms. `public/theme.js` sets the chosen one before the page is drawn. */
@@ -194,7 +227,12 @@
   }
 
   .site-search {
-    width: 230px;
+    width: 210px;
+    margin-inline-end: 6px;
+  }
+
+  .design-select {
+    width: 152px;
     margin-inline-end: 6px;
   }
 
@@ -203,6 +241,7 @@
     margin-inline-end: 6px;
   }
 
+  .menu-links .design-select,
   .menu-links .platform-select {
     width: 100%;
     margin: 0;
@@ -273,9 +312,10 @@
     font-weight: 600;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1120px) {
     .site-nav,
     .site-tools .site-search,
+    .site-tools > astro-island > .design-select,
     .site-tools > astro-island > .platform-select,
     .site-tools .repo-link {
       display: none;
@@ -756,6 +796,40 @@
     border-radius: 14px;
   }
 
+  .market-card-stage {
+    overflow: clip;
+    min-height: 184px;
+  }
+
+  .market-card h2 {
+    margin-block-start: 10px;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .market-card h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .market-card h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .market-card p {
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .market-card .absent {
+    margin-block-start: 4px;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
   @media (max-width: 620px) {
     .gallery {
       grid-template-columns: minmax(0, 1fr);
@@ -1050,30 +1124,6 @@
   .preview-stage {
     min-height: 100dvh;
     padding: 24px;
-  }
-
-  .market-card h3 {
-    margin-block-start: 8px;
-    font-size: 0.9375rem;
-    font-weight: 650;
-    line-height: 1.4;
-  }
-
-  .market-card h3 a {
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .market-card h3 a:hover {
-    text-decoration: underline;
-  }
-
-  .market-card p {
-    overflow: hidden;
-    color: var(--quiet);
-    font-size: 0.875rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .market-more {

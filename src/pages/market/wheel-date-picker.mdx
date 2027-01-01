@@ -1,0 +1,55 @@
+---
+layout: ../../layouts/Doc.astro
+title: WheelDatePicker
+description: Picks a date or a time on wheels.
+---
+
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
+import Props from '../../components/Props.astro';
+
+<Example of="wheel-date-picker/basic" />
+
+It is a [WheelPicker](/market/wheel-picker/) with the right columns for a date or a time. On a large screen, a [DatePicker](/market/date-picker/) is faster.
+
+The value is plain text without a time zone: `YYYY-MM-DD` for a date, `HH:mm` for a time, and `YYYY-MM-DDTHH:mm` for both. Month names, the order of the columns and the 12-hour clock follow `locale`<span data-only="!react-native">, or the <a href="/start/languages/">language</a> of the app</span>.
+
+## Time mode
+
+Set `mode="time"` for hours and minutes. <Name of="WheelDatePickerProps.minuteStep" /> leaves out minutes, such as all but every fifth.
+
+<Example of="wheel-date-picker/time" />
+
+<Only on="react vue angular">
+
+## Keyboard
+
+Each column works with the same keys as [WheelPicker](/market/wheel-picker/#keyboard).
+
+</Only>
+
+<Only on="react-native uni-app">
+
+## Accessibility
+
+- Screen readers announce each column with its name and value.
+- Without a visible label, pass an `aria-label`.
+
+</Only>
+
+## Props
+
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
+
+<Props of="WheelDatePickerProps" />

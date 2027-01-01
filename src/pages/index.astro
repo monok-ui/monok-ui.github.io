@@ -17,23 +17,23 @@ import '../styles/home.css';
         <div>
           <p>
             React, Vue, Angular, React Native, uni-app and plain HTML share one core, so a menu behaves
-            the same in all of them. This booking board is built with them.
+            the same in all of them. Switch design styles without rewriting your markup.
           </p>
           <div class="hero-links">
             <a href="/start/">Get started</a>
-            <a href="/components/">Browse components</a>
+            <a href="/market/">Browse the market</a>
           </div>
         </div>
       </div>
       <HomeBoard client:load />
     </div>
     <section class="home-list" aria-labelledby="home-list-title">
-      <h2 id="home-list-title">Try each one, then copy the code</h2>
+      <h2 id="home-list-title">Try each one in the market</h2>
       <ul>
         {
           components.map((component) => (
             <li>
-              <a href={`/components/${component.slug}/`}>
+              <a href={`/market/${component.slug}/`}>
                 <strong>{component.name}</strong>
                 <span>{component.summary}</span>
               </a>

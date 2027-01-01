@@ -46,6 +46,8 @@ await build({
   },
 });
 fs.copyFileSync(entry('@monok-ui/wc', './styles.css'), path.join(output, 'styles.css'));
+fs.copyFileSync(entry('@monok-ui/design-liquid-glass', './core.css'), path.join(output, 'glass.css'));
+fs.copyFileSync(entry('@monok-ui/design-nocturne', './index.css'), path.join(output, 'nocturne.css'));
 fs.writeFileSync(
   path.join(output, 'frame.css'),
   `body {
@@ -60,6 +62,16 @@ fs.writeFileSync(
   background: var(--mk-solid-canvas);
   color: var(--mk-solid-fg-primary);
   font: 15px/1.5 system-ui, sans-serif;
+}
+
+[data-mk-design="glass"] body {
+  background: var(--mk-glass-canvas);
+  color: var(--mk-glass-fg-primary);
+}
+
+[data-mk-design="nocturne"] body {
+  background: var(--mk-nocturne-canvas);
+  color: var(--mk-nocturne-fg-primary);
 }
 `
 );

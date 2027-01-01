@@ -5,7 +5,7 @@ export default function BreadcrumbBasic() {
     <Breadcrumb
       items={[
         { label: 'Home', href: '/' },
-        { label: 'Components', href: '/components/' },
+        { label: 'Market', href: '/market/' },
         { label: 'Breadcrumb' },
       ]}
     />

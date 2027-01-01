@@ -1,0 +1,61 @@
+---
+layout: ../../layouts/Doc.astro
+title: Notification
+description: Slides in a message from the top of the screen.
+---
+
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
+import Props from '../../components/Props.astro';
+
+<Example of="notification/basic" />
+
+Use a notification for an incoming message or alert that slides in at the top of the screen and leaves after a short delay. For a short confirmation of an action the reader just took, use [Toast](/market/toast/).
+
+It stays readable while a dialog is open. Set <Name of="NotificationProps.durationMs" is="0" /> to keep it on screen until people close it.
+
+## Dismiss and press
+
+- It leaves by itself after 4 seconds, or after `durationMs`.
+- People can swipe it away upward.<span data-only="uni-app"> It also has a close button.</span>
+- Use <Name of="NotificationProps.onPress" /> and a press on it opens what it is about.
+
+## Accessibility
+
+- Screen readers read it when they are free.
+
+<Only on="react vue angular">
+
+- It waits while the pointer or the focus is on it.
+- There is no visible close button, and <kbd>Esc</kbd> does not close it. Set a time that is long enough to read it.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+- It waits while people drag it. Set a time that is long enough to read it.
+
+</Only>
+
+<Only on="react-native">
+
+- Screen readers can close it with their dismiss gesture.
+
+</Only>
+
+## Props
+
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
+
+<Props of="NotificationProps" />

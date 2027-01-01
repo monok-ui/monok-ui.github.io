@@ -10,3 +10,14 @@ export function useSiteMode() {
   onUnmounted(() => observer.disconnect());
   return mode;
 }
+
+/** Follows the global design style selected in the header (`solid` or `glass` on uni-app). */
+export function useSiteDesign() {
+  const root = document.documentElement;
+  const read = () => (root.getAttribute('data-site-design') === 'glass' ? 'glass' : 'solid');
+  const design = ref<'solid' | 'glass'>(read());
+  const observer = new MutationObserver(() => (design.value = read()));
+  observer.observe(root, { attributeFilter: ['data-site-design'] });
+  onUnmounted(() => observer.disconnect());
+  return design;
+}

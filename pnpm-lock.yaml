@@ -50,6 +50,15 @@ importers:
       '@monok-ui/core':
         specifier: link:../monok-ui/packages/core
         version: link:../monok-ui/packages/core
+      '@monok-ui/design-liquid-glass':
+        specifier: link:../monok-ui/design-packs/liquid-glass
+        version: link:../monok-ui/design-packs/liquid-glass
+      '@monok-ui/design-nocturne':
+        specifier: link:../monok-ui/design-packs/nocturne
+        version: link:../monok-ui/design-packs/nocturne
+      '@monok-ui/design-sculpted-solid':
+        specifier: link:../monok-ui/design-packs/sculpted-solid
+        version: link:../monok-ui/design-packs/sculpted-solid
       '@monok-ui/react':
         specifier: link:../monok-ui/packages/react
         version: link:../monok-ui/packages/react

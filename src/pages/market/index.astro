@@ -1,18 +1,21 @@
 ---
 import Market from '../../components/Market';
 import Base from '../../layouts/Base.astro';
-import { marketList } from '../../lib/market-list';
-
-/** Enough to fill the first screen. The rest comes from list.json. */
-const first = { ...marketList, items: marketList.items.slice(0, 24) };
 ---
 
-<Base title="Market" description="Components in styles of their own. Find one, try it, and copy it into your app." bodyClass="market-page">
+<Base
+  title="Market"
+  description="Browse every Monok UI component across design styles and platforms, then install from packages."
+  bodyClass="market-page"
+>
   <main id="content">
     <div class="market-intro">
       <h1>Market</h1>
-      <p>Components in styles of their own. <a href="/market/about/">How it works</a></p>
+      <p>
+        Every Monok UI component lives in one catalog. Switch visual styles with the Design Style picker in the header, or learn{' '}
+        <a href="/theming/">how design packs work</a>.
+      </p>
     </div>
-    <Market client:load first={first} />
+    <Market client:load />
   </main>
 </Base>

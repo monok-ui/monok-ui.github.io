@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { designs } from '../lib/designs';
 import { listNames, platforms } from '../lib/platforms';
 import { components, docsRepository, sectionFor, sections } from '../lib/site';
 import Base from './Base.astro';
@@ -15,13 +16,13 @@ const path = Astro.url.pathname;
 const section = sectionFor(path);
 const order = sections.flatMap((entry) => entry.items);
 const index = order.findIndex((item) => item.href === path);
-// Market components are not in the navigation, so they have no neighbors.
 const previous = index < 0 ? undefined : order[index - 1];
 const next = index < 0 ? undefined : order[index + 1];
 const toc = headings.filter((heading) => heading.depth === 2);
-/** A component page on a platform that does not have the component. */
-const component = components.find((entry) => `/components/${entry.slug}/` === path);
+/** A component page on a platform or design style that does not cover it yet. */
+const component = components.find((entry) => `/market/${entry.slug}/` === path);
 const without = component ? platforms.filter(({ id }) => !component.platforms.includes(id)) : [];
+const withoutDesigns = component ? designs.filter(({ id }) => !component.designs.includes(id)) : [];
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
 
@@ -36,6 +37,7 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
                 href={item.href}
                 aria-current={item.href === path ? 'page' : undefined}
                 data-only={item.platforms?.join(' ')}
+                data-only-design={item.designs?.join(' ')}
               >
                 {item.title}
               </a>
@@ -59,11 +61,31 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
           </p>
         ))
       }
+      {
+        withoutDesigns.map((design) => (
+          <p class="notice" data-only-design={design.id}>
+            <strong>
+              {design.name} does not style {component!.name} yet.
+            </strong>{' '}
+            The live preview falls back to Sculpted Solid. Switch to Sculpted Solid or Liquid Glass to compare full coverage.
+          </p>
+        ))
+      }
       <slot />
-      {(previous || next) && <nav class="pager" aria-label="Previous and next page">
-        {previous && <a href={previous.href} rel="prev">Previous: {previous.title}</a>}
-        {next && <a href={next.href} rel="next">Next: {next.title}</a>}
-      </nav>}
+      {(previous || next) && (
+        <nav class="pager" aria-label="Previous and next page">
+          {previous && (
+            <a href={previous.href} rel="prev">
+              Previous: {previous.title}
+            </a>
+          )}
+          {next && (
+            <a href={next.href} rel="next">
+              Next: {next.title}
+            </a>
+          )}
+        </nav>
+      )}
       {
         source && (
           <p class="edit-link">

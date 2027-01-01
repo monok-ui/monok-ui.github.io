@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Command line
-description: Add components to your app with the monok command.
+description: Add component and design-pack packages to your app with the monok command.
 ---
 
 import Shell from '../../components/Shell.astro';
 
-The `monok` command finds components and adds them to your app.
+The `monok` command finds components in the Market registry and installs the right packages for your framework.
 
 **It is not on npm yet.** Until the first release, run it from a clone of the repository. Its commands stay the same.
 
@@ -17,27 +17,25 @@ The `monok` command finds components and adds them to your app.
 `monok add select` does four things:
 
 1. It finds the framework of your app in `package.json`.
-2. It shows what it is about to install.
-3. It installs the package with your own package manager, without running install scripts.
-4. It prints the import, and what to set up once.
+2. It shows the packages and peer dependencies it is about to install.
+3. It installs the package with your own package manager, without running install scripts (`--ignore-scripts`).
+4. It prints the import and one-time stylesheet setup.
 
-Some entries are source files instead of a package. Those are copied into your app after a checksum test. `monok.lock` records both kinds.
+UI components are always installed as versioned packages—never copied as raw `.tsx` or `.css` source files into your `src/` tree. `monok.lock` tracks installed registry entries cleanly.
 
 | Option | What it does |
 | --- | --- |
-| `--dry-run` | Shows the plan and changes nothing. |
-| `--no-install` | Leaves the packages to you and prints the command. |
-| `--framework`, `--platform` | Set the target when `monok` cannot tell, such as `wc` for plain HTML. |
-| `--yes` | Overwrites files that you changed. Without it, `add` stops. |
+| `--dry-run` | Shows the install plan and changes nothing. |
+| `--no-install` | Leaves package installation to you and prints the command. |
+| `--framework`, `--platform` | Sets the target when `monok` cannot detect it, such as `wc` for plain HTML. |
 
 ## Other commands
 
 | Command | What it does |
 | --- | --- |
-| `search <words>` | Finds entries by name or description. |
+| `search <words>` | Finds entries by name, design pack, or description. |
 | `list` | Lists every entry. |
-| `inspect <name>` | Shows one entry with its platforms. |
-| `status`, `diff` | Show which copied files you have changed. |
+| `inspect <name>` | Shows one entry with its platforms and packages. |
 | `validate <file>` | Checks a manifest you are writing. |
 | `stats` | Counts entries by platform. |
 
@@ -45,4 +43,4 @@ Add `--json` to `search`, `list` and `stats` for output that a script can read.
 
 ## Ready or not
 
-The registry also lists components that are not on this site. An entry marked `preview` passed the acceptance tests on that platform. Everything else is `experimental`.
+The registry also lists components that are not on this site yet. An entry marked `preview` passed the acceptance tests on that platform. Everything else is `experimental`.

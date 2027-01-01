@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/Doc.astro
+title: List
+description: Shows rows with icons, values and controls.
+---
+
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
+import Props from '../../components/Props.astro';
+
+<Example of="list/basic" />
+
+Use <Name of="ListProps" /> and <Name of="ListItemProps" /> for grouped rows of settings, messages or records. Set <Name of="ListProps.inset" is="false" /> to let the rows reach the edges of the screen instead of sitting in a rounded card.
+
+Put a second value in `value`, or a control such as a [Switch](/market/switch/) in `action`. It sits beside the row, so a control is never inside a button or a link.
+
+## Interactive rows
+
+<Only on="react">
+
+With `href` the row is a link and shows a chevron. With `onPress` it is a button.
+
+</Only>
+
+<Only on="vue angular">
+
+With `href` the row is a link and shows a chevron. With `pressable` it is a button and sends <Name of="ListItemProps.onPress" except="react react-native uni-app" />.
+
+</Only>
+
+<Only on="react-native">
+
+With `onPress` the row is a button. Set `chevron` when it leads to another screen.
+
+</Only>
+
+<Only on="uni-app">
+
+With `pressable` the row is a button and sends `@press`. `href` shows a chevron and also sends `@press`, where your app opens the page.
+
+</Only>
+
+`destructive` gives the title the color of a warning, and `selected` marks the current row.
+
+## Accessibility
+
+- Screen readers announce a list and how many rows it has. `header` names it.
+- The selected row is announced as the current one.
+- Icons and chevrons are decoration, and screen readers skip them.
+
+## Props
+
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `div`.
+
+</Only>
+
+<Props of="ListProps" />
+
+### ListItem
+
+<Only on="react">
+
+Also accepts the attributes of an HTML `li`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts the attributes and events of an HTML `li`.
+
+</Only>
+
+<Props of="ListItemProps" />

@@ -2,13 +2,12 @@
 
 Use each word in this one sense on the site.
 
-- **Component**: one of the listed React components. Anything that has not passed the checks is an experiment, not a component.
-- **Market**: components in styles of their own, copied into an app as source.
-- **Collection**: market components that share a look, such as Nocturne.
-- **Demo**: a file in `src/demos` that runs on a page and is shown as its code.
-- **Preset**: a color theme: `crisp`, `matte` or `warm`.
+- **Market**: the catalog of every listed component in Monok UI, installed from packages and styled by any Design Pack.
+- **Component**: one listed component in the Market. Anything that has not passed the checks is an experiment, not a listed component.
+- **Design**: a visual style shipped as a Design Pack, such as Sculpted Solid, Liquid Glass, or Nocturne. Every component uses the same markup and changes look with the chosen design.
+- **Preset**: a color and corner theme within a design, such as `crisp`, `matte`, or `warm` in Sculpted Solid, or `azure`, `amber`, or `jade` in Nocturne.
 - **Mode**: `light`, `dark` or `system`.
-- **Token**: a CSS variable that starts with `--mk-solid-`.
-- **Provider**: `MonokProvider`, which applies the preset and mode.
+- **Token**: a scoped CSS variable that starts with `--mk-<design>-` (such as `--mk-solid-`, `--mk-glass-`, or `--mk-nocturne-`).
+- **Provider**: `MonokProvider`, which applies the design, preset and mode.
 - **Machine**: a store made with `createStoreMachine`.
-- **Registry**: the list of everything in the repository, ready or not.
+- **Registry**: the declarative manifest index of packages in the repository, ready or not.

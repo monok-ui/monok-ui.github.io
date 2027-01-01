@@ -6,7 +6,7 @@ import { MkAvatar, MkHoverCard } from '@monok-ui/vue';
   <p>
     Reviewed by
     <MkHoverCard>
-      <template #trigger><a href="/components/avatar/">Ada Lovelace</a></template>
+      <template #trigger><a href="/market/avatar/">Ada Lovelace</a></template>
       <div style="display: flex; gap: 12px">
         <MkAvatar name="Ada Lovelace" />
         <div>

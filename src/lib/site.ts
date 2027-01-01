@@ -1,88 +1,110 @@
+import { designsForComponent, type DesignStyle } from './designs.ts';
 import { htmlComponents } from './platforms.ts';
-import { collections } from './market.ts';
+
+export const categories = {
+  forms: 'Forms & Inputs',
+  overlays: 'Overlays & Menus',
+  navigation: 'Navigation',
+  feedback: 'Feedback & Status',
+  layout: 'Layout & Data',
+  media: 'Media & Audio',
+  actions: 'Actions',
+  chat: 'Chat',
+} as const;
+
+export type ComponentCategory = keyof typeof categories;
 
 export interface ComponentEntry {
   slug: string;
   name: string;
   /** One sentence: what it is for. */
   summary: string;
+  /** Primary market category for filtering. */
+  category: ComponentCategory;
   /** Ids of the platforms that have it. */
   platforms: string[];
+  /** Ids of the design packs that style it. */
+  designs: DesignStyle['id'][];
 }
 
 const web = ['react', 'vue', 'angular'];
 const native = [...web, 'react-native'];
 const apps = [...native, 'uni-app'];
 
-/** The listed components. Without `platforms`, every app platform has it. One only goes here once it passes `pnpm run check`. */
-const list: Array<Omit<ComponentEntry, 'platforms'> & { platforms?: string[] }> = [
-  { slug: 'button', name: 'Button', summary: 'Runs an action, and shows progress while it runs.' },
-  { slug: 'input', name: 'Input', summary: 'One line of text with a label, help and error text.' },
-  { slug: 'textarea', name: 'Textarea', summary: 'Several lines of text with a label, help and error text.' },
-  { slug: 'number-input', name: 'NumberInput', summary: 'Takes an exact number, with buttons to step it.' },
-  { slug: 'pin-input', name: 'PinInput', summary: 'Takes a short code, such as one sent by text message.' },
-  { slug: 'checkbox', name: 'Checkbox', summary: 'Turns one option on or off inside a form.' },
-  { slug: 'radio-group', name: 'RadioGroup', summary: 'Picks one option from a few that all stay visible.' },
-  { slug: 'toggle-group', name: 'ToggleGroup', summary: 'Switches a view or a format with a row of buttons.' },
-  { slug: 'switch', name: 'Switch', summary: 'Changes a setting that applies right away.' },
-  { slug: 'slider', name: 'Slider', summary: 'Picks a number from a range by dragging.' },
-  { slug: 'select', name: 'Select', summary: 'Picks one option from a short list.' },
-  { slug: 'combobox', name: 'Combobox', summary: 'Picks one option from a long list by typing.' },
-  { slug: 'date-picker', name: 'DatePicker', summary: 'Picks one day from a calendar.' },
-  { slug: 'file-upload', name: 'FileUpload', summary: 'Takes files by drop or from the file dialog.' },
-  { slug: 'dropdown-menu', name: 'DropdownMenu', summary: 'Opens a list of actions from a button.' },
-  { slug: 'context-menu', name: 'ContextMenu', summary: 'Opens a menu of actions at the pointer.' },
-  { slug: 'command-palette', name: 'CommandPalette', summary: 'Finds and runs any command from the keyboard.', platforms: native },
-  { slug: 'popover', name: 'Popover', summary: 'Shows interactive content next to a button.' },
-  { slug: 'tooltip', name: 'Tooltip', summary: 'Names a control on hover or keyboard focus.' },
-  { slug: 'hover-card', name: 'HoverCard', summary: 'Previews what a link leads to.', platforms: web },
-  { slug: 'dialog', name: 'Dialog', summary: 'Asks for a decision or input before anything else.' },
-  { slug: 'alert-dialog', name: 'AlertDialog', summary: 'Asks before something that cannot be undone.' },
-  { slug: 'sheet', name: 'Sheet', summary: 'Slides in from an edge of the screen.' },
-  { slug: 'tabs', name: 'Tabs', summary: 'Switches between panels in the same place.' },
-  { slug: 'accordion', name: 'Accordion', summary: 'Opens and closes sections under their headings.' },
-  { slug: 'breadcrumb', name: 'Breadcrumb', summary: 'Shows where a page belongs and leads back.' },
-  { slug: 'pagination', name: 'Pagination', summary: 'Splits a long list into numbered pages.' },
-  { slug: 'stepper', name: 'Stepper', summary: 'Shows how far a task with several steps has come.' },
-  { slug: 'toast', name: 'Toast', summary: 'Confirms what just happened, then leaves.' },
-  { slug: 'alert', name: 'Alert', summary: 'Explains a problem or a result on the page.' },
-  { slug: 'progress', name: 'Progress', summary: 'Shows how far a task has come.' },
-  { slug: 'spinner', name: 'Spinner', summary: 'Shows that something is loading.' },
-  { slug: 'skeleton', name: 'Skeleton', summary: 'Holds the place of content that is loading.' },
-  { slug: 'card', name: 'Card', summary: 'Groups content and actions that belong together.' },
-  { slug: 'table', name: 'Table', summary: 'Compares items by the same properties.' },
-  { slug: 'badge', name: 'Badge', summary: 'Marks something with a short status.' },
-  { slug: 'avatar', name: 'Avatar', summary: 'Shows a person as a picture or initials.' },
-  { slug: 'empty-state', name: 'EmptyState', summary: 'Explains an empty list and offers a next step.' },
-  { slug: 'separator', name: 'Separator', summary: 'Divides groups of content with a line.' },
-  { slug: 'navigation-bar', name: 'NavigationBar', summary: 'Names the page and leads back.' },
-  { slug: 'toolbar', name: 'Toolbar', summary: 'Floats groups of buttons over the page.' },
-  { slug: 'tab-bar', name: 'TabBar', summary: 'Switches between the main places of an app.' },
-  { slug: 'sidebar', name: 'Sidebar', summary: 'Lists the places of an app beside the page.' },
-  { slug: 'search-field', name: 'SearchField', summary: 'Takes a search, with Clear and Cancel.' },
-  { slug: 'list', name: 'List', summary: 'Shows rows with icons, values and controls.' },
-  { slug: 'list-index', name: 'ListIndex', summary: 'Jumps to a letter in a long list.' },
-  { slug: 'swipe-actions', name: 'SwipeActions', summary: 'Hides actions beside a row until it is swiped.' },
-  { slug: 'reorder-list', name: 'ReorderList', summary: 'Puts rows into another order by dragging.' },
-  { slug: 'pull-to-refresh', name: 'PullToRefresh', summary: 'Loads a scrolling area again when it is pulled down.' },
-  { slug: 'page-control', name: 'PageControl', summary: 'Shows which of a few swiped pages is on screen.' },
-  { slug: 'scroll-edge', name: 'ScrollEdge', summary: 'Softens what scrolls under a floating bar.', platforms: native },
-  { slug: 'chip', name: 'Chip', summary: 'Marks a filter or a choice that can be removed.' },
-  { slug: 'fab', name: 'Fab', summary: 'Keeps the main action of a page in reach.' },
-  { slug: 'action-sheet', name: 'ActionSheet', summary: 'Offers a few choices from the bottom of the screen.' },
-  { slug: 'edit-menu', name: 'EditMenu', summary: 'Shows actions above selected text.', platforms: native },
-  { slug: 'tip', name: 'Tip', summary: 'Points at something new, with a short hint.' },
-  { slug: 'notification', name: 'Notification', summary: 'Slides in a message from the top of the screen.' },
-  { slug: 'wheel-picker', name: 'WheelPicker', summary: 'Picks values on columns that turn like a wheel.' },
-  { slug: 'wheel-date-picker', name: 'WheelDatePicker', summary: 'Picks a date or a time on wheels.' },
-  { slug: 'color-well', name: 'ColorWell', summary: 'Picks a color from swatches or the system picker.' },
-  { slug: 'message-list', name: 'MessageList', summary: 'Shows a chat in bubbles, with the newest at the end.' },
-  { slug: 'message-bar', name: 'MessageBar', summary: 'Takes the next message of a chat.' },
+/** The listed components in the Market. Without `platforms`, every app platform has it. */
+const list: Array<Omit<ComponentEntry, 'platforms' | 'designs'> & { platforms?: string[] }> = [
+  { slug: 'button', name: 'Button', category: 'actions', summary: 'Runs an action, and shows progress while it runs.' },
+  { slug: 'input', name: 'Input', category: 'forms', summary: 'One line of text with a label, help and error text.' },
+  { slug: 'textarea', name: 'Textarea', category: 'forms', summary: 'Several lines of text with a label, help and error text.' },
+  { slug: 'number-input', name: 'NumberInput', category: 'forms', summary: 'Takes an exact number, with buttons to step it.' },
+  { slug: 'pin-input', name: 'PinInput', category: 'forms', summary: 'Takes a short code, such as one sent by text message.' },
+  { slug: 'checkbox', name: 'Checkbox', category: 'forms', summary: 'Turns one option on or off inside a form.' },
+  { slug: 'radio-group', name: 'RadioGroup', category: 'forms', summary: 'Picks one option from a few that all stay visible.' },
+  { slug: 'toggle-group', name: 'ToggleGroup', category: 'forms', summary: 'Switches a view or a format with a row of buttons.' },
+  { slug: 'switch', name: 'Switch', category: 'forms', summary: 'Changes a setting that applies right away.' },
+  { slug: 'slider', name: 'Slider', category: 'forms', summary: 'Picks a number from a range by dragging.' },
+  { slug: 'select', name: 'Select', category: 'forms', summary: 'Picks one option from a short list.' },
+  { slug: 'combobox', name: 'Combobox', category: 'forms', summary: 'Picks one option from a long list by typing.' },
+  { slug: 'date-picker', name: 'DatePicker', category: 'forms', summary: 'Picks one day from a calendar.' },
+  { slug: 'file-upload', name: 'FileUpload', category: 'forms', summary: 'Takes files by drop or from the file dialog.' },
+  { slug: 'dropdown-menu', name: 'DropdownMenu', category: 'overlays', summary: 'Opens a list of actions from a button.' },
+  { slug: 'context-menu', name: 'ContextMenu', category: 'overlays', summary: 'Opens a menu of actions at the pointer.' },
+  { slug: 'command-palette', name: 'CommandPalette', category: 'overlays', summary: 'Finds and runs any command from the keyboard.', platforms: native },
+  { slug: 'popover', name: 'Popover', category: 'overlays', summary: 'Shows interactive content next to a button.' },
+  { slug: 'tooltip', name: 'Tooltip', category: 'overlays', summary: 'Names a control on hover or keyboard focus.' },
+  { slug: 'hover-card', name: 'HoverCard', category: 'overlays', summary: 'Previews what a link leads to.', platforms: web },
+  { slug: 'dialog', name: 'Dialog', category: 'overlays', summary: 'Asks for a decision or input before anything else.' },
+  { slug: 'alert-dialog', name: 'AlertDialog', category: 'overlays', summary: 'Asks before something that cannot be undone.' },
+  { slug: 'sheet', name: 'Sheet', category: 'overlays', summary: 'Slides in from an edge of the screen.' },
+  { slug: 'tabs', name: 'Tabs', category: 'navigation', summary: 'Switches between panels in the same place.' },
+  { slug: 'accordion', name: 'Accordion', category: 'layout', summary: 'Opens and closes sections under their headings.' },
+  { slug: 'breadcrumb', name: 'Breadcrumb', category: 'navigation', summary: 'Shows where a page belongs and leads back.' },
+  { slug: 'pagination', name: 'Pagination', category: 'navigation', summary: 'Splits a long list into numbered pages.' },
+  { slug: 'stepper', name: 'Stepper', category: 'navigation', summary: 'Shows how far a task with several steps has come.' },
+  { slug: 'toast', name: 'Toast', category: 'feedback', summary: 'Confirms what just happened, then leaves.' },
+  { slug: 'alert', name: 'Alert', category: 'feedback', summary: 'Explains a problem or a result on the page.' },
+  { slug: 'progress', name: 'Progress', category: 'feedback', summary: 'Shows how far a task has come.' },
+  { slug: 'spinner', name: 'Spinner', category: 'feedback', summary: 'Shows that something is loading.' },
+  { slug: 'skeleton', name: 'Skeleton', category: 'feedback', summary: 'Holds the place of content that is loading.' },
+  { slug: 'card', name: 'Card', category: 'layout', summary: 'Groups content and actions that belong together.' },
+  { slug: 'table', name: 'Table', category: 'layout', summary: 'Compares items by the same properties.' },
+  { slug: 'badge', name: 'Badge', category: 'feedback', summary: 'Marks something with a short status.' },
+  { slug: 'avatar', name: 'Avatar', category: 'layout', summary: 'Shows a person as a picture or initials.' },
+  { slug: 'empty-state', name: 'EmptyState', category: 'feedback', summary: 'Explains an empty list and offers a next step.' },
+  { slug: 'separator', name: 'Separator', category: 'layout', summary: 'Divides groups of content with a line.' },
+  { slug: 'navigation-bar', name: 'NavigationBar', category: 'navigation', summary: 'Names the page and leads back.' },
+  { slug: 'toolbar', name: 'Toolbar', category: 'actions', summary: 'Floats groups of buttons over the page.' },
+  { slug: 'tab-bar', name: 'TabBar', category: 'navigation', summary: 'Switches between the main places of an app.' },
+  { slug: 'sidebar', name: 'Sidebar', category: 'navigation', summary: 'Lists the places of an app beside the page.' },
+  { slug: 'search-field', name: 'SearchField', category: 'forms', summary: 'Takes a search, with Clear and Cancel.' },
+  { slug: 'list', name: 'List', category: 'layout', summary: 'Shows rows with icons, values and controls.' },
+  { slug: 'list-index', name: 'ListIndex', category: 'navigation', summary: 'Jumps to a letter in a long list.' },
+  { slug: 'swipe-actions', name: 'SwipeActions', category: 'actions', summary: 'Hides actions beside a row until it is swiped.' },
+  { slug: 'reorder-list', name: 'ReorderList', category: 'layout', summary: 'Puts rows into another order by dragging.' },
+  { slug: 'pull-to-refresh', name: 'PullToRefresh', category: 'feedback', summary: 'Loads a scrolling area again when it is pulled down.' },
+  { slug: 'page-control', name: 'PageControl', category: 'navigation', summary: 'Shows which of a few swiped pages is on screen.' },
+  { slug: 'scroll-edge', name: 'ScrollEdge', category: 'layout', summary: 'Softens what scrolls under a floating bar.', platforms: native },
+  { slug: 'chip', name: 'Chip', category: 'actions', summary: 'Marks a filter or a choice that can be removed.' },
+  { slug: 'fab', name: 'Fab', category: 'actions', summary: 'Keeps the main action of a page in reach.' },
+  { slug: 'action-sheet', name: 'ActionSheet', category: 'overlays', summary: 'Offers a few choices from the bottom of the screen.' },
+  { slug: 'edit-menu', name: 'EditMenu', category: 'overlays', summary: 'Shows actions above selected text.', platforms: native },
+  { slug: 'tip', name: 'Tip', category: 'overlays', summary: 'Points at something new, with a short hint.' },
+  { slug: 'notification', name: 'Notification', category: 'feedback', summary: 'Slides in a message from the top of the screen.' },
+  { slug: 'wheel-picker', name: 'WheelPicker', category: 'forms', summary: 'Picks values on columns that turn like a wheel.' },
+  { slug: 'wheel-date-picker', name: 'WheelDatePicker', category: 'forms', summary: 'Picks a date or a time on wheels.' },
+  { slug: 'color-well', name: 'ColorWell', category: 'forms', summary: 'Picks a color from swatches or the system picker.' },
+  { slug: 'message-list', name: 'MessageList', category: 'chat', summary: 'Shows a chat in bubbles, with the newest at the end.' },
+  { slug: 'message-bar', name: 'MessageBar', category: 'chat', summary: 'Takes the next message of a chat.' },
+  { slug: 'player-card', name: 'PlayerCard', category: 'media', summary: 'A music player that fits the width it gets.', platforms: web },
+  { slug: 'waveform', name: 'Waveform', category: 'media', summary: 'A seek bar drawn as the sound itself.', platforms: web },
+  { slug: 'track-list', name: 'TrackList', category: 'media', summary: 'Tracks to choose from, with moving bars on the one that plays.', platforms: web },
+  { slug: 'glow-tile', name: 'GlowTile', category: 'actions', summary: 'An icon button lit in its own color.', platforms: web },
 ];
 
 export const components: ComponentEntry[] = list.map(({ platforms = apps, ...entry }) => ({
   ...entry,
   platforms: htmlComponents.includes(entry.slug) ? [...platforms, 'wc'] : platforms,
+  designs: designsForComponent(entry.slug),
 }));
 
 export interface NavItem {
@@ -90,6 +112,8 @@ export interface NavItem {
   href: string;
   /** Ids of the platforms the page is about. Without it, all of them. */
   platforms?: string[];
+  /** Ids of the design packs that style this component. Without it, all of them. */
+  designs?: string[];
 }
 
 export interface Section {
@@ -113,18 +137,13 @@ export const sections: Section[] = [
     title: 'Market',
     href: '/market/',
     items: [
-      { title: 'Overview', href: '/market/' },
-      { title: 'How it works', href: '/market/about/' },
-      // The components are left out: they are found on the overview.
-      ...collections.map(({ id, name }) => ({ title: name, href: `/market/${id}/` })),
-    ],
-  },
-  {
-    title: 'Components',
-    href: '/components/',
-    items: [
-      { title: 'All components', href: '/components/' },
-      ...components.map(({ name, slug, platforms }) => ({ title: name, href: `/components/${slug}/`, platforms })),
+      { title: 'All components', href: '/market/' },
+      ...components.map(({ name, slug, platforms, designs }) => ({
+        title: name,
+        href: `/market/${slug}/`,
+        platforms,
+        designs,
+      })),
     ],
   },
   {

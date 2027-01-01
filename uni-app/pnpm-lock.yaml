@@ -17,6 +17,9 @@ importers:
       '@dcloudio/uni-h5':
         specifier: 3.0.0-alpha-5040120261223001
         version: 3.0.0-alpha-5040120261223001(postcss@8.5.35)(rollup@4.71.1)(vite@5.4.21(terser@5.51.2))(vue@3.5.48)
+      '@monok-ui/design-liquid-glass':
+        specifier: link:../../monok-ui/design-packs/liquid-glass
+        version: link:../../monok-ui/design-packs/liquid-glass
       '@monok-ui/design-sculpted-solid':
         specifier: link:../../monok-ui/design-packs/sculpted-solid
         version: link:../../monok-ui/design-packs/sculpted-solid

@@ -1,10 +1,11 @@
 ---
 /**
  * An example on every platform that has it: the running component and its file below. The header
- * selector picks the one on screen.
+ * selectors pick both the platform and the design style on screen.
  */
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import frames from '../generated/frames.json';
+import { designsForComponent } from '../lib/designs';
 import { htmlPage } from '../lib/frame';
 import { listNames, platforms } from '../lib/platforms';
 import CodeBlock from './CodeBlock.astro';
@@ -24,6 +25,11 @@ const runners = import.meta.glob<{ default: AstroComponentFactory }>('../generat
 const load = runners[`../generated/examples/${of}.astro`];
 if (!load && !codeOnly) throw new Error(`No example src/examples/${of}`);
 const Run = load ? (await load()).default : null;
+
+const slug = of.split('/')[0]!;
+const isGuide = slug === 'theming' || slug === 'forms' || slug === 'languages' || slug === 'start';
+const allowedDesigns = isGuide ? ['solid', 'glass'] : designsForComponent(slug);
+const designsAttr = allowedDesigns.join(' ');
 
 const shown = platforms.flatMap((platform) => {
   const code = files[`../examples/${of}/${platform.file}`];
@@ -45,13 +51,21 @@ const title = of.replace('/', ' ').replaceAll('-', ' ');
               <iframe title={`${title}, uni-app`} data-src={`/uni-app/#/pages/${of.replace('/', '-')}`} loading="lazy" />
             )}
             {platform.id === 'wc' && (
-              <iframe title={`${title}, HTML`} srcdoc={htmlPage((frames as Record<string, string>)[of]!, title)} loading="lazy" />
+              <iframe
+                title={`${title}, HTML`}
+                srcdoc={htmlPage((frames as Record<string, string>)[of]!, title, allowedDesigns)}
+                loading="lazy"
+              />
             )}
           </div>
         </div>
       ) : null}
       {!codeOnly && !platform.phone && platform.id !== 'wc' ? (
-        <div class="demo-stage">
+        <div
+          class="demo-stage"
+          data-design-stage={slug === 'theming' ? undefined : ''}
+          data-designs={slug === 'theming' ? undefined : designsAttr}
+        >
           {Run && <Run platform={platform.id} />}
         </div>
       ) : null}

@@ -1,5 +1,6 @@
 import { Dialog } from '@monok-ui/react';
 import type { Section } from '../lib/site';
+import DesignSelect from './DesignSelect';
 import PlatformSelect from './PlatformSelect';
 import Search from './Search';
 
@@ -19,6 +20,7 @@ export default function MobileMenu({ sections, current }: { sections: Section[];
       {({ close }) => (
         <nav className="menu-links" aria-label="All pages">
           <Search />
+          <DesignSelect label="Design style" />
           <PlatformSelect label="Platform" />
           {sections.map((section) => (
             <div key={section.href}>

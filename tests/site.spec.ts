@@ -1,9 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { market } from '../src/lib/market';
 import { components, sections } from '../src/lib/site';
 
-const urls = ['/', ...sections.flatMap((section) => section.items.map((item) => item.href)), ...market.map(({ slug }) => `/market/${slug}/`)];
+const urls = ['/', ...sections.flatMap((section) => section.items.map((item) => item.href))];
 
 for (const url of urls) {
   test(`${url} is accessible, fits a phone and logs no errors`, async ({ page }) => {
@@ -66,7 +65,7 @@ test('search opens a page, and the color mode is remembered', async ({ page }) =
   await page.keyboard.press('/');
   await page.keyboard.type('tooltip');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/components/tooltip/');
+  await expect(page).toHaveURL('/market/tooltip/');
   await page.getByRole('button', { name: 'Switch between light and dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-mk-mode', 'dark');
   await page.reload();
@@ -83,7 +82,7 @@ test('the phone menu reaches every section', async ({ page }) => {
 
 test('copy puts the whole example on the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/components/select/', { waitUntil: 'networkidle' });
+  await page.goto('/market/select/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Copy' }).first().click();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain("import { Select } from '@monok-ui/react';");
@@ -91,15 +90,37 @@ test('copy puts the whole example on the clipboard', async ({ page, context }) =
 });
 
 test('the chosen platform follows you to the next page', async ({ page }) => {
-  await page.goto('/components/select/', { waitUntil: 'networkidle' });
+  await page.goto('/market/select/', { waitUntil: 'networkidle' });
   await page.getByRole('combobox', { name: 'Platform' }).click();
   await page.getByRole('option', { name: 'Vue', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
   await expect(page.locator('.variant[data-only="vue"]').first()).toContainText("from '@monok-ui/vue'");
-  await page.goto('/components/dialog/', { waitUntil: 'networkidle' });
+  await page.goto('/market/dialog/', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
   await expect(page.getByRole('combobox', { name: 'Platform' })).toContainText('Vue');
   await expect(page.locator('.variant[data-only="vue"]').first()).toContainText("from '@monok-ui/vue'");
+});
+
+test('the chosen design style switches live demos and follows you across pages', async ({ page }) => {
+  await page.goto('/market/player-card/', { waitUntil: 'networkidle' });
+  const stage = page.locator('[data-design-stage]').first();
+  await expect(stage).toHaveAttribute('data-mk-design', 'solid');
+
+  await page.getByRole('combobox', { name: 'Design style' }).click();
+  await page.getByRole('option', { name: 'Liquid Glass', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
+  await expect(stage).toHaveAttribute('data-mk-design', 'glass');
+
+  await page.getByRole('combobox', { name: 'Design style' }).click();
+  await page.getByRole('option', { name: 'Nocturne', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
+  await expect(stage).toHaveAttribute('data-mk-design', 'nocturne');
+
+  // Persists across navigation, and shows a clear fallback notice on components Nocturne does not style yet.
+  await page.goto('/market/tooltip/', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
+  await expect(page.getByText('Nocturne does not style Tooltip yet.')).toBeVisible();
+  await expect(page.locator('[data-design-stage]').first()).toHaveAttribute('data-mk-design', 'solid');
 });
 
 test('forms submit real values', async ({ page }) => {
@@ -116,92 +137,30 @@ test('forms submit real values', async ({ page }) => {
   await expect(hook.getByLabel('Email')).toBeFocused();
 });
 
-test('the market finds one component among thousands', async ({ page }) => {
-  await page.route('**/market/list.json', async (route) => {
-    const list = await (await route.fetch()).json();
-    const copies = Array.from({ length: 5000 }, (_, index) => ({ ...list.items[index % list.items.length], slug: `copy-${index}`, name: `Filler ${index}` }));
-    await route.fulfill({ json: { ...list, items: [...copies, ...list.items] } });
-  });
+test('the unified market searches and filters all 66 components', async ({ page }) => {
   await page.goto('/market/', { waitUntil: 'networkidle' });
-  await expect(page.getByRole('status')).toHaveText('5,004 components');
-  expect(await page.locator('.market-card').count()).toBeLessThan(200);
+  const status = page.locator('.market-head [role="status"]');
+  await expect(status).toHaveText(`${components.length} components`);
   await page.keyboard.press('/');
   await page.keyboard.type('playr card');
-  await expect(page.locator('.market-card h3').first()).toHaveText('PlayerCard');
+  await expect(page.locator('.market-card h2').first()).toHaveText('PlayerCard');
   await expect(page).toHaveURL('/market/?q=playr+card');
   await page.reload();
-  await expect(page.getByRole('status')).toHaveText('1 component');
-  await expect(page.locator('.market-card h3').first()).toHaveText('PlayerCard');
-  await page.locator('.market-picture').first().hover();
-  const preview = page.frameLocator('.market-picture iframe');
-  await expect(preview.locator('astro-island:not([ssr])')).toBeAttached();
-  // The frame is scaled down, and Playwright's own check of what lies under the mouse does not know that.
-  const next = (await preview.getByRole('button', { name: 'Next track' }).boundingBox())!;
-  await page.mouse.click(next.x + next.width / 2, next.y + next.height / 2);
-  await expect(preview.getByRole('region', { name: 'Tidal Room' })).toBeVisible();
-});
+  await expect(status).toHaveText('1 component');
+  await expect(page.locator('.market-card h2').first()).toHaveText('PlayerCard');
 
-test('back from a component returns to the same place in the market', async ({ page }) => {
-  await page.route('**/market/list.json', async (route) => {
-    const list = await (await route.fetch()).json();
-    const copies = Array.from({ length: 400 }, (_, index) => ({ ...list.items[0], slug: index === 150 ? 'waveform' : `copy-${index}`, name: `Filler ${index}` }));
-    await route.fulfill({ json: { ...list, items: copies } });
-  });
-  await page.goto('/market/', { waitUntil: 'networkidle' });
-  const card = page.getByRole('link', { name: 'Filler 150', exact: true });
-  await expect(async () => {
-    await page.mouse.wheel(0, 3000);
-    await expect(card).toBeAttached({ timeout: 200 });
-  }).toPass();
-  await card.scrollIntoViewIfNeeded();
-  await card.click();
-  await expect(page).toHaveURL('/market/waveform/');
-  await page.goBack();
-  await expect(card).toBeInViewport();
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await page.getByRole('button', { name: /Nocturne/ }).click();
+  await expect(status).toHaveText('5 components');
+  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
 });
-
-for (const [problem, answer] of [
-  ['an error with JSON', { status: 503, json: { error: 'busy' } }],
-  ['a page that is not JSON', { status: 200, contentType: 'text/html', body: '<h1>Hello</h1>' }],
-] as const) {
-  test(`the market says when its list does not load: ${problem}`, async ({ page }) => {
-    await page.route('**/market/list.json', (route) => route.fulfill(answer));
-    await page.goto('/market/');
-    await expect(page.getByRole('alert')).toContainText('some components are missing');
-    await expect(page.locator('.market-card')).not.toHaveCount(0);
-    await expect(page.getByRole('status')).toHaveText('');
-    await page.unroute('**/market/list.json');
-    await page.getByRole('button', { name: 'Try again' }).click();
-    await expect(page.getByRole('status')).toHaveText(`${market.length} components`);
-    await expect(page.getByRole('alert')).toHaveCount(0);
-  });
-}
 
 test('a filter that does not exist any more is ignored, and the menu keeps its search', async ({ page }) => {
-  await page.goto('/market/?purpose=gone', { waitUntil: 'networkidle' });
-  await expect(page.locator('.market-card')).toHaveCount(market.length);
+  await page.goto('/market/?category=gone', { waitUntil: 'networkidle' });
+  await expect(page.locator('.market-card')).toHaveCount(components.length);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.locator('header').getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('dialog').getByRole('combobox', { name: 'Search the docs' })).toBeVisible();
-});
-
-test('the files of a market component load when they are opened', async ({ page }) => {
-  await page.goto('/market/player-card/', { waitUntil: 'networkidle' });
-  const file = page.locator('details').filter({ hasText: 'nocturne/nocturne.css' });
-  await file.locator('summary').click();
-  await expect(file.locator('pre')).toContainText('--mk-nocturne-canvas');
-});
-
-test('an example shows what the browser really plays', async ({ page }) => {
-  // Stands for a browser that refuses to play.
-  await page.addInitScript(() => (HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('No', 'NotAllowedError'))));
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/market/track-list/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: /^Play Jade Hour/ }).click();
-  await expect(page.getByRole('button', { name: /^Play Jade Hour/ })).toHaveAttribute('aria-current', 'true');
-  await expect(page.getByRole('button', { name: /^Pause/ })).toHaveCount(0);
-  expect(errors).toEqual([]);
 });
 
 test('old addresses still work', async ({ page }) => {
@@ -210,6 +169,11 @@ test('old addresses still work', async ({ page }) => {
     ['/reference/core-etag/', '/advanced/'],
     ['/quick-start/vue/', '/start/?platform=vue'],
     ['/marketplace/website/', '/market/'],
+    ['/components/', '/market/'],
+    ['/components/button/', '/market/button/'],
+    ['/components/tooltip/', '/market/tooltip/'],
+    ['/market/about/', '/market/'],
+    ['/market/nocturne/', '/theming/'],
   ] as const) {
     await page.goto(from);
     await expect(page).toHaveURL(to);
@@ -217,5 +181,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(62);
+  expect(components).toHaveLength(66);
 });

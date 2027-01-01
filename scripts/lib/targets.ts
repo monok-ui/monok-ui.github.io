@@ -103,6 +103,11 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['MessageListProps', 'message-list.tsx', 'MessageList'],
   ['MessageProps', 'message-list.tsx', 'Message'],
   ['MessageBarProps', 'message-bar.tsx', 'MessageBar'],
+  ['PlayerCardProps', 'player-card.tsx', 'PlayerCard'],
+  ['WaveformProps', 'waveform.tsx', 'Waveform'],
+  ['TrackListProps', 'track-list.tsx', 'TrackList'],
+  ['Track', 'track-list.tsx'],
+  ['GlowTileProps', 'glow-tile.tsx', 'GlowTile'],
   ['MonokProviderProps', 'provider.tsx', 'MonokProvider'],
   ['MonokI18nProviderProps', 'i18n.tsx', 'MonokI18nProvider'],
 ];

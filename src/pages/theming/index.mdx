@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Themes and dark mode
-description: Pick one of three color themes, in light or dark, for the whole app or one part of it.
+description: Switch design packs, color presets, and light or dark mode for the whole app or one part of it.
 ---
 
 import Example from '../../components/Example.astro';
@@ -13,21 +13,31 @@ import Shell from '../../components/Shell.astro';
 
 <Only on="react vue angular">
 
-`preset` changes the colors and corners. `mode` is `light`, `dark` or `system`. Everything inside the provider follows, including popups.
+`design` picks the Design Pack (`solid`, `glass`, or `nocturne`). `preset` changes the colors and corners within that design, and `mode` is `light`, `dark` or `system`. Everything inside the provider follows, including popups.
 
 </Only>
 
 <Only on="react-native uni-app">
 
-`preset` changes the colors and corners. `mode` is `light` or `dark`. Everything inside the provider follows, including popups.
+`design` picks the Design Pack (`solid` or `glass`). `preset` changes the colors and corners, and `mode` is `light` or `dark`. Everything inside the provider follows, including popups.
 
 </Only>
 
 <Only on="wc">
 
-The theme is three attributes on any element. `data-mk-preset` changes the colors and corners, and `data-mk-mode` is `light` or `dark`. Everything inside follows.
+The theme is three attributes on any element: `data-mk-design` picks the Design Pack (`solid`, `glass`, or `nocturne`), `data-mk-preset` picks the preset, and `data-mk-mode` is `light` or `dark`. Everything inside follows.
 
 </Only>
+
+## Design styles (Design Packs)
+
+Every component in the [Market](/market/) uses the same package imports and `data-scope`/`data-part` structure—visual differences come strictly from swappable Design Packs:
+
+- **Sculpted Solid** (`@monok-ui/design-sculpted-solid`, `data-mk-design="solid"`): bundled by default with framework packages; zero-blur tactile surfaces with `crisp`, `matte`, and `warm` presets across all 66 components.
+- **Liquid Glass** (`@monok-ui/design-liquid-glass`, `data-mk-design="glass"`): optical glass for floating controls with solid and reduced-transparency fallbacks across all 66 components.
+- **Nocturne** (`@monok-ui/design-nocturne`, `data-mk-design="nocturne"`): opaque graphite panels, lit edges, and colored light (`azure`, `amber`, `jade`); styles `Button`, `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile`.
+
+Use the **Design style** selector in the site header to preview every component live across styles. Multiple Design Packs can coexist on the same page because every pack scopes its tokens to `--mk-<design>-*`.
 
 ## Follow the operating system
 
@@ -63,7 +73,7 @@ The page around the elements can use the same colors:
 
 <Only on="!wc">
 
-Providers can be nested. A dark sidebar in a light app is a second provider with `mode="dark"`.<span data-only="react-native"> A nested provider starts again from the defaults, so pass it the language too.</span>
+Providers can be nested. A dark sidebar or a Nocturne media player inside a light Sculpted Solid page is simply a second provider with `design="nocturne" mode="dark"`.<span data-only="react-native"> A nested provider starts again from the defaults, so pass it the language too.</span>
 
 </Only>
 
@@ -80,10 +90,6 @@ Put the attributes on any element inside. A dark sidebar in a light page is an e
 Override a [token](/theming/tokens/) to change one color, corner or font.
 
 </Only>
-
-## Other looks
-
-The repository also holds two experiments, Editorial and Liquid Glass. They style only some of the components, so they are not ready to use.
 
 <Only on="!wc">
 

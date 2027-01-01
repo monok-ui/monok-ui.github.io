@@ -3,7 +3,10 @@ import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/commit-mono/400.css';
 import '@fontsource/commit-mono/700.css';
 import '@monok-ui/react/styles.css';
+import '@monok-ui/design-liquid-glass/core.css';
+import '@monok-ui/design-nocturne/index.css';
 import '../styles/site.css';
+import DesignSelect from '../components/DesignSelect';
 import MobileMenu from '../components/MobileMenu';
 import PlatformSelect from '../components/PlatformSelect';
 import Search from '../components/Search';
@@ -22,7 +25,7 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
 ---
 
 <!doctype html>
-<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" data-platform="react">
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" data-site-design="solid" data-platform="react">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,6 +66,7 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
           }
         </nav>
         <div class="site-tools">
+          <DesignSelect client:load />
           <PlatformSelect client:load />
           <Search client:load />
           <button type="button" class="icon-button" data-mode-toggle aria-label="Switch between light and dark">
@@ -93,8 +97,45 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
       </div>
     </footer>
     <script>
+      import { designById } from '../lib/designs';
+
+      const root = document.documentElement;
+      const syncStages = () => {
+        const chosen = root.getAttribute('data-site-design') ?? 'solid';
+        const mode = root.getAttribute('data-mk-mode') === 'dark' ? 'dark' : 'light';
+        for (const stage of document.querySelectorAll<HTMLElement>('[data-design-stage]')) {
+          const allowed = (stage.dataset.designs ?? '').split(/\s+/).filter(Boolean);
+          const effectiveId = allowed.length === 0 || allowed.includes(chosen) ? chosen : allowed[0]!;
+          const effective = designById(effectiveId);
+          stage.setAttribute('data-mk-design', effective.id);
+          stage.setAttribute('data-mk-preset', effective.preset);
+          stage.setAttribute('data-mk-mode', mode);
+        }
+        for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe')) {
+          try {
+            const doc = frame.contentDocument?.documentElement;
+            if (!doc) continue;
+            doc.setAttribute('data-mk-mode', mode);
+            doc.setAttribute('data-site-design', chosen);
+            if (doc.hasAttribute('data-frame-design')) {
+              const allowed = (doc.getAttribute('data-frame-designs') ?? '').split(/\s+/).filter(Boolean);
+              const effectiveId = allowed.length === 0 || allowed.includes(chosen) ? chosen : allowed[0]!;
+              const effective = designById(effectiveId);
+              doc.setAttribute('data-mk-design', effective.id);
+              doc.setAttribute('data-mk-preset', effective.preset);
+            }
+          } catch {
+            // Cross-origin frame
+          }
+        }
+      };
+
+      const observer = new MutationObserver(syncStages);
+      observer.observe(root, { attributeFilter: ['data-site-design', 'data-mk-mode'] });
+      syncStages();
+      document.addEventListener('load', syncStages, true);
+
       document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
-        const root = document.documentElement;
         const next = root.getAttribute('data-mk-mode') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-mk-mode', next);
         try {

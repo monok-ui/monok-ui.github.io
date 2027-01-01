@@ -1,0 +1,139 @@
+---
+layout: ../../layouts/Doc.astro
+title: Button
+description: Runs an action, and shows progress while it runs.
+---
+
+import Example from '../../components/Example.astro';
+import Name from '../../components/Name.astro';
+import Only from '../../components/Only.astro';
+import Props from '../../components/Props.astro';
+
+<Example of="button/basic" />
+
+<Only on="!wc">
+
+Return a promise from <Name of="ButtonProps.onPress" except="wc" /> and the button tracks it: it shows a spinner, ignores further presses, then shows <Name of="ButtonProps.doneLabel" except="wc" />. It keeps its width and its keyboard focus the whole time.
+
+</Only>
+
+<Only on="react">
+
+Use `onClick` when you want the plain DOM event. You can pass both.
+
+</Only>
+
+<Only on="vue">
+
+Use `@click` when you want the plain DOM event, or `@press` for an action that returns no promise.
+
+</Only>
+
+<Only on="angular">
+
+Use `(click)` when you want the plain DOM event, or `(press)` for an action that returns no promise.
+
+</Only>
+
+<Only on="uni-app">
+
+Use `@press` for an action that returns no promise.
+
+</Only>
+
+<Only on="wc">
+
+The element wraps your own `<button>`. It sends `mk-press` for the pointer, <kbd>Enter</kbd> and <kbd>Space</kbd>, and shows the press. What happens then, such as a spinner, is up to your script. `data-state` on the button gives it the look of each step.
+
+</Only>
+
+## Variants
+
+Give each view one `primary` button. `ink` is a strong second choice, `surface` suits everyday actions, and `ghost` is for actions that should stay in the background. Keep `danger` for what cannot be undone, and ask first with [AlertDialog](/market/alert-dialog/).
+
+<Example of="button/variants" />
+
+## Sizes
+
+<Example of="button/sizes" />
+
+## Loading from your own state
+
+<Only on="!wc">
+
+Set `loading` when the work happens somewhere else, such as a data library. Add <Name of="ButtonProps.loadingLabel" except="wc" /> if the wait is long enough to deserve words.
+
+</Only>
+
+<Only on="wc">
+
+Set `data-state` to `pending` and `aria-busy` to `true`, and put a spinner before the label. With `data-concealed` on the label, the button keeps its width.
+
+</Only>
+
+<Example of="button/loading" />
+
+<Only on="!react-native">
+
+## Submit a form
+
+<Only on="react vue angular">
+
+The default `type` is `button`, so a button inside a form does nothing until you ask. Pass `type="submit"` or `type="reset"`.
+
+</Only>
+
+<Only on="uni-app">
+
+A button inside a `<form>` does nothing until you ask. Pass `form-type="submit"` or `form-type="reset"`.
+
+</Only>
+
+<Only on="wc">
+
+The button is your own, so `type="submit"` works as in any form.
+
+</Only>
+
+</Only>
+
+## Accessibility
+
+<Only on="react vue angular react-native">
+
+- A button with only an icon needs an `aria-label`.
+- While loading, the button reports `aria-busy` and stays focusable.
+- If the action fails and there is no `onError`, the error goes to the global error handler. It is never swallowed.
+
+</Only>
+
+<Only on="uni-app">
+
+- A button with only an icon needs an `aria-label`.
+- While loading, the button ignores taps.
+- If the action fails, the button sends `@error` with the reason and writes it to the console.
+
+</Only>
+
+<Only on="wc">
+
+- A button with only an icon needs an `aria-label`.
+- Set `aria-busy` while you wait, so screen readers know. Do not disable the button, or it loses focus.
+
+</Only>
+
+## Props
+
+<Only on="react">
+
+Also accepts every attribute of an HTML `button`, including `ref`.
+
+</Only>
+
+<Only on="vue">
+
+Also accepts every attribute and event of an HTML `button`.
+
+</Only>
+
+<Props of="ButtonProps" />

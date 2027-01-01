@@ -10,5 +10,5 @@ import { MkBreadcrumbComponent } from '@monok-ui/angular';
   `,
 })
 export class ExampleComponent {
-  readonly items = [{ label: 'Home', href: '/' }, { label: 'Components', href: '/components/' }, { label: 'Breadcrumb' }];
+  readonly items = [{ label: 'Home', href: '/' }, { label: 'Market', href: '/market/' }, { label: 'Breadcrumb' }];
 }

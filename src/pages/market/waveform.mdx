@@ -4,51 +4,39 @@ title: Waveform
 description: A seek bar drawn as the sound itself.
 ---
 
-import MarketDemo from '../../components/MarketDemo.astro';
-import MarketFacts from '../../components/MarketFacts.astro';
-import MarketFit from '../../components/MarketFit.astro';
-import MarketInstall from '../../components/MarketInstall.astro';
-import MarketMore from '../../components/MarketMore.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
 import Shell from '../../components/Shell.astro';
-import WaveformBasic from '../../market/waveform';
 
-<MarketDemo file="waveform" collection="nocturne"><WaveformBasic client:load /></MarketDemo>
+<Example of="waveform/basic" />
 
-Press or drag anywhere on the bars. `Waveform` draws the heights you pass and reports the new position. It does not load or play audio. It has no background of its own: put it on a dark one, or in light mode.
-
-<MarketFacts slug="waveform" />
-
-## When to use it
-
-<MarketFit slug="waveform" />
-
-## Add it to your app
-
-<MarketInstall slug="waveform" />
+Press or drag anywhere on the bars. `Waveform` draws the heights you pass in `peaks` and reports the new position without loading or decoding audio itself.
 
 ## Get the bar heights
 
-Work them out once, when a track is uploaded, and store them with it. This function does it in the browser:
+Compute the peaks once when a track is uploaded and store them alongside it:
 
 <Shell file="market-peaks.ts" />
 
-One bar for every 4 to 5 pixels looks right. Set the height with the CSS variable `--mk-waveform-height`.
+One bar for every 4 to 5 pixels works well. Control the height with the CSS custom property `--mk-waveform-height`.
 
 ## Keyboard
 
 | Key | What it does |
 | --- | --- |
-| <kbd>←</kbd> <kbd>→</kbd> | Moves by `step`, 5 seconds by default |
+| <kbd>←</kbd> <kbd>→</kbd> | Moves by `step` (5 seconds by default) |
 | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Moves six times as far |
-| <kbd>Home</kbd> <kbd>End</kbd> | Goes to the start or the end |
+| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the start or end |
 
-Screen readers hear a slider with the position as time, such as "0:09 of 0:24". Change the words with `formatValueText`.
+Screen readers announce a slider with formatted time such as `"0:38 of 2:00"`. Customize the announcement with `formatValueText`.
 
 ## Props
 
-Also accepts the attributes of an HTML `div`. `ref` is the range input inside.
+<Only on="react">
+
+Also accepts the attributes of an HTML `div`. `ref` points to the range `input` inside.
+
+</Only>
 
 <Props of="WaveformProps" />
-
-<MarketMore slug="waveform" />

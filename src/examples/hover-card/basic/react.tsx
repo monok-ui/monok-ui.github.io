@@ -4,7 +4,7 @@ export default function HoverCardBasic() {
   return (
     <p>
       Reviewed by{' '}
-      <HoverCard trigger={<a href="/components/avatar/">Ada Lovelace</a>}>
+      <HoverCard trigger={<a href="/market/avatar/">Ada Lovelace</a>}>
         <div style={{ display: 'flex', gap: 12 }}>
           <Avatar name="Ada Lovelace" />
           <div>

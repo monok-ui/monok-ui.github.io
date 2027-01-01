@@ -4,46 +4,31 @@ title: PlayerCard
 description: A music player that fits the width it gets.
 ---
 
-import MarketDemo from '../../components/MarketDemo.astro';
-import MarketFacts from '../../components/MarketFacts.astro';
-import MarketFit from '../../components/MarketFit.astro';
-import MarketInstall from '../../components/MarketInstall.astro';
-import MarketMore from '../../components/MarketMore.astro';
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import PlayerCardBasic from '../../market/player-card';
-import PlayerCardWidths from '../../market/player-card-widths';
 
-<MarketDemo file="player-card" collection="nocturne"><PlayerCardBasic client:load /></MarketDemo>
+<Example of="player-card/basic" />
 
-`PlayerCard` plays no sound itself. Connect it to an audio element, as in this example, or to the player your app already has. `tracks` is a list with the title, artist, length, addresses and bar heights of each track.
+`PlayerCard` plays no sound itself. Connect it to an audio element or to the audio engine your app already uses, and switch styles with the Design Style picker in the header (`Sculpted Solid`, `Liquid Glass`, or `Nocturne`).
 
-<MarketFacts slug="player-card" />
+## Container-aware layout
 
-## When to use it
-
-<MarketFit slug="player-card" />
-
-## Add it to your app
-
-<MarketInstall slug="player-card" />
-
-## It follows its container
-
-Below 260 pixels the title and the play button lie on the cover. From 480 pixels the player sits beside its cover. The width of the window does not matter, so the same card works in a page and in a sidebar.
-
-<MarketDemo file="player-card-widths" collection="nocturne"><PlayerCardWidths client:visible /></MarketDemo>
+Below 260 pixels the title and play button sit over the cover. From 480 pixels the player sits beside its cover. Because it uses CSS container queries (`container-type: inline-size`), the same component adapts inside a sidebar, a card grid, or a full page.
 
 ## Accessibility
 
-- The card is a region named after the track. Pass `aria-label` for another name.
-- The seek bar is a [Waveform](/market/waveform/) with the same keys.
-- Pass `labels` to translate the names of the buttons, and `formatValueText` for the position that screen readers say.
-- The small layout leaves out the seek bar and the skip buttons. Offer them somewhere else if people need them.
+- The card renders a `<section>` named after the track. Pass `aria-label` to override it.
+- The seek bar embeds [Waveform](/market/waveform/) with full keyboard and touch scrubbing.
+- Pass `labels` to localize button names and `formatValueText` for the screen-reader time readout.
+- The compact layout hides the seek bar and skip buttons; expose those controls elsewhere when needed.
 
 ## Props
 
+<Only on="react">
+
 Also accepts the attributes of an HTML `section`, including `ref`.
 
-<Props of="PlayerCardProps" />
+</Only>
 
-<MarketMore slug="player-card" />
+<Props of="PlayerCardProps" />

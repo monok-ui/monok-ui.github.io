@@ -1,7 +1,6 @@
 /** Builds the header search list from page titles and second-level headings. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { market } from '../src/lib/market.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pages = path.join(root, 'src/pages');
@@ -22,12 +21,11 @@ function slugify(heading: string): string {
 }
 
 const entries: SearchEntry[] = [
-  { value: '/market/', label: 'Market', description: 'Components in styles of their own.', page: true },
+  { value: '/market/', label: 'Market', description: 'Browse every component across design styles and platforms.', page: true },
 ];
-// The market has its own search, because this list is part of every page.
-const inMarket = new Set(market.map(({ slug }) => `market/${slug}.mdx`));
+
 for (const file of fs.readdirSync(pages, { recursive: true, encoding: 'utf8' }).sort()) {
-  if (!file.endsWith('.mdx') || inMarket.has(file.replaceAll('\\', '/'))) continue;
+  if (!file.endsWith('.mdx')) continue;
   const text = fs.readFileSync(path.join(pages, file), 'utf8');
   const title = /^title: (.+)$/m.exec(text)?.[1];
   if (!title) throw new Error(`${file} has no title`);

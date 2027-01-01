@@ -1,0 +1,95 @@
+---
+layout: ../../layouts/Doc.astro
+title: DropdownMenu
+description: Opens a list of actions from a button.
+---
+
+import Example from '../../components/Example.astro';
+import Only from '../../components/Only.astro';
+import Props from '../../components/Props.astro';
+
+<Example of="dropdown-menu/basic" />
+
+Every item does something. To store a choice, use [Select](/market/select/). To show fields or text, use [Popover](/market/popover/).
+
+## Group the actions
+
+<Only on="!uni-app">
+
+Mix `label` and `separator` entries into `items`. Each action can have its own `onSelect`.
+
+</Only>
+
+<Only on="uni-app">
+
+Mix `label` and `separator` entries into `items`. `@select` gives you the `id` of the chosen action.
+
+</Only>
+
+<Example of="dropdown-menu/sections" />
+
+## The trigger
+
+<Only on="react">
+
+Pass your own button as `trigger` and it becomes the trigger itself, without a wrapper. A custom component works if it forwards `ref` and the props it receives. Plain text is wrapped in a button.
+
+</Only>
+
+<Only on="vue">
+
+Put your own button in the `#trigger` slot and it becomes the trigger itself, without a wrapper. A custom component works if it passes its attributes on to one element.
+
+</Only>
+
+<Only on="angular">
+
+Put `mkTrigger` on your own button and it becomes the trigger itself, without a wrapper.
+
+</Only>
+
+<Only on="react-native">
+
+Pass your own button as `trigger`. A press on it opens the menu.
+
+</Only>
+
+<Only on="uni-app">
+
+Put your own button in the `#trigger` slot. A tap on it opens the menu as a sheet from the bottom of the screen.
+
+</Only>
+
+<Only on="react vue angular">
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> <kbd>Space</kbd> <kbd>↓</kbd> | Opens the menu on the first item. |
+| <kbd>↑</kbd> | Opens the menu on the last item. |
+| <kbd>↓</kbd> <kbd>↑</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Moves through the items. |
+| Any letter | Jumps to the next item that starts with what you type. |
+| <kbd>Enter</kbd> <kbd>Space</kbd> | Runs the item. |
+| <kbd>Esc</kbd> | Closes the menu and returns to the trigger. |
+
+`shortcut` only shows a hint. Listening for the shortcut is up to your app.
+
+</Only>
+
+<Only on="react-native uni-app">
+
+## Accessibility
+
+- Screen readers announce a menu and its items.
+- Use `destructive` for an action that deletes something. Its color alone says nothing, so say it in the label too.
+
+</Only>
+
+## Props
+
+<Props of="DropdownMenuProps" />
+
+### Item
+
+<Props of="DropdownMenuItem" />
