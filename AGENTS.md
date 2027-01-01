@@ -28,5 +28,5 @@ Every fact has one home, and both repositories share them.
 
 ## Checks
 
-- The site does not build at the moment, because it imports packages that monok-ui no longer has. Until it uses the new ones, run only `pnpm run check:docs`. The published site stays as it is, because a failed build is not deployed.
+- Only the home page uses the packages that monok-ui has today. The other pages import packages that are gone, so the site as a whole does not build. Until they use the new ones, run only `pnpm run check:docs`, and look at the home page with `pnpm exec astro dev`. The published site stays as it is, because a failed build is not deployed.
 - After that, run `pnpm run verify` once per change.

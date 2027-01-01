@@ -1,251 +1,82 @@
-@layer site {
-  /* The first screen is the logo at full size: one tall block, two short ones, on blue. */
-  .home .site-header {
-    position: static;
-    border-color: transparent;
-    background: var(--brand);
-    color: #ffffff;
-  }
+/* The home page. Resets are in a layer below the components, so they never change one. */
 
-  .home .brand,
-  .home .site-nav a,
-  .home .site-nav a:hover {
-    color: #ffffff;
-  }
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+}
 
-  .home .site-nav a:hover {
-    border-block-end-color: #ffffff;
-  }
+html { background: #0b0b0c; color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #e6e3dd; color: #17171a; font: 500 17px/1.5 'Mona Sans Variable', system-ui, sans-serif; }
 
-  .home .icon-button:hover {
-    background: rgb(255 255 255 / 0.16);
-  }
+.wall a, .wall-pause, .world-text a, .solo-text a, .pill, .foot a, .skip { color: inherit; text-underline-offset: 4px; }
+.wall a:focus-visible, .world-text a:focus-visible, .solo-text a:focus-visible, .pill:focus-visible, .foot a:focus-visible, .wall-pause:focus-visible { outline: 3px solid #2f6bff; outline-offset: 3px; }
+.skip { position: absolute; z-index: 3; inset: 8px auto auto 8px; padding: 10px 16px; border-radius: 12px; background: #fff; translate: 0 -80px; }
+.skip:focus { translate: 0 0; }
 
-  .home .site-header :focus-visible,
-  .hero :is(.hero-copy a):focus-visible {
-    outline-color: #ffffff;
-  }
+/* The picture keeps its shape. A wide window cuts it at the bottom, below the links. */
+.wall { position: relative; overflow: hidden; block-size: min(62.5vw, max(100svh, 50vw)); background: #0b0b0c; touch-action: pan-y; }
+.wall-stage { position: relative; container-type: inline-size; inline-size: 100%; aspect-ratio: 1440 / 900; }
+.wall-stage img, .wall-stage canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.wall-nav, .wall-title, .wall-link { position: absolute; }
+.wall-nav { display: flex; align-items: center; gap: 2.6cqw; padding: 0 2cqw; font-size: max(14px, 1.15cqw); }
+.wall-nav a { text-decoration: none; }
+.wall-nav a:not(.wall-brand):hover { text-decoration: underline; }
+.wall-brand { display: flex; align-items: center; gap: .55em; margin-inline-end: .6cqw; font-size: 1.12em; font-weight: 750; font-stretch: 108%; }
+.wall-brand svg { inline-size: 1.5em; block-size: 1.5em; }
+.wall-repo { margin-inline-start: auto; }
+.wall-title { display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; padding: 0 3.1cqw; }
+h1, h2, .world-text h3 { font-weight: 780; font-stretch: 110%; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+h1 { font-size: 6.2cqw; }
+.wall-title p { max-inline-size: 34em; font-size: max(14px, 1.34cqw); line-height: 1.45; color: #3a3937; }
+.wall-link { display: grid; place-items: center; border-radius: 1.6cqw; font-size: max(14px, 1.34cqw); font-weight: 680; text-decoration: none; }
+.wall .wall-link { color: #fff; }
+.wall-link span { translate: 0 calc(var(--press, 0) * .35cqw); }
+.wall-pause { position: absolute; inset: auto 20px 20px auto; padding: 8px 14px; border: 0; border-radius: 99px; background: #0b0b0cd9; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.wall .wall-pause { color: #fff; }
 
-  .hero {
-    padding: clamp(28px, 5vw, 60px) var(--gutter) clamp(28px, 5vw, 64px);
-    background: var(--brand);
-  }
+.block, .solo { padding: clamp(72px, 10vw, 150px) clamp(20px, 5vw, 72px); }
+h2 { max-inline-size: 15ch; font-size: clamp(38px, 6vw, 84px); }
+.lead { max-inline-size: 36em; margin-block-start: 22px; font-size: clamp(17px, 1.4vw, 20px); color: #45433f; }
 
-  .hero-copy,
-  .board {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 1120px;
-    margin-inline: auto;
-  }
+.worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; margin-block-start: clamp(36px, 5vw, 72px); }
+.world { display: flex; flex-direction: column; overflow: hidden; border-radius: 36px; background: #fff; }
+.world-stage { display: grid; flex: 1; place-items: center; padding: clamp(28px, 5vw, 72px) 20px; }
+.world-glass .world-stage { background: url('/home/pool.webp') center / cover; }
+.world-solid .world-stage { background: #f0b429; }
+.table-form { display: grid; gap: 18px; inline-size: min(100%, 360px); }
+.table-fields { display: grid; gap: 20px; }
+.table-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.world-text { padding: clamp(24px, 3vw, 40px); }
+.world-text h3 { font-size: clamp(26px, 2.6vw, 38px); }
+.world-text p { max-inline-size: 30em; margin-block: 12px 18px; color: #45433f; }
 
-  .hero-copy {
-    align-items: end;
-    margin-block-end: clamp(28px, 4vw, 48px);
-    color: #ffffff;
-  }
+.solo { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); background: #17100a url('/home/oak.webp') center / cover; }
+.solo-stage { min-inline-size: 0; }
+.solo-text { color: #1c1108; }
+.solo h2 { font-size: clamp(34px, 4.6vw, 66px); }
+.solo .lead { margin-block-end: 20px; color: #2c1b0e; }
 
-  .hero h1 {
-    font-size: clamp(2.375rem, 5.2vw, 4rem);
-    font-stretch: 118%;
-    font-weight: 760;
-    letter-spacing: -0.028em;
-    line-height: 1.02;
-    text-wrap: balance;
-  }
+.platforms { background: #0f0f11; color: #f3f1ed; }
+.platforms ul { margin-block: clamp(32px, 4vw, 56px); list-style: none; }
+.platforms li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding-block: 20px; border-block-start: 1px solid #ffffff26; font-size: clamp(22px, 2.6vw, 36px); font-weight: 680; }
+.platforms code { font: 400 clamp(13px, 1.15vw, 16px) 'Commit Mono', ui-monospace, monospace; color: #a9a59d; overflow-wrap: anywhere; }
+.platforms b { font-weight: 400; color: #ff8a66; }
+.platforms .lead { color: #c9c5bd; }
+.pill { display: inline-block; margin-block-start: 28px; padding: 15px 28px; border-radius: 99px; background: #e5481d; font-weight: 680; text-decoration: none; }
+.platforms .pill { color: #fff; background: #d23c12; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 28px clamp(20px, 5vw, 72px) 40px; background: #0f0f11; color: #a9a59d; font-size: 15px; }
+.foot span { margin-inline-end: auto; }
 
-  .hero-copy > div {
-    padding-inline-start: 24px;
-  }
-
-  .hero-copy p {
-    max-width: 46ch;
-    margin-block-end: 22px;
-    font-size: 1.125rem;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 22px;
-  }
-
-  .hero-links a {
-    color: #ffffff;
-    font-weight: 600;
-  }
-
-  .hero-links a:first-child {
-    display: inline-flex;
-    align-items: center;
-    height: 46px;
-    padding-inline: 22px;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #0055bf;
-    text-decoration: none;
-  }
-
-  .hero-links a:first-child:hover {
-    background: #e6f0fd;
-  }
-
-  .board {
-    grid-template-rows: auto 1fr;
-    font-size: 0.9375rem;
-  }
-
-  .block {
-    padding: clamp(18px, 2.4vw, 28px);
-    border-radius: 26px;
-    background: var(--mk-solid-surface);
-    color: var(--mk-solid-fg-primary);
-  }
-
-  .block > h2 {
-    margin-block-end: 18px;
-    font-size: 1.1875rem;
-    font-stretch: 108%;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .block-tall {
-    grid-row: span 2;
-  }
-
-  .booking-form {
-    display: grid;
-    gap: 18px;
-  }
-
-  .booking-form .pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .booking-form .actions {
-    margin-block-start: 6px;
-  }
-
-  .bookings {
-    min-height: 110px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .bookings li {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    min-height: 54px;
-    border-block-end: 1px solid var(--mk-solid-border);
-    line-height: 1.35;
-  }
-
-  .bookings li:last-child {
-    border: 0;
-  }
-
-  .bookings time {
-    font-weight: 600;
-  }
-
-  .bookings small {
-    display: block;
-    color: var(--mk-solid-fg-secondary);
-    font-size: 0.8125rem;
-  }
-
-  .bookings .nothing {
-    display: block;
-    padding-block: 16px;
-    color: var(--mk-solid-fg-secondary);
-  }
-
-  .room-settings {
-    display: grid;
-    gap: 20px;
-  }
-
-  .home-list {
-    max-width: calc(1120px + var(--gutter) * 2);
-    margin-inline: auto;
-    padding: clamp(56px, 8vw, 96px) var(--gutter);
-  }
-
-  .home-list > h2 {
-    max-width: 24ch;
-    margin-block-end: 28px;
-    font-size: clamp(1.75rem, 3.4vw, 2.375rem);
-    font-stretch: 114%;
-    font-weight: 740;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
-    text-wrap: balance;
-  }
-
-  .home-list ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 44px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .home-list li {
-    border-block-start: 1px solid var(--line);
-  }
-
-  .home-list li a {
-    display: grid;
-    grid-template-columns: 144px minmax(0, 1fr);
-    gap: 16px;
-    padding-block: 15px;
-    color: var(--quiet);
-    text-decoration: none;
-  }
-
-  .home-list li strong {
-    color: var(--text);
-    font-weight: 650;
-  }
-
-  .home-list li a:hover strong {
-    color: var(--link);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  @media (max-width: 860px) {
-    .hero-copy,
-    .board,
-    .home-list ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .hero-copy > div {
-      padding: 0;
-    }
-
-    .block {
-      border-radius: 22px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .home-list li a {
-      grid-template-columns: 1fr;
-      gap: 2px;
-    }
-  }
+@media (max-width: 860px) {
+  .wall { block-size: min(166.7vw, max(100svh, 128vw)); }
+  .wall-stage { aspect-ratio: 660 / 1100; }
+  .wall-nav { gap: 5cqw; padding: 0 5cqw; font-size: max(14px, 3.6cqw); }
+  .wall-brand { margin-inline-end: auto; }
+  .wall-repo { display: none; }
+  .wall-title { gap: 4cqw; padding: 0 6cqw; }
+  h1 { font-size: 10.6cqw; }
+  .wall-title p { font-size: max(14px, 3.9cqw); }
+  .wall-link { border-radius: 4cqw; font-size: max(13px, 3.7cqw); }
+  .wall-pause { inset: auto 12px 12px auto; }
+  .solo { grid-template-columns: 1fr; }
 }

@@ -1,48 +1,131 @@
 ---
-import HomeBoard from '../components/HomeBoard';
-import Base from '../layouts/Base.astro';
-import { components } from '../lib/site';
+import '@fontsource-variable/mona-sans/standard.css';
+import '@fontsource/commit-mono/400.css';
+import '@monok-ui/liquid-glass/styles.css';
+import '@monok-ui/player-card/styles.css';
+import '@monok-ui/sculpted-solid/styles.css';
 import '../styles/home.css';
+import { Player, TableForm } from '../components/HomeShowcase';
+import { docsRepository, repository } from '../lib/site';
+import layouts from '../lib/wall.json';
+
+// This page has a layout of its own. Base.astro still loads packages that no longer exist.
+const title = 'Monok UI: buttons worth pressing';
+const description = 'Component styles that look and move nothing alike, for React, Vue, Angular and React Native.';
+
+/** Puts the text on the plates of the picture. */
+const place = (name: keyof typeof layouts) => {
+  const { nav, title, links } = layouts[name];
+  const box = (selector: string, [left, top, width, height]: number[]) =>
+    `${selector}{left:${left}%;top:${top}%;width:${width}%;height:${height}%}`;
+  return box('.wall-nav', nav) + box('.wall-title', title) + links.map((link, i) => box(`.wall-link-${i}`, link)).join('');
+};
+const plates = `${place('wide')}@media (max-width:860px){${place('tall')}}`;
+const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], ['React Native', 'react-native']];
 ---
 
-<Base
-  title="Monok UI"
-  description="Accessible components for React, Vue, Angular and React Native, built on one shared core."
-  bodyClass="home"
->
-  <main id="content">
-    <div class="hero">
-      <div class="hero-copy">
-        <h1>One set of components for every platform you ship</h1>
-        <div>
-          <p>
-            React, Vue, Angular and React Native share one core, so a menu behaves
-            the same in all of them. Switch design styles without rewriting your markup.
-          </p>
-          <div class="hero-links">
-            <a href="/start/">Get started</a>
-            <a href="/market/">Browse the market</a>
-          </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>@layer base, monok.tokens, monok.components;</style>
+    <style is:inline set:html={plates} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/home/og.jpg', Astro.site)} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="wall">
+      <div class="wall-stage">
+        <picture>
+          <source media="(max-width: 860px)" srcset="/home/tall-00.webp" />
+          <img src="/home/wide-00.webp" alt="" fetchpriority="high" />
+        </picture>
+        <canvas aria-hidden="true"></canvas>
+        <nav class="wall-nav" aria-label="Main">
+          <a class="wall-brand" href="/" aria-current="page">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="currentColor"></rect>
+              <g fill="#ddd9d1">
+                <rect x="6" y="6" width="10" height="24" rx="4"></rect>
+                <rect x="20" y="6" width="10" height="10" rx="4"></rect>
+                <rect x="20" y="20" width="10" height="10" rx="4"></rect>
+              </g>
+            </svg>
+            Monok UI
+          </a>
+          <a href="/market/">Market</a>
+          <a href="/start/">Docs</a>
+          <a class="wall-repo" href={repository}>GitHub</a>
+        </nav>
+        <div class="wall-title">
+          <h1>Buttons<br />worth pressing</h1>
+          <p>Every Monok style has its own shapes, materials and motion. Take a whole style, or just the one component you need.</p>
         </div>
+        <a class="wall-link wall-link-0" href="/market/"><span>Browse the market</span></a>
+        <a class="wall-link wall-link-1" href="/start/"><span>Get started</span></a>
       </div>
-      <div data-site-chrome="" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
-        <HomeBoard client:load />
-      </div>
-    </div>
-    <section class="home-list" aria-labelledby="home-list-title">
-      <h2 id="home-list-title">Try each one in the market</h2>
-      <ul>
-        {
-          components.map((component) => (
-            <li>
-              <a href={`/market/${component.slug}/`}>
-                <strong>{component.name}</strong>
-                <span>{component.summary}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-  </main>
-</Base>
+      <button class="wall-pause" type="button" hidden>Pause motion</button>
+    </header>
+
+    <main id="content">
+      <section class="block" aria-labelledby="styles">
+        <h2 id="styles">Same form, different&nbsp;world</h2>
+        <p class="lead">Each style is designed from scratch, down to the last switch. Two are ready to explore, with 62 components each.</p>
+        <div class="worlds">
+          <article class="world world-glass">
+            <div class="world-stage"><TableForm look="glass" client:visible /></div>
+            <div class="world-text">
+              <h3>Liquid Glass</h3>
+              <p>Clear controls that float above your content and bend the light behind them.</p>
+              <a href="/market/?design=glass">See Liquid Glass</a>
+            </div>
+          </article>
+          <article class="world world-solid">
+            <div class="world-stage"><TableForm look="solid" client:visible /></div>
+            <div class="world-text">
+              <h3>Sculpted Solid</h3>
+              <p>Solid surfaces with soft light on their edges. Nothing is blurred, nothing shines through.</p>
+              <a href="/market/?design=solid">See Sculpted Solid</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="solo" aria-labelledby="solo">
+        <div class="solo-stage"><Player client:visible /></div>
+        <div class="solo-text">
+          <h2 id="solo">Some only do one thing. Press play.</h2>
+          <p class="lead">PlayerCard belongs to no style. It brings its own look, fits the space you give it, and works in any app.</p>
+          <a href="/market/player-card/">See PlayerCard</a>
+        </div>
+      </section>
+
+      <section class="block platforms" aria-labelledby="platforms">
+        <h2 id="platforms">Your framework is in</h2>
+        <ul>
+          {platforms.map(([name, path]) => (
+            <li><span>{name}</span><code>@monok-ui/liquid-glass/<b>{path}</b></code></li>
+          ))}
+        </ul>
+        <p class="lead">Free and open source under the MIT License. The packages are not on npm yet, so for now you build them from source.</p>
+        <a class="pill" href="/start/">Get started</a>
+      </section>
+    </main>
+
+    <footer class="foot"><span>Monok UI</span><a href={repository}>Source</a><a href={docsRepository}>This site</a></footer>
+    <script>
+      import { startWall } from '../lib/wall';
+      const hero = document.querySelector<HTMLElement>('.wall')!;
+      // Without the other pictures the wall simply stays still.
+      startWall(hero).catch(() => {});
+    </script>
+  </body>
+</html>

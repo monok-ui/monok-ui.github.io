@@ -11,7 +11,7 @@ cd ../monok-ui && pnpm install && pnpm run build
 cd ../monok-ui-docs && pnpm install && pnpm run dev
 ```
 
-The site does not build at the moment, see [AGENTS.md](AGENTS.md#checks).
+Only the home page works at the moment, with `pnpm exec astro dev` instead of the last command. See [AGENTS.md](AGENTS.md#checks).
 
 ## Where things are
 
@@ -22,7 +22,8 @@ The site does not build at the moment, see [AGENTS.md](AGENTS.md#checks).
 | `src/snippets` | Shell, CSS and JSON examples |
 | `src/lib/site.ts` | The navigation and the list of components |
 | `src/runtime` | What starts an example in its platform and style |
-| `scripts` | Generators for props tables, examples and search, and the checks |
+| `scripts` | Generators for props tables, examples and search, and the checks. `home-wall.py` draws the wall on the home page in Blender |
+| `public/home` | Pictures of the home page. The oak is a scan from Poly Haven (CC0), the rest is rendered |
 | `redirects.mjs` | Old addresses. Never remove one |
 
 ## Add a component

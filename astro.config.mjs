@@ -44,7 +44,8 @@ export default defineConfig({
       extensions: ['.web.mjs', '.web.js', '.web.mts', '.web.ts', '.web.jsx', '.web.tsx', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
       dedupe: ['react', 'react-dom', 'vue', '@angular/core', '@angular/common', '@angular/forms', 'rxjs'],
     },
-    ssr: { noExternal: [/^@monok-ui\//, 'react-native-web', 'react-native-svg'] },
+    // Linked packages and their icons must use this site's copy of React.
+    ssr: { noExternal: [/^@monok-ui\//, 'lucide-react', 'react-native-web', 'react-native-svg'] },
     optimizeDeps: { include: ['@monok-ui/angular'] },
     server: { fs: { allow: ['..'] } },
   },

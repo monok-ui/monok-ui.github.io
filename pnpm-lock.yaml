@@ -62,6 +62,9 @@ importers:
       '@monok-ui/glow-tile':
         specifier: link:../monok-ui/components/glow-tile
         version: link:../monok-ui/components/glow-tile
+      '@monok-ui/liquid-glass':
+        specifier: link:../monok-ui/styles/liquid-glass
+        version: link:../monok-ui/styles/liquid-glass
       '@monok-ui/player-card':
         specifier: link:../monok-ui/components/player-card
         version: link:../monok-ui/components/player-card
@@ -71,6 +74,9 @@ importers:
       '@monok-ui/react-native':
         specifier: link:../monok-ui/packages/react-native
         version: link:../monok-ui/packages/react-native
+      '@monok-ui/sculpted-solid':
+        specifier: link:../monok-ui/styles/sculpted-solid
+        version: link:../monok-ui/styles/sculpted-solid
       '@monok-ui/track-list':
         specifier: link:../monok-ui/components/track-list
         version: link:../monok-ui/components/track-list

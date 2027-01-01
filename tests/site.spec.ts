@@ -39,25 +39,16 @@ for (const url of urls) {
   });
 }
 
-test('the home board books a room, and undo removes it', async ({ page }) => {
+test('the wall on the home page answers the mouse, and its motion can be paused', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Book room' }).click();
-  await expect(page.getByText('Enter what the meeting is about')).toBeVisible();
-  await page.getByLabel('What for').fill('Retro');
-  await page.getByRole('combobox', { name: 'Room' }).click();
-  await page.getByRole('option', { name: 'Terrace' }).click();
-  await page.getByRole('combobox', { name: 'Starts at' }).fill('16');
-  await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Book room' }).click();
-  const row = page.getByRole('listitem').filter({ hasText: 'Retro' });
-  await expect(row).toContainText('16:00');
-  await expect(row).toContainText('Terrace');
-  await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(row).toHaveCount(0);
-  await page.getByRole('button', { name: 'Change Design review' }).click();
-  await page.getByRole('menuitem', { name: 'Move to tomorrow' }).click();
-  await page.getByRole('tab', { name: 'Tomorrow' }).click();
-  await expect(page.getByRole('listitem').filter({ hasText: 'Design review' })).toBeVisible();
+  await expect(page.locator('.wall[data-ready]')).toBeVisible();
+  const link = page.locator('.wall').getByRole('link', { name: 'Browse the market' });
+  await link.hover();
+  await expect.poll(() => link.evaluate((element) => Number(element.style.getPropertyValue('--press')))).toBeGreaterThan(0.9);
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  await expect(page.getByRole('button', { name: 'Resume motion' })).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL('/market/');
 });
 
 test('search opens a page, and the color mode is remembered', async ({ page }) => {
@@ -74,7 +65,7 @@ test('search opens a page, and the color mode is remembered', async ({ page }) =
 
 test('the phone menu reaches every section', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/start/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('dialog').getByRole('link', { name: 'Tokens' }).click();
   await expect(page).toHaveURL('/theming/tokens/');
