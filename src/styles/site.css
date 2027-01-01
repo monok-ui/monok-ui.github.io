@@ -10,11 +10,15 @@
   html {
     --brand: #0062d6;
     --page: #ffffff;
-    --stage: var(--mk-solid-canvas);
-    --text: var(--mk-solid-fg-primary);
-    --quiet: var(--mk-solid-fg-secondary);
+    --stage: #f2f3f7;
+    --text: #111318;
+    --quiet: #5d6472;
     --line: #e2e5ea;
-    --link: var(--mk-solid-action-text);
+    --link: #0062d6;
+    --accent: #007aff;
+    --well: #eceef2;
+    --action-soft: #ebf4ff;
+    --control-border: #868d9b;
     --code-bg: #f6f7f9;
     --sans: 'Mona Sans Variable', system-ui, sans-serif;
     --mono: 'Commit Mono', ui-monospace, Consolas, monospace;
@@ -35,7 +39,14 @@
     --brand: #0b4da2;
     --page: #111216;
     --stage: #191b21;
+    --text: #f3f5f8;
+    --quiet: #a1a8b6;
     --line: #2b2e37;
+    --link: #60a5fa;
+    --accent: #3b82f6;
+    --well: #252831;
+    --action-soft: rgba(59, 130, 246, 0.16);
+    --control-border: #525969;
     --code-bg: #17191f;
     color-scheme: dark;
   }
@@ -58,7 +69,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--mk-solid-accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -262,7 +273,7 @@
   }
 
   .icon-button:hover {
-    background: var(--mk-solid-well);
+    background: var(--well);
   }
 
   .mode-dark,
@@ -373,7 +384,7 @@
   }
 
   .doc-nav a[aria-current] {
-    background: var(--mk-solid-action-soft);
+    background: var(--action-soft);
     color: var(--link);
     font-weight: 600;
   }
@@ -580,8 +591,16 @@
     border: 1px solid var(--line);
     border-radius: 28px;
     overflow: hidden;
-    background: var(--mk-solid-canvas);
+    background: var(--stage);
     box-shadow: 0 0 0 6px var(--page), 0 0 0 7px var(--line);
+  }
+
+  [data-design-stage][data-mk-design='glass'] .screen.phone {
+    background: linear-gradient(135deg, #e7edf8 0%, #f1eef9 50%, #e6f2f5 100%);
+  }
+
+  html[data-mk-mode='dark'] [data-design-stage][data-mk-design='glass'] .screen.phone {
+    background: linear-gradient(135deg, #131826 0%, #1d182b 50%, #112029 100%);
   }
 
   .screen.tall {
@@ -605,7 +624,7 @@
     margin-block: 0 28px;
     padding: 14px 18px;
     border-radius: 12px;
-    background: var(--mk-solid-action-soft);
+    background: var(--action-soft);
     font-size: 0.9375rem;
   }
 
@@ -663,7 +682,7 @@
   }
 
   .copy-button:hover {
-    background: var(--mk-solid-well);
+    background: var(--well);
   }
 
   /* Props */
@@ -904,7 +923,7 @@
     width: 100%;
     height: 56px;
     padding-inline: 54px 20px;
-    border: 1px solid var(--mk-solid-control-border);
+    border: 1px solid var(--control-border);
     border-radius: 16px;
     background: var(--page);
     color: var(--text);
@@ -968,7 +987,7 @@
   }
 
   .market-facets button[aria-pressed='true'] {
-    background: var(--mk-solid-action-soft);
+    background: var(--action-soft);
     color: var(--link);
   }
 
@@ -1131,7 +1150,7 @@
     height: 44px;
     margin: 36px auto 0;
     padding-inline: 24px;
-    border: 1px solid var(--mk-solid-control-border);
+    border: 1px solid var(--control-border);
     border-radius: 999px;
     background: var(--page);
     color: var(--text);

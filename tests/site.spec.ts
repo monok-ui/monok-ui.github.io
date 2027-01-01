@@ -121,6 +121,13 @@ test('the chosen design style switches live demos and follows you across pages',
   await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
   await expect(page.getByText('Nocturne does not style Tooltip yet.')).toBeVisible();
   await expect(page.locator('[data-design-stage]').first()).toHaveAttribute('data-mk-design', 'solid');
+
+  // Switching to Liquid Glass isolates the demo stage from Sculpted Solid (no ancestor data-mk-design="solid" bleed).
+  await page.goto('/market/tab-bar/?platform=vue&design=glass', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).not.toHaveAttribute('data-mk-design');
+  const activeTab = page.locator('.variant[data-only="vue"] [data-scope="tab-bar"][data-part="tab"][aria-current="page"]');
+  const activeBg = await activeTab.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(activeBg).not.toBe('rgb(235, 244, 255)');
 });
 
 test('forms submit real values', async ({ page }) => {

@@ -6,7 +6,7 @@ import { MkSlotDirective, MkTabBarComponent, type MkTabBarItem } from '@monok-ui
   standalone: true,
   imports: [MkSlotDirective, MkTabBarComponent],
   template: `
-    <div style="display: grid; gap: 12px; width: 100%">
+    <div style="display: grid; gap: 12px; width: min(100%, 320px)">
       <p style="margin: 0">Current tab: {{ tab }}</p>
       <mk-tab-bar aria-label="App" [items]="items" [(value)]="tab">
         <ng-template mkSlot="icon" let-item="item">

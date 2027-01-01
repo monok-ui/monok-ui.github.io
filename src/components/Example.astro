@@ -44,7 +44,11 @@ const title = of.replace('/', ' ').replaceAll('-', ' ');
   shown.map((platform) => (
     <div class:list={[codeOnly ? null : 'demo', 'variant']} data-only={platform.id} data-example={of}>
       {!codeOnly && (platform.phone || platform.id === 'wc') ? (
-        <div class="demo-stage framed">
+        <div
+          class="demo-stage framed"
+          data-design-stage={slug === 'theming' ? undefined : ''}
+          data-designs={slug === 'theming' ? undefined : designsAttr}
+        >
           <div class:list={['screen', platform.phone && 'phone', tall && 'tall']}>
             {platform.id === 'react-native' && Run && <Run platform={platform.id} />}
             {platform.id === 'uni-app' && (

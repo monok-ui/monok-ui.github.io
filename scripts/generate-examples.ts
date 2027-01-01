@@ -70,7 +70,16 @@ for (const { component, example, has } of all) {
     markup.push("{platform === 'react' && <ReactExample client:visible />}");
   }
   if (has('vue')) {
-    imports.push(`import VueExample from '${from}/vue.vue';`);
+    if (component === 'theming') {
+      imports.push(`import VueExample from '${from}/vue.vue';`);
+    } else {
+      const stageSlug = ['forms', 'languages', 'start'].includes(component) ? undefined : component;
+      write(
+        path.join(generated, 'examples', component, `${example}.vue.ts`),
+        `import Example from '${from}/vue.vue';\nimport { onVueStage } from '../../../runtime/stage-vue';\n\nexport default onVueStage(Example${stageSlug ? `, '${stageSlug}'` : ''});\n`
+      );
+      imports.push(`import VueExample from './${example}.vue';`);
+    }
     markup.push("{platform === 'vue' && <VueExample client:visible />}");
   }
   if (has('angular')) {

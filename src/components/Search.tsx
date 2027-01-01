@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Combobox } from '@monok-ui/react';
 import entries from '../generated/search.json';
+import { SiteChrome } from '../runtime/stage';
 
 const pages = entries.filter((entry) => entry.page);
 
@@ -22,20 +23,22 @@ export default function Search() {
   }, []);
 
   return (
-    <Combobox
-      ref={ref}
-      className="site-search"
-      aria-label="Search the docs"
-      placeholder="Search"
-      emptyLabel="Nothing matches"
-      align="end"
-      items={query ? [...entries, { value: `/market/?q=${encodeURIComponent(query)}`, label: `Search the market for “${query}”`, description: '', page: true }] : pages}
-      value=""
-      inputValue={query}
-      onInputValueChange={setQuery}
-      onValueChange={(url) => {
-        if (url) window.location.assign(url);
-      }}
-    />
+    <SiteChrome>
+      <Combobox
+        ref={ref}
+        className="site-search"
+        aria-label="Search the docs"
+        placeholder="Search"
+        emptyLabel="Nothing matches"
+        align="end"
+        items={query ? [...entries, { value: `/market/?q=${encodeURIComponent(query)}`, label: `Search the market for “${query}”`, description: '', page: true }] : pages}
+        value=""
+        inputValue={query}
+        onInputValueChange={setQuery}
+        onValueChange={(url) => {
+          if (url) window.location.assign(url);
+        }}
+      />
+    </SiteChrome>
   );
 }

@@ -25,7 +25,7 @@ export default function TabBarBasic() {
   const [tab, setTab] = useState('home');
 
   return (
-    <div style={{ display: 'grid', gap: 12, width: '100%' }}>
+    <div style={{ display: 'grid', gap: 12, width: 'min(100%, 320px)' }}>
       <p style={{ margin: 0 }}>Current tab: {tab}</p>
       <TabBar
         aria-label="App"

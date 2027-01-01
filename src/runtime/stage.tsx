@@ -30,6 +30,13 @@ export function DesignStage({ slug, children }: { slug?: string; children: React
   return <MonokDesignContext.Provider value={value}>{children}</MonokDesignContext.Provider>;
 }
 
+/** Keeps site-chrome controls (header selects, search, mobile menu, home board) on Sculpted Solid while following light/dark mode. */
+export function SiteChrome({ children }: { children: ReactNode }) {
+  const mode = useSyncExternalStore(subscribeToMode, readMode, readModeOnServer);
+  const value = useMemo(() => ({ design: 'solid', preset: 'crisp', mode }), [mode]);
+  return <MonokDesignContext.Provider value={value}>{children}</MonokDesignContext.Provider>;
+}
+
 export function onStage(Example: ComponentType, slug?: string): ComponentType {
   return function StagedExample() {
     return (

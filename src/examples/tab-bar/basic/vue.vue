@@ -11,7 +11,7 @@ const items: VueTabBarItem[] = [
 </script>
 
 <template>
-  <div style="display: grid; gap: 12px; width: 100%">
+  <div style="display: grid; gap: 12px; width: min(100%, 320px)">
     <p style="margin: 0">Current tab: {{ tab }}</p>
     <MkTabBar v-model="tab" aria-label="App" :items="items">
       <template #icon="{ item }">

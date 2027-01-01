@@ -21,9 +21,21 @@ export function onPhone(Example: ComponentType): ComponentType {
   return function Phone() {
     const mode = useSyncExternalStore(subscribeToMode, readMode, readModeOnServer);
     const design = useSyncExternalStore(subscribeToDesign, readDesign, readDesignOnServer);
+    const glassBg =
+      design === 'glass'
+        ? {
+            backgroundImage:
+              mode === 'dark'
+                ? 'linear-gradient(135deg, #131826 0%, #1d182b 50%, #112029 100%)'
+                : 'linear-gradient(135deg, #e7edf8 0%, #f1eef9 50%, #e6f2f5 100%)',
+          }
+        : undefined;
     return (
       <MonokNativeProvider mode={mode} design={design === 'glass' ? glassDesign : undefined}>
-        <ReactNative.ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20 }}>
+        <ReactNative.ScrollView
+          style={glassBg as never}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20 }}
+        >
           <Example />
         </ReactNative.ScrollView>
       </MonokNativeProvider>

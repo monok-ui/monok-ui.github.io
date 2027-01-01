@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import MiniSearch from 'minisearch';
+import { MonokDesignContext } from '@monok-ui/react/provider';
 import { designById, designs, type DesignStyle } from '../lib/designs';
 import { platforms } from '../lib/platforms';
 import { categories, components, type ComponentEntry } from '../lib/site';
@@ -40,6 +41,10 @@ const has = (item: ComponentEntry, facet: Facet, value: string) =>
 function MarketCard({ item, overrideDesign }: { item: ComponentEntry; overrideDesign: string }) {
   const { design: headerDesign, mode } = useEffectiveDesign(item.slug);
   const stageDesign = overrideDesign ? resolveStageDesign(overrideDesign, item.designs) : headerDesign;
+  const designContext = useMemo(
+    () => ({ design: stageDesign.id, preset: stageDesign.preset, mode }),
+    [stageDesign.id, stageDesign.preset, mode]
+  );
   const href = `/market/${item.slug}/`;
 
   return (
@@ -52,7 +57,9 @@ function MarketCard({ item, overrideDesign }: { item: ComponentEntry; overrideDe
         data-mk-preset={stageDesign.preset}
         data-mk-mode={mode}
       >
-        <GalleryPreview slug={item.slug} />
+        <MonokDesignContext.Provider value={designContext}>
+          <GalleryPreview slug={item.slug} />
+        </MonokDesignContext.Provider>
       </div>
       <h2>
         <a href={href}>{item.name}</a>

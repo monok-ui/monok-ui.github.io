@@ -25,7 +25,7 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
 ---
 
 <!doctype html>
-<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" data-site-design="solid" data-platform="react">
+<html lang="en" data-mk-mode="light" data-site-design="solid" data-platform="react">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,7 +43,7 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
+    <header class="site-header" data-site-chrome="" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
       <div>
         <a class="brand" href="/">
           <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
@@ -103,6 +103,9 @@ const fullTitle = path === '/' ? 'Monok UI: components for web, native and mini-
       const syncStages = () => {
         const chosen = root.getAttribute('data-site-design') ?? 'solid';
         const mode = root.getAttribute('data-mk-mode') === 'dark' ? 'dark' : 'light';
+        for (const chrome of document.querySelectorAll<HTMLElement>('[data-site-chrome]')) {
+          chrome.setAttribute('data-mk-mode', mode);
+        }
         for (const stage of document.querySelectorAll<HTMLElement>('[data-design-stage]')) {
           const allowed = (stage.dataset.designs ?? '').split(/\s+/).filter(Boolean);
           const effectiveId = allowed.length === 0 || allowed.includes(chosen) ? chosen : allowed[0]!;

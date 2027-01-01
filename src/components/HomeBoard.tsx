@@ -14,6 +14,7 @@ import {
   Tooltip,
   toast,
 } from '@monok-ui/react';
+import { SiteChrome } from '../runtime/stage';
 
 type Day = 'today' | 'tomorrow';
 
@@ -117,7 +118,8 @@ export default function HomeBoard() {
   };
 
   return (
-    <div className="board">
+    <SiteChrome>
+      <div className="board">
       <section className="block block-tall" aria-labelledby="book-title">
         <h2 id="book-title">Book a room</h2>
         <div className="booking-form">
@@ -222,5 +224,6 @@ export default function HomeBoard() {
       </section>
       <Toaster />
     </div>
+    </SiteChrome>
   );
 }
