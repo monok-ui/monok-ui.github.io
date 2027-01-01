@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BackButton, Button, NavigationBar } from '@monok-ui/react';
+import { BackButton, Button, NavigationBar } from '@monok-ui/sculpted-solid/react';
 
 export default function NavigationBarBasic() {
   const [status, setStatus] = useState('Scroll to collapse the title');

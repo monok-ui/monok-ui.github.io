@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { TabBar, useMonokNative } from '@monok-ui/react-native';
+import { TabBar, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 function HomeIcon({ color }: { color?: string }) {
   return (

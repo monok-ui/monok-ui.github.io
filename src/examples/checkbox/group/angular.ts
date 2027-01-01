@@ -1,20 +1,20 @@
 import { Component, computed, signal } from '@angular/core';
-import { MkCheckboxComponent } from '@monok-ui/angular';
+import { Checkbox } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkCheckboxComponent],
+  imports: [Checkbox],
   template: `
     <fieldset style="display: grid; gap: 16px; border: 0; margin: 0; padding: 0">
-      <mk-checkbox
+      <mk-solid-checkbox
         label="All files"
         [checked]="all() ? true : chosen().length > 0 ? 'indeterminate' : false"
         (checkedChange)="chosen.set(all() ? [] : files)"
       />
       <div style="display: grid; gap: 16px; padding-inline-start: 30px">
         @for (file of files; track file) {
-          <mk-checkbox
+          <mk-solid-checkbox
             [label]="file"
             [checked]="chosen().includes(file)"
             (checkedChange)="choose(file, $event === true)"

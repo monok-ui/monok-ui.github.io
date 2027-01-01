@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { MkButton, MkSeparator } from '@monok-ui/vue';
+import { Button, Separator } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
   <div style="display: grid; gap: 16px; width: 260px">
-    <MkButton>Continue with email</MkButton>
-    <MkSeparator label="or" />
-    <MkButton variant="surface">Continue with a passkey</MkButton>
+    <Button>Continue with email</Button>
+    <Separator label="or" />
+    <Button variant="surface">Continue with a passkey</Button>
   </div>
 </template>

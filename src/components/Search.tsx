@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Combobox } from '@monok-ui/react';
+import { Combobox } from '@monok-ui/sculpted-solid/react';
 import entries from '../generated/search.json';
 import { SiteChrome } from '../runtime/stage';
 

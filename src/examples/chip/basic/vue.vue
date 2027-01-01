@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkChip } from '@monok-ui/vue';
+import { Button, Chip } from '@monok-ui/sculpted-solid/vue';
 
 const initialTopics = ['Design', 'Motion', 'Layout'];
 const selected = ref<Record<string, boolean>>({ Design: true });
@@ -12,8 +12,8 @@ const remove = (topic: string) => {
 
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-    <MkChip>Read-only</MkChip>
-    <MkChip
+    <Chip>Read-only</Chip>
+    <Chip
       v-for="topic in topics"
       :key="topic"
       :selected="Boolean(selected[topic])"
@@ -21,9 +21,9 @@ const remove = (topic: string) => {
       :on-remove="() => remove(topic)"
     >
       {{ topic }}
-    </MkChip>
-    <MkButton v-if="topics.length < initialTopics.length" variant="ghost" @click="topics = initialTopics">
+    </Chip>
+    <Button v-if="topics.length < initialTopics.length" variant="ghost" @click="topics = initialTopics">
       Reset
-    </MkButton>
+    </Button>
   </div>
 </template>

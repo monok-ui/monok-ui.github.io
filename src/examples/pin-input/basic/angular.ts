@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkPinInputComponent } from '@monok-ui/angular';
+import { PinInput } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkPinInputComponent],
+  imports: [PinInput],
   template: `
-    <mk-pin-input
+    <mk-solid-pin-input
       label="Code from the text message"
       name="code"
       description="Try 123456."

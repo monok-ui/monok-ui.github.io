@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
-import { MkSeparatorComponent } from '@monok-ui/angular';
+import { Separator } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSeparatorComponent],
+  imports: [Separator],
   template: `
     <div style="display: flex; gap: 12px">
       <span>12 photos</span>
-      <mk-separator orientation="vertical" />
+      <mk-solid-separator orientation="vertical" />
       <span>3 videos</span>
     </div>
   `,

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkToggleGroup } from '@monok-ui/vue';
+import { ToggleGroup } from '@monok-ui/sculpted-solid/vue';
 
 const view = ref(['board']);
 const views = [
@@ -10,5 +10,5 @@ const views = [
 </script>
 
 <template>
-  <MkToggleGroup v-model="view" label="View" required :items="views" />
+  <ToggleGroup v-model="view" label="View" required :items="views" />
 </template>

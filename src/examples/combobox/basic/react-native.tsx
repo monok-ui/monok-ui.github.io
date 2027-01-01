@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Combobox } from '@monok-ui/react-native';
+import { Combobox } from '@monok-ui/sculpted-solid/react-native';
 
 const countries = [
   { value: 'br', label: 'Brazil', keywords: ['Brasil'] },

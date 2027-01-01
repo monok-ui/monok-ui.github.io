@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Checkbox, Input, MonokNativeProvider, Select, Switch } from '@monok-ui/react-native';
+import { Button, Checkbox, Input, Select, Switch, Theme } from '@monok-ui/sculpted-solid/react-native';
 
 const presets = [
   { value: 'crisp', label: 'Crisp' },
@@ -13,7 +13,7 @@ export default function Example() {
   const [dark, setDark] = useState(false);
 
   return (
-    <MonokNativeProvider preset={preset} mode={dark ? 'dark' : 'light'}>
+    <Theme preset={preset} mode={dark ? 'dark' : 'light'}>
       <View style={{ flex: 1, justifyContent: 'center', gap: 18, padding: 24 }}>
         <Select label="Preset" items={presets} value={preset} onValueChange={setPreset} />
         <Switch label="Dark" checked={dark} onCheckedChange={setDark} />
@@ -21,6 +21,6 @@ export default function Example() {
         <Checkbox label="Window seat" defaultChecked />
         <Button>Reserve</Button>
       </View>
-    </MonokNativeProvider>
+    </Theme>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { ActionSheet, Button, useMonokNative } from '@monok-ui/react-native';
+import { ActionSheet, Button, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const { tokens } = useMonokNative();

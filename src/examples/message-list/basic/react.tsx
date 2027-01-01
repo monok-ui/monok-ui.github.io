@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Message, MessageBar, MessageList } from '@monok-ui/react';
+import { Avatar, Message, MessageBar, MessageList } from '@monok-ui/sculpted-solid/react';
 
 interface Entry {
   id: number;

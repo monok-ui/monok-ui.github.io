@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Switch } from '@monok-ui/react';
+import { Button, Switch } from '@monok-ui/sculpted-solid/react';
 
 export default function ButtonLoading() {
   const [loading, setLoading] = useState(true);

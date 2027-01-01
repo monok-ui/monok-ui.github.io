@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkDropdownMenu, type VueMenuEntry } from '@monok-ui/vue';
+import { Button, DropdownMenu, type VueMenuEntry } from '@monok-ui/sculpted-solid/vue';
 
 const last = ref('nothing yet');
 const items: VueMenuEntry[] = [
@@ -14,9 +14,9 @@ const items: VueMenuEntry[] = [
 
 <template>
   <div style="display: grid; gap: 16px; justify-items: center">
-    <MkDropdownMenu :items="items" @select="last = $event.label">
-      <template #trigger><MkButton variant="surface">Project actions</MkButton></template>
-    </MkDropdownMenu>
+    <DropdownMenu :items="items" @select="last = $event.label">
+      <template #trigger><Button variant="surface">Project actions</Button></template>
+    </DropdownMenu>
     <span>Last action: {{ last }}</span>
   </div>
 </template>

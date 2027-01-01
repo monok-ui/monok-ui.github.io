@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { MkWheelPickerComponent, type WheelColumn, type WheelValue } from '@monok-ui/angular';
+import { type WheelColumn, WheelPicker, type WheelValue } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkWheelPickerComponent],
-  template: `<mk-wheel-picker aria-label="Duration" [columns]="columns" [(value)]="value" />`,
+  imports: [WheelPicker],
+  template: `<mk-solid-wheel-picker aria-label="Duration" [columns]="columns" [(value)]="value" />`,
 })
 export class ExampleComponent {
   readonly columns: WheelColumn[] = [

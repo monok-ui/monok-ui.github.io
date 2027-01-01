@@ -49,11 +49,19 @@ for (const { slug, name, platforms: available } of components) {
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
 const allowed: Record<string, RegExp> = {
-  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(react|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
-  vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(vue|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
-  angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(angular|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
-  'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(react-native|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
+  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
 };
+/** Angular leaves a tag it does not know empty, without an error, so compare with what the packages have. */
+const angularTags = new Set(
+  ['sculpted-solid', 'glow-tile', 'player-card', 'track-list', 'waveform'].flatMap((name) => {
+    const folder = path.join(root, `node_modules/@monok-ui/${name}/dist/angular`);
+    return fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.js'))
+      .flatMap((file) => [...fs.readFileSync(path.join(folder, file), 'utf8').matchAll(/selector: ["']([^"']+)["']/g)].map(([, selector]) => selector!));
+  })
+);
 for (const file of examples) {
   const code = read(`src/examples/${file}`);
   const platform = platforms.find((it) => file.endsWith(`/${it.file}`));
@@ -65,16 +73,18 @@ for (const file of examples) {
     const name = (from ?? alone)!;
     if (!allowed[platform.id]!.test(name)) problems.push(`${file}: imports ${name}`);
   }
+  if (platform.id === 'angular') {
+    for (const [, tag] of code.matchAll(/<(mk-[a-z-]+)/g)) if (!angularTags.has(tag!)) problems.push(`${file}: no component is called <${tag}>`);
+  }
   if (/className=|\bclass="/.test(code)) problems.push(`${file}: depends on a class name from this site`);
   const example = file.split('/').slice(0, 2).join('/');
   if (!sources.includes(`of="${example}"`)) problems.push(`${example}: not used on any page`);
 }
 
-// 3. CSS variables named on the site exist in the published design pack stylesheets.
+// 3. CSS variables named on the site exist in the published stylesheets.
 const stylesheets = [
-  path.join(root, 'node_modules/@monok-ui/react/dist/styles.css'),
-  path.join(root, 'node_modules/@monok-ui/design-liquid-glass/dist/core.css'),
-  path.join(root, 'node_modules/@monok-ui/design-nocturne/dist/index.css'),
+  path.join(root, 'node_modules/@monok-ui/sculpted-solid/dist/styles.css'),
+  path.join(root, 'node_modules/@monok-ui/liquid-glass/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/glow-tile/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/player-card/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/track-list/dist/styles.css'),

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { List, ListItem, Switch } from '@monok-ui/react';
+import { List, ListItem, Switch } from '@monok-ui/sculpted-solid/react';
 
 export default function ListBasic() {
   const [quiet, setQuiet] = useState(true);

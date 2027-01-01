@@ -1,4 +1,4 @@
-import { Stepper } from '@monok-ui/react';
+import { Stepper } from '@monok-ui/sculpted-solid/react';
 
 export default function StepperVertical() {
   return (

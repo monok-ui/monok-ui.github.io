@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ColorWell } from '@monok-ui/react';
+import { ColorWell } from '@monok-ui/sculpted-solid/react';
 
 export default function ColorWellBasic() {
   const [color, setColor] = useState('#007AFF');

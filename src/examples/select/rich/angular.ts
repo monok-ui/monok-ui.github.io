@@ -1,20 +1,20 @@
 import { Component } from '@angular/core';
-import { MkSelectComponent, MkSlotDirective } from '@monok-ui/angular';
+import { Select, SlotDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSelectComponent, MkSlotDirective],
+  imports: [Select, SlotDirective],
   template: `
-    <mk-select label="Status" [items]="statuses" defaultValue="online">
-      <ng-template mkSlot="icon" let-item="item">
+    <mk-solid-select label="Status" [items]="statuses" defaultValue="online">
+      <ng-template mkSolidSlot="icon" let-item="item">
         <span
           aria-hidden="true"
           style="width: 10px; height: 10px; border-radius: 10px"
           [style.background]="item.color"
         ></span>
       </ng-template>
-    </mk-select>
+    </mk-solid-select>
   `,
 })
 export class ExampleComponent {

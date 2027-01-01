@@ -1,4 +1,4 @@
-import { Tooltip } from '@monok-ui/react';
+import { Tooltip } from '@monok-ui/sculpted-solid/react';
 
 export default function TooltipText() {
   return (

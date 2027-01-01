@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@monok-ui/react';
+import { Button, EmptyState } from '@monok-ui/sculpted-solid/react';
 
 const folder = (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { ListIndex, useMonokNative } from '@monok-ui/react-native';
+import { ListIndex, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const sections = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((letter) => ({
   id: letter.toLowerCase(),

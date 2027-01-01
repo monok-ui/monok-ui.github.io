@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { MkTableComponent, type MkTableColumn } from '@monok-ui/angular';
+import { Table, type TableColumn } from '@monok-ui/sculpted-solid/angular';
 
 interface FileRow {
   name: string;
@@ -9,9 +9,9 @@ interface FileRow {
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkTableComponent],
+  imports: [Table],
   template: `
-    <mk-table
+    <mk-solid-table
       [caption]="'Files, ' + selected().length + ' selected'"
       [rows]="files"
       [rowKey]="rowKey"
@@ -28,7 +28,7 @@ export class ExampleComponent {
     { name: 'Contract.pdf', size: 312 },
     { name: 'Logo.svg', size: 6 },
   ];
-  readonly columns: MkTableColumn<FileRow>[] = [
+  readonly columns: TableColumn<FileRow>[] = [
     { id: 'name', header: 'Name', accessor: (file) => file.name },
     { id: 'size', header: 'Size in KB', accessor: (file) => file.size, align: 'end' },
   ];

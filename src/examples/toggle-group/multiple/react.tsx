@@ -1,4 +1,4 @@
-import { ToggleGroup } from '@monok-ui/react';
+import { ToggleGroup } from '@monok-ui/sculpted-solid/react';
 
 const styles = [
   { value: 'bold', label: <strong>B</strong>, 'aria-label': 'Bold' },

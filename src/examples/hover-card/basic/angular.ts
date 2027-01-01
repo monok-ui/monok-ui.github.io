@@ -1,25 +1,25 @@
 import { Component } from '@angular/core';
-import { MkAvatarComponent, MkHoverCardComponent, MkSlotDirective, MkTriggerDirective } from '@monok-ui/angular';
+import { Avatar, HoverCard, SlotDirective, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkAvatarComponent, MkHoverCardComponent, MkSlotDirective, MkTriggerDirective],
+  imports: [Avatar, HoverCard, SlotDirective, TriggerDirective],
   template: `
     <p>
       Reviewed by
-      <mk-hover-card>
-        <a mkTrigger href="/market/avatar/">Ada Lovelace</a>
-        <ng-template mkSlot="content">
+      <mk-solid-hover-card>
+        <a mkSolidTrigger href="/market/avatar/">Ada Lovelace</a>
+        <ng-template mkSolidSlot="content">
           <div style="display: flex; gap: 12px">
-            <mk-avatar name="Ada Lovelace" />
+            <mk-solid-avatar name="Ada Lovelace" />
             <div>
               <strong>Ada Lovelace</strong>
               <div>Mathematician, London. Wrote 38 reviews this year.</div>
             </div>
           </div>
         </ng-template>
-      </mk-hover-card>
+      </mk-solid-hover-card>
     </p>
   `,
 })

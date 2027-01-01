@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkBreadcrumbComponent } from '@monok-ui/angular';
+import { Breadcrumb } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkBreadcrumbComponent],
+  imports: [Breadcrumb],
   template: `
-    <mk-breadcrumb aria-label="Folder" [maxItems]="3" [items]="items" />
+    <mk-solid-breadcrumb aria-label="Folder" [maxItems]="3" [items]="items" />
   `,
 })
 export class ExampleComponent {

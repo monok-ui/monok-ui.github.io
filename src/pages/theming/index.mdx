@@ -1,37 +1,25 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Themes and dark mode
-description: Switch design packs, color presets, and light or dark mode for the whole app or one part of it.
+description: Choose a style, a color preset, and light or dark mode for the whole app or one part of it.
 ---
 
 import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
-import Shell from '../../components/Shell.astro';
 
 <Example of="theming/picker" tall />
 
-<Only on="react vue angular">
+`preset` changes the colors and corners within a style, and `mode` is `light` or `dark`<span data-only="react vue angular">, or `system`</span>. Everything inside `Theme` follows, including popups. The presets above belong to Sculpted Solid. Liquid Glass has `frost` and `obsidian`.
 
-`design` picks the Design Pack (`solid`, `glass`, or `nocturne`). `preset` changes the colors and corners within that design, and `mode` is `light`, `dark` or `system`. Everything inside the provider follows, including popups.
+## Styles
 
-</Only>
+Every style is a package with components of its own. To use another one, install it and change the import. Styles do not disturb each other, so two of them can share a page.
 
-<Only on="react-native">
+- **Sculpted Solid** (`@monok-ui/sculpted-solid`): solid surfaces with soft light on their edges. Nothing is blurred.
+- **Liquid Glass** (`@monok-ui/liquid-glass`): clear controls that float above the content. They turn solid for people who ask for less transparency.
 
-`design` picks the Design Pack (`solid` or `glass`). `preset` changes the colors and corners, and `mode` is `light` or `dark`. Everything inside the provider follows, including popups.
-
-</Only>
-
-## Design styles (Design Packs)
-
-Every component in the [Market](/market/) uses the same package imports and `data-scope`/`data-part` structure—visual differences come strictly from swappable Design Packs:
-
-- **Sculpted Solid** (`@monok-ui/design-sculpted-solid`, `data-mk-design="solid"`): bundled by default with framework packages; zero-blur tactile surfaces with `crisp`, `matte`, and `warm` presets across all 66 components.
-- **Liquid Glass** (`@monok-ui/design-liquid-glass`, `data-mk-design="glass"`): optical glass for floating controls with solid and reduced-transparency fallbacks across all 66 components.
-- **Nocturne** (`@monok-ui/design-nocturne`, `data-mk-design="nocturne"`): opaque graphite panels, lit edges, and colored light (`azure`, `amber`, `jade`); styles `Button` and `FloatingDock`. `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` now ship as standalone feature components with their own look (`mode` and `tone` props).
-
-Use the **Design style** selector in the site header to preview every component live across styles. Multiple Design Packs can coexist on the same page because every pack scopes its tokens to `--mk-<design>-*`.
+The **Style** selector at the top of the page shows every example in the style you choose. Components that belong to no style, such as [PlayerCard](/market/player-card/), are packages of their own.
 
 ## Follow the operating system
 
@@ -39,23 +27,13 @@ Use the **Design style** selector in the site header to preview every component 
 
 <Only on="react vue angular">
 
-With `system`, the server renders light and the browser switches after loading. To avoid that flash, set the mode before the first paint, as described next.
-
-</Only>
-
-<Only on="react vue angular">
-
-## Without the provider
-
-The theme is three attributes, so you can set them on `html` yourself. This site does that with a short script in the `head`, before anything is drawn.
-
-<Shell file="theming.css" />
+On the web this is also what you get without `Theme`. It is done in CSS, so a page rendered on the server never flashes the wrong colors.
 
 </Only>
 
 ## Theme one part of the page
 
-Providers can be nested. A dark sidebar or a Nocturne media player inside a light Sculpted Solid page is simply a second provider with `design="nocturne" mode="dark"`.<span data-only="react-native"> A nested provider starts again from the defaults, so pass it the language too.</span>
+`Theme` can be nested, for example for a dark sidebar in a light page.<span data-only="react-native"> A nested one starts again from the defaults, so pass it `mode` and `messages` too.</span>
 
 <Only on="!react-native">
 
@@ -67,16 +45,4 @@ Override a [token](/theming/tokens/) to change one color, corner or font.
 
 ## Props
 
-<Only on="react">
-
-Also accepts every attribute of an HTML `div`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts every attribute and event of an HTML `div`.
-
-</Only>
-
-<Props of="MonokProviderProps" />
+<Props of="ThemeProps" />

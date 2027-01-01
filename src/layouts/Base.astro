@@ -2,9 +2,8 @@
 import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/commit-mono/400.css';
 import '@fontsource/commit-mono/700.css';
-import '@monok-ui/react/styles.css';
-import '@monok-ui/design-liquid-glass/core.css';
-import '@monok-ui/design-nocturne/index.css';
+import '@monok-ui/liquid-glass/styles.css';
+import '@monok-ui/sculpted-solid/styles.css';
 import '@monok-ui/glow-tile/styles.css';
 import '@monok-ui/waveform/styles.css';
 import '@monok-ui/track-list/styles.css';
@@ -25,7 +24,7 @@ interface Props {
 const { title, description, bodyClass } = Astro.props;
 const path = Astro.url.pathname;
 const current = sectionFor(path);
-const fullTitle = path === '/' ? 'Monok UI: components for web and native' : `${title} | Monok UI`;
+const fullTitle = `${title} | Monok UI`;
 ---
 
 <!doctype html>
@@ -47,12 +46,12 @@ const fullTitle = path === '/' ? 'Monok UI: components for web and native' : `${
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header" data-site-chrome="" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
+    <header class="site-header">
       <div>
         <a class="brand" href="/">
           <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill={path === '/' ? '#ffffff' : '#0062D6'}></rect>
-            <g fill={path === '/' ? '#0062D6' : '#ffffff'}>
+            <rect width="36" height="36" rx="10" fill="#0062D6"></rect>
+            <g fill="#ffffff">
               <rect x="6" y="6" width="10" height="24" rx="4"></rect>
               <rect x="20" y="6" width="10" height="10" rx="4"></rect>
               <rect x="20" y="20" width="10" height="10" rx="4"></rect>
@@ -101,46 +100,15 @@ const fullTitle = path === '/' ? 'Monok UI: components for web and native' : `${
       </div>
     </footer>
     <script>
-      import { designById } from '../lib/designs';
-
       const root = document.documentElement;
-      const syncStages = () => {
-        const chosen = root.getAttribute('data-site-design') ?? 'solid';
-        const mode = root.getAttribute('data-mk-mode') === 'dark' ? 'dark' : 'light';
-        for (const chrome of document.querySelectorAll<HTMLElement>('[data-site-chrome]')) {
-          chrome.setAttribute('data-mk-mode', mode);
-        }
-        for (const stage of document.querySelectorAll<HTMLElement>('[data-design-stage]')) {
-          const allowed = (stage.dataset.designs ?? '').split(/\s+/).filter(Boolean);
-          const effectiveId = allowed.length === 0 || allowed.includes(chosen) ? chosen : allowed[0]!;
-          const effective = designById(effectiveId);
-          stage.setAttribute('data-mk-design', effective.id);
-          stage.setAttribute('data-mk-preset', effective.preset);
-          stage.setAttribute('data-mk-mode', mode);
-        }
-        for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe')) {
-          try {
-            const doc = frame.contentDocument?.documentElement;
-            if (!doc) continue;
-            doc.setAttribute('data-mk-mode', mode);
-            doc.setAttribute('data-site-design', chosen);
-            if (doc.hasAttribute('data-frame-design')) {
-              const allowed = (doc.getAttribute('data-frame-designs') ?? '').split(/\s+/).filter(Boolean);
-              const effectiveId = allowed.length === 0 || allowed.includes(chosen) ? chosen : allowed[0]!;
-              const effective = designById(effectiveId);
-              doc.setAttribute('data-mk-design', effective.id);
-              doc.setAttribute('data-mk-preset', effective.preset);
-            }
-          } catch {
-            // Cross-origin frame
-          }
-        }
-      };
 
-      const observer = new MutationObserver(syncStages);
-      observer.observe(root, { attributeFilter: ['data-site-design', 'data-mk-mode'] });
-      syncStages();
-      document.addEventListener('load', syncStages, true);
+      // Examples start when they come into view. Until then they get a color mode that was chosen here.
+      const colorWaiting = () => {
+        const mode = root.getAttribute('data-mk-mode')!;
+        for (const part of document.querySelectorAll('astro-island[ssr] :is(.mk-solid, .mk-glass)')) part.setAttribute('data-mode', mode);
+      };
+      colorWaiting();
+      new MutationObserver(colorWaiting).observe(root, { attributeFilter: ['data-mk-mode'] });
 
       document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
         const next = root.getAttribute('data-mk-mode') === 'dark' ? 'light' : 'dark';

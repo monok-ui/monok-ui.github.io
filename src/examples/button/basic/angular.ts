@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent } from '@monok-ui/angular';
+import { Button } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent],
+  imports: [Button],
   template: `
-    <mk-button [action]="save" doneLabel="Saved">Save changes</mk-button>
+    <mk-solid-button [action]="save" doneLabel="Saved">Save changes</mk-solid-button>
   `,
 })
 export class ExampleComponent {

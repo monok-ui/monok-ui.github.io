@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Checkbox, Input, Select, Switch } from '@monok-ui/react';
+import { Button, Checkbox, Input, Select, Switch } from '@monok-ui/sculpted-solid/react';
 
 const topics = [
   { value: 'billing', label: 'Billing' },

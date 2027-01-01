@@ -1,4 +1,4 @@
-import { DatePicker } from '@monok-ui/react-native';
+import { DatePicker } from '@monok-ui/sculpted-solid/react-native';
 
 const isWeekend = (date: string) => [0, 6].includes(new Date(`${date}T00:00Z`).getUTCDay());
 

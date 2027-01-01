@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Checkbox } from '@monok-ui/react';
+import { Checkbox } from '@monok-ui/sculpted-solid/react';
 
 const files = ['Contract.pdf', 'Budget.xlsx', 'Notes.md'];
 

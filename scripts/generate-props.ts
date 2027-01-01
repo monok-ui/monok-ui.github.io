@@ -23,14 +23,9 @@ const owners: Record<string, string> = {
   ReorderListItem: 'ReorderList', FabItem: 'Fab', ActionSheetItem: 'ActionSheet', EditMenuItem: 'EditMenu',
   TipAction: 'Tip', WheelColumn: 'WheelPicker', WheelItem: 'WheelPicker', Track: 'TrackList',
 };
-/** Provider types exist wherever the platform has a provider. */
-const providers: Record<string, string[]> = {
-  MonokProvider: ['react', 'vue', 'angular', 'react-native'],
-  MonokI18nProvider: ['react', 'vue'],
-};
 function platformsOf(name: string): string[] {
   const base = name.replace(/Props$/, '');
-  if (providers[base]) return providers[base];
+  if (base === 'Theme') return all;
   const component = components.find((it) => it.name === (owners[name] ?? owners[base] ?? base));
   if (!component) throw new Error(`${name} belongs to no component on the site`);
   return component.platforms ?? all;

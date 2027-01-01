@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ReorderList } from '@monok-ui/react';
+import { ReorderList } from '@monok-ui/sculpted-solid/react';
 
 const initialItems = [
   { id: 'coffee', label: 'Make coffee', description: '07:30' },

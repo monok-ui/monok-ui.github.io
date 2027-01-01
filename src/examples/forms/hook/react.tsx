@@ -1,5 +1,5 @@
 import { Controller, useForm } from 'react-hook-form';
-import { Button, Input, Select } from '@monok-ui/react';
+import { Button, Input, Select } from '@monok-ui/sculpted-solid/react';
 
 interface Values {
   email: string;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { Button, Sidebar, useMonokNative } from '@monok-ui/react-native';
+import { Button, Sidebar, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const groups = [
   {

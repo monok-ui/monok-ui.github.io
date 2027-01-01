@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
-import { MonokProviderDirective } from '@monok-ui/angular';
+import { Theme } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MonokProviderDirective],
+  imports: [Theme],
   template: `
-    <div monokProvider preset="matte" mode="system">
+    <mk-solid-theme preset="matte" mode="system">
       <ng-content />
-    </div>
+    </mk-solid-theme>
   `,
 })
 export class ExampleComponent {}

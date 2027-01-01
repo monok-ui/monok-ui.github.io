@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PageControl } from '@monok-ui/react';
+import { PageControl } from '@monok-ui/sculpted-solid/react';
 
 const slides = ['Welcome', 'Sync across devices', 'Keyboard shortcuts', 'Offline mode', 'Ready'];
 

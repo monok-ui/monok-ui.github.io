@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ContextMenu } from '@monok-ui/react';
+import { Card, ContextMenu } from '@monok-ui/sculpted-solid/react';
 
 export default function ContextMenuBasic() {
   const [last, setLast] = useState('nothing yet');

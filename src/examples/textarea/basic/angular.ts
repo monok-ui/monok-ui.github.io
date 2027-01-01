@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkTextareaComponent } from '@monok-ui/angular';
+import { Textarea } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkTextareaComponent],
+  imports: [Textarea],
   template: `
-    <mk-textarea
+    <mk-solid-textarea
       label="Delivery note"
       description="The driver sees this."
       [maxLength]="120"

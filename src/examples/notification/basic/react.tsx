@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Notification } from '@monok-ui/react';
+import { Button, Notification } from '@monok-ui/sculpted-solid/react';
 
 const mailIcon = (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

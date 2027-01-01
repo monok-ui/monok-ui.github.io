@@ -1,22 +1,22 @@
 import { Component, signal } from '@angular/core';
-import { MkAlertDialogComponent, MkButtonComponent, MkTriggerDirective } from '@monok-ui/angular';
+import { AlertDialog, Button, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkAlertDialogComponent, MkButtonComponent, MkTriggerDirective],
+  imports: [AlertDialog, Button, TriggerDirective],
   template: `
-    <mk-alert-dialog
+    <mk-solid-alert-dialog
       title="Delete this project?"
       description="Its 14 files go too. This cannot be undone."
       confirmLabel="Delete"
       destructive
       (confirm)="deleted.set(true)"
     >
-      <mk-button mkTrigger variant="surface" [disabled]="deleted()">
+      <mk-solid-button mkSolidTrigger variant="surface" [disabled]="deleted()">
         {{ deleted() ? 'Project deleted' : 'Delete project' }}
-      </mk-button>
-    </mk-alert-dialog>
+      </mk-solid-button>
+    </mk-solid-alert-dialog>
   `,
 })
 export class ExampleComponent {

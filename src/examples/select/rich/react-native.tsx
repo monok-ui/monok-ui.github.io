@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Select } from '@monok-ui/react-native';
+import { Select } from '@monok-ui/sculpted-solid/react-native';
 
 const dot = (color: string) => (
   <View aria-hidden style={{ width: 10, height: 10, borderRadius: 10, backgroundColor: color }} />

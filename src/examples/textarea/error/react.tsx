@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Textarea } from '@monok-ui/react';
+import { Button, Textarea } from '@monok-ui/sculpted-solid/react';
 
 export default function TextareaError() {
   const [reason, setReason] = useState('');

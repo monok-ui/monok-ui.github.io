@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { FileUpload, useMonokNative, type FileUploadPickedFile } from '@monok-ui/react-native';
+import { FileUpload, type FileUploadPickedFile, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 /** Stands in for the picture picker of your app. This picture is over the limit. */
 const pickPicture = async (): Promise<FileUploadPickedFile[]> => [

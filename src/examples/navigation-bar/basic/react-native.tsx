@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { BackButton, Button, NavigationBar, useMonokNative, useScrollOffset } from '@monok-ui/react-native';
+import { BackButton, Button, NavigationBar, useMonokNative, useScrollOffset } from '@monok-ui/sculpted-solid/react-native';
 
 const subjects = [
   'Quarterly budget review',

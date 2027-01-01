@@ -1,4 +1,4 @@
-import { Select } from '@monok-ui/react';
+import { Select } from '@monok-ui/sculpted-solid/react';
 
 const dot = (color: string) => (
   <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 10, background: color }} />

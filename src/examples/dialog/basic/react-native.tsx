@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { Button, Dialog, Input, Select, useMonokNative } from '@monok-ui/react-native';
+import { Button, Dialog, Input, Select, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const roles = [
   { value: 'viewer', label: 'Can view' },

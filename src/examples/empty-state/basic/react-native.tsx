@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Button, EmptyState, useMonokNative } from '@monok-ui/react-native';
+import { Button, EmptyState, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 function FolderIcon({ color, bg }: { color?: string; bg?: string }) {
   return (

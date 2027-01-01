@@ -1,22 +1,22 @@
 import { Component, signal } from '@angular/core';
-import { MkButtonComponent, MkDropdownMenuComponent, MkTriggerDirective, type MkMenuEntry } from '@monok-ui/angular';
+import { Button, DropdownMenu, type MenuEntry, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkDropdownMenuComponent, MkTriggerDirective],
+  imports: [Button, DropdownMenu, TriggerDirective],
   template: `
     <div style="display: grid; gap: 16px; justify-items: center">
-      <mk-dropdown-menu [items]="items" (select)="last.set($event.label)">
-        <mk-button mkTrigger variant="surface">Project actions</mk-button>
-      </mk-dropdown-menu>
+      <mk-solid-dropdown-menu [items]="items" (select)="last.set($event.label)">
+        <mk-solid-button mkSolidTrigger variant="surface">Project actions</mk-solid-button>
+      </mk-solid-dropdown-menu>
       <span>Last action: {{ last() }}</span>
     </div>
   `,
 })
 export class ExampleComponent {
   readonly last = signal('nothing yet');
-  readonly items: MkMenuEntry[] = [
+  readonly items: MenuEntry[] = [
     { id: 'rename', label: 'Rename', shortcut: 'F2' },
     { id: 'duplicate', label: 'Duplicate' },
     { id: 'transfer', label: 'Transfer ownership', disabled: true },

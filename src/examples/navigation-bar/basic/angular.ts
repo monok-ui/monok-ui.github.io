@@ -1,25 +1,20 @@
 import { Component, signal } from '@angular/core';
-import {
-  MkBackButtonComponent,
-  MkButtonComponent,
-  MkNavigationBarComponent,
-  MkSlotDirective,
-} from '@monok-ui/angular';
+import { BackButton, Button, NavigationBar, SlotDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkNavigationBarComponent, MkBackButtonComponent, MkButtonComponent, MkSlotDirective],
+  imports: [NavigationBar, BackButton, Button, SlotDirective],
   template: `
     <div style="height: 220px; overflow-y: auto; width: 100%">
-      <mk-navigation-bar title="Inbox" subtitle="3 unread" largeTitle>
-        <ng-template mkSlot="leading">
-          <mk-back-button label="Mailboxes" (click)="status.set('Went back to Mailboxes')" />
+      <mk-solid-navigation-bar title="Inbox" subtitle="3 unread" largeTitle>
+        <ng-template mkSolidSlot="leading">
+          <mk-solid-back-button label="Mailboxes" (click)="status.set('Went back to Mailboxes')" />
         </ng-template>
-        <ng-template mkSlot="trailing">
-          <mk-button variant="ghost" size="sm" (press)="status.set('Opened Edit mode')">Edit</mk-button>
+        <ng-template mkSolidSlot="trailing">
+          <mk-solid-button variant="ghost" size="sm" (press)="status.set('Opened Edit mode')">Edit</mk-solid-button>
         </ng-template>
-      </mk-navigation-bar>
+      </mk-solid-navigation-bar>
       <div style="display: grid; gap: 12px; padding: 16px">
         <p style="margin: 0">{{ status() }}</p>
         <p style="margin: 0">Quarterly budget review</p>

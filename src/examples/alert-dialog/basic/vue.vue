@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkAlertDialog, MkButton } from '@monok-ui/vue';
+import { AlertDialog, Button } from '@monok-ui/sculpted-solid/vue';
 
 const deleted = ref(false);
 </script>
 
 <template>
-  <MkAlertDialog
+  <AlertDialog
     title="Delete this project?"
     description="Its 14 files go too. This cannot be undone."
     confirm-label="Delete"
@@ -14,9 +14,9 @@ const deleted = ref(false);
     @confirm="deleted = true"
   >
     <template #trigger>
-      <MkButton variant="surface" :disabled="deleted">
+      <Button variant="surface" :disabled="deleted">
         {{ deleted ? 'Project deleted' : 'Delete project' }}
-      </MkButton>
+      </Button>
     </template>
-  </MkAlertDialog>
+  </AlertDialog>
 </template>

@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { ToggleGroup, useMonokNative } from '@monok-ui/react-native';
+import { ToggleGroup, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const { tokens } = useMonokNative();

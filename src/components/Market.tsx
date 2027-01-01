@@ -1,11 +1,10 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import MiniSearch from 'minisearch';
-import { MonokDesignContext } from '@monok-ui/react/provider';
-import { designById, designs, type DesignStyle } from '../lib/designs';
+import { designById, designs } from '../lib/designs';
 import { platforms } from '../lib/platforms';
 import { categories, components, type ComponentEntry } from '../lib/site';
-import { chooseDesign, resolveStageDesign } from '../runtime/design';
-import { useEffectiveDesign } from '../runtime/stage';
+import { chooseDesign, readDesign, readDesignOnServer, subscribeToDesign } from '../runtime/design';
+import { Stage } from '../runtime/stage';
 import GalleryPreview from './Gallery';
 
 const facets = [
@@ -16,7 +15,7 @@ const facets = [
   },
   {
     id: 'design',
-    title: 'Design style',
+    title: 'Style',
     options: designs.map(({ id, name }) => ({ id, name })),
   },
   {
@@ -35,31 +34,19 @@ const has = (item: ComponentEntry, facet: Facet, value: string) =>
   facet === 'platform'
     ? item.platforms.includes(value)
     : facet === 'design'
-      ? item.designs.includes(value as DesignStyle['id'])
+      ? !item.standalone
       : item.category === value;
 
-function MarketCard({ item, overrideDesign }: { item: ComponentEntry; overrideDesign: string }) {
-  const { design: headerDesign, mode } = useEffectiveDesign(item.slug);
-  const stageDesign = overrideDesign ? resolveStageDesign(overrideDesign, item.designs) : headerDesign;
-  const designContext = useMemo(
-    () => ({ design: stageDesign.id, preset: stageDesign.preset, mode }),
-    [stageDesign.id, stageDesign.preset, mode]
-  );
+function MarketCard({ item }: { item: ComponentEntry }) {
+  const design = useSyncExternalStore(subscribeToDesign, readDesign, readDesignOnServer);
   const href = `/market/${item.slug}/`;
 
   return (
     <article className="market-card">
-      <div
-        className="demo-stage market-card-stage"
-        data-design-stage=""
-        data-designs={item.designs.join(' ')}
-        data-mk-design={stageDesign.id}
-        data-mk-preset={stageDesign.preset}
-        data-mk-mode={mode}
-      >
-        <MonokDesignContext.Provider value={designContext}>
-          <GalleryPreview slug={item.slug} />
-        </MonokDesignContext.Provider>
+      <div className={`demo-stage market-card-stage stage-${item.standalone ? 'plain' : design}`}>
+        <Stage design={design}>
+          <GalleryPreview slug={item.slug} design={design} />
+        </Stage>
       </div>
       <h2>
         <a href={href}>{item.name}</a>
@@ -76,7 +63,7 @@ function MarketCard({ item, overrideDesign }: { item: ComponentEntry; overrideDe
   );
 }
 
-/** Unified Market: search and filter every Monok UI component by category, design style, and platform. */
+/** Every component, to search and filter by category, style and platform. */
 export default function Market() {
   const [chosen, setChosen] = useState<Chosen>(nothing);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -108,7 +95,7 @@ export default function Market() {
   const index = useMemo(() => {
     const search = new MiniSearch({
       idField: 'slug',
-      fields: ['name', 'words', 'summary', 'category', 'designs'],
+      fields: ['name', 'words', 'summary', 'category', 'styles'],
       searchOptions: {
         prefix: true,
         fuzzy: (term) => (term.length > 3 ? 0.2 : false),
@@ -123,7 +110,7 @@ export default function Market() {
         words: item.name.replace(/([a-z])([A-Z])/g, '$1 $2'),
         summary: item.summary,
         category: categories[item.category],
-        designs: item.designs.map((id) => designById(id).name).join(' '),
+        styles: item.standalone ? '' : designs.map(({ name }) => name).join(' '),
       }))
     );
     return search;
@@ -182,7 +169,7 @@ export default function Market() {
             const counts = new Map<string, number>();
             for (const item of found) {
               if (!matches(item, id)) continue;
-              const values = id === 'platform' ? item.platforms : id === 'design' ? item.designs : [item.category];
+              const values = id === 'platform' ? item.platforms : id === 'design' ? (item.standalone ? [] : designs.map((design) => design.id)) : [item.category];
               for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
             }
             const visibleOptions = options.filter((option) => counts.has(option.id) || chosen[id] === option.id);
@@ -219,7 +206,7 @@ export default function Market() {
           </div>
           {activeDesign ? (
             <p className="market-about">
-              {activeDesign.summary} Install <code>{activeDesign.package}</code> and switch styles without changing component markup.{' '}
+              {activeDesign.summary} Install <code>{activeDesign.package}</code>.{' '}
               <a href="/theming/">How styles work</a>
             </p>
           ) : null}
@@ -232,7 +219,7 @@ export default function Market() {
 
           <div className="gallery">
             {shown.map((item) => (
-              <MarketCard key={item.slug} item={item} overrideDesign={chosen.design} />
+              <MarketCard key={item.slug} item={item} />
             ))}
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Toolbar } from '@monok-ui/react';
+import { Toolbar } from '@monok-ui/sculpted-solid/react';
 
 export default function ToolbarBasic() {
   const [bold, setBold] = useState(true);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Checkbox } from '@monok-ui/react-native';
+import { Checkbox } from '@monok-ui/sculpted-solid/react-native';
 
 const files = ['Contract.pdf', 'Budget.xlsx', 'Notes.md'];
 

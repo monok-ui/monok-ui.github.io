@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { MkCombobox, type VueComboboxItem } from '@monok-ui/vue';
+import { Combobox, type VueComboboxItem } from '@monok-ui/sculpted-solid/vue';
 
 const people = ['Amara Obi', 'Bruno Costa', 'Chen Wei', 'Dana Levi', 'Elif Kaya', 'Farah Aziz'];
 
@@ -32,7 +32,7 @@ watch(
 </script>
 
 <template>
-  <MkCombobox
+  <Combobox
     v-model:input-value="text"
     label="Assignee"
     :items="items"

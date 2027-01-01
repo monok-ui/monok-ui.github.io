@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkScrollEdge } from '@monok-ui/vue';
+import { ScrollEdge } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
@@ -12,6 +12,6 @@ import { MkScrollEdge } from '@monok-ui/vue';
     <div style="display: grid; gap: 12px; padding: 16px">
       <p v-for="n in 12" :key="n" style="margin: 0">Note {{ n }}</p>
     </div>
-    <MkScrollEdge side="top" :size="64" />
+    <ScrollEdge side="top" :size="64" />
   </div>
 </template>

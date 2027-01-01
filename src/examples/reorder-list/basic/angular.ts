@@ -1,19 +1,19 @@
 import { Component, signal } from '@angular/core';
-import { MkReorderListComponent, type MkReorderListItem } from '@monok-ui/angular';
+import { ReorderList, type ReorderListItem } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkReorderListComponent],
+  imports: [ReorderList],
   template: `
     <div style="display: grid; gap: 12px; width: 100%">
-      <mk-reorder-list aria-label="Morning routine" [items]="items" (reorder)="order.set($event)" />
+      <mk-solid-reorder-list aria-label="Morning routine" [items]="items" (reorder)="order.set($event)" />
       <p style="margin: 0">Order: {{ order().join(' → ') }}</p>
     </div>
   `,
 })
 export class ExampleComponent {
-  readonly items: MkReorderListItem[] = [
+  readonly items: ReorderListItem[] = [
     { id: 'coffee', label: 'Make coffee', description: '07:30' },
     { id: 'inbox', label: 'Read inbox', description: '08:00' },
     { id: 'standup', label: 'Team standup', description: '09:30' },

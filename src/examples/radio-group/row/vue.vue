@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkRadioGroup } from '@monok-ui/vue';
+import { RadioGroup } from '@monok-ui/sculpted-solid/vue';
 
 const sizes = [
   { value: 's', label: 'Small' },
@@ -9,5 +9,5 @@ const sizes = [
 </script>
 
 <template>
-  <MkRadioGroup label="Size" orientation="horizontal" :items="sizes" default-value="m" />
+  <RadioGroup label="Size" orientation="horizontal" :items="sizes" default-value="m" />
 </template>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { WheelPicker, type WheelColumn, type WheelValue } from '@monok-ui/react';
+import { type WheelColumn, WheelPicker, type WheelValue } from '@monok-ui/sculpted-solid/react';
 
 const columns: WheelColumn[] = [
   {

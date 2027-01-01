@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkCommandPalette } from '@monok-ui/vue';
+import { Button, CommandPalette } from '@monok-ui/sculpted-solid/vue';
 
 const commands = [
   { id: 'new-task', label: 'New task', group: 'Create', shortcut: 'N' },
@@ -14,9 +14,9 @@ const last = ref('nothing yet');
 
 <template>
   <div style="display: grid; gap: 16px; justify-items: center">
-    <MkCommandPalette :items="commands" hotkey="Mod+K" @select="last = $event.label">
-      <template #trigger><MkButton variant="surface">Find a command</MkButton></template>
-    </MkCommandPalette>
+    <CommandPalette :items="commands" hotkey="Mod+K" @select="last = $event.label">
+      <template #trigger><Button variant="surface">Find a command</Button></template>
+    </CommandPalette>
     <span>Last command: {{ last }}</span>
   </div>
 </template>

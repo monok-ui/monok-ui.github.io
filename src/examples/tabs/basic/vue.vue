@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkTabs } from '@monok-ui/vue';
+import { Tabs } from '@monok-ui/sculpted-solid/vue';
 
 const items = [
   { value: 'summary', label: 'Summary', content: 'Invoice 1042, due 14 January.' },
@@ -8,5 +8,5 @@ const items = [
 </script>
 
 <template>
-  <MkTabs label="Invoice" :items="items" />
+  <Tabs label="Invoice" :items="items" />
 </template>

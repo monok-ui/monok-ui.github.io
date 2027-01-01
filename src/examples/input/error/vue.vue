@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { MkInput } from '@monok-ui/vue';
+import { Input } from '@monok-ui/sculpted-solid/vue';
 
 const name = ref('my project');
 const error = computed(() =>
@@ -9,5 +9,5 @@ const error = computed(() =>
 </script>
 
 <template>
-  <MkInput v-model="name" label="Project name" :error="error" />
+  <Input v-model="name" label="Project name" :error="error" />
 </template>

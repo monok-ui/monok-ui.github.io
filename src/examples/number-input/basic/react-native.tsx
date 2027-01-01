@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NumberInput } from '@monok-ui/react-native';
+import { NumberInput } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [guests, setGuests] = useState<number | null>(2);

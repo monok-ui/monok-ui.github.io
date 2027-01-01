@@ -1,17 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { MkAlertComponent, MkButtonComponent } from '@monok-ui/angular';
+import { Alert, Button } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkAlertComponent, MkButtonComponent],
+  imports: [Alert, Button],
   template: `
     @if (open()) {
-      <mk-alert title="Import finished" tone="success" closable (close)="open.set(false)">
+      <mk-solid-alert title="Import finished" tone="success" closable (close)="open.set(false)">
         All 248 contacts are in your list.
-      </mk-alert>
+      </mk-solid-alert>
     } @else {
-      <mk-button variant="surface" (click)="open.set(true)">Show the message again</mk-button>
+      <mk-solid-button variant="surface" (click)="open.set(true)">Show the message again</mk-solid-button>
     }
   `,
 })

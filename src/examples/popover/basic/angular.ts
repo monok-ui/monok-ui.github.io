@@ -1,30 +1,24 @@
 import { Component, signal } from '@angular/core';
-import {
-  MkButtonComponent,
-  MkInputComponent,
-  MkPopoverComponent,
-  MkSlotDirective,
-  MkTriggerDirective,
-} from '@monok-ui/angular';
+import { Button, Input, Popover, SlotDirective, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkInputComponent, MkPopoverComponent, MkSlotDirective, MkTriggerDirective],
+  imports: [Button, Input, Popover, SlotDirective, TriggerDirective],
   template: `
-    <mk-popover aria-label="Rename file">
-      <mk-button mkTrigger variant="surface">Rename “{{ name() }}”</mk-button>
-      <ng-template mkSlot="content" let-close="close">
+    <mk-solid-popover aria-label="Rename file">
+      <mk-solid-button mkSolidTrigger variant="surface">Rename “{{ name() }}”</mk-solid-button>
+      <ng-template mkSolidSlot="content" let-close="close">
         <form
           #form
           style="display: grid; gap: 16px; width: 240px"
           (submit)="$event.preventDefault(); rename(form); close()"
         >
-          <mk-input label="File name" name="name" [defaultValue]="name()" />
-          <mk-button type="submit">Rename</mk-button>
+          <mk-solid-input label="File name" name="name" [defaultValue]="name()" />
+          <mk-solid-button type="submit">Rename</mk-solid-button>
         </form>
       </ng-template>
-    </mk-popover>
+    </mk-solid-popover>
   `,
 })
 export class ExampleComponent {

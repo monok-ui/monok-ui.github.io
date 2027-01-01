@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DropdownMenu } from '@monok-ui/react';
+import { Button, DropdownMenu } from '@monok-ui/sculpted-solid/react';
 
 export default function MenuBasic() {
   const [last, setLast] = useState('nothing yet');

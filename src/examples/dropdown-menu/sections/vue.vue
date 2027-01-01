@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkDropdownMenu, type VueMenuEntry } from '@monok-ui/vue';
+import { Button, DropdownMenu, type VueMenuEntry } from '@monok-ui/sculpted-solid/vue';
 
 const sort = ref('Newest');
 const items: VueMenuEntry[] = [
@@ -13,7 +13,7 @@ const items: VueMenuEntry[] = [
 </script>
 
 <template>
-  <MkDropdownMenu align="end" :items="items">
-    <template #trigger><MkButton variant="surface">Sort: {{ sort }}</MkButton></template>
-  </MkDropdownMenu>
+  <DropdownMenu align="end" :items="items">
+    <template #trigger><Button variant="surface">Sort: {{ sort }}</Button></template>
+  </DropdownMenu>
 </template>

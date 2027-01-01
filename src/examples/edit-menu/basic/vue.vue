@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkEditMenu, type VueEditMenuItem } from '@monok-ui/vue';
+import { EditMenu, type VueEditMenuItem } from '@monok-ui/sculpted-solid/vue';
 
 const last = ref('Select some text above');
 const items: VueEditMenuItem[] = [
@@ -13,11 +13,11 @@ const items: VueEditMenuItem[] = [
 
 <template>
   <div style="display: grid; gap: 10px; max-width: 280px">
-    <MkEditMenu :items="items">
+    <EditMenu :items="items">
       <p style="margin: 0; line-height: 1.5">
         Release notes for version two include shorter menus, faster wheels and cleaner contrast in dark mode.
       </p>
-    </MkEditMenu>
+    </EditMenu>
     <span style="font-size: 13px">{{ last }}</span>
   </div>
 </template>

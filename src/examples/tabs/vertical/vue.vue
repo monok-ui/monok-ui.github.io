@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkTabs } from '@monok-ui/vue';
+import { Tabs } from '@monok-ui/sculpted-solid/vue';
 
 const items = [
   { value: 'profile', label: 'Profile', content: 'Your name and photo, as others see them.' },
@@ -9,7 +9,7 @@ const items = [
 </script>
 
 <template>
-  <MkTabs
+  <Tabs
     label="Settings"
     orientation="vertical"
     activation-mode="manual"

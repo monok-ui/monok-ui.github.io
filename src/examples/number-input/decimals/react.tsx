@@ -1,4 +1,4 @@
-import { NumberInput } from '@monok-ui/react';
+import { NumberInput } from '@monok-ui/sculpted-solid/react';
 
 export default function NumberInputDecimals() {
   return (

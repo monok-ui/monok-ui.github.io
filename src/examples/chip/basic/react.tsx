@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Chip } from '@monok-ui/react';
+import { Button, Chip } from '@monok-ui/sculpted-solid/react';
 
 const initialTopics = ['Design', 'Motion', 'Layout'];
 

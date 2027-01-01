@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, MkCheckbox, MkSelect, MkSheet } from '@monok-ui/vue';
+import { Button, Checkbox, Select, Sheet } from '@monok-ui/sculpted-solid/vue';
 
 const statuses = [
   { value: 'any', label: 'Any status' },
@@ -9,12 +9,12 @@ const statuses = [
 </script>
 
 <template>
-  <MkSheet title="Filter tasks">
-    <template #trigger><MkButton variant="surface">Filters</MkButton></template>
+  <Sheet title="Filter tasks">
+    <template #trigger><Button variant="surface">Filters</Button></template>
     <div style="display: grid; gap: 20px; margin-block-start: 16px">
-      <MkSelect label="Status" :items="statuses" default-value="open" />
-      <MkCheckbox label="Only tasks assigned to me" />
+      <Select label="Status" :items="statuses" default-value="open" />
+      <Checkbox label="Only tasks assigned to me" />
     </div>
-    <template #footer="{ close }"><MkButton @click="close">Show tasks</MkButton></template>
-  </MkSheet>
+    <template #footer="{ close }"><Button @click="close">Show tasks</Button></template>
+  </Sheet>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkDialog, MkInput, MkSelect } from '@monok-ui/vue';
+import { Button, Dialog, Input, Select } from '@monok-ui/sculpted-solid/vue';
 
 const roles = [
   { value: 'viewer', label: 'Can view' },
@@ -15,20 +15,20 @@ const invite = (event: Event, close: () => void) => {
 
 <template>
   <div style="display: grid; gap: 16px; justify-items: center">
-    <MkDialog
+    <Dialog
       title="Invite a teammate"
       description="They get an email with a link to this project."
       @update:open="(open: boolean) => open && (invited = '')"
     >
-      <template #trigger><MkButton>Invite</MkButton></template>
+      <template #trigger><Button>Invite</Button></template>
       <template #default="{ close }">
         <form style="display: grid; gap: 16px" @submit.prevent="invite($event, close)">
-          <MkInput label="Email" name="email" type="email" required />
-          <MkSelect label="Access" name="access" :items="roles" default-value="viewer" />
-          <MkButton type="submit">Send invite</MkButton>
+          <Input label="Email" name="email" type="email" required />
+          <Select label="Access" name="access" :items="roles" default-value="viewer" />
+          <Button type="submit">Send invite</Button>
         </form>
       </template>
-    </MkDialog>
+    </Dialog>
     <span role="status">{{ invited ? `Invited ${invited}` : '' }}</span>
   </div>
 </template>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Button, Skeleton } from '@monok-ui/react';
+import { Avatar, Button, Skeleton } from '@monok-ui/sculpted-solid/react';
 
 export default function SkeletonBasic() {
   const [loading, setLoading] = useState(true);

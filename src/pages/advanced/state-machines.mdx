@@ -11,6 +11,8 @@ import Only from '../../components/Only.astro';
 
 A machine holds state and takes events. `reduce` returns the next state for each event. <span data-only="react vue">`useMachine` connects it to a component.</span><span data-only="react-native">`useRnMachine` connects it to a component.</span><span data-only="angular">`createMachineSignal` turns its state into a signal.</span>
 
+These helpers come from `@monok-ui/adapters`.
+
 ## Rules that prevent bugs
 
 - **`reduce` stays pure.** Run callbacks through `effects.defer`. They run after the new state is visible, so a callback can safely send another event.

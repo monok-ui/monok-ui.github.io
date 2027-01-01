@@ -1,13 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { MkWheelDatePickerComponent } from '@monok-ui/angular';
+import { WheelDatePicker } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkWheelDatePickerComponent],
+  imports: [WheelDatePicker],
   template: `
     <div style="display: grid; gap: 10px; max-width: 260px; width: 100%">
-      <mk-wheel-date-picker
+      <mk-solid-wheel-date-picker
         aria-label="Reminder time"
         mode="time"
         [minuteStep]="5"

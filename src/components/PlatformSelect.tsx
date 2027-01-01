@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { Select } from '@monok-ui/react';
+import { Select } from '@monok-ui/sculpted-solid/react';
 import { platforms } from '../lib/platforms';
 import { choosePlatform, readPlatform, readPlatformOnServer, subscribeToPlatform } from '../runtime/platform';
 import { SiteChrome } from '../runtime/stage';

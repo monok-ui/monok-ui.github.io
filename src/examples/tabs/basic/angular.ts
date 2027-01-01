@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkTabsComponent } from '@monok-ui/angular';
+import { Tabs } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkTabsComponent],
+  imports: [Tabs],
   template: `
-    <mk-tabs label="Invoice" [items]="items" />
+    <mk-solid-tabs label="Invoice" [items]="items" />
   `,
 })
 export class ExampleComponent {

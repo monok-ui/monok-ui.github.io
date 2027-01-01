@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Select } from '@monok-ui/react';
+import { Select } from '@monok-ui/sculpted-solid/react';
 
 const roles = [
   { value: 'viewer', label: 'Viewer' },

@@ -1,4 +1,4 @@
-import { ScrollEdge } from '@monok-ui/react';
+import { ScrollEdge } from '@monok-ui/sculpted-solid/react';
 
 const rows = Array.from({ length: 12 }, (_, index) => `Note ${index + 1}`);
 

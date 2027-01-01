@@ -1,5 +1,5 @@
 import { ScrollView, Text, View } from 'react-native';
-import { ScrollEdge, useMonokNative } from '@monok-ui/react-native';
+import { ScrollEdge, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const rows = Array.from({ length: 12 }, (_, index) => `Note ${index + 1}`);
 

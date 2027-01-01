@@ -1,4 +1,4 @@
-import { Button } from '@monok-ui/react';
+import { Button } from '@monok-ui/sculpted-solid/react';
 
 export default function ButtonSizes() {
   return (

@@ -1,4 +1,4 @@
-import { Button, Separator } from '@monok-ui/react';
+import { Button, Separator } from '@monok-ui/sculpted-solid/react';
 
 export default function SeparatorBasic() {
   return (

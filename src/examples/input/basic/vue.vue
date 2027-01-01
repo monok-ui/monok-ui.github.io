@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { MkInput } from '@monok-ui/vue';
+import { Input } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkInput
+  <Input
     label="Work email"
     type="email"
     name="email"

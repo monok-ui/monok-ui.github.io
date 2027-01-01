@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective } from '@monok-ui/angular';
+import { Button, Sheet, SlotDirective, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective],
+  imports: [Button, Sheet, SlotDirective, TriggerDirective],
   template: `
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
       @for (side of sides; track side) {
-        <mk-sheet [side]="side" title="Share this board" description="Anyone with the link can view it.">
-          <mk-button mkTrigger variant="surface">{{ side }}</mk-button>
-          <ng-template mkSlot="footer" let-close="close">
-            <mk-button (click)="close()">Copy link</mk-button>
+        <mk-solid-sheet [side]="side" title="Share this board" description="Anyone with the link can view it.">
+          <mk-solid-button mkSolidTrigger variant="surface">{{ side }}</mk-solid-button>
+          <ng-template mkSolidSlot="footer" let-close="close">
+            <mk-solid-button (click)="close()">Copy link</mk-solid-button>
           </ng-template>
-        </mk-sheet>
+        </mk-solid-sheet>
       }
     </div>
   `,

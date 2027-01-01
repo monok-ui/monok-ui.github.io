@@ -1,15 +1,15 @@
 import { Component, signal } from '@angular/core';
-import { MkListIndexComponent, type MkListIndexItem } from '@monok-ui/angular';
+import { ListIndex, type ListIndexItem } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkListIndexComponent],
+  imports: [ListIndex],
   template: `
     <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; height: 180px">
       <p style="margin: 0">Section: {{ active().toUpperCase() }}</p>
       <div style="display: flex; height: 160px">
-        <mk-list-index
+        <mk-solid-list-index
           aria-label="Contact sections"
           [items]="sections"
           [activeId]="active()"
@@ -21,7 +21,7 @@ import { MkListIndexComponent, type MkListIndexItem } from '@monok-ui/angular';
 })
 export class ExampleComponent {
   readonly active = signal('a');
-  readonly sections: MkListIndexItem[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((letter) => ({
+  readonly sections: ListIndexItem[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((letter) => ({
     id: letter.toLowerCase(),
     label: letter,
   }));

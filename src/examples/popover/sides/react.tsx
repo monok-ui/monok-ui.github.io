@@ -1,4 +1,4 @@
-import { Button, Popover } from '@monok-ui/react';
+import { Button, Popover } from '@monok-ui/sculpted-solid/react';
 
 export default function PopoverSides() {
   return (

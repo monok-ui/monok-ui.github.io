@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageBar } from '@monok-ui/react';
+import { MessageBar } from '@monok-ui/sculpted-solid/react';
 
 export default function MessageBarBasic() {
   const [lastSent, setLastSent] = useState('Nothing sent yet');

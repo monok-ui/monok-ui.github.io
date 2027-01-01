@@ -1,11 +1,5 @@
 import { Component } from '@angular/core';
-import {
-  MkBadgeComponent,
-  MkSlotDirective,
-  MkTableComponent,
-  type MkTableColumn,
-  type SortState,
-} from '@monok-ui/angular';
+import { Badge, SlotDirective, type SortState, Table, type TableColumn } from '@monok-ui/sculpted-solid/angular';
 
 interface Invoice {
   id: string;
@@ -17,23 +11,23 @@ interface Invoice {
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkBadgeComponent, MkSlotDirective, MkTableComponent],
+  imports: [Badge, SlotDirective, Table],
   template: `
-    <mk-table
+    <mk-solid-table
       caption="Invoices"
       [columns]="columns"
       [rows]="invoices"
       [rowKey]="rowKey"
       [defaultSort]="defaultSort"
     >
-      <ng-template mkSlot="cell" let-row="row" let-column="column" let-value="value">
+      <ng-template mkSolidSlot="cell" let-row="row" let-column="column" let-value="value">
         @if (column.id === 'status') {
-          <mk-badge [tone]="row.paid ? 'success' : 'warning'">{{ row.paid ? 'Paid' : 'Open' }}</mk-badge>
+          <mk-solid-badge [tone]="row.paid ? 'success' : 'warning'">{{ row.paid ? 'Paid' : 'Open' }}</mk-solid-badge>
         } @else {
           {{ value }}
         }
       </ng-template>
-    </mk-table>
+    </mk-solid-table>
   `,
 })
 export class ExampleComponent {
@@ -43,7 +37,7 @@ export class ExampleComponent {
     { id: 'INV-206', client: 'Fabrikam', amount: 2475, paid: true },
   ];
   readonly defaultSort: SortState = { columnId: 'amount', direction: 'desc' };
-  readonly columns: MkTableColumn<Invoice>[] = [
+  readonly columns: TableColumn<Invoice>[] = [
     { id: 'client', header: 'Client', accessor: (invoice) => invoice.client, sortable: true },
     { id: 'amount', header: 'Amount', accessor: (invoice) => invoice.amount, sortable: true, align: 'end' },
     { id: 'status', header: 'Status' },

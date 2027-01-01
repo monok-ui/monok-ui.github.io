@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Stepper } from '@monok-ui/react';
+import { Button, Stepper } from '@monok-ui/sculpted-solid/react';
 
 const steps = [
   { id: 'cart', label: 'Cart' },

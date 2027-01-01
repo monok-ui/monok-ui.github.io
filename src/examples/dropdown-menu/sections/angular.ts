@@ -1,19 +1,19 @@
 import { Component, signal } from '@angular/core';
-import { MkButtonComponent, MkDropdownMenuComponent, MkTriggerDirective, type MkMenuEntry } from '@monok-ui/angular';
+import { Button, DropdownMenu, type MenuEntry, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkDropdownMenuComponent, MkTriggerDirective],
+  imports: [Button, DropdownMenu, TriggerDirective],
   template: `
-    <mk-dropdown-menu align="end" [items]="items">
-      <mk-button mkTrigger variant="surface">Sort: {{ sort() }}</mk-button>
-    </mk-dropdown-menu>
+    <mk-solid-dropdown-menu align="end" [items]="items">
+      <mk-solid-button mkSolidTrigger variant="surface">Sort: {{ sort() }}</mk-solid-button>
+    </mk-solid-dropdown-menu>
   `,
 })
 export class ExampleComponent {
   readonly sort = signal('Newest');
-  readonly items: MkMenuEntry[] = [
+  readonly items: MenuEntry[] = [
     { type: 'label', label: 'By date' },
     { id: 'new', label: 'Newest first', onSelect: () => this.sort.set('Newest') },
     { id: 'old', label: 'Oldest first', onSelect: () => this.sort.set('Oldest') },

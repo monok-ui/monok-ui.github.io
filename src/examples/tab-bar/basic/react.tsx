@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TabBar } from '@monok-ui/react';
+import { TabBar } from '@monok-ui/sculpted-solid/react';
 
 const HomeIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

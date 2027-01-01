@@ -1,4 +1,4 @@
-import { FileUpload } from '@monok-ui/react';
+import { FileUpload } from '@monok-ui/sculpted-solid/react';
 
 export default function FileUploadLimits() {
   return (

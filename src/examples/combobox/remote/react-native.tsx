@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Combobox, type NativeComboboxItem } from '@monok-ui/react-native';
+import { Combobox, type NativeComboboxItem } from '@monok-ui/sculpted-solid/react-native';
 
 const people = ['Amara Obi', 'Bruno Costa', 'Chen Wei', 'Dana Levi', 'Elif Kaya', 'Farah Aziz'];
 

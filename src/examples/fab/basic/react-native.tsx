@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { Fab, useMonokNative } from '@monok-ui/react-native';
+import { Fab, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 function NoteIcon({ color }: { color?: string }) {
   return (

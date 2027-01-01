@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkSliderComponent } from '@monok-ui/angular';
+import { Slider } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSliderComponent],
+  imports: [Slider],
   template: `
-    <mk-slider
+    <mk-solid-slider
       label="Volume"
       showValue
       [step]="5"

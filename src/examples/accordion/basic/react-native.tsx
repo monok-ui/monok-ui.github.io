@@ -1,4 +1,4 @@
-import { Accordion } from '@monok-ui/react-native';
+import { Accordion } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   return (

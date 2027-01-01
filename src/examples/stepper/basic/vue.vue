@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkStepper } from '@monok-ui/vue';
+import { Stepper } from '@monok-ui/sculpted-solid/vue';
 
 const current = ref(1);
 const steps = [
@@ -11,5 +11,5 @@ const steps = [
 </script>
 
 <template>
-  <MkStepper :steps="steps" :current="current" @step-click="current = $event" />
+  <Stepper :steps="steps" :current="current" @step-click="current = $event" />
 </template>

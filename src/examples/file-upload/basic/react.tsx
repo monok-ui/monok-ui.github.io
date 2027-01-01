@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileUpload } from '@monok-ui/react';
+import { FileUpload } from '@monok-ui/sculpted-solid/react';
 
 export default function FileUploadBasic() {
   const [files, setFiles] = useState<File[]>([]);

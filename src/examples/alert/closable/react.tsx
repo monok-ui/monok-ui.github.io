@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Button } from '@monok-ui/react';
+import { Alert, Button } from '@monok-ui/sculpted-solid/react';
 
 export default function AlertClosable() {
   const [open, setOpen] = useState(true);

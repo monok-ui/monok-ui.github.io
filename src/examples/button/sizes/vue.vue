@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { MkButton } from '@monok-ui/vue';
+import { Button } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 12px">
-    <MkButton size="sm">Small</MkButton>
-    <MkButton>Medium</MkButton>
-    <MkButton size="lg">Large</MkButton>
+    <Button size="sm">Small</Button>
+    <Button>Medium</Button>
+    <Button size="lg">Large</Button>
   </div>
 </template>

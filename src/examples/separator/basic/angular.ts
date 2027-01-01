@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkSeparatorComponent } from '@monok-ui/angular';
+import { Separator } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSeparatorComponent],
+  imports: [Separator],
   template: `
-    <mk-separator label="or" />
+    <mk-solid-separator label="or" />
   `,
 })
 export class ExampleComponent {}

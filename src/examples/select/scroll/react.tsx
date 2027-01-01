@@ -1,4 +1,4 @@
-import { Select } from '@monok-ui/react';
+import { Select } from '@monok-ui/sculpted-solid/react';
 
 const zones = ['Auckland', 'Berlin', 'Chicago', 'Dubai', 'Lima', 'Lagos', 'Oslo', 'Seoul', 'Tokyo'].map(
   (city) => ({ value: city.toLowerCase(), label: city })

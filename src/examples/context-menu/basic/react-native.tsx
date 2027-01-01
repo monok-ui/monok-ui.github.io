@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text } from 'react-native';
-import { Card, ContextMenu, useMonokNative } from '@monok-ui/react-native';
+import { Card, ContextMenu, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const { tokens } = useMonokNative();

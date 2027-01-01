@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent, MkTooltipDirective } from '@monok-ui/angular';
+import { Button, TooltipDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkTooltipDirective],
+  imports: [Button, TooltipDirective],
   template: `
-    <mk-button
+    <mk-solid-button
       variant="surface"
       aria-label="Favorite"
-      [mkTooltip]="starred ? 'Remove from favorites' : 'Add to favorites'"
+      [mkSolidTooltip]="starred ? 'Remove from favorites' : 'Add to favorites'"
       (press)="starred = !starred"
     >
       {{ starred ? '★' : '☆' }}
-    </mk-button>
+    </mk-solid-button>
   `,
 })
 export class ExampleComponent {

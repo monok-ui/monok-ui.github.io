@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkBadge, MkTable, type SortState, type VueTableColumn } from '@monok-ui/vue';
+import { Badge, type SortState, Table, type VueTableColumn } from '@monok-ui/sculpted-solid/vue';
 
 interface Invoice {
   id: string;
@@ -22,7 +22,7 @@ const columns: VueTableColumn<Invoice>[] = [
 </script>
 
 <template>
-  <MkTable
+  <Table
     caption="Invoices"
     :columns="columns"
     :rows="invoices"
@@ -30,10 +30,10 @@ const columns: VueTableColumn<Invoice>[] = [
     :default-sort="defaultSort"
   >
     <template #cell="{ row, column, value }">
-      <MkBadge v-if="column.id === 'status'" :tone="row.paid ? 'success' : 'warning'">
+      <Badge v-if="column.id === 'status'" :tone="row.paid ? 'success' : 'warning'">
         {{ row.paid ? 'Paid' : 'Open' }}
-      </MkBadge>
+      </Badge>
       <template v-else>{{ value }}</template>
     </template>
-  </MkTable>
+  </Table>
 </template>

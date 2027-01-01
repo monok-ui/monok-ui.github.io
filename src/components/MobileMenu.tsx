@@ -1,4 +1,4 @@
-import { Dialog } from '@monok-ui/react';
+import { Dialog } from '@monok-ui/sculpted-solid/react';
 import type { Section } from '../lib/site';
 import { SiteChrome } from '../runtime/stage';
 import DesignSelect from './DesignSelect';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Slider } from '@monok-ui/react';
+import { Slider } from '@monok-ui/sculpted-solid/react';
 
 export default function SliderBasic() {
   const [volume, setVolume] = useState(40);

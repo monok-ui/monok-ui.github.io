@@ -1,4 +1,4 @@
-import { AlertDialog, Button, Toaster, toast } from '@monok-ui/react-native';
+import { AlertDialog, Button, toast, Toaster } from '@monok-ui/sculpted-solid/react-native';
 
 const leaveTeam = () => new Promise<void>((resolve) => setTimeout(resolve, 1500));
 

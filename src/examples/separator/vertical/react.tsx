@@ -1,4 +1,4 @@
-import { Separator } from '@monok-ui/react';
+import { Separator } from '@monok-ui/sculpted-solid/react';
 
 export default function SeparatorVertical() {
   return (

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { MkProgress } from '@monok-ui/vue';
+import { Progress } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkProgress label="Looking for updates" />
+  <Progress label="Looking for updates" />
 </template>

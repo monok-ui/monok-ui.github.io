@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { MkPinInput } from '@monok-ui/vue';
+import { PinInput } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkPinInput label="Door code" :length="4" :numeric-only="false" mask />
+  <PinInput label="Door code" :length="4" :numeric-only="false" mask />
 </template>

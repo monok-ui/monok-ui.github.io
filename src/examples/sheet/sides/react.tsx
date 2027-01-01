@@ -1,4 +1,4 @@
-import { Button, Sheet } from '@monok-ui/react';
+import { Button, Sheet } from '@monok-ui/sculpted-solid/react';
 
 const sides = ['start', 'end', 'top', 'bottom'] as const;
 

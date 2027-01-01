@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkRadioGroupComponent } from '@monok-ui/angular';
+import { RadioGroup } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkRadioGroupComponent],
+  imports: [RadioGroup],
   template: `
-    <mk-radio-group label="Size" orientation="horizontal" [items]="sizes" defaultValue="m" />
+    <mk-solid-radio-group label="Size" orientation="horizontal" [items]="sizes" defaultValue="m" />
   `,
 })
 export class ExampleComponent {

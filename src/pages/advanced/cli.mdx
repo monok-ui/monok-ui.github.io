@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Command line
-description: Add component and design-pack packages to your app with the monok command.
+description: Find styles and components, and add their packages to your app with the monok command.
 ---
 
 import Shell from '../../components/Shell.astro';
@@ -14,14 +14,14 @@ The `monok` command finds components in the Market registry and installs the rig
 
 ## Add a component
 
-`monok add select` does four things:
+`monok add sculpted-solid/select` does four things:
 
 1. It finds the framework of your app in `package.json`.
-2. It shows the packages and peer dependencies it is about to install.
-3. It installs the package with your own package manager, without running install scripts (`--ignore-scripts`).
-4. It prints the import and one-time stylesheet setup.
+2. It shows the packages it is about to install.
+3. It installs them with your own package manager, without running install scripts.
+4. It prints the import of the component and of its stylesheet.
 
-UI components are always installed as versioned packages—never copied as raw `.tsx` or `.css` source files into your `src/` tree. `monok.lock` tracks installed registry entries cleanly.
+`monok add sculpted-solid` adds the whole style, and `monok add player-card` a component that belongs to no style. A name that exists in several styles, such as `select` alone, lists them so you can choose. Components always come as packages. Their source is never copied into your app.
 
 | Option | What it does |
 | --- | --- |
@@ -33,14 +33,15 @@ UI components are always installed as versioned packages—never copied as raw `
 
 | Command | What it does |
 | --- | --- |
-| `search <words>` | Finds entries by name, design pack, or description. |
+| `search <words>` | Finds components by name, style or description. |
 | `list` | Lists every entry. |
 | `inspect <name>` | Shows one entry with its platforms and packages. |
 | `validate <file>` | Checks a manifest you are writing. |
-| `stats` | Counts entries by platform. |
+| `status` | Shows what is installed in your app. |
+| `stats` | Counts styles and components. |
 
 Add `--json` to `search`, `list` and `stats` for output that a script can read.
 
 ## Ready or not
 
-The registry also lists components that are not on this site yet. An entry marked `preview` passed the acceptance tests on that platform. Everything else is `experimental`.
+Every entry says how far it is on each platform. `preview` passed the browser tests there. Everything else is `experimental`.

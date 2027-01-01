@@ -18,8 +18,9 @@ export function readMode(): 'light' | 'dark' {
   return document.documentElement.getAttribute('data-mk-mode') === 'dark' ? 'dark' : 'light';
 }
 
-export function readModeOnServer(): 'light' | 'dark' {
-  return 'light';
+/** The server cannot know a choice made here before, so its pages follow the system until they start. */
+export function readModeOnServer(): 'light' | 'dark' | 'system' {
+  return 'system';
 }
 
 export function subscribeToMode(onChange: () => void): () => void {
@@ -40,12 +41,4 @@ export function chooseDesign(design: string): void {
   if (!url.searchParams.has('design')) return;
   url.searchParams.delete('design');
   history.replaceState(history.state, '', url);
-}
-
-/** Resolves the effective design and preset for a stage that supports a given set of designs. */
-export function resolveStageDesign(chosen: string, supported?: readonly string[]): DesignStyle {
-  if (supported && supported.length > 0 && !supported.includes(chosen)) {
-    return designById(supported[0]!);
-  }
-  return designById(chosen);
 }

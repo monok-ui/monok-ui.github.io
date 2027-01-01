@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkSwitchComponent } from '@monok-ui/angular';
+import { Switch } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSwitchComponent],
+  imports: [Switch],
   template: `
-    <mk-switch
+    <mk-solid-switch
       label="Quiet hours"
       description="No alerts from 22:00 to 07:00"
       [checked]="on()"

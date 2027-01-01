@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EditMenu } from '@monok-ui/react';
+import { EditMenu } from '@monok-ui/sculpted-solid/react';
 
 export default function EditMenuBasic() {
   const [last, setLast] = useState('Select some text above');

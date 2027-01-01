@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input } from '@monok-ui/react-native';
+import { Input } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [email, setEmail] = useState('');

@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { Tooltip, useMonokNative } from '@monok-ui/react-native';
+import { Tooltip, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const { tokens } = useMonokNative();

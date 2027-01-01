@@ -1,5 +1,6 @@
 import { createStoreMachine } from '@monok-ui/core/kernel';
-import { Button, useMachine } from '@monok-ui/react';
+import { useMachine } from '@monok-ui/adapters/react';
+import { Button } from '@monok-ui/sculpted-solid/react';
 
 interface StepperProps {
   max: number;

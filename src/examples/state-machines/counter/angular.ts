@@ -1,5 +1,6 @@
 import { Component, Input, type OnChanges, type OnDestroy } from '@angular/core';
-import { createMachineSignal, MkButtonComponent } from '@monok-ui/angular';
+import { createMachineSignal } from '@monok-ui/adapters/angular';
+import { Button } from '@monok-ui/sculpted-solid/angular';
 import { createStoreMachine } from '@monok-ui/core/kernel';
 
 interface StepperProps {
@@ -24,12 +25,12 @@ function createStepper(initialProps: StepperProps) {
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent],
+  imports: [Button],
   template: `
     <div style="display: flex; align-items: center; gap: 12px">
-      <mk-button variant="surface" aria-label="Remove one" (click)="stepper.send({ type: 'REMOVE' })">−</mk-button>
+      <mk-solid-button variant="surface" aria-label="Remove one" (click)="stepper.send({ type: 'REMOVE' })">−</mk-solid-button>
       <output aria-live="polite">{{ stepper.snapshot() }} of {{ max }} tickets</output>
-      <mk-button variant="surface" aria-label="Add one" (click)="stepper.send({ type: 'ADD' })">+</mk-button>
+      <mk-solid-button variant="surface" aria-label="Add one" (click)="stepper.send({ type: 'ADD' })">+</mk-solid-button>
     </div>
   `,
 })

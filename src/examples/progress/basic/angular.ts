@@ -1,20 +1,20 @@
 import { Component, signal } from '@angular/core';
-import { MkButtonComponent, MkProgressComponent } from '@monok-ui/angular';
+import { Button, Progress } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkProgressComponent],
+  imports: [Button, Progress],
   template: `
     <div style="display: grid; gap: 20px; justify-items: start; width: 280px">
-      <mk-progress
+      <mk-solid-progress
         label="Uploading"
         [value]="done()"
         [max]="8"
         [valueText]="done() + ' of 8 files'"
         style="width: 100%"
       />
-      <mk-button variant="surface" (click)="done.set((done() + 1) % 9)">Next file</mk-button>
+      <mk-solid-button variant="surface" (click)="done.set((done() + 1) % 9)">Next file</mk-solid-button>
     </div>
   `,
 })

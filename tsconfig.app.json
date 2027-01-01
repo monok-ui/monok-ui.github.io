@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "files": [],
-  "include": ["src/examples/**/angular.ts"],
+  "include": ["src/examples/**/angular.ts", "src/generated/examples/**/*angular.ts", "src/runtime/stage-angular.ts"],
   "exclude": [],
   "compilerOptions": {
     "target": "ES2022",

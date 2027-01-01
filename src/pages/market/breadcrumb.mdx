@@ -50,11 +50,11 @@ Pass `renderLink` to use the link component of your router. Spread the props it 
 Use the `#link` slot for the link component of your router. Bind the attributes it receives, so the link keeps its look.
 
 ```vue
-<MkBreadcrumb :items="items">
+<Breadcrumb :items="items">
   <template #link="{ item, props }">
     <RouterLink :to="item.href" v-bind="props">{{ item.label }}</RouterLink>
   </template>
-</MkBreadcrumb>
+</Breadcrumb>
 ```
 
 </Only>
@@ -63,7 +63,7 @@ Use the `#link` slot for the link component of your router. Bind the attributes 
 
 ## Router links
 
-Put your own link in `<ng-template mkSlot="link" let-item="item" let-props="props">`, for example with `routerLink`.
+Put your own link in `<ng-template mkSolidSlot="link" let-item="item" let-props="props">`, for example with `routerLink`.
 
 </Only>
 

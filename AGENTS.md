@@ -23,10 +23,10 @@ Every fact has one home, and both repositories share them.
 
 - **Props tables are generated.** Types, defaults and descriptions come from the source in monok-ui. Correct them there.
 - **Examples show what readers can use.** They import only published packages and use no styles of the site.
+- **Examples are written once, for Sculpted Solid.** `scripts/generate-examples.ts` makes the Liquid Glass copy by changing the package and the prefix. A style with other components needs examples of its own.
 - **Every example exists for every platform of the component**, or `scripts/check-site.ts` says why it cannot.
 - **Addresses stay.** A page that moves or goes gets an entry in `redirects.mjs`, and no entry is ever removed.
 
 ## Checks
 
-- Only the home page uses the packages that monok-ui has today. The other pages import packages that are gone, so the site as a whole does not build. Until they use the new ones, run only `pnpm run check:docs`, and look at the home page with `pnpm exec astro dev`. The published site stays as it is, because a failed build is not deployed.
-- After that, run `pnpm run verify` once per change.
+Run `pnpm run verify` once per change, or only `pnpm run check:docs` when nothing but documents changed. The workflow runs all of it again before it publishes, and a failure leaves the published site as it is.

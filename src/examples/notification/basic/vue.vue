@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkNotification } from '@monok-ui/vue';
+import { Button, Notification } from '@monok-ui/sculpted-solid/vue';
 
 const open = ref(false);
 </script>
 
 <template>
-  <MkButton variant="surface" @click="open = true">Show notification</MkButton>
-  <MkNotification
+  <Button variant="surface" @click="open = true">Show notification</Button>
+  <Notification
     v-model:open="open"
     title="Dana"
     time="now"
@@ -21,5 +21,5 @@ const open = ref(false);
         <path d="m2.5 4.5 6.5 5 6.5-5" />
       </svg>
     </template>
-  </MkNotification>
+  </Notification>
 </template>

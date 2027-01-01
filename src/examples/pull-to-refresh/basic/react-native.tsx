@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { PullToRefresh, useMonokNative } from '@monok-ui/react-native';
+import { PullToRefresh, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const departures = [
   'Flight LH 1167 — On time',

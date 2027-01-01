@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkFileUploadComponent } from '@monok-ui/angular';
+import { FileUpload } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkFileUploadComponent],
+  imports: [FileUpload],
   template: `
-    <mk-file-upload
+    <mk-solid-file-upload
       label="Attachments"
       [maxFiles]="5"
       (filesChange)="files.set($event)"

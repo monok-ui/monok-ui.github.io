@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent, MkToasterComponent, toast } from '@monok-ui/angular';
+import { Button, toast, Toaster } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkToasterComponent],
+  imports: [Button, Toaster],
   template: `
-    <mk-button (click)="archive()">Archive message</mk-button>
-    <mk-toaster />
+    <mk-solid-button (click)="archive()">Archive message</mk-solid-button>
+    <mk-solid-toaster />
   `,
 })
 export class ExampleComponent {

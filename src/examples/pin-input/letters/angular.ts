@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkPinInputComponent } from '@monok-ui/angular';
+import { PinInput } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkPinInputComponent],
+  imports: [PinInput],
   template: `
-    <mk-pin-input label="Door code" [length]="4" [numericOnly]="false" mask />
+    <mk-solid-pin-input label="Door code" [length]="4" [numericOnly]="false" mask />
   `,
 })
 export class ExampleComponent {}

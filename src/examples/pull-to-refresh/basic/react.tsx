@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PullToRefresh } from '@monok-ui/react';
+import { PullToRefresh } from '@monok-ui/sculpted-solid/react';
 
 export default function PullToRefreshBasic() {
   const [count, setCount] = useState(0);

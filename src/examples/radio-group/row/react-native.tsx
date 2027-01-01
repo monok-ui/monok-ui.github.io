@@ -1,4 +1,4 @@
-import { RadioGroup } from '@monok-ui/react-native';
+import { RadioGroup } from '@monok-ui/sculpted-solid/react-native';
 
 const sizes = [
   { value: 's', label: 'Small' },

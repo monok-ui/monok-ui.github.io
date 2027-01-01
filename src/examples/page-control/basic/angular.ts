@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
-import { MkPageControlComponent } from '@monok-ui/angular';
+import { PageControl } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkPageControlComponent],
+  imports: [PageControl],
   template: `
     <div style="display: grid; gap: 12px; justify-items: center; width: 100%">
       <p style="margin: 0">Slide {{ page() + 1 }}: {{ slides[page()] }}</p>
-      <mk-page-control
+      <mk-solid-page-control
         aria-label="Onboarding slides"
         [count]="slides.length"
         [page]="page()"

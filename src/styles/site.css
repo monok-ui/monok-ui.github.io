@@ -96,45 +96,28 @@
 
 @layer site {
   /* Components pick up the site font through the same token an app would override. */
-  [data-mk-design='solid'] {
+  .mk-solid {
     --mk-solid-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   }
 
-  [data-mk-design='glass'] {
+  .mk-glass {
     --mk-glass-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   }
 
-  [data-mk-design='nocturne'] {
-    --mk-nocturne-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  /* Glass needs something behind it. */
+  .stage-glass,
+  .stage-glass .screen.phone {
+    background: linear-gradient(135deg, #cfdcf5 0%, #e3dcf6 50%, #cfe8ee 100%);
   }
 
-  [data-design-stage][data-mk-design='glass'] {
-    background: linear-gradient(135deg, #e7edf8 0%, #f1eef9 50%, #e6f2f5 100%);
-    color: var(--mk-glass-fg-primary);
+  html[data-mk-mode='dark'] :is(.stage-glass, .stage-glass .screen.phone) {
+    background: linear-gradient(135deg, #16203a 0%, #2a2145 50%, #12333f 100%);
   }
 
-  html[data-mk-mode='dark'] [data-design-stage][data-mk-design='glass'] {
-    background: linear-gradient(135deg, #131826 0%, #1d182b 50%, #112029 100%);
-    color: var(--mk-glass-fg-primary);
-  }
-
-  [data-design-stage][data-mk-design='nocturne'] {
-    background: var(--mk-nocturne-canvas);
-    color: var(--mk-nocturne-fg-primary);
-  }
-
-  /* Design notices and visibility driven by the header Design Style selector. */
+  /* Examples in the style the reader chose. `public/theme.js` sets it before the page is drawn. */
   [data-site-design='solid'] [data-only-design]:not([data-only-design~='solid']),
-  [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']),
-  [data-site-design='nocturne'] [data-only-design]:not([data-only-design~='nocturne']) {
+  [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']) {
     display: none;
-  }
-
-  [data-site-design='solid'] a[data-only-design]:not([data-only-design~='solid']),
-  [data-site-design='glass'] a[data-only-design]:not([data-only-design~='glass']),
-  [data-site-design='nocturne'] a[data-only-design]:not([data-only-design~='nocturne']) {
-    display: revert-layer;
-    opacity: 0.55;
   }
 
   /* Content for one or more platforms. `public/theme.js` sets the chosen one before the page is drawn. */
@@ -557,11 +540,6 @@
     font-size: 0.9375rem;
   }
 
-  /* Match React and Vue islands so Angular's wrapper host does not shrink percentage widths to 0. */
-  .demo-stage app-example {
-    display: contents;
-  }
-
   .code {
     position: relative;
     margin-block: 14px 26px;
@@ -594,14 +572,6 @@
     overflow: hidden;
     background: var(--stage);
     box-shadow: 0 0 0 6px var(--page), 0 0 0 7px var(--line);
-  }
-
-  [data-design-stage][data-mk-design='glass'] .screen.phone {
-    background: linear-gradient(135deg, #e7edf8 0%, #f1eef9 50%, #e6f2f5 100%);
-  }
-
-  html[data-mk-mode='dark'] [data-design-stage][data-mk-design='glass'] .screen.phone {
-    background: linear-gradient(135deg, #131826 0%, #1d182b 50%, #112029 100%);
   }
 
   .screen.tall {
@@ -861,10 +831,6 @@
   /* Keeps shadows and light inside the stage. */
   .market-stage {
     overflow: clip;
-  }
-
-  .market-stage[data-mk-design='nocturne'] {
-    background: var(--mk-nocturne-canvas);
   }
 
   .market-stage-full {
@@ -1141,11 +1107,6 @@
     opacity: 1;
   }
 
-  .preview-stage {
-    min-height: 100dvh;
-    padding: 24px;
-  }
-
   .market-more {
     display: block;
     height: 44px;
@@ -1341,10 +1302,25 @@
     color: inherit;
   }
 
+  /* What Angular puts around an example takes no part in the layout. */
+
+  site-example,
+  site-solid-stage,
+  site-glass-stage,
+  app-example {
+    display: contents;
+  }
+
   /* Fields fill their container, so a field or form alone on the stage needs a width. */
 
-  .demo-stage > astro-island > :is(form, [data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input'], [data-scope='date-picker'], [data-scope='file-upload'], [data-scope='progress'], [data-scope='alert'], [data-scope='card']),
-  .demo-stage > astro-island > div:not([data-mk-design]) > :is([data-part='root'], [data-part='field']):is([data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input'], [data-scope='date-picker'], [data-scope='file-upload'], [data-scope='progress'], [data-scope='alert'], [data-scope='card']) {
+  .demo-stage :is(astro-island, app-example) > :is(form, [data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input'], [data-scope='date-picker'], [data-scope='file-upload'], [data-scope='progress'], [data-scope='alert'], [data-scope='card']),
+  .demo-stage :is(astro-island, app-example) > div > :is([data-part='root'], [data-part='field']):is([data-scope='select'], [data-scope='combobox'], [data-scope='input'], [data-scope='textarea'], [data-scope='slider'], [data-scope='number-input'], [data-scope='date-picker'], [data-scope='file-upload'], [data-scope='progress'], [data-scope='alert'], [data-scope='card']) {
+    display: block;
+    width: min(320px, calc(100vw - 80px));
+    max-width: 100%;
+  }
+
+  .demo-stage app-example > div > :is(mk-solid-alert, mk-glass-alert) > [data-part='root'] {
     width: min(320px, calc(100vw - 80px));
     max-width: 100%;
   }

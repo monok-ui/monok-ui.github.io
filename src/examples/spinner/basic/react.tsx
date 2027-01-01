@@ -1,4 +1,4 @@
-import { Spinner } from '@monok-ui/react';
+import { Spinner } from '@monok-ui/sculpted-solid/react';
 
 export default function SpinnerBasic() {
   return (

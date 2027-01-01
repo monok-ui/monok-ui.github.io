@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkToggleGroupComponent } from '@monok-ui/angular';
+import { ToggleGroup } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkToggleGroupComponent],
+  imports: [ToggleGroup],
   template: `
-    <mk-toggle-group label="Text style" multiple [items]="styles" [defaultValue]="['bold']" />
+    <mk-solid-toggle-group label="Text style" multiple [items]="styles" [defaultValue]="['bold']" />
   `,
 })
 export class ExampleComponent {

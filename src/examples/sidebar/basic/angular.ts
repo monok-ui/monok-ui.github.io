@@ -1,22 +1,22 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent, MkSidebarComponent, type MkSidebarGroup } from '@monok-ui/angular';
+import { Button, Sidebar, type SidebarGroup } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSidebarComponent, MkButtonComponent],
+  imports: [Sidebar, Button],
   template: `
-    <mk-sidebar label="Mailboxes" [groups]="groups" [(value)]="page" [(open)]="open">
-      <mk-button variant="surface" size="sm" (click)="open = !open">
+    <mk-solid-sidebar label="Mailboxes" [groups]="groups" [(value)]="page" [(open)]="open">
+      <mk-solid-button variant="surface" size="sm" (click)="open = !open">
         {{ open ? 'Hide menu' : 'Show menu' }}
-      </mk-button>
-    </mk-sidebar>
+      </mk-solid-button>
+    </mk-solid-sidebar>
   `,
 })
 export class ExampleComponent {
   page = 'inbox';
   open = true;
-  readonly groups: MkSidebarGroup[] = [
+  readonly groups: SidebarGroup[] = [
     {
       label: 'Mailboxes',
       collapsible: true,

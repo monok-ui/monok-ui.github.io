@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkPinInput } from '@monok-ui/vue';
+import { PinInput } from '@monok-ui/sculpted-solid/vue';
 
 const error = ref('');
 const check = (code: string) => {
@@ -9,7 +9,7 @@ const check = (code: string) => {
 </script>
 
 <template>
-  <MkPinInput
+  <PinInput
     label="Code from the text message"
     name="code"
     description="Try 123456."

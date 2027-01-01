@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Avatar, Message, MessageBar, MessageList } from '@monok-ui/react-native';
+import { Avatar, Message, MessageBar, MessageList } from '@monok-ui/sculpted-solid/react-native';
 
 interface Entry {
   id: number;

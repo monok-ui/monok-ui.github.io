@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkSearchFieldComponent } from '@monok-ui/angular';
+import { SearchField } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSearchFieldComponent],
+  imports: [SearchField],
   template: `
-    <mk-search-field
+    <mk-solid-search-field
       [(value)]="query"
       cancelable
       placeholder="Search cities"

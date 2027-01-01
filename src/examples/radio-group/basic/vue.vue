@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkRadioGroup } from '@monok-ui/vue';
+import { RadioGroup } from '@monok-ui/sculpted-solid/vue';
 
 const plan = ref('free');
 const plans = [
@@ -11,5 +11,5 @@ const plans = [
 </script>
 
 <template>
-  <MkRadioGroup v-model="plan" label="Plan" :items="plans" />
+  <RadioGroup v-model="plan" label="Plan" :items="plans" />
 </template>

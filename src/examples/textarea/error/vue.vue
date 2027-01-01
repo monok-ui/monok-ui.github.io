@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkTextarea } from '@monok-ui/vue';
+import { Button, Textarea } from '@monok-ui/sculpted-solid/vue';
 
 const reason = ref('');
 const error = ref('');
@@ -11,14 +11,14 @@ const send = () => {
 
 <template>
   <div style="display: grid; gap: 12px">
-    <MkTextarea
+    <Textarea
       v-model="reason"
       label="Why are you leaving?"
       :error="error"
       @update:model-value="error = ''"
     />
     <div>
-      <MkButton @click="send">Send</MkButton>
+      <Button @click="send">Send</Button>
     </div>
   </div>
 </template>

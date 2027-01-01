@@ -1,12 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule, type NgForm } from '@angular/forms';
-import {
-  MkButtonComponent,
-  MkCheckboxComponent,
-  MkInputComponent,
-  MkSelectComponent,
-  MkSwitchComponent,
-} from '@monok-ui/angular';
+import { Button, Checkbox, Input, Select, Switch } from '@monok-ui/sculpted-solid/angular';
 
 const initial = { name: '', topic: 'bug', reply: true, read: false };
 
@@ -15,21 +9,21 @@ const initial = { name: '', topic: 'bug', reply: true, read: false };
   standalone: true,
   imports: [
     FormsModule,
-    MkButtonComponent,
-    MkCheckboxComponent,
-    MkInputComponent,
-    MkSelectComponent,
-    MkSwitchComponent,
+    Button,
+    Checkbox,
+    Input,
+    Select,
+    Switch,
   ],
   template: `
     <form #form="ngForm" ngNativeValidate style="display: grid; gap: 16px" (ngSubmit)="send()">
-      <mk-input label="Name" name="name" required [(ngModel)]="values.name" />
-      <mk-select label="Topic" name="topic" [items]="topics" [(ngModel)]="values.topic" />
-      <mk-switch label="Reply by email" name="reply" [(ngModel)]="values.reply" />
-      <mk-checkbox label="I read the help page" name="read" required [(ngModel)]="values.read" />
+      <mk-solid-input label="Name" name="name" required [(ngModel)]="values.name" />
+      <mk-solid-select label="Topic" name="topic" [items]="topics" [(ngModel)]="values.topic" />
+      <mk-solid-switch label="Reply by email" name="reply" [(ngModel)]="values.reply" />
+      <mk-solid-checkbox label="I read the help page" name="read" required [(ngModel)]="values.read" />
       <div style="display: flex; flex-wrap: wrap; gap: 12px">
-        <mk-button type="submit">Send</mk-button>
-        <mk-button variant="ghost" (click)="reset(form)">Reset</mk-button>
+        <mk-solid-button type="submit">Send</mk-solid-button>
+        <mk-solid-button variant="ghost" (click)="reset(form)">Reset</mk-solid-button>
       </div>
       <output style="white-space: pre-wrap">{{ sent() }}</output>
     </form>

@@ -1,7 +1,6 @@
 export interface Platform {
   id: string;
   name: string;
-  package: string;
   /** Name of its file inside `src/examples/<component>/<example>`. */
   file: string;
   lang: 'tsx' | 'vue' | 'ts';
@@ -10,10 +9,10 @@ export interface Platform {
 }
 
 export const platforms: Platform[] = [
-  { id: 'react', name: 'React', package: '@monok-ui/react', file: 'react.tsx', lang: 'tsx' },
-  { id: 'vue', name: 'Vue', package: '@monok-ui/vue', file: 'vue.vue', lang: 'vue' },
-  { id: 'angular', name: 'Angular', package: '@monok-ui/angular', file: 'angular.ts', lang: 'ts' },
-  { id: 'react-native', name: 'React Native', package: '@monok-ui/react-native', file: 'react-native.tsx', lang: 'tsx', phone: true },
+  { id: 'react', name: 'React', file: 'react.tsx', lang: 'tsx' },
+  { id: 'vue', name: 'Vue', file: 'vue.vue', lang: 'vue' },
+  { id: 'angular', name: 'Angular', file: 'angular.ts', lang: 'ts' },
+  { id: 'react-native', name: 'React Native', file: 'react-native.tsx', lang: 'tsx', phone: true },
 ];
 
 export const platformIds = platforms.map((platform) => platform.id);

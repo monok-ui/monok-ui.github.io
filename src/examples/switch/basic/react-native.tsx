@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Switch } from '@monok-ui/react-native';
+import { Switch } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [quiet, setQuiet] = useState(false);

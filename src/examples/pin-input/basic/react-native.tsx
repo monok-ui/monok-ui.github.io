@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PinInput } from '@monok-ui/react-native';
+import { PinInput } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [error, setError] = useState('');

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SearchField } from '@monok-ui/react';
+import { SearchField } from '@monok-ui/sculpted-solid/react';
 
 const cities = ['Lisbon', 'London', 'Lyon', 'Lima'];
 

@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { Tabs, useMonokNative } from '@monok-ui/react-native';
+import { Tabs, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const panels = [
   { value: 'summary', label: 'Summary', text: 'Invoice 1042, due 14 January. Total $480.00.' },

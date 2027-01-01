@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkTabBar, type VueTabBarItem } from '@monok-ui/vue';
+import { TabBar, type VueTabBarItem } from '@monok-ui/sculpted-solid/vue';
 
 const tab = ref('home');
 const items: VueTabBarItem[] = [
@@ -13,7 +13,7 @@ const items: VueTabBarItem[] = [
 <template>
   <div style="display: grid; gap: 12px; width: min(100%, 320px)">
     <p style="margin: 0">Current tab: {{ tab }}</p>
-    <MkTabBar v-model="tab" aria-label="App" :items="items">
+    <TabBar v-model="tab" aria-label="App" :items="items">
       <template #icon="{ item }">
         <svg v-if="item.value === 'home'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
@@ -27,6 +27,6 @@ const items: VueTabBarItem[] = [
           <path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
         </svg>
       </template>
-    </MkTabBar>
+    </TabBar>
   </div>
 </template>

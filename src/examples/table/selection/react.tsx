@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Table } from '@monok-ui/react';
+import { Table } from '@monok-ui/sculpted-solid/react';
 
 const files = [
   { name: 'Budget.xlsx', size: 84 },

@@ -1,28 +1,28 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MkButtonComponent, MkInputComponent, MkSelectComponent } from '@monok-ui/angular';
+import { Button, Input, Select } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkInputComponent, MkSelectComponent, ReactiveFormsModule],
+  imports: [Button, Input, Select, ReactiveFormsModule],
   template: `
     <form style="display: grid; gap: 16px" [formGroup]="form" (ngSubmit)="join(email.element, team.element)">
-      <mk-input
+      <mk-solid-input
         #email
         label="Email"
         type="email"
         formControlName="email"
         [error]="submitted() && form.controls.email.invalid ? 'Enter an email address' : ''"
       />
-      <mk-select
+      <mk-solid-select
         #team
         label="Team"
         [items]="teams"
         formControlName="team"
         [error]="submitted() && form.controls.team.invalid ? 'Choose a team' : ''"
       />
-      <mk-button type="submit">Join</mk-button>
+      <mk-solid-button type="submit">Join</mk-solid-button>
       <span role="status">{{ joined() ? 'Joined' : '' }}</span>
     </form>
   `,

@@ -1,4 +1,4 @@
-import { Breadcrumb } from '@monok-ui/react-native';
+import { Breadcrumb } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   return (

@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Get started
-description: Install the package for your platform, set it up once, and render your first component.
+description: Install a style, import its stylesheet, and render your first component.
 ---
 
 import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
 import Shell from '../../components/Shell.astro';
 
-Pick your platform at the top of the page. This page, every example and every table on the site then follow it, and the site remembers your choice.
+Pick your platform and a style at the top of the page. This page, every example and every table on the site then follow them, and the site remembers your choice.
 
 <Only on="react">
 
@@ -30,7 +30,7 @@ You need Angular 17.1 or newer. The components are standalone and work with and 
 
 <Only on="react-native">
 
-You need React Native 0.73 or newer, with or without Expo.
+You need React Native 0.79 or newer, with or without Expo.
 
 </Only>
 
@@ -38,48 +38,35 @@ You need React Native 0.73 or newer, with or without Expo.
 
 **The packages are not on npm yet.** Until the first release, build yours from source. You need Git, Node.js 20 or newer, and [pnpm](https://pnpm.io/installation).
 
-<Only on="react"><Shell file="install-react.sh" /></Only>
-<Only on="vue"><Shell file="install-vue.sh" /></Only>
-<Only on="angular"><Shell file="install-angular.sh" /></Only>
-<Only on="react-native"><Shell file="install-react-native.sh" /></Only>
+<Shell file="install.sh" />
 
-The last command writes the packages to `artifacts` and prints an `npm install` line. Run that line in your own app.
+This packs Sculpted Solid and the small packages it needs. For Liquid Glass, write `liquid-glass` in place of `sculpted-solid`. Then add the files to your own app:
+
+<Shell file="install-app.sh" />
+
+One package holds a whole style for every platform, and your app loads only what it imports.
 
 ## 2. Render a component
 
-<Only on="react">
+<Only on="react vue">
 
-Import the stylesheet once and put `MonokProvider` around your app. The provider sets the theme, also for menus and dialogs that open on top of the page.
-
-</Only>
-
-<Only on="vue">
-
-Import the stylesheet once and put `MonokProvider` around your app. The provider sets the theme, also for menus and dialogs that open on top of the page. Every component starts with `Mk`.
+Import the stylesheet once. There is nothing else to set up. Components follow the light or dark setting of the system.
 
 </Only>
 
 <Only on="angular">
 
-Add `@monok-ui/angular/styles.css` to `styles` in `angular.json`, and put `monokProvider` on an element around your app. It sets the theme, also for menus and dialogs that open on top of the page.
+Add the stylesheet to `styles` in `angular.json`. There is nothing else to set up. Components follow the light or dark setting of the system.
 
 </Only>
 
 <Only on="react-native">
 
-There is no stylesheet. `MonokNativeProvider` around your app holds the theme, the language, and the layer that popups open in.
+There is no stylesheet. Put `Theme` around your app once. It holds the colors and the layer that popups open in.
 
 </Only>
 
 <Example of="start/app" />
-
-<Only on="vue">
-
-To cover the whole app, do the same in `main.ts`:
-
-<Shell file="setup-vue.ts" />
-
-</Only>
 
 <Only on="react-native">
 
@@ -93,13 +80,13 @@ In a real app, pass the safe area on, so that bars, sheets and toasts stay clear
 
 Browse the [components](/market/). Every example on this site is a complete file that you can copy.
 
-Then [build a form](/start/forms/), [change the theme](/theming/), or [change the language](/start/languages/).
+Then [build a form](/start/forms/), [change the colors](/theming/), or [translate the built-in text](/start/languages/).
 
 <Only on="react">
 
 ## Next.js
 
-The components are client components. Import them from a server component as usual. Load the stylesheet and the provider in `app/layout.tsx`.
+The components are client components. Import them from a server component as usual. Load the stylesheet in `app/layout.tsx`.
 
 </Only>
 
@@ -107,7 +94,7 @@ The components are client components. Import them from a server component as usu
 
 ## Nuxt
 
-Add the stylesheet to `css` in `nuxt.config.ts`, and put `MonokProvider` in `app.vue`. The components render on the server.
+Add the stylesheet to `css` in `nuxt.config.ts`. The components render on the server.
 
 </Only>
 

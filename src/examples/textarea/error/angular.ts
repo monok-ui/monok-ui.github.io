@@ -1,20 +1,20 @@
 import { Component, signal } from '@angular/core';
-import { MkButtonComponent, MkTextareaComponent } from '@monok-ui/angular';
+import { Button, Textarea } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkTextareaComponent],
+  imports: [Button, Textarea],
   template: `
     <div style="display: grid; gap: 12px">
-      <mk-textarea
+      <mk-solid-textarea
         label="Why are you leaving?"
         [value]="reason()"
         (valueChange)="reason.set($event); error.set('')"
         [error]="error()"
       />
       <div>
-        <mk-button (click)="error.set(reason() ? '' : 'Write a few words')">Send</mk-button>
+        <mk-solid-button (click)="error.set(reason() ? '' : 'Write a few words')">Send</mk-solid-button>
       </div>
     </div>
   `,

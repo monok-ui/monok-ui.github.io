@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent } from '@monok-ui/angular';
+import { Button } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent],
+  imports: [Button],
   template: `
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <mk-button size="sm">Small</mk-button>
-      <mk-button>Medium</mk-button>
-      <mk-button size="lg">Large</mk-button>
+      <mk-solid-button size="sm">Small</mk-solid-button>
+      <mk-solid-button>Medium</mk-solid-button>
+      <mk-solid-button size="lg">Large</mk-solid-button>
     </div>
   `,
 })

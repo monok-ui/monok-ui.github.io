@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Textarea } from '@monok-ui/react-native';
+import { Button, Textarea } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [reason, setReason] = useState('');

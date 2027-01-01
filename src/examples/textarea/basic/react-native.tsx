@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Textarea } from '@monok-ui/react-native';
+import { Textarea } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [note, setNote] = useState('');

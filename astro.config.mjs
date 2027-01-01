@@ -45,8 +45,8 @@ export default defineConfig({
       dedupe: ['react', 'react-dom', 'vue', '@angular/core', '@angular/common', '@angular/forms', 'rxjs'],
     },
     // Linked packages and their icons must use this site's copy of React.
-    ssr: { noExternal: [/^@monok-ui\//, 'lucide-react', 'react-native-web', 'react-native-svg'] },
-    optimizeDeps: { include: ['@monok-ui/angular'] },
+    ssr: { noExternal: [/^@monok-ui\//, /^lucide-react/, /^@lucide\//, 'react-native-web', 'react-native-svg'] },
+    optimizeDeps: { include: ['@monok-ui/sculpted-solid/angular', '@monok-ui/liquid-glass/angular'] },
     server: { fs: { allow: ['..'] } },
   },
 });

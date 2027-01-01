@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActionSheet, Button } from '@monok-ui/react';
+import { ActionSheet, Button } from '@monok-ui/sculpted-solid/react';
 
 export default function ActionSheetBasic() {
   const [choice, setChoice] = useState('None yet');

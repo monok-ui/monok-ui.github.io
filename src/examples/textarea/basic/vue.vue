@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { MkTextarea } from '@monok-ui/vue';
+import { Textarea } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkTextarea
+  <Textarea
     label="Delivery note"
     name="note"
     :max-length="120"

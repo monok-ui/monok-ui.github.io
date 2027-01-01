@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DropdownMenu } from '@monok-ui/react-native';
+import { Button, DropdownMenu } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [sort, setSort] = useState('Newest');

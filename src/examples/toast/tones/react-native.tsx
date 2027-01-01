@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Button, Toaster, toast } from '@monok-ui/react-native';
+import { Button, toast, Toaster } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   return (

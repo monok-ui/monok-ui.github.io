@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
-import { MkBadgeComponent, MkButtonComponent, MkCardComponent, MkSlotDirective } from '@monok-ui/angular';
+import { Badge, Button, Card, SlotDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkBadgeComponent, MkButtonComponent, MkCardComponent, MkSlotDirective],
+  imports: [Badge, Button, Card, SlotDirective],
   template: `
-    <mk-card title="Team plan" description="Renews on 1 February" [headingLevel]="2">
-      <ng-template mkSlot="actions"><mk-badge tone="success">Active</mk-badge></ng-template>
+    <mk-solid-card title="Team plan" description="Renews on 1 February" [headingLevel]="2">
+      <ng-template mkSolidSlot="actions"><mk-solid-badge tone="success">Active</mk-solid-badge></ng-template>
       Eight of ten seats are in use.
-      <ng-template mkSlot="footer"><mk-button variant="surface">Change plan</mk-button></ng-template>
-    </mk-card>
+      <ng-template mkSolidSlot="footer"><mk-solid-button variant="surface">Change plan</mk-solid-button></ng-template>
+    </mk-solid-card>
   `,
 })
 export class ExampleComponent {}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Tip, useMonokNative } from '@monok-ui/react-native';
+import { Button, Tip, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 function SparkIcon({ color }: { color?: string }) {
   return (

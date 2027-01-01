@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Select } from '@monok-ui/react';
+import { Button, Select } from '@monok-ui/sculpted-solid/react';
 
 const plans = [
   { value: 'monthly', label: 'Monthly' },

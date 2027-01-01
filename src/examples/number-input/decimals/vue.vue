@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { MkNumberInput } from '@monok-ui/vue';
+import { NumberInput } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkNumberInput
+  <NumberInput
     label="Price in euros"
     name="price"
     :min="0"

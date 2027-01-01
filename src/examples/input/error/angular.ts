@@ -1,12 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
-import { MkInputComponent } from '@monok-ui/angular';
+import { Input } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkInputComponent],
+  imports: [Input],
   template: `
-    <mk-input label="Project name" [value]="name()" (valueChange)="name.set($event)" [error]="error()" />
+    <mk-solid-input label="Project name" [value]="name()" (valueChange)="name.set($event)" [error]="error()" />
   `,
 })
 export class ExampleComponent {

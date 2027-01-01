@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DatePicker } from '@monok-ui/react';
+import { DatePicker } from '@monok-ui/sculpted-solid/react';
 
 export default function DatePickerBasic() {
   const [day, setDay] = useState<string | null>('2027-01-15');

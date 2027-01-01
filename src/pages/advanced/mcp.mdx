@@ -8,7 +8,7 @@ import Shell from '../../components/Shell.astro';
 
 The MCP server gives an agent read-only access to the registry, so it can look up what exists instead of guessing.
 
-**The registry lists everything in the repository**, including components that are not ready. Tell your agent to use entries marked `preview`: those passed the acceptance tests on that platform.
+**Much of the registry is still `experimental`.** Entries marked `preview` passed the browser tests on that platform.
 
 ## Set it up
 
@@ -20,11 +20,11 @@ Clone and build the repository, then add this to your agent's MCP settings. Use 
 
 | Tool | What it does |
 | --- | --- |
-| `search_components` | Finds entries by words, framework or platform. |
+| `search_components` | Finds components by words, style, framework or platform. |
 | `get_component_manifest` | Returns one entry in full. |
 | `plan_install` | Shows the packages and files an entry needs. |
 | `validate_manifest` | Checks a manifest. |
-| `compare_design_packs` | Compares the available looks. |
+| `compare_styles` | Compares the styles. |
 
 ## Without MCP
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Switch } from '@monok-ui/react-native';
+import { Button, Switch } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [loading, setLoading] = useState(true);

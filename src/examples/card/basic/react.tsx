@@ -1,4 +1,4 @@
-import { Badge, Button, Card } from '@monok-ui/react';
+import { Badge, Button, Card } from '@monok-ui/sculpted-solid/react';
 
 export default function CardBasic() {
   return (

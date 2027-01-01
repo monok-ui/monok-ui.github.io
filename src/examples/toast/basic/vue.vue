@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, MkToaster, toast } from '@monok-ui/vue';
+import { Button, toast, Toaster } from '@monok-ui/sculpted-solid/vue';
 
 function archive() {
   toast('Message archived', {
@@ -9,6 +9,6 @@ function archive() {
 </script>
 
 <template>
-  <MkButton @click="archive">Archive message</MkButton>
-  <MkToaster />
+  <Button @click="archive">Archive message</Button>
+  <Toaster />
 </template>

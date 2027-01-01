@@ -3,8 +3,7 @@
   var root = document.documentElement;
   var query = matchMedia('(prefers-color-scheme: dark)');
   var platforms = ['react', 'vue', 'angular', 'react-native'];
-  var designs = ['solid', 'glass', 'nocturne'];
-  var presets = { solid: 'crisp', glass: 'frost', nocturne: 'amber' };
+  var designs = ['solid', 'glass'];
   function read(key) {
     try {
       return localStorage.getItem(key);
@@ -28,12 +27,6 @@
     var saved = read('monok-design');
     var design = designs.indexOf(asked) >= 0 ? asked : designs.indexOf(saved) >= 0 ? saved : 'solid';
     root.setAttribute('data-site-design', design);
-    if (root.hasAttribute('data-frame-design')) {
-      var allowed = (root.getAttribute('data-frame-designs') || '').split(/\s+/).filter(Boolean);
-      var effective = allowed.length === 0 || allowed.indexOf(design) >= 0 ? design : allowed[0];
-      root.setAttribute('data-mk-design', effective);
-      root.setAttribute('data-mk-preset', presets[effective] || 'crisp');
-    }
   }
   applyMode();
   applyPlatform();

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { MkBreadcrumb } from '@monok-ui/vue';
+import { Breadcrumb } from '@monok-ui/sculpted-solid/vue';
 
 const items = [{ label: 'Home', href: '/' }, { label: 'Market', href: '/market/' }, { label: 'Breadcrumb' }];
 </script>
 
 <template>
-  <MkBreadcrumb :items="items" />
+  <Breadcrumb :items="items" />
 </template>

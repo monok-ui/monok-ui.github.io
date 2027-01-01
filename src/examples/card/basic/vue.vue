@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { MkBadge, MkButton, MkCard } from '@monok-ui/vue';
+import { Badge, Button, Card } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkCard title="Team plan" description="Renews on 1 February" :heading-level="2">
-    <template #actions><MkBadge tone="success">Active</MkBadge></template>
+  <Card title="Team plan" description="Renews on 1 February" :heading-level="2">
+    <template #actions><Badge tone="success">Active</Badge></template>
     Eight of ten seats are in use.
-    <template #footer><MkButton variant="surface">Change plan</MkButton></template>
-  </MkCard>
+    <template #footer><Button variant="surface">Change plan</Button></template>
+  </Card>
 </template>

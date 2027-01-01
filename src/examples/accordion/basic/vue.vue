@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkAccordion } from '@monok-ui/vue';
+import { Accordion } from '@monok-ui/sculpted-solid/vue';
 
 const items = [
   { value: 'shipping', title: 'When does my order arrive?', content: 'Within two working days.' },
@@ -9,5 +9,5 @@ const items = [
 </script>
 
 <template>
-  <MkAccordion :items="items" :default-value="['shipping']" :heading-level="2" />
+  <Accordion :items="items" :default-value="['shipping']" :heading-level="2" />
 </template>

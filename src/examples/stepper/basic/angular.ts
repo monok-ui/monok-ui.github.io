@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkStepperComponent } from '@monok-ui/angular';
+import { Stepper } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkStepperComponent],
+  imports: [Stepper],
   template: `
-    <mk-stepper [steps]="steps" [current]="current()" (stepClick)="current.set($event.index)" />
+    <mk-solid-stepper [steps]="steps" [current]="current()" (stepClick)="current.set($event.index)" />
   `,
 })
 export class ExampleComponent {

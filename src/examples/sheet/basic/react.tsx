@@ -1,4 +1,4 @@
-import { Button, Checkbox, Select, Sheet } from '@monok-ui/react';
+import { Button, Checkbox, Select, Sheet } from '@monok-ui/sculpted-solid/react';
 
 const statuses = [
   { value: 'any', label: 'Any status' },

@@ -1,13 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { MkButtonComponent, MkSelectComponent } from '@monok-ui/angular';
+import { Button, Select } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkSelectComponent],
+  imports: [Button, Select],
   template: `
     <div style="display: grid; gap: 16px; justify-items: start">
-      <mk-select
+      <mk-solid-select
         style="width: 100%"
         label="Billing"
         placeholder="Choose a plan"
@@ -16,7 +16,7 @@ import { MkButtonComponent, MkSelectComponent } from '@monok-ui/angular';
         [error]="error()"
         (valueChange)="plan.set($event); error.set('')"
       />
-      <mk-button (click)="error.set(plan() ? '' : 'Choose how you want to pay')">Continue</mk-button>
+      <mk-solid-button (click)="error.set(plan() ? '' : 'Choose how you want to pay')">Continue</mk-solid-button>
     </div>
   `,
 })

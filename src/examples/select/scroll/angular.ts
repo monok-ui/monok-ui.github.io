@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MkSelectComponent } from '@monok-ui/angular';
+import { Select } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSelectComponent],
+  imports: [Select],
   template: `
     <div
       tabindex="0"
@@ -12,7 +12,7 @@ import { MkSelectComponent } from '@monok-ui/angular';
       aria-label="Scrolling panel"
       style="height: 130px; overflow: auto; padding: 16px; border: 1px dashed gray"
     >
-      <mk-select label="Time zone" [items]="zones" />
+      <mk-solid-select label="Time zone" [items]="zones" />
       <p style="height: 160px; margin-top: 16px">Scroll this panel while the list is open.</p>
     </div>
   `,

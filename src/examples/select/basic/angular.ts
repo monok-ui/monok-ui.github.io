@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkSelectComponent } from '@monok-ui/angular';
+import { Select } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSelectComponent],
+  imports: [Select],
   template: `
-    <mk-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
+    <mk-solid-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
   `,
 })
 export class ExampleComponent {

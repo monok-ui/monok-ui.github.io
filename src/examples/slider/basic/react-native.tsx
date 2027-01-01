@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Slider } from '@monok-ui/react-native';
+import { Slider } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [volume, setVolume] = useState(40);

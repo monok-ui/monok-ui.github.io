@@ -1,4 +1,4 @@
-import { Stepper } from '@monok-ui/react-native';
+import { Stepper } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   return (

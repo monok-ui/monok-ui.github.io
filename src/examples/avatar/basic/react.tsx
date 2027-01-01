@@ -1,4 +1,4 @@
-import { Avatar } from '@monok-ui/react';
+import { Avatar } from '@monok-ui/sculpted-solid/react';
 
 export default function AvatarBasic() {
   return (

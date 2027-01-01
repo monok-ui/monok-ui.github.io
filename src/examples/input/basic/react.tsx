@@ -1,4 +1,4 @@
-import { Input } from '@monok-ui/react';
+import { Input } from '@monok-ui/sculpted-solid/react';
 
 export default function InputBasic() {
   return (

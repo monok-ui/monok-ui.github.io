@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { MonokProvider } from '@monok-ui/vue';
+import { Theme } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MonokProvider preset="matte" mode="system">
+  <Theme preset="matte" mode="system">
     <slot />
-  </MonokProvider>
+  </Theme>
 </template>

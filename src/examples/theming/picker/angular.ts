@@ -1,45 +1,22 @@
 import { Component, signal } from '@angular/core';
-import {
-  MkButtonComponent,
-  MkCheckboxComponent,
-  MkInputComponent,
-  MkSelectComponent,
-  MkSwitchComponent,
-  MonokProviderDirective,
-} from '@monok-ui/angular';
+import { Button, Card, Checkbox, Input, Select, Switch, Theme } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [
-    MkButtonComponent,
-    MkCheckboxComponent,
-    MkInputComponent,
-    MkSelectComponent,
-    MkSwitchComponent,
-    MonokProviderDirective,
-  ],
+  imports: [Button, Card, Checkbox, Input, Select, Switch, Theme],
   template: `
-    <div
-      monokProvider
-      [preset]="preset()"
-      [mode]="dark() ? 'dark' : 'light'"
-      style="
-        display: grid;
-        gap: 18px;
-        width: min(100%, 340px);
-        padding: 24px;
-        border-radius: var(--mk-solid-radius-card);
-        background: var(--mk-solid-surface);
-        color: var(--mk-solid-fg-primary);
-      "
-    >
-      <mk-select label="Preset" [items]="presets" [value]="preset()" (valueChange)="preset.set($event)" />
-      <mk-switch label="Dark" [checked]="dark()" (checkedChange)="dark.set($event)" />
-      <mk-input label="Table for" defaultValue="Sam" />
-      <mk-checkbox label="Window seat" [defaultChecked]="true" />
-      <mk-button>Reserve</mk-button>
-    </div>
+    <mk-solid-theme [preset]="preset()" [mode]="dark() ? 'dark' : 'light'">
+      <mk-solid-card title="Reserve a table" [headingLevel]="2" style="width: min(100%, 340px)">
+        <div style="display: grid; gap: 18px">
+          <mk-solid-select label="Preset" [items]="presets" [value]="preset()" (valueChange)="preset.set($event)" />
+          <mk-solid-switch label="Dark" [checked]="dark()" (checkedChange)="dark.set($event)" />
+          <mk-solid-input label="Table for" defaultValue="Sam" />
+          <mk-solid-checkbox label="Window seat" [defaultChecked]="true" />
+          <mk-solid-button>Reserve</mk-solid-button>
+        </div>
+      </mk-solid-card>
+    </mk-solid-theme>
   `,
 })
 export class ExampleComponent {

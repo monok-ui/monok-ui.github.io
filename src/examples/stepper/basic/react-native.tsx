@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Stepper } from '@monok-ui/react-native';
+import { Button, Stepper } from '@monok-ui/sculpted-solid/react-native';
 
 const steps = [
   { id: 'cart', label: 'Cart' },

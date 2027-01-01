@@ -1,18 +1,16 @@
-// Add @monok-ui/angular/styles.css to "styles" in angular.json.
+// Add @monok-ui/sculpted-solid/styles.css to "styles" in angular.json.
 import { Component, signal } from '@angular/core';
-import { MkButtonComponent, MkSelectComponent, MonokProviderDirective } from '@monok-ui/angular';
+import { Button, Select } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent, MkSelectComponent, MonokProviderDirective],
+  imports: [Button, Select],
   template: `
-    <div monokProvider style="background: white; color: black; padding: 24px; border-radius: 16px">
-      <div style="display: grid; gap: 16px; width: 240px">
-        <mk-select label="Coffee" [items]="sizes" [value]="size()" (valueChange)="size.set($event)" />
-        <mk-button (click)="orders.set(orders() + 1)">Order {{ size() }}</mk-button>
-        <span role="status">Orders: {{ orders() }}</span>
-      </div>
+    <div style="display: grid; gap: 16px; width: 240px">
+      <mk-solid-select label="Coffee" [items]="sizes" [value]="size()" (valueChange)="size.set($event)" />
+      <mk-solid-button (click)="orders.set(orders() + 1)">Order {{ size() }}</mk-solid-button>
+      <span role="status">Orders: {{ orders() }}</span>
     </div>
   `,
 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkSwipeActions, type VueSwipeAction } from '@monok-ui/vue';
+import { SwipeActions, type VueSwipeAction } from '@monok-ui/sculpted-solid/vue';
 
 const leading: VueSwipeAction[] = [{ id: 'pin', label: 'Pin', onAction: () => console.log('Pinned') }];
 const trailing: VueSwipeAction[] = [
@@ -11,9 +11,9 @@ const trailing: VueSwipeAction[] = [
 <template>
   <div role="list" aria-label="Messages">
     <div role="listitem">
-      <MkSwipeActions :leading="leading" :trailing="trailing">
+      <SwipeActions :leading="leading" :trailing="trailing">
         <div style="padding: 14px 16px">Quarterly budget</div>
-      </MkSwipeActions>
+      </SwipeActions>
     </div>
   </div>
 </template>

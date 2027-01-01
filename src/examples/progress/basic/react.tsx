@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Progress } from '@monok-ui/react';
+import { Button, Progress } from '@monok-ui/sculpted-solid/react';
 
 export default function ProgressBasic() {
   const [done, setDone] = useState(3);

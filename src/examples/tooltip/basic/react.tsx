@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Tooltip } from '@monok-ui/react';
+import { Button, Tooltip } from '@monok-ui/sculpted-solid/react';
 
 export default function TooltipBasic() {
   const [starred, setStarred] = useState(false);

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { createStoreMachine } from '@monok-ui/core/kernel';
-import { MkButton, useMachine } from '@monok-ui/vue';
+import { useMachine } from '@monok-ui/adapters/vue';
+import { Button } from '@monok-ui/sculpted-solid/vue';
 
 interface StepperProps {
   max: number;
@@ -31,8 +32,8 @@ const { snapshot: count, send } = useMachine(createStepper, () => ({
 
 <template>
   <div style="display: flex; align-items: center; gap: 12px">
-    <MkButton variant="surface" aria-label="Remove one" @click="send({ type: 'REMOVE' })">−</MkButton>
+    <Button variant="surface" aria-label="Remove one" @click="send({ type: 'REMOVE' })">−</Button>
     <output aria-live="polite">{{ count }} of {{ max }} tickets</output>
-    <MkButton variant="surface" aria-label="Add one" @click="send({ type: 'ADD' })">+</MkButton>
+    <Button variant="surface" aria-label="Add one" @click="send({ type: 'ADD' })">+</Button>
   </div>
 </template>

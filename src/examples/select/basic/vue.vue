@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkSelect } from '@monok-ui/vue';
+import { Select } from '@monok-ui/sculpted-solid/vue';
 
 const role = ref('editor');
 const roles = [
@@ -12,5 +12,5 @@ const roles = [
 </script>
 
 <template>
-  <MkSelect v-model="role" label="Role" :items="roles" />
+  <Select v-model="role" label="Role" :items="roles" />
 </template>

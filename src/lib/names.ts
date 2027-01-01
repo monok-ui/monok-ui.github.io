@@ -18,7 +18,7 @@ const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLo
 const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
 
 /** Angular directives that mark an element. They belong to no single component. */
-const directives = new Set(['mkTrigger']);
+const directives = new Set(['mkSolidTrigger']);
 
 /** Pairs that no rule covers: `<type>.<React name>`, then the name on each platform. */
 const exceptions: Record<string, Partial<Record<string, string>>> = {
@@ -26,7 +26,7 @@ const exceptions: Record<string, Partial<Record<string, string>>> = {
   'AlertDialogProps.onConfirm': { vue: 'action', angular: 'action' },
   'AlertProps.onClose': { vue: '@close', angular: '(close)' },
   'DialogProps.onOpenChange': { vue: '@openChange', angular: '(closed)' },
-  'DialogProps.trigger': { angular: 'mkTrigger' },
+  'DialogProps.trigger': { angular: 'mkSolidTrigger' },
   'PopoverProps.initialFocusRef': { vue: 'initialFocus', angular: 'initialFocus' },
   'InputProps.startSlot': { vue: '#start', angular: 'mkStart' },
   'InputProps.endSlot': { vue: '#end', angular: 'mkEnd' },
@@ -81,11 +81,11 @@ export function nameOn(platform: string, type: string, react: string): string | 
   if (props.includes(`default-${kebab(react)}`)) return `default-${kebab(react)}`;
   if (/^on[A-Z]/.test(react)) return eventName(platform, entry, react);
   const slots = names(entry, ['Slots', 'Templates']);
-  if (slots.includes(react)) return platform === 'angular' ? `mkSlot="${react}"` : `#${kebab(react)}`;
+  if (slots.includes(react)) return platform === 'angular' ? `mkSolidSlot="${react}"` : `#${kebab(react)}`;
   return null;
 }
 
-/** How a component is written: `Select`, `MkSelect`, `mk-select`. */
+/** How a component is written: `Select`, `mk-solid-select`. */
 export const componentOn = (platform: string, type: string): string | null => all[type]?.[platform]?.name ?? null;
 
 /** The ways a value is set: `multiple={false}` is `:multiple="false"` in Vue. */

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkInputComponent } from '@monok-ui/angular';
+import { Input } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkInputComponent],
+  imports: [Input],
   template: `
-    <mk-input
+    <mk-solid-input
       label="Work email"
       type="email"
       name="email"

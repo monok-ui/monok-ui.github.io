@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkSlider } from '@monok-ui/vue';
+import { Slider } from '@monok-ui/sculpted-solid/vue';
 
 const saved = ref(300);
 const dollars = (value: number) => `$${value}`;
@@ -8,7 +8,7 @@ const dollars = (value: number) => `$${value}`;
 
 <template>
   <div style="display: grid; gap: 12px">
-    <MkSlider
+    <Slider
       label="Highest price"
       show-value
       :min="100"

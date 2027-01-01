@@ -1,4 +1,4 @@
-import { Textarea } from '@monok-ui/react';
+import { Textarea } from '@monok-ui/sculpted-solid/react';
 
 export default function TextareaBasic() {
   return (

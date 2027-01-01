@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { MkSwitchComponent } from '@monok-ui/angular';
+import { Switch } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSwitchComponent],
+  imports: [Switch],
   template: `
     <div style="display: grid; gap: 16px">
-      <mk-switch label="Sync over Wi-Fi" [defaultChecked]="true" />
-      <mk-switch label="Sync over mobile data" />
-      <mk-switch label="Managed by your company" [defaultChecked]="true" disabled />
+      <mk-solid-switch label="Sync over Wi-Fi" [defaultChecked]="true" />
+      <mk-solid-switch label="Sync over mobile data" />
+      <mk-solid-switch label="Managed by your company" [defaultChecked]="true" disabled />
     </div>
   `,
 })

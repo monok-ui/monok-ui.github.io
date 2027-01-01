@@ -1,6 +1,6 @@
 import { Controller, useForm } from 'react-hook-form';
 import { Text, View } from 'react-native';
-import { Button, Input, Select, useMonokNative } from '@monok-ui/react-native';
+import { Button, Input, Select, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 interface Values {
   email: string;

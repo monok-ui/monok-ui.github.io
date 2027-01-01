@@ -1,4 +1,4 @@
-import { Button } from '@monok-ui/react-native';
+import { Button } from '@monok-ui/sculpted-solid/react-native';
 
 const save = () => new Promise<void>((resolve) => setTimeout(resolve, 900));
 

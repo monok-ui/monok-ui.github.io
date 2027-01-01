@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkNumberInput } from '@monok-ui/vue';
+import { NumberInput } from '@monok-ui/sculpted-solid/vue';
 
 const guests = ref<number | null>(2);
 </script>
 
 <template>
-  <MkNumberInput
+  <NumberInput
     v-model="guests"
     label="Guests"
     :min="1"

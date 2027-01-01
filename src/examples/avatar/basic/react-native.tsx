@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Avatar } from '@monok-ui/react-native';
+import { Avatar } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   return (

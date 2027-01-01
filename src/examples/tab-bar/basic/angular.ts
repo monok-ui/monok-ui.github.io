@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { MkSlotDirective, MkTabBarComponent, type MkTabBarItem } from '@monok-ui/angular';
+import { SlotDirective, TabBar, type TabBarItem } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSlotDirective, MkTabBarComponent],
+  imports: [SlotDirective, TabBar],
   template: `
     <div style="display: grid; gap: 12px; width: min(100%, 320px)">
       <p style="margin: 0">Current tab: {{ tab }}</p>
-      <mk-tab-bar aria-label="App" [items]="items" [(value)]="tab">
-        <ng-template mkSlot="icon" let-item="item">
+      <mk-solid-tab-bar aria-label="App" [items]="items" [(value)]="tab">
+        <ng-template mkSolidSlot="icon" let-item="item">
           @switch (item.value) {
             @case ('home') {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -30,13 +30,13 @@ import { MkSlotDirective, MkTabBarComponent, type MkTabBarItem } from '@monok-ui
             }
           }
         </ng-template>
-      </mk-tab-bar>
+      </mk-solid-tab-bar>
     </div>
   `,
 })
 export class ExampleComponent {
   tab = 'home';
-  readonly items: MkTabBarItem[] = [
+  readonly items: TabBarItem[] = [
     { value: 'home', label: 'Home', icon: true },
     { value: 'inbox', label: 'Inbox', badge: 3, icon: true },
     { value: 'account', label: 'Account', icon: true },

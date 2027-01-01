@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input } from '@monok-ui/react';
+import { Input } from '@monok-ui/sculpted-solid/react';
 
 export default function InputError() {
   const [name, setName] = useState('my project');

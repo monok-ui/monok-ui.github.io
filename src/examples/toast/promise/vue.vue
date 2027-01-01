@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, toast } from '@monok-ui/vue';
+import { Button, toast } from '@monok-ui/sculpted-solid/vue';
 
 const upload = () =>
   new Promise<{ files: number }>((resolve) => setTimeout(() => resolve({ files: 3 }), 1500));
@@ -13,5 +13,5 @@ const start = () => {
 </script>
 
 <template>
-  <MkButton variant="surface" @click="start">Upload files</MkButton>
+  <Button variant="surface" @click="start">Upload files</Button>
 </template>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dialog, Input, Select } from '@monok-ui/react';
+import { Button, Dialog, Input, Select } from '@monok-ui/sculpted-solid/react';
 
 const roles = [
   { value: 'viewer', label: 'Can view' },

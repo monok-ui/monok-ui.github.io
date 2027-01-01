@@ -76,7 +76,7 @@ test('copy puts the whole example on the clipboard', async ({ page, context }) =
   await page.goto('/market/select/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Copy' }).first().click();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toContain("import { Select } from '@monok-ui/react';");
+  expect(text).toContain("import { Select } from '@monok-ui/sculpted-solid/react';");
   expect(text).toContain('export default function SelectBasic()');
 });
 
@@ -85,52 +85,64 @@ test('the chosen platform follows you to the next page', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Platform' }).click();
   await page.getByRole('option', { name: 'Vue', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
-  await expect(page.locator('.variant[data-only="vue"]').first()).toContainText("from '@monok-ui/vue'");
+  await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/sculpted-solid/vue'");
   await page.goto('/market/dialog/', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
   await expect(page.getByRole('combobox', { name: 'Platform' })).toContainText('Vue');
-  await expect(page.locator('.variant[data-only="vue"]').first()).toContainText("from '@monok-ui/vue'");
+  await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/sculpted-solid/vue'");
 });
 
-test('the chosen design style switches live demos and follows you across pages', async ({ page }) => {
+test('the chosen style changes examples and code, and follows you across pages', async ({ page }) => {
   await page.goto('/market/button/', { waitUntil: 'networkidle' });
-  const stage = page.locator('[data-design-stage]').first();
-  await expect(stage).toHaveAttribute('data-mk-design', 'solid');
+  const example = page.locator('[data-example="button/basic"]:visible');
+  await expect(example.locator('.mk-solid-button')).toBeVisible();
 
   await page.getByRole('combobox', { name: 'Design style' }).click();
   await page.getByRole('option', { name: 'Liquid Glass', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
-  await expect(stage).toHaveAttribute('data-mk-design', 'glass');
+  await expect(example).toHaveCount(1);
+  await expect(example.locator('.mk-glass-button')).toBeVisible();
+  await expect(example).toContainText("from '@monok-ui/liquid-glass/react'");
 
-  await page.getByRole('combobox', { name: 'Design style' }).click();
-  await page.getByRole('option', { name: 'Nocturne', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
-  await expect(stage).toHaveAttribute('data-mk-design', 'nocturne');
-
-  // Persists across navigation, and shows a clear fallback notice on components Nocturne does not style yet.
   await page.goto('/market/tooltip/', { waitUntil: 'networkidle' });
-  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
-  await expect(page.getByText('Nocturne does not style Tooltip yet.')).toBeVisible();
-  await expect(page.locator('[data-design-stage]').first()).toHaveAttribute('data-mk-design', 'solid');
+  await expect(page.locator('[data-example="tooltip/basic"]:visible')).toContainText("from '@monok-ui/liquid-glass/react'");
 
-  // Switching to Liquid Glass isolates the demo stage from Sculpted Solid (no ancestor data-mk-design="solid" bleed).
-  await page.goto('/market/tab-bar/?platform=vue&design=glass', { waitUntil: 'networkidle' });
-  await expect(page.locator('html')).not.toHaveAttribute('data-mk-design');
-  const activeTab = page.locator('.variant[data-only="vue"] [data-scope="tab-bar"][data-part="tab"][aria-current="page"]');
-  const activeBg = await activeTab.evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(activeBg).not.toBe('rgb(235, 244, 255)');
+  // A component that belongs to no style stays as it is, on every platform.
+  await page.goto('/market/waveform/?platform=angular', { waitUntil: 'networkidle' });
+  const waveform = page.locator('.variant[data-only="angular"] .mk-waveform').first();
+  await expect(waveform).toBeVisible();
+  expect((await waveform.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(300);
+});
 
-  // Angular Waveform host fills its stage container instead of collapsing to 0px.
-  await page.goto('/market/waveform/?platform=angular&design=solid', { waitUntil: 'networkidle' });
-  const waveformRoot = page.locator('.variant[data-only="angular"] .mk-waveform').first();
-  await expect(waveformRoot).toBeVisible();
-  const waveformBox = await waveformRoot.boundingBox();
-  expect(waveformBox?.width ?? 0).toBeGreaterThanOrEqual(300);
+test('a field is as wide in Angular as in React and Vue', async ({ page }) => {
+  for (const slug of ['input', 'select', 'slider', 'date-picker', 'textarea', 'card', 'alert']) {
+    const widths: number[] = [];
+    for (const platform of ['react', 'vue', 'angular']) {
+      await page.goto(`/market/${slug}/?platform=${platform}&design=solid`);
+      const root = page.locator(`.variant[data-only="${platform}"]:visible .demo-stage :is([data-part="root"], [data-part="field"])`).first();
+      await expect(root).toBeVisible();
+      widths.push(Math.round((await root.boundingBox())!.width));
+    }
+    expect(new Set(widths).size, `${slug}: ${widths.join(', ')}`).toBe(1);
+  }
+});
+
+test('examples follow light and dark on every platform', async ({ page }) => {
+  for (const platform of ['react', 'vue', 'angular', 'react-native']) {
+    await page.goto(`/market/input/?platform=${platform}&design=solid`, { waitUntil: 'networkidle' });
+    const field = page.locator(`.variant[data-only="${platform}"]:visible input`).first();
+    await expect(field).toBeVisible();
+    const color = () => field.evaluate((element) => getComputedStyle(element).color);
+    const light = await color();
+    await page.getByRole('button', { name: 'Switch between light and dark' }).click();
+    await expect.poll(color, { message: platform }).not.toBe(light);
+    await page.getByRole('button', { name: 'Switch between light and dark' }).click();
+  }
 });
 
 test('forms submit real values', async ({ page }) => {
   await page.goto('/start/forms/', { waitUntil: 'networkidle' });
-  const form = page.locator('[data-example="forms/native"][data-only="react"] form');
+  const form = page.locator('[data-example="forms/native"][data-only="react"]:visible form');
   await expect(form.locator('xpath=ancestor::astro-island')).not.toHaveAttribute('ssr');
   await expect
     .poll(() => form.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactProps'))))
@@ -140,7 +152,7 @@ test('forms submit real values', async ({ page }) => {
   await form.getByRole('button', { name: 'Send' }).click();
   await expect(form.locator('output')).toContainText('"topic": "bug"');
 
-  const hook = page.locator('[data-example="forms/hook"][data-only="react"] form');
+  const hook = page.locator('[data-example="forms/hook"][data-only="react"]:visible form');
   await hook.scrollIntoViewIfNeeded();
   await expect(hook.locator('xpath=ancestor::astro-island')).not.toHaveAttribute('ssr');
   await expect
@@ -164,9 +176,10 @@ test('the unified market searches and filters all 66 components', async ({ page 
   await expect(page.locator('.market-card h2').first()).toHaveText('PlayerCard');
 
   await page.getByRole('button', { name: 'Clear all' }).click();
-  await page.getByRole('button', { name: /Nocturne/ }).click();
-  await expect(status).toHaveText('1 component');
-  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
+  await page.getByRole('button', { name: /Liquid Glass/ }).click();
+  await expect(status).toHaveText(`${components.filter((component) => !component.standalone).length} components`);
+  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
+  await expect(page.locator('.market-card .mk-glass-button').first()).toBeVisible();
 });
 
 test('a filter that does not exist any more is ignored, and the menu keeps its search', async ({ page }) => {

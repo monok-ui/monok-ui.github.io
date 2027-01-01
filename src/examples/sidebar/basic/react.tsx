@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Sidebar } from '@monok-ui/react';
+import { Button, Sidebar } from '@monok-ui/sculpted-solid/react';
 
 const groups = [
   {

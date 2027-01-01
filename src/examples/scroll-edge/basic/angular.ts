@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MkScrollEdgeComponent } from '@monok-ui/angular';
+import { ScrollEdge } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkScrollEdgeComponent],
+  imports: [ScrollEdge],
   template: `
     <div
       role="region"
@@ -17,7 +17,7 @@ import { MkScrollEdgeComponent } from '@monok-ui/angular';
           <p style="margin: 0">{{ row }}</p>
         }
       </div>
-      <mk-scroll-edge side="top" [size]="64" />
+      <mk-solid-scroll-edge side="top" [size]="64" />
     </div>
   `,
 })

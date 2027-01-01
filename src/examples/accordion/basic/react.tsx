@@ -1,4 +1,4 @@
-import { Accordion } from '@monok-ui/react';
+import { Accordion } from '@monok-ui/sculpted-solid/react';
 
 export default function AccordionBasic() {
   return (

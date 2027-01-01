@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { MkComboboxComponent } from '@monok-ui/angular';
+import { Combobox } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkComboboxComponent],
+  imports: [Combobox],
   template: `
-    <mk-combobox
+    <mk-solid-combobox
       label="Country"
       placeholder="Type to search"
       description="Local names work too: try Holland."

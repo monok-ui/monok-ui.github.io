@@ -1,4 +1,4 @@
-import { Badge, Table } from '@monok-ui/react-native';
+import { Badge, Table } from '@monok-ui/sculpted-solid/react-native';
 
 const invoices = [
   { id: 'INV-204', client: 'Northwind', amount: 1840, paid: true },

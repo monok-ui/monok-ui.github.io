@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { PageControl, useMonokNative } from '@monok-ui/react-native';
+import { PageControl, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const slides = ['Welcome', 'Sync across devices', 'Keyboard shortcuts', 'Offline mode', 'Ready'];
 

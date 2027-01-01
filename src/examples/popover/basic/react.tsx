@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Input, Popover } from '@monok-ui/react';
+import { Button, Input, Popover } from '@monok-ui/sculpted-solid/react';
 
 export default function PopoverBasic() {
   const [name, setName] = useState('Untitled');

@@ -1,11 +1,5 @@
 import { Component, signal } from '@angular/core';
-import {
-  MkAvatarComponent,
-  MkMessageBarComponent,
-  MkMessageComponent,
-  MkMessageListComponent,
-  MkSlotDirective,
-} from '@monok-ui/angular';
+import { Avatar, Message, MessageBar, MessageList, SlotDirective } from '@monok-ui/sculpted-solid/angular';
 
 interface Entry {
   id: number;
@@ -19,20 +13,20 @@ interface Entry {
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkAvatarComponent, MkMessageBarComponent, MkMessageComponent, MkMessageListComponent, MkSlotDirective],
+  imports: [Avatar, MessageBar, Message, MessageList, SlotDirective],
   template: `
     <div style="display: grid; gap: 10px; max-width: 280px; width: 100%">
-      <mk-message-list aria-label="Project chat" style="display: block; height: 280px">
+      <mk-solid-message-list aria-label="Project chat" style="display: block; height: 280px">
         @for (entry of entries(); track entry.id) {
-          <mk-message [from]="entry.from" [author]="entry.author" [time]="entry.time" [status]="entry.status">
+          <mk-solid-message [from]="entry.from" [author]="entry.author" [time]="entry.time" [status]="entry.status">
             @if (entry.from === 'other') {
-              <ng-template mkSlot="avatar"><mk-avatar name="Ada" size="sm" /></ng-template>
+              <ng-template mkSolidSlot="avatar"><mk-solid-avatar name="Ada" size="sm" /></ng-template>
             }
             {{ entry.text }}
-          </mk-message>
+          </mk-solid-message>
         }
-      </mk-message-list>
-      <mk-message-bar [value]="draft()" (valueChange)="draft.set($event)" (send)="send($event)" />
+      </mk-solid-message-list>
+      <mk-solid-message-bar [value]="draft()" (valueChange)="draft.set($event)" (send)="send($event)" />
     </div>
   `,
 })

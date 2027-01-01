@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RadioGroup } from '@monok-ui/react-native';
+import { RadioGroup } from '@monok-ui/sculpted-solid/react-native';
 
 const plans = [
   { value: 'free', label: 'Free', description: 'One project' },

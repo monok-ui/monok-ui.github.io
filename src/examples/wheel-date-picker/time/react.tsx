@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { WheelDatePicker } from '@monok-ui/react';
+import { WheelDatePicker } from '@monok-ui/sculpted-solid/react';
 
 export default function WheelDatePickerTime() {
   const [value, setValue] = useState('09:30');

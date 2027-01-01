@@ -1,8 +1,8 @@
 /**
  * The components and types with a table on the site, and where each platform keeps them.
  *
- * Platforms follow one naming scheme: `SelectProps` in React is `MkSelect` in Vue,
- * `MkSelectComponent` in Angular and `NativeSelectProps` or `SelectProps` in React Native.
+ * Platforms follow one naming scheme: `SelectProps` in React is `Select` in Vue and Angular,
+ * and `NativeSelectProps` or `SelectProps` in React Native.
  * Only names that break it are written down here.
  */
 import fs from 'node:fs';
@@ -10,6 +10,7 @@ import path from 'node:path';
 import type { Target } from './api.ts';
 
 const packages = path.resolve(import.meta.dirname, '../../../monok-ui/packages');
+const style = path.resolve(import.meta.dirname, '../../../monok-ui/styles/sculpted-solid/src');
 const worksDir = path.resolve(import.meta.dirname, '../../../monok-ui/components');
 const workMap: Record<string, { dir: string; file: string; component: string }> = {
   PlayerCardProps: { dir: 'player-card', file: 'player-card', component: 'PlayerCard' },
@@ -35,7 +36,7 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['ComboboxProps', 'combobox.tsx', 'Combobox'],
   ['ComboboxItem', 'combobox.tsx'],
   ['DropdownMenuProps', 'dropdown-menu.tsx', 'DropdownMenu'],
-  ['DropdownMenuItem', 'internal/menu-entries.tsx'],
+  ['DropdownMenuItem', 'menu-entries.tsx'],
   ['ContextMenuProps', 'context-menu.tsx', 'ContextMenu'],
   ['CommandPaletteProps', 'command-palette.tsx', 'CommandPalette'],
   ['CommandPaletteItem', 'command-palette.tsx'],
@@ -48,7 +49,7 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['TabsProps', 'tabs.tsx', 'Tabs'],
   ['TabOption', 'tabs.tsx'],
   ['ToasterProps', 'toast.tsx', 'Toaster'],
-  ['ToastOptions', '../../core/src/primitives/toast-api.ts'],
+  ['ToastOptions', path.join(packages, 'core/src/primitives/toast-api.ts')],
   ['PinInputProps', 'pin-input.tsx', 'PinInput'],
   ['ToggleGroupProps', 'toggle-group.tsx', 'ToggleGroup'],
   ['ToggleOption', 'toggle-group.tsx'],
@@ -85,7 +86,7 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['ListProps', 'list.tsx', 'List'],
   ['ListItemProps', 'list.tsx', 'ListItem'],
   ['ListIndexProps', 'list-index.tsx', 'ListIndex'],
-  ['ListIndexItem', '../../core/src/machines/touch.ts'],
+  ['ListIndexItem', path.join(packages, 'core/src/machines/touch.ts')],
   ['SwipeActionsProps', 'swipe-actions.tsx', 'SwipeActions'],
   ['SwipeAction', 'swipe-actions.tsx'],
   ['ReorderListProps', 'reorder-list.tsx', 'ReorderList'],
@@ -104,8 +105,8 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['TipAction', 'tip.tsx'],
   ['NotificationProps', 'notification.tsx', 'Notification'],
   ['WheelPickerProps', 'wheel-picker.tsx', 'WheelPicker'],
-  ['WheelColumn', '../../core/src/machines/wheel.ts'],
-  ['WheelItem', '../../core/src/machines/wheel.ts'],
+  ['WheelColumn', path.join(packages, 'core/src/machines/wheel.ts')],
+  ['WheelItem', path.join(packages, 'core/src/machines/wheel.ts')],
   ['WheelDatePickerProps', 'wheel-date-picker.tsx', 'WheelDatePicker'],
   ['ColorWellProps', 'color-well.tsx', 'ColorWell'],
   ['MessageListProps', 'message-list.tsx', 'MessageList'],
@@ -116,20 +117,18 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['TrackListProps', path.join(worksDir, 'track-list/src/react/track-list.tsx'), 'TrackList'],
   ['Track', path.join(worksDir, 'track-list/src/react/track-list.tsx')],
   ['GlowTileProps', path.join(worksDir, 'glow-tile/src/react/glow-tile.tsx'), 'GlowTile'],
-  ['MonokProviderProps', 'provider.tsx', 'MonokProvider'],
-  ['MonokI18nProviderProps', 'i18n.tsx', 'MonokI18nProvider'],
+  ['ThemeProps', 'theme.tsx', 'Theme'],
 ];
 
 /** Names that differ from the scheme. `null`: the platform has no such type. */
 const names: Record<string, Partial<Record<'vue' | 'angular' | 'react-native', string | null>>> = {
-  DropdownMenuItem: { vue: 'VueMenuItem', angular: 'MkMenuItem', 'react-native': 'NativeMenuItem' },
-  CommandPaletteItem: { vue: 'VueCommandItem', angular: 'MkCommandItem' },
-  TabOption: { vue: 'VueTabItem', angular: 'MkTabItem' },
-  AccordionOption: { vue: 'VueAccordionItem', angular: 'MkAccordionItem' },
+  DropdownMenuItem: { vue: 'VueMenuItem', angular: 'MenuItem', 'react-native': 'NativeMenuItem' },
+  CommandPaletteItem: { vue: 'VueCommandItem', angular: 'CommandItem' },
+  TabOption: { vue: 'VueTabItem', angular: 'TabItem' },
+  AccordionOption: { vue: 'VueAccordionItem', angular: 'AccordionItem' },
   SwipeAction: { angular: 'SwipeActionRef' },
   ActionSheetItem: { vue: 'ActionSheetItemRef', angular: 'ActionSheetItemRef' },
-  MonokProviderProps: { vue: 'MonokProvider', angular: 'MonokProviderDirective', 'react-native': 'MonokNativeProviderProps' },
-  MonokI18nProviderProps: { vue: 'MonokI18nProvider', angular: null, 'react-native': null },
+  ThemeProps: { 'react-native': 'MonokNativeProviderProps' },
 };
 
 /** The same declaration on every platform. */
@@ -138,9 +137,9 @@ const shared = new Set(['ToastOptions', 'ListIndexItem', 'WheelColumn', 'WheelIt
 type Files = Array<{ file: string; text: string }>;
 const read = (folder: string, pattern: RegExp): Files =>
   fs
-    .readdirSync(path.join(packages, folder), { recursive: true, encoding: 'utf8' })
+    .readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => pattern.test(file) && !/\.(test|spec)\./.test(file))
-    .map((file) => ({ file: file.replaceAll('\\', '/'), text: fs.readFileSync(path.join(packages, folder, file), 'utf8') }));
+    .map((file) => ({ file: file.replaceAll('\\', '/'), text: fs.readFileSync(path.join(folder, file), 'utf8') }));
 
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const holds = (files: Files, pattern: (name: string) => RegExp, candidates: string[]) => {
@@ -155,10 +154,10 @@ const declared = (name: string) => new RegExp(`^export (?:interface|type) ${name
 /** Every table of the site, with its place on each platform. Fails on a name that no longer exists. */
 export function findTargets(platformsOf: (name: string) => string[]): Target[] {
   // Vue and Angular use some item types straight from the shared DOM package.
-  const dom = read('dom/src', /\.ts$/).map((it) => ({ ...it, file: `../../dom/src/${it.file}` }));
-  const vue = [...read('vue/src', /\.ts$/), ...dom];
-  const angular = [...read('angular/src', /\.ts$/), ...dom];
-  const native = read('react-native/src', /\.tsx?$/);
+  const dom = read(path.join(packages, 'dom/src'), /\.ts$/).map((it) => ({ ...it, file: path.join(packages, 'dom/src', it.file) }));
+  const vue = [...read(path.join(style, 'vue'), /\.ts$/), ...dom];
+  const angular = [...read(path.join(style, 'angular'), /\.ts$/), ...dom];
+  const native = read(path.join(style, 'react-native'), /\.tsx?$/);
   const problems: string[] = [];
 
   const targets = react.map(([name, file, component]): Target => {
@@ -190,13 +189,13 @@ export function findTargets(platformsOf: (name: string) => string[]): Target[] {
       return found;
     };
 
-    const vueNames = pick('vue', [isProps ? `Mk${base}` : `Vue${base}`]);
+    const vueNames = pick('vue', [isProps ? base : `Vue${base}`]);
     target.vue = expect(
       'vue',
       isProps ? holds(vue, (it) => new RegExp(`^export const ${it} = `, 'm'), vueNames) : holds(vue, declared, vueNames),
       vueNames
     );
-    const angularNames = pick('angular', [isProps ? `Mk${base}${base === 'Tooltip' ? 'Directive' : 'Component'}` : `Mk${base}`]);
+    const angularNames = pick('angular', [base === 'Tooltip' ? 'TooltipDirective' : base]);
     target.angular = expect(
       'angular',
       isProps ? holds(angular, (it) => new RegExp(`^export (?:abstract )?class ${it}\\b`, 'm'), angularNames) : holds(angular, declared, angularNames),
@@ -205,7 +204,7 @@ export function findTargets(platformsOf: (name: string) => string[]): Target[] {
     const nativeNames = pick('react-native', isProps ? [`Native${name}`, name] : [`Native${name}`, name]);
     const typed = holds(native, declared, nativeNames);
     const written = isProps && !typed ? holds(native, (it) => new RegExp(`^export function ${it}\\b`, 'm'), [base]) : undefined;
-    const nativeComponent = name === 'MonokProviderProps' ? 'MonokNativeProvider' : base;
+    const nativeComponent = name === 'ThemeProps' ? 'Theme' : base;
     target['react-native'] = expect(
       'react-native',
       typed ? { ...typed, component: isProps ? nativeComponent : undefined } : written && { ...written, component: base },

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Checkbox, Select, Sheet } from '@monok-ui/react-native';
+import { Button, Checkbox, Select, Sheet } from '@monok-ui/sculpted-solid/react-native';
 
 const statuses = [
   { value: 'any', label: 'Any status' },

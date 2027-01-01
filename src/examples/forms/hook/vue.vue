@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, useTemplateRef } from 'vue';
 import { useForm } from 'vee-validate';
-import { MkButton, MkInput, MkSelect } from '@monok-ui/vue';
+import { Button, Input, Select } from '@monok-ui/sculpted-solid/vue';
 
 const teams = [
   { value: 'design', label: 'Design' },
@@ -34,9 +34,9 @@ const join = handleSubmit(
 
 <template>
   <form ref="form" style="display: grid; gap: 16px" novalidate @submit="join">
-    <MkInput v-model="email" label="Email" name="email" type="email" :error="errors.email" />
-    <MkSelect v-model="team" label="Team" :items="teams" :error="errors.team" />
-    <MkButton type="submit">Join</MkButton>
+    <Input v-model="email" label="Email" name="email" type="email" :error="errors.email" />
+    <Select v-model="team" label="Team" :items="teams" :error="errors.team" />
+    <Button type="submit">Join</Button>
     <span role="status">{{ joined ? 'Joined' : '' }}</span>
   </form>
 </template>

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { provideMonokI18n } from '@monok-ui/angular';
+import { Combobox, Select, Theme } from '@monok-ui/sculpted-solid/angular';
 
 const german = {
   close: 'Schließen',
@@ -15,7 +15,20 @@ const german = {
 @Component({
   selector: 'app-example',
   standalone: true,
-  providers: [provideMonokI18n('de', german)],
-  template: `<ng-content />`,
+  imports: [Combobox, Select, Theme],
+  template: `
+    <mk-solid-theme [messages]="german">
+      <div style="display: grid; gap: 16px; width: min(100%, 320px)">
+        <mk-solid-select label="Stadt" [items]="cities" />
+        <mk-solid-combobox label="Reiseziel" [items]="cities" />
+      </div>
+    </mk-solid-theme>
+  `,
 })
-export class ExampleComponent {}
+export class ExampleComponent {
+  readonly german = german;
+  readonly cities = [
+    { value: 'berlin', label: 'Berlin' },
+    { value: 'wien', label: 'Wien' },
+  ];
+}

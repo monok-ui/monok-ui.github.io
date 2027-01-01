@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkNumberInputComponent } from '@monok-ui/angular';
+import { NumberInput } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkNumberInputComponent],
+  imports: [NumberInput],
   template: `
-    <mk-number-input
+    <mk-solid-number-input
       label="Price in euros"
       name="price"
       [min]="0"

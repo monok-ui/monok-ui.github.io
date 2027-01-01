@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkCheckbox, MkInput, MkSelect, MkSwitch } from '@monok-ui/vue';
+import { Button, Checkbox, Input, Select, Switch } from '@monok-ui/sculpted-solid/vue';
 
 const topics = [
   { value: 'billing', label: 'Billing' },
@@ -15,13 +15,13 @@ const send = (event: Event) => {
 
 <template>
   <form style="display: grid; gap: 16px" @submit.prevent="send" @reset="sent = ''">
-    <MkInput label="Name" name="name" required />
-    <MkSelect label="Topic" name="topic" :items="topics" default-value="bug" />
-    <MkSwitch label="Reply by email" name="reply" default-checked />
-    <MkCheckbox label="I read the help page" name="read" required />
+    <Input label="Name" name="name" required />
+    <Select label="Topic" name="topic" :items="topics" default-value="bug" />
+    <Switch label="Reply by email" name="reply" default-checked />
+    <Checkbox label="I read the help page" name="read" required />
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <MkButton type="submit">Send</MkButton>
-      <MkButton type="reset" variant="ghost">Reset</MkButton>
+      <Button type="submit">Send</Button>
+      <Button type="reset" variant="ghost">Reset</Button>
     </div>
     <output style="white-space: pre-wrap">{{ sent }}</output>
   </form>

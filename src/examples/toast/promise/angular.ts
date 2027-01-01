@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MkButtonComponent, toast } from '@monok-ui/angular';
+import { Button, toast } from '@monok-ui/sculpted-solid/angular';
 
 function upload(): Promise<{ files: number }> {
   return new Promise((resolve) => setTimeout(() => resolve({ files: 3 }), 1500));
@@ -8,9 +8,9 @@ function upload(): Promise<{ files: number }> {
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkButtonComponent],
+  imports: [Button],
   template: `
-    <mk-button variant="surface" (click)="start()">Upload files</mk-button>
+    <mk-solid-button variant="surface" (click)="start()">Upload files</mk-solid-button>
   `,
 })
 export class ExampleComponent {

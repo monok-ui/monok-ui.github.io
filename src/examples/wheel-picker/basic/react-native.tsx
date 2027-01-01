@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { useMonokNative, WheelPicker, type WheelColumn, type WheelValue } from '@monok-ui/react-native';
+import { useMonokNative, type WheelColumn, WheelPicker, type WheelValue } from '@monok-ui/sculpted-solid/react-native';
 
 const columns: WheelColumn[] = [
   {

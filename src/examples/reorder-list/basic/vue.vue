@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkReorderList } from '@monok-ui/vue';
+import { ReorderList } from '@monok-ui/sculpted-solid/vue';
 
 const items = [
   { id: 'coffee', label: 'Make coffee', description: '07:30' },
@@ -12,7 +12,7 @@ const order = ref(items.map((item) => item.id));
 
 <template>
   <div style="display: grid; gap: 12px; width: 100%">
-    <MkReorderList aria-label="Morning routine" :items="items" @reorder="order = $event" />
+    <ReorderList aria-label="Morning routine" :items="items" @reorder="order = $event" />
     <p style="margin: 0">Order: {{ order.join(' → ') }}</p>
   </div>
 </template>

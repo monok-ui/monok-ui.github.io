@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileUpload, type FileUploadPickedFile } from '@monok-ui/react-native';
+import { FileUpload, type FileUploadPickedFile } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [files, setFiles] = useState<FileUploadPickedFile[]>([]);

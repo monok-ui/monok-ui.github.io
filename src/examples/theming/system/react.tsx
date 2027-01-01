@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { MonokProvider } from '@monok-ui/react';
+import { Theme } from '@monok-ui/sculpted-solid/react';
 
 export default function Root({ children }: { children: ReactNode }) {
   return (
-    <MonokProvider preset="matte" mode="system">
+    <Theme preset="matte" mode="system">
       {children}
-    </MonokProvider>
+    </Theme>
   );
 }

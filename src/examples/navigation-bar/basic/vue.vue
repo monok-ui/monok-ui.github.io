@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkBackButton, MkButton, MkNavigationBar } from '@monok-ui/vue';
+import { BackButton, Button, NavigationBar } from '@monok-ui/sculpted-solid/vue';
 
 const status = ref('Scroll to collapse the title');
 </script>
 
 <template>
   <div style="height: 220px; overflow-y: auto; width: 100%">
-    <MkNavigationBar title="Inbox" subtitle="3 unread" large-title>
+    <NavigationBar title="Inbox" subtitle="3 unread" large-title>
       <template #leading>
-        <MkBackButton label="Mailboxes" @click="status = 'Went back to Mailboxes'" />
+        <BackButton label="Mailboxes" @click="status = 'Went back to Mailboxes'" />
       </template>
       <template #trailing>
-        <MkButton variant="ghost" size="sm" @press="status = 'Opened Edit mode'">Edit</MkButton>
+        <Button variant="ghost" size="sm" @press="status = 'Opened Edit mode'">Edit</Button>
       </template>
-    </MkNavigationBar>
+    </NavigationBar>
     <div style="display: grid; gap: 12px; padding: 16px">
       <p style="margin: 0">{{ status }}</p>
       <p style="margin: 0">Quarterly budget review</p>

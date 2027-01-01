@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { MkToolbar, type VueToolbarEntry } from '@monok-ui/vue';
+import { Toolbar, type VueToolbarEntry } from '@monok-ui/sculpted-solid/vue';
 
 const bold = ref(true);
 const italic = ref(false);
@@ -15,5 +15,5 @@ const items = computed<VueToolbarEntry[]>(() => [
 </script>
 
 <template>
-  <MkToolbar aria-label="Formatting" :items="items" />
+  <Toolbar aria-label="Formatting" :items="items" />
 </template>

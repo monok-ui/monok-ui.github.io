@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { MkToolbarComponent, type MkToolbarEntry } from '@monok-ui/angular';
+import { Toolbar, type ToolbarEntry } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkToolbarComponent],
-  template: `<mk-toolbar aria-label="Formatting" [items]="items" (select)="run($event)" />`,
+  imports: [Toolbar],
+  template: `<mk-solid-toolbar aria-label="Formatting" [items]="items" (select)="run($event)" />`,
 })
 export class ExampleComponent {
   private pressed = ['bold'];
@@ -17,7 +17,7 @@ export class ExampleComponent {
     this.items = this.build();
   }
 
-  private build(): MkToolbarEntry[] {
+  private build(): ToolbarEntry[] {
     return [
       [
         { id: 'bold', label: 'Bold', pressed: this.pressed.includes('bold') },

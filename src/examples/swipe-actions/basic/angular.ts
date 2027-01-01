@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
-import { MkSwipeActionsComponent, type SwipeActionRef } from '@monok-ui/angular';
+import { type SwipeActionRef, SwipeActions } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkSwipeActionsComponent],
+  imports: [SwipeActions],
   template: `
     <div role="list" aria-label="Messages">
       <div role="listitem">
-        <mk-swipe-actions [leading]="leading" [trailing]="trailing">
+        <mk-solid-swipe-actions [leading]="leading" [trailing]="trailing">
           <div style="padding: 14px 16px">Quarterly budget</div>
-        </mk-swipe-actions>
+        </mk-solid-swipe-actions>
       </div>
     </div>
   `,

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkFileUploadComponent } from '@monok-ui/angular';
+import { FileUpload } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkFileUploadComponent],
+  imports: [FileUpload],
   template: `
-    <mk-file-upload
+    <mk-solid-file-upload
       label="Profile picture"
       [accept]="['.png', '.jpg']"
       [maxSize]="2_000_000"

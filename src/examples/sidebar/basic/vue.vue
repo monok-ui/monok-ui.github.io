@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkSidebar, type VueSidebarGroup } from '@monok-ui/vue';
+import { Button, Sidebar, type VueSidebarGroup } from '@monok-ui/sculpted-solid/vue';
 
 const page = ref('inbox');
 const open = ref(true);
@@ -18,9 +18,9 @@ const groups: VueSidebarGroup[] = [
 </script>
 
 <template>
-  <MkSidebar v-model="page" v-model:open="open" label="Mailboxes" :groups="groups">
-    <MkButton variant="surface" size="sm" @click="open = !open">
+  <Sidebar v-model="page" v-model:open="open" label="Mailboxes" :groups="groups">
+    <Button variant="surface" size="sm" @click="open = !open">
       {{ open ? 'Hide menu' : 'Show menu' }}
-    </MkButton>
-  </MkSidebar>
+    </Button>
+  </Sidebar>
 </template>

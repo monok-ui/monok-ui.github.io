@@ -4,19 +4,18 @@ title: How it fits together
 description: The shared parts behind every platform, and when you would use them directly.
 ---
 
-Most apps only need the package for their platform. It is built from smaller packages, and each knows only about the ones below it.
+Most apps only need the package of a style or of a single component. It is built from smaller packages, and each knows only about the ones below it.
 
 | Package | What it does |
 | --- | --- |
-| `@monok-ui/react`, `vue`, `angular` | Thin adapters: they render parts and pass events on |
-| `@monok-ui/react-native` | The same for native views |
-| `@monok-ui/dom` | Overlays, positioning, focus and keyboard handling for every web adapter |
+| `@monok-ui/sculpted-solid`, `@monok-ui/liquid-glass` | A style: its components for every platform, with colors, corners and motion |
+| `@monok-ui/adapters` | Connects the shared behavior to React, Vue, Angular and React Native |
+| `@monok-ui/dom` | Overlays, positioning, focus and keyboard handling in the browser |
 | `@monok-ui/core` | State and behavior, without any browser or framework code |
-| `@monok-ui/design-sculpted-solid` | Colors, corners, shadows and component styles |
 
 ## Why behavior is separate
 
-Which item a menu highlights next has nothing to do with React or Vue. It lives in `core` as a [state machine](/advanced/state-machines/), and every [platform](/start/platforms/) uses that one. What a key press means in a browser lives in `dom`, once, for all web adapters. A bug fixed there is fixed everywhere.
+Which item a menu highlights next has nothing to do with React or Vue. It lives in `core` as a [state machine](/advanced/state-machines/), and every [platform](/start/platforms/) uses that one. What a key press means in a browser lives in `dom`, once, for all styles and web platforms. A bug fixed there is fixed everywhere.
 
 ## How overlays share a page
 
@@ -24,12 +23,8 @@ Popups, dialogs and tooltips register with one manager per page. It decides whic
 
 ## What gets listed
 
-A component appears on this site only when it passes these checks:
+A component appears on this site only when:
 
-- it installs and builds in an app,
-- its demo here is the real component,
-- its behavior is tested in a real browser on every platform that has it,
-- an automated accessibility check finds no problems, in light and dark,
-- the example for each platform compiles with that platform's own compiler.
-
-The repository contains many more components. They have not passed, so they are not listed.
+- its example here is the real component,
+- the example for each platform compiles with that platform's own compiler,
+- an automated accessibility check finds no problems on its page, in light and dark.

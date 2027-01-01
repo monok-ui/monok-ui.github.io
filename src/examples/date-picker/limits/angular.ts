@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkDatePickerComponent } from '@monok-ui/angular';
+import { DatePicker } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkDatePickerComponent],
+  imports: [DatePicker],
   template: `
-    <mk-date-picker
+    <mk-solid-date-picker
       label="Delivery"
       placeholder="Choose a weekday"
       min="2027-01-04"

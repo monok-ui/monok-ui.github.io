@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Chip } from '@monok-ui/react-native';
+import { Button, Chip } from '@monok-ui/sculpted-solid/react-native';
 
 const initialTopics = ['Design', 'Motion', 'Layout'];
 

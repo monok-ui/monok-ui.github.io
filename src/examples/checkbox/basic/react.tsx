@@ -1,4 +1,4 @@
-import { Checkbox } from '@monok-ui/react';
+import { Checkbox } from '@monok-ui/sculpted-solid/react';
 
 export default function CheckboxBasic() {
   return (

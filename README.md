@@ -11,8 +11,6 @@ cd ../monok-ui && pnpm install && pnpm run build
 cd ../monok-ui-docs && pnpm install && pnpm run dev
 ```
 
-Only the home page works at the moment, with `pnpm exec astro dev` instead of the last command. See [AGENTS.md](AGENTS.md#checks).
-
 ## Where things are
 
 | Folder | Contents |
@@ -29,7 +27,7 @@ Only the home page works at the moment, with `pnpm exec astro dev` instead of th
 ## Add a component
 
 1. Add it to `src/lib/site.ts`, `src/components/Gallery.tsx` and `scripts/lib/targets.ts`.
-2. Write its examples in `src/examples`, one file per platform. The first one is called `basic`.
+2. Write its examples in `src/examples`, one file per platform, with Sculpted Solid. The Liquid Glass version is generated. The first one is called `basic`.
 3. Write its page in `src/pages/market`. It starts with the basic example, and has a props table and a section on keyboard or accessibility.
 
 `pnpm run check` finds what is missing.

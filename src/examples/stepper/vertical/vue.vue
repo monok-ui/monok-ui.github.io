@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkStepper } from '@monok-ui/vue';
+import { Stepper } from '@monok-ui/sculpted-solid/vue';
 
 const steps = [
   { id: 'packed', label: 'Packed', description: 'Monday, 9:40' },
@@ -9,5 +9,5 @@ const steps = [
 </script>
 
 <template>
-  <MkStepper aria-label="Delivery" orientation="vertical" :current="1" :steps="steps" />
+  <Stepper aria-label="Delivery" orientation="vertical" :current="1" :steps="steps" />
 </template>

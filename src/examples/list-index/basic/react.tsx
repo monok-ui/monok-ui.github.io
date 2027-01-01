@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ListIndex } from '@monok-ui/react';
+import { ListIndex } from '@monok-ui/sculpted-solid/react';
 
 const sections = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((letter) => ({
   id: letter.toLowerCase(),

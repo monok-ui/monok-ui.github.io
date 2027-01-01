@@ -1,4 +1,4 @@
-import { Breadcrumb } from '@monok-ui/react';
+import { Breadcrumb } from '@monok-ui/sculpted-solid/react';
 
 export default function BreadcrumbLong() {
   return (

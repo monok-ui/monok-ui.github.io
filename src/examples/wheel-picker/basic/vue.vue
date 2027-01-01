@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkWheelPicker, type WheelColumn, type WheelValue } from '@monok-ui/vue';
+import { type WheelColumn, WheelPicker, type WheelValue } from '@monok-ui/sculpted-solid/vue';
 
 const columns: WheelColumn[] = [
   {
@@ -20,5 +20,5 @@ const value = ref<WheelValue>({ hours: '1', minutes: '30' });
 </script>
 
 <template>
-  <MkWheelPicker v-model="value" aria-label="Duration" :columns="columns" />
+  <WheelPicker v-model="value" aria-label="Duration" :columns="columns" />
 </template>

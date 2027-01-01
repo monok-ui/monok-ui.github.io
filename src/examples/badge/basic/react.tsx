@@ -1,4 +1,4 @@
-import { Badge } from '@monok-ui/react';
+import { Badge } from '@monok-ui/sculpted-solid/react';
 
 export default function BadgeBasic() {
   return (

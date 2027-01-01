@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { MkCheckbox } from '@monok-ui/vue';
+import { Checkbox } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
-  <MkCheckbox
+  <Checkbox
     name="updates"
     label="Email me product updates"
     description="About once a month."

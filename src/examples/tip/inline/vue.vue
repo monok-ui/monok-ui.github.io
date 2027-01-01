@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkTip } from '@monok-ui/vue';
+import { Button, Tip } from '@monok-ui/sculpted-solid/vue';
 
 const open = ref(true);
 const actions = [{ id: 'dismiss', label: 'Dismiss', onSelect: () => (open.value = false) }];
@@ -8,7 +8,7 @@ const actions = [{ id: 'dismiss', label: 'Dismiss', onSelect: () => (open.value 
 
 <template>
   <div v-if="open" style="max-width: 280px">
-    <MkTip
+    <Tip
       v-model:open="open"
       inline
       title="Pin frequent lists"
@@ -20,7 +20,7 @@ const actions = [{ id: 'dismiss', label: 'Dismiss', onSelect: () => (open.value 
           <path d="M10 2.5v3m0 9v3M2.5 10h3m9 0h3m-2.8-5.2-2.1 2.1M7.4 12.6l-2.1 2.1m0-9.9 2.1 2.1m5.2 5.2 2.1 2.1" />
         </svg>
       </template>
-    </MkTip>
+    </Tip>
   </div>
-  <MkButton v-else variant="surface" @click="open = true">Show tip again</MkButton>
+  <Button v-else variant="surface" @click="open = true">Show tip again</Button>
 </template>

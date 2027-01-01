@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { MkButton } from '@monok-ui/vue';
+import { Button } from '@monok-ui/sculpted-solid/vue';
 </script>
 
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 12px">
-    <MkButton>Publish</MkButton>
-    <MkButton variant="ink">Invite</MkButton>
-    <MkButton variant="surface">Preview</MkButton>
-    <MkButton variant="ghost">Discard</MkButton>
-    <MkButton variant="danger">Delete</MkButton>
+    <Button>Publish</Button>
+    <Button variant="ink">Invite</Button>
+    <Button variant="surface">Preview</Button>
+    <Button variant="ghost">Discard</Button>
+    <Button variant="danger">Delete</Button>
   </div>
 </template>

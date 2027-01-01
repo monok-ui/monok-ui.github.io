@@ -21,7 +21,7 @@ export interface ApiTable {
 }
 
 export interface Api {
-  /** How the platform writes it: `Select`, `MkSelect`, `mk-select`. */
+  /** How the platform writes it: `Select`, `mk-solid-select`. */
   name: string;
   tables: ApiTable[];
 }
@@ -33,7 +33,8 @@ interface Drafted {
 }
 
 const library = path.resolve(import.meta.dirname, '../../../monok-ui');
-const packages = path.join(library, 'packages');
+/** Examples and tables show the components of this style. */
+const style = path.join(library, 'styles/sculpted-solid');
 
 const options: ts.CompilerOptions = {
   jsx: ts.JsxEmit.ReactJSX,
@@ -50,9 +51,8 @@ function createHost(): ts.CompilerHost {
   return ts.createCompilerHost(options);
 }
 
-const inPackage = (name: string, ...rest: string[]) => path.join(packages, name, ...rest).replaceAll('\\', '/');
-const resolveInPackage = (name: string, file: string) => (path.isAbsolute(file) ? file.replaceAll('\\', '/') : inPackage(name, file));
-/** A file in the platform's own package, or `../../<package>/src/...` for a type it shares. */
+/** A file in the folder of a platform, or an absolute path for what lives elsewhere. */
+const resolveInPackage = (folder: string, file: string) => (path.isAbsolute(file) ? file : path.join(style, 'src', folder, file)).replaceAll('\\', '/');
 
 // ---------------------------------------------------------------------------------------------
 // Reading types
@@ -458,10 +458,10 @@ export interface Target {
 export function openSources(targets: Target[]): void {
   const roots = new Set<string>();
   for (const target of targets) {
-    roots.add(resolveInPackage('react/src', target.react.file));
-    if (target.vue) roots.add(resolveInPackage('vue/src', target.vue.file));
-    if (target.angular) roots.add(resolveInPackage('angular/src', target.angular.file));
-    if (target['react-native']) roots.add(resolveInPackage('react-native/src', target['react-native'].file));
+    roots.add(resolveInPackage('react', target.react.file));
+    if (target.vue) roots.add(resolveInPackage('vue', target.vue.file));
+    if (target.angular) roots.add(resolveInPackage('angular', target.angular.file));
+    if (target['react-native']) roots.add(resolveInPackage('react-native', target['react-native'].file));
   }
   program = ts.createProgram([...roots], options, createHost());
   checker = program.getTypeChecker();
@@ -481,12 +481,12 @@ export function readApi(target: Target, platform: string): Api | null {
   switch (platform) {
     case 'react': {
       const { file, name = target.name, component } = target.react;
-      return { name: component ?? name, tables: isType(readInterface(resolveInPackage('react/src', file), name, component), 'Props') };
+      return { name: component ?? name, tables: isType(readInterface(resolveInPackage('react', file), name, component), 'Props') };
     }
     case 'react-native': {
       const at = target['react-native'];
       if (!at) return null;
-      const file = resolveInPackage('react-native/src', at.file);
+      const file = resolveInPackage('react-native', at.file);
       const inline = at.component !== undefined && at.name === at.component;
       return {
         name: at.component ?? at.name,
@@ -496,7 +496,7 @@ export function readApi(target: Target, platform: string): Api | null {
     case 'vue': {
       const at = target.vue;
       if (!at) return null;
-      const file = resolveInPackage('vue/src', at.file);
+      const file = resolveInPackage('vue', at.file);
       if (!isProps) return { name: at.name, tables: isType(readInterface(file, at.name), 'Props') };
       const { props, events, slots } = readVue(file, at.name);
       const comment = componentComment(source(file), at.name);
@@ -512,7 +512,7 @@ export function readApi(target: Target, platform: string): Api | null {
     case 'angular': {
       const at = target.angular;
       if (!at) return null;
-      const file = resolveInPackage('angular/src', at.file);
+      const file = resolveInPackage('angular', at.file);
       if (!isProps) return { name: at.name, tables: isType(readInterface(file, at.name), 'Props') };
       const { props, events } = readAngular(file, at.name);
       const node = angularClass(file, at.name);
@@ -531,7 +531,7 @@ export function readApi(target: Target, platform: string): Api | null {
   }
 }
 
-/** The comment above `export const MkSelect = defineComponent(...)`. */
+/** The comment above `export const Select = defineComponent(...)`. */
 function componentComment(file: ts.SourceFile, name: string): string {
   const statement = file.statements.find(
     (it) => ts.isVariableStatement(it) && it.declarationList.declarations.some((one) => one.name.getText() === name)

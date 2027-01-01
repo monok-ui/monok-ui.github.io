@@ -1,37 +1,30 @@
 import { Component } from '@angular/core';
-import {
-  MkButtonComponent,
-  MkCheckboxComponent,
-  MkSelectComponent,
-  MkSheetComponent,
-  MkSlotDirective,
-  MkTriggerDirective,
-} from '@monok-ui/angular';
+import { Button, Checkbox, Select, Sheet, SlotDirective, TriggerDirective } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
   imports: [
-    MkButtonComponent,
-    MkCheckboxComponent,
-    MkSelectComponent,
-    MkSheetComponent,
-    MkSlotDirective,
-    MkTriggerDirective,
+    Button,
+    Checkbox,
+    Select,
+    Sheet,
+    SlotDirective,
+    TriggerDirective,
   ],
   template: `
-    <mk-sheet title="Filter tasks" side="end">
-      <mk-button mkTrigger variant="surface">Filters</mk-button>
-      <ng-template mkSlot="content">
+    <mk-solid-sheet title="Filter tasks" side="end">
+      <mk-solid-button mkSolidTrigger variant="surface">Filters</mk-solid-button>
+      <ng-template mkSolidSlot="content">
         <div style="display: grid; gap: 20px; margin-block-start: 16px">
-          <mk-select label="Status" [items]="statuses" defaultValue="open" />
-          <mk-checkbox label="Only tasks assigned to me" />
+          <mk-solid-select label="Status" [items]="statuses" defaultValue="open" />
+          <mk-solid-checkbox label="Only tasks assigned to me" />
         </div>
       </ng-template>
-      <ng-template mkSlot="footer" let-close="close">
-        <mk-button (click)="close()">Show tasks</mk-button>
+      <ng-template mkSolidSlot="footer" let-close="close">
+        <mk-solid-button (click)="close()">Show tasks</mk-solid-button>
       </ng-template>
-    </mk-sheet>
+    </mk-solid-sheet>
   `,
 })
 export class ExampleComponent {

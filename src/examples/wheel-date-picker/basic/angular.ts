@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { MkWheelDatePickerComponent } from '@monok-ui/angular';
+import { WheelDatePicker } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkWheelDatePickerComponent],
-  template: `<mk-wheel-date-picker aria-label="Arrival date" mode="date" [(value)]="value" />`,
+  imports: [WheelDatePicker],
+  template: `<mk-solid-wheel-date-picker aria-label="Arrival date" mode="date" [(value)]="value" />`,
 })
 export class ExampleComponent {
   value = '2027-01-15';

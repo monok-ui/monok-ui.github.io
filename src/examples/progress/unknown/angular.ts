@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkProgressComponent } from '@monok-ui/angular';
+import { Progress } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkProgressComponent],
+  imports: [Progress],
   template: `
-    <mk-progress label="Looking for updates" />
+    <mk-solid-progress label="Looking for updates" />
   `,
 })
 export class ExampleComponent {}

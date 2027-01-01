@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, CommandPalette } from '@monok-ui/react';
+import { Button, CommandPalette } from '@monok-ui/sculpted-solid/react';
 
 const commands = [
   { id: 'new-task', label: 'New task', group: 'Create', shortcut: 'N' },

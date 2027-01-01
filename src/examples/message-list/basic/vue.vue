@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkAvatar, MkMessage, MkMessageBar, MkMessageList } from '@monok-ui/vue';
+import { Avatar, Message, MessageBar, MessageList } from '@monok-ui/sculpted-solid/vue';
 
 interface Entry {
   id: number;
@@ -24,8 +24,8 @@ const send = (text: string) => {
 
 <template>
   <div style="display: grid; gap: 10px; max-width: 280px; width: 100%">
-    <MkMessageList aria-label="Project chat" style="height: 280px; overflow-y: auto">
-      <MkMessage
+    <MessageList aria-label="Project chat" style="height: 280px; overflow-y: auto">
+      <Message
         v-for="entry in entries"
         :key="entry.id"
         :from="entry.from"
@@ -33,10 +33,10 @@ const send = (text: string) => {
         :time="entry.time"
         :status="entry.status"
       >
-        <template v-if="entry.from === 'other'" #avatar><MkAvatar name="Ada" size="sm" /></template>
+        <template v-if="entry.from === 'other'" #avatar><Avatar name="Ada" size="sm" /></template>
         {{ entry.text }}
-      </MkMessage>
-    </MkMessageList>
-    <MkMessageBar v-model="draft" @send="send" />
+      </Message>
+    </MessageList>
+    <MessageBar v-model="draft" @send="send" />
   </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkSelect } from '@monok-ui/vue';
+import { Button, Select } from '@monok-ui/sculpted-solid/vue';
 
 const plans = [
   { value: 'monthly', label: 'Monthly' },
@@ -15,7 +15,7 @@ const submit = () => {
 
 <template>
   <div style="display: grid; gap: 16px; justify-items: start">
-    <MkSelect
+    <Select
       v-model="plan"
       style="width: 100%"
       label="Billing"
@@ -24,6 +24,6 @@ const submit = () => {
       :error="error"
       @change="error = ''"
     />
-    <MkButton @click="submit">Continue</MkButton>
+    <Button @click="submit">Continue</Button>
   </div>
 </template>

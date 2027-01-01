@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkSelect } from '@monok-ui/vue';
+import { Select } from '@monok-ui/sculpted-solid/vue';
 
 const statuses = [
   { value: 'online', label: 'Online', description: 'Everyone can reach you' },
@@ -10,12 +10,12 @@ const colors: Record<string, string> = { online: '#24b45a', busy: '#d97706', awa
 </script>
 
 <template>
-  <MkSelect label="Status" :items="statuses" default-value="online">
+  <Select label="Status" :items="statuses" default-value="online">
     <template #icon="{ item }">
       <span
         aria-hidden="true"
         :style="{ width: '10px', height: '10px', borderRadius: '10px', background: colors[item.value] }"
       />
     </template>
-  </MkSelect>
+  </Select>
 </template>

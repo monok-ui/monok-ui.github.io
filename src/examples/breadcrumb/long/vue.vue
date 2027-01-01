@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkBreadcrumb } from '@monok-ui/vue';
+import { Breadcrumb } from '@monok-ui/sculpted-solid/vue';
 
 const items = [
   { label: 'Files', href: '/' },
@@ -11,5 +11,5 @@ const items = [
 </script>
 
 <template>
-  <MkBreadcrumb aria-label="Folder" :max-items="3" :items="items" />
+  <Breadcrumb aria-label="Folder" :max-items="3" :items="items" />
 </template>

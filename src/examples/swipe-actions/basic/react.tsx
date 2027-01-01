@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SwipeActions } from '@monok-ui/react';
+import { SwipeActions } from '@monok-ui/sculpted-solid/react';
 
 export default function SwipeActionsBasic() {
   const [last, setLast] = useState('Swipe the row left or right');

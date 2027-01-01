@@ -1,4 +1,4 @@
-import { Tabs } from '@monok-ui/react';
+import { Tabs } from '@monok-ui/sculpted-solid/react';
 
 export default function TabsBasic() {
   return (

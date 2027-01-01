@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { ReorderList, useMonokNative } from '@monok-ui/react-native';
+import { ReorderList, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 const items = [
   { id: 'coffee', label: 'Make coffee', description: '07:30' },

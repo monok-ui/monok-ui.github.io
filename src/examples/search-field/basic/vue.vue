@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { MkSearchField } from '@monok-ui/vue';
+import { SearchField } from '@monok-ui/sculpted-solid/vue';
 
 const cities = ['Lisbon', 'London', 'Lyon', 'Lima'];
 const query = ref('');
@@ -12,7 +12,7 @@ const matches = computed(() =>
 
 <template>
   <div style="display: grid; gap: 12px; width: 100%">
-    <MkSearchField
+    <SearchField
       v-model="query"
       cancelable
       placeholder="Search cities"

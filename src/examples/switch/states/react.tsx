@@ -1,4 +1,4 @@
-import { Switch } from '@monok-ui/react';
+import { Switch } from '@monok-ui/sculpted-solid/react';
 
 export default function SwitchStates() {
   return (

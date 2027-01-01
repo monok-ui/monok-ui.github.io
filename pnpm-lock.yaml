@@ -44,21 +44,12 @@ importers:
       '@fontsource/commit-mono':
         specifier: ^6.0.0
         version: 6.0.0
-      '@monok-ui/angular':
-        specifier: link:../monok-ui/packages/angular
-        version: link:../monok-ui/packages/angular
+      '@monok-ui/adapters':
+        specifier: link:../monok-ui/packages/adapters
+        version: link:../monok-ui/packages/adapters
       '@monok-ui/core':
         specifier: link:../monok-ui/packages/core
         version: link:../monok-ui/packages/core
-      '@monok-ui/design-liquid-glass':
-        specifier: link:../monok-ui/design-packs/liquid-glass
-        version: link:../monok-ui/design-packs/liquid-glass
-      '@monok-ui/design-nocturne':
-        specifier: link:../monok-ui/design-packs/nocturne
-        version: link:../monok-ui/design-packs/nocturne
-      '@monok-ui/design-sculpted-solid':
-        specifier: link:../monok-ui/design-packs/sculpted-solid
-        version: link:../monok-ui/design-packs/sculpted-solid
       '@monok-ui/glow-tile':
         specifier: link:../monok-ui/components/glow-tile
         version: link:../monok-ui/components/glow-tile
@@ -68,21 +59,12 @@ importers:
       '@monok-ui/player-card':
         specifier: link:../monok-ui/components/player-card
         version: link:../monok-ui/components/player-card
-      '@monok-ui/react':
-        specifier: link:../monok-ui/packages/react
-        version: link:../monok-ui/packages/react
-      '@monok-ui/react-native':
-        specifier: link:../monok-ui/packages/react-native
-        version: link:../monok-ui/packages/react-native
       '@monok-ui/sculpted-solid':
         specifier: link:../monok-ui/styles/sculpted-solid
         version: link:../monok-ui/styles/sculpted-solid
       '@monok-ui/track-list':
         specifier: link:../monok-ui/components/track-list
         version: link:../monok-ui/components/track-list
-      '@monok-ui/vue':
-        specifier: link:../monok-ui/packages/vue
-        version: link:../monok-ui/packages/vue
       '@monok-ui/waveform':
         specifier: link:../monok-ui/components/waveform
         version: link:../monok-ui/components/waveform

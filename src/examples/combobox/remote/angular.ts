@@ -1,10 +1,10 @@
 import { Component, effect, signal } from '@angular/core';
-import { MkComboboxComponent, type MkComboboxItem } from '@monok-ui/angular';
+import { Combobox, type ComboboxItem } from '@monok-ui/sculpted-solid/angular';
 
 const people = ['Amara Obi', 'Bruno Costa', 'Chen Wei', 'Dana Levi', 'Elif Kaya', 'Farah Aziz'];
 
 /** Stands in for a request to your server. */
-async function searchPeople(text: string): Promise<MkComboboxItem[]> {
+async function searchPeople(text: string): Promise<ComboboxItem[]> {
   await new Promise((resolve) => setTimeout(resolve, 350));
   return people
     .filter((name) => name.toLowerCase().includes(text.toLowerCase()))
@@ -14,9 +14,9 @@ async function searchPeople(text: string): Promise<MkComboboxItem[]> {
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkComboboxComponent],
+  imports: [Combobox],
   template: `
-    <mk-combobox
+    <mk-solid-combobox
       label="Assignee"
       [items]="items()"
       [inputValue]="text()"
@@ -27,7 +27,7 @@ async function searchPeople(text: string): Promise<MkComboboxItem[]> {
 })
 export class ExampleComponent {
   readonly text = signal('');
-  readonly items = signal<MkComboboxItem[]>([]);
+  readonly items = signal<ComboboxItem[]>([]);
   readonly loading = signal(true);
 
   constructor() {

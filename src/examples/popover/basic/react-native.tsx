@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Input, Popover } from '@monok-ui/react-native';
+import { Button, Input, Popover } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [name, setName] = useState('Untitled');

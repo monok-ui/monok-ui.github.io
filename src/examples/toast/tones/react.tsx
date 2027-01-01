@@ -1,4 +1,4 @@
-import { Button, toast } from '@monok-ui/react';
+import { Button, toast } from '@monok-ui/sculpted-solid/react';
 
 export default function ToastTones() {
   return (

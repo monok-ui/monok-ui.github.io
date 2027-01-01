@@ -1,42 +1,17 @@
 ---
 layout: ../../layouts/Doc.astro
-title: Languages and RTL
+title: Text and RTL
 description: Translate the built-in text and support right-to-left layouts.
 ---
 
 import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
-import Props from '../../components/Props.astro';
 
-## Built-in languages
+## Built-in text
 
-The components carry a few words of their own, such as placeholders and the names of close buttons. They are in English until you choose another language. Simplified Chinese and Arabic are included.
+The components carry a few words of their own, such as placeholders and the names of close buttons. They are in English. Pass `messages` to `Theme` to translate them or to change the wording. Text you leave out stays in English.
 
-<Only on="react vue">
-
-`MonokI18nProvider` sets the language of everything inside it.
-
-</Only>
-
-<Only on="angular">
-
-`provideMonokI18n` sets the language of a component and everything inside it. For the whole app, put it in the providers of `bootstrapApplication`. To change it while the app runs, set a new translator on `MONOK_I18N`.
-
-</Only>
-
-<Only on="react-native">
-
-`locale` on the provider sets the language of everything inside it.
-
-</Only>
-
-<Example of="languages/picker" tall />
-
-## Add your own
-
-Pass `messages` for any other language, or to change the wording. Text you leave out stays in English.
-
-<Example of="languages/messages" code />
+<Example of="languages/messages" tall />
 
 Labels, options and errors are always yours, so they are not part of this.
 
@@ -54,10 +29,18 @@ The components follow `I18nManager`, so they mirror when the app runs right to l
 
 </Only>
 
-<Only on="react vue">
+<Only on="react vue angular">
 
-## Props
+## Dates and numbers
 
-<Props of="MonokI18nProviderProps" />
+Month names, weekdays and numbers are in American English. Only WheelDatePicker takes a `locale` of its own.
+
+</Only>
+
+<Only on="react-native">
+
+## Dates and numbers
+
+`locale` on `Theme` sets the language of month names, weekdays and numbers. English, Simplified Chinese and Arabic also bring their own built-in text.
 
 </Only>

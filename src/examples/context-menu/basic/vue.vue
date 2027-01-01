@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkCard, MkContextMenu, type VueMenuEntry } from '@monok-ui/vue';
+import { Card, ContextMenu, type VueMenuEntry } from '@monok-ui/sculpted-solid/vue';
 
 const last = ref('nothing yet');
 const items: VueMenuEntry[] = [
@@ -12,9 +12,9 @@ const items: VueMenuEntry[] = [
 </script>
 
 <template>
-  <MkContextMenu :items="items" @select="last = $event.label">
-    <MkCard title="Budget 2027" description="Right-click this card" :heading-level="2">
+  <ContextMenu :items="items" @select="last = $event.label">
+    <Card title="Budget 2027" description="Right-click this card" :heading-level="2">
       Last action: {{ last }}
-    </MkCard>
-  </MkContextMenu>
+    </Card>
+  </ContextMenu>
 </template>

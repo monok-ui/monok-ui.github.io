@@ -10,7 +10,7 @@ import Swatches from '../../components/Swatches.astro';
 
 <Only on="react-native">
 
-React Native has no CSS variables. `useMonokNative()` returns the same values as `tokens`, for your own views. To change them, pass your own design to the provider.
+React Native has no CSS variables. `useMonokNative()` returns the same values as `tokens`, for your own views. To change them, pass your own `design` to `Theme`.
 
 </Only>
 
@@ -18,17 +18,17 @@ React Native has no CSS variables. `useMonokNative()` returns the same values as
 
 ## Override a token
 
-Set the variable on the same attribute the theme uses. Your rule wins because the library keeps its own styles in a cascade layer.
+Set the variable on `.mk-solid`, the class that every component of Sculpted Solid carries. Your rule wins because the library keeps its own styles in a cascade layer. In Liquid Glass, both start with `mk-glass`.
 
 <Shell file="theming-tokens.css" />
 
-If you support dark mode, add a second rule for `[data-mk-design="solid"][data-mk-mode="dark"]`. Keep text at a contrast of 4.5 to 1 or more.
+If you support dark mode, repeat the rule inside `@media (prefers-color-scheme: dark)`, and for `.mk-solid[data-mode="dark"]` if you set `mode` yourself. Keep text at a contrast of 4.5 to 1 or more.
 
 </Only>
 
 ## Colors
 
-These follow the light or dark setting of this site.
+The colors of Sculpted Solid. They follow the light or dark setting of this site.
 
 <Swatches />
 
@@ -51,6 +51,6 @@ Every component accepts <code data-only="react">className</code><code data-only=
 
 <Only on="react-native">
 
-Most layout components accept `style`. The others take their look from the design of the provider.
+Most layout components accept `style`. The others take their look from `Theme`.
 
 </Only>

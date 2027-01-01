@@ -1,5 +1,20 @@
 import type * as React from 'react';
-import {
+import * as glass from '@monok-ui/liquid-glass/react';
+import * as solid from '@monok-ui/sculpted-solid/react';
+import { GlowTile } from '@monok-ui/glow-tile/react';
+import { PlayerCard } from '@monok-ui/player-card/react';
+import { TrackList } from '@monok-ui/track-list/react';
+import { Waveform } from '@monok-ui/waveform/react';
+
+import type { DesignStyle } from '../lib/designs';
+
+const cities = ['Lisbon', 'Lagos', 'Lima', 'London'].map((city) => ({ value: city, label: city }));
+const samplePeaks = [0.39, 0.34, 0.29, 0.44, 0.46, 0.43, 0.49, 0.74, 0.64, 0.53, 0.57, 0.45, 0.39, 1, 0.88, 0.75, 0.72, 0.45, 0.5, 0.8, 0.87, 0.71, 0.65, 0.47, 0.79, 0.66, 0.55, 0.89, 0.85, 0.76];
+
+type Previews = Record<string, () => React.ReactElement>;
+
+/** One small scene per component, in the style whose components are passed. */
+const makePreviews = ({
   Accordion,
   ActionSheet,
   Alert,
@@ -66,18 +81,7 @@ import {
   WheelDatePicker,
   WheelPicker,
   toast,
-} from '@monok-ui/react';
-import { GlowTile } from '@monok-ui/glow-tile/react';
-import { PlayerCard } from '@monok-ui/player-card/react';
-import { TrackList } from '@monok-ui/track-list/react';
-import { Waveform } from '@monok-ui/waveform/react';
-
-import { DesignStage } from '../runtime/stage';
-
-const cities = ['Lisbon', 'Lagos', 'Lima', 'London'].map((city) => ({ value: city, label: city }));
-const samplePeaks = [0.39, 0.34, 0.29, 0.44, 0.46, 0.43, 0.49, 0.74, 0.64, 0.53, 0.57, 0.45, 0.39, 1, 0.88, 0.75, 0.72, 0.45, 0.5, 0.8, 0.87, 0.71, 0.65, 0.47, 0.79, 0.66, 0.55, 0.89, 0.85, 0.76];
-
-const previews: Record<string, () => React.ReactElement> = {
+}: typeof solid): Previews => ({
   button: () => <Button>Save changes</Button>,
   input: () => (
     <div className="stack">
@@ -534,14 +538,13 @@ const previews: Record<string, () => React.ReactElement> = {
       </GlowTile>
     </div>
   ),
-};
+});
 
-export default function GalleryPreview({ slug }: { slug: string }) {
-  const Preview = previews[slug];
+const previews: Record<DesignStyle['id'], Previews> = { solid: makePreviews(solid), glass: makePreviews(glass as unknown as typeof solid) };
+
+export default function GalleryPreview({ slug, design }: { slug: string; design: DesignStyle['id'] }) {
+  const Preview = previews[design][slug];
   if (!Preview) throw new Error(`No preview for ${slug}`);
-  return (
-    <DesignStage slug={slug}>
-      <Preview />
-    </DesignStage>
-  );
+  // The key starts the scene afresh in the other style.
+  return <Preview key={design} />;
 }

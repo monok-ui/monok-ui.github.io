@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ToggleGroup } from '@monok-ui/react-native';
+import { ToggleGroup } from '@monok-ui/sculpted-solid/react-native';
 
 const views = [
   { value: 'list', label: 'List' },

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkAccordionComponent } from '@monok-ui/angular';
+import { Accordion } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkAccordionComponent],
+  imports: [Accordion],
   template: `
-    <mk-accordion [headingLevel]="2" [defaultValue]="['shipping']" [items]="items" />
+    <mk-solid-accordion [headingLevel]="2" [defaultValue]="['shipping']" [items]="items" />
   `,
 })
 export class ExampleComponent {

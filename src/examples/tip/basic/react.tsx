@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Tip } from '@monok-ui/react';
+import { Button, Tip } from '@monok-ui/sculpted-solid/react';
 
 const boltIcon = (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

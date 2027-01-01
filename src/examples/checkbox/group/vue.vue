@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { MkCheckbox } from '@monok-ui/vue';
+import { Checkbox } from '@monok-ui/sculpted-solid/vue';
 
 const files = ['Contract.pdf', 'Budget.xlsx', 'Notes.md'];
 const chosen = ref(['Budget.xlsx']);
@@ -18,9 +18,9 @@ const toggle = (file: string, checked: boolean) => {
 
 <template>
   <fieldset style="display: grid; gap: 16px; border: 0; margin: 0; padding: 0">
-    <MkCheckbox label="All files" :model-value="all" @change="toggleAll" />
+    <Checkbox label="All files" :model-value="all" @change="toggleAll" />
     <div style="display: grid; gap: 16px; padding-inline-start: 30px">
-      <MkCheckbox
+      <Checkbox
         v-for="file in files"
         :key="file"
         :label="file"

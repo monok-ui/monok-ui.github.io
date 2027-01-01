@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkCombobox } from '@monok-ui/vue';
+import { Combobox } from '@monok-ui/sculpted-solid/vue';
 
 const country = ref('');
 const countries = [
@@ -17,7 +17,7 @@ const countries = [
 </script>
 
 <template>
-  <MkCombobox
+  <Combobox
     v-model="country"
     label="Country"
     placeholder="Type to search"

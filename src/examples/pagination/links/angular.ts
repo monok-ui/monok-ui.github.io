@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkPaginationComponent } from '@monok-ui/angular';
+import { Pagination } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkPaginationComponent],
+  imports: [Pagination],
   template: `
-    <mk-pagination aria-label="Articles" [totalItems]="48" [getHref]="pageHref" />
+    <mk-solid-pagination aria-label="Articles" [totalItems]="48" [getHref]="pageHref" />
   `,
 })
 export class ExampleComponent {

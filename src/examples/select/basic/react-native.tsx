@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Select } from '@monok-ui/react-native';
+import { Select } from '@monok-ui/sculpted-solid/react-native';
 
 const roles = [
   { value: 'viewer', label: 'Viewer' },

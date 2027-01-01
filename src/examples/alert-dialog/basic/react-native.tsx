@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertDialog, Button } from '@monok-ui/react-native';
+import { AlertDialog, Button } from '@monok-ui/sculpted-solid/react-native';
 
 export default function Example() {
   const [deleted, setDeleted] = useState(false);

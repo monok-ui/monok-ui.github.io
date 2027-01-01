@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { Button, MonokNativeProvider, Select } from '@monok-ui/react-native';
+import { Button, Select, Theme } from '@monok-ui/sculpted-solid/react-native';
 
 const sizes = [
   { value: 'small', label: 'Small' },
@@ -12,7 +12,7 @@ export default function Example() {
   const [orders, setOrders] = useState(0);
 
   return (
-    <MonokNativeProvider>
+    <Theme>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
         <View style={{ gap: 16, width: 240 }}>
           <Select label="Coffee" items={sizes} value={size} onValueChange={setSize} />
@@ -20,6 +20,6 @@ export default function Example() {
           <Text aria-live="polite" style={{ color: 'black' }}>Orders: {orders}</Text>
         </View>
       </View>
-    </MonokNativeProvider>
+    </Theme>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, MonokProvider, Select } from '@monok-ui/react';
-import '@monok-ui/react/styles.css';
+import { Button, Select } from '@monok-ui/sculpted-solid/react';
+import '@monok-ui/sculpted-solid/styles.css';
 
 const sizes = [
   { value: 'small', label: 'Small' },
@@ -12,12 +12,10 @@ export default function App() {
   const [orders, setOrders] = useState(0);
 
   return (
-    <MonokProvider style={{ background: 'white', color: 'black', padding: 24, borderRadius: 16 }}>
-      <div style={{ display: 'grid', gap: 16, width: 240 }}>
-        <Select label="Coffee" items={sizes} value={size} onValueChange={setSize} />
-        <Button onClick={() => setOrders(orders + 1)}>Order {size}</Button>
-        <span role="status">Orders: {orders}</span>
-      </div>
-    </MonokProvider>
+    <div style={{ display: 'grid', gap: 16, width: 240 }}>
+      <Select label="Coffee" items={sizes} value={size} onValueChange={setSize} />
+      <Button onClick={() => setOrders(orders + 1)}>Order {size}</Button>
+      <span role="status">Orders: {orders}</span>
+    </div>
   );
 }

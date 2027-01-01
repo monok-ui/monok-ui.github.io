@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkStepperComponent } from '@monok-ui/angular';
+import { Stepper } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkStepperComponent],
+  imports: [Stepper],
   template: `
-    <mk-stepper aria-label="Delivery" orientation="vertical" [current]="1" [steps]="steps" />
+    <mk-solid-stepper aria-label="Delivery" orientation="vertical" [current]="1" [steps]="steps" />
   `,
 })
 export class ExampleComponent {

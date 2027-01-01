@@ -1,5 +1,3 @@
-import { designsForComponent, type DesignStyle } from './designs.ts';
-
 export const categories = {
   forms: 'Forms & Inputs',
   overlays: 'Overlays & Menus',
@@ -22,9 +20,7 @@ export interface ComponentEntry {
   category: ComponentCategory;
   /** Ids of the platforms that have it. */
   platforms: string[];
-  /** Ids of the design packs that style it. */
-  designs: DesignStyle['id'][];
-  /** True when the component ships its own look and ignores the style switcher. */
+  /** True when the component is a package of its own and belongs to no style. */
   standalone?: boolean;
 }
 
@@ -33,7 +29,7 @@ const native = [...web, 'react-native'];
 const apps = native;
 
 /** The listed components in the Market. Without `platforms`, every app platform has it. */
-const list: Array<Omit<ComponentEntry, 'platforms' | 'designs'> & { platforms?: string[] }> = [
+const list: Array<Omit<ComponentEntry, 'platforms'> & { platforms?: string[] }> = [
   { slug: 'button', name: 'Button', category: 'actions', summary: 'Runs an action, and shows progress while it runs.' },
   { slug: 'input', name: 'Input', category: 'forms', summary: 'One line of text with a label, help and error text.' },
   { slug: 'textarea', name: 'Textarea', category: 'forms', summary: 'Several lines of text with a label, help and error text.' },
@@ -105,7 +101,6 @@ const list: Array<Omit<ComponentEntry, 'platforms' | 'designs'> & { platforms?: 
 export const components: ComponentEntry[] = list.map(({ platforms = apps, ...entry }) => ({
   ...entry,
   platforms,
-  designs: designsForComponent(entry.slug),
 }));
 
 export interface NavItem {
@@ -113,8 +108,6 @@ export interface NavItem {
   href: string;
   /** Ids of the platforms the page is about. Without it, all of them. */
   platforms?: string[];
-  /** Ids of the design packs that style this component. Without it, all of them. */
-  designs?: string[];
 }
 
 export interface Section {
@@ -131,7 +124,7 @@ export const sections: Section[] = [
       { title: 'Get started', href: '/start/' },
       { title: 'Platforms', href: '/start/platforms/' },
       { title: 'Build a form', href: '/start/forms/' },
-      { title: 'Languages and RTL', href: '/start/languages/' },
+      { title: 'Text and RTL', href: '/start/languages/' },
     ],
   },
   {
@@ -139,11 +132,10 @@ export const sections: Section[] = [
     href: '/market/',
     items: [
       { title: 'All components', href: '/market/' },
-      ...components.map(({ name, slug, platforms, designs }) => ({
+      ...components.map(({ name, slug, platforms }) => ({
         title: name,
         href: `/market/${slug}/`,
         platforms,
-        designs,
       })),
     ],
   },

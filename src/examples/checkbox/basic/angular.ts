@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { MkCheckboxComponent } from '@monok-ui/angular';
+import { Checkbox } from '@monok-ui/sculpted-solid/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkCheckboxComponent],
+  imports: [Checkbox],
   template: `
-    <mk-checkbox
+    <mk-solid-checkbox
       name="updates"
       label="Email me product updates"
       description="About once a month."

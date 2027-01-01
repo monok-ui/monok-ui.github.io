@@ -1,4 +1,4 @@
-import { Avatar, HoverCard } from '@monok-ui/react';
+import { Avatar, HoverCard } from '@monok-ui/sculpted-solid/react';
 
 export default function HoverCardBasic() {
   return (

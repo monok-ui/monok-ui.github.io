@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pagination } from '@monok-ui/react';
+import { Pagination } from '@monok-ui/sculpted-solid/react';
 
 export default function PaginationBasic() {
   const [page, setPage] = useState(2);

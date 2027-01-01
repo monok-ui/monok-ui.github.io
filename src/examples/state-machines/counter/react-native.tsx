@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 import { createStoreMachine } from '@monok-ui/core/kernel';
-import { Button, useMonokNative, useRnMachine } from '@monok-ui/react-native';
+import { useRnMachine } from '@monok-ui/adapters/react-native';
+import { Button, useMonokNative } from '@monok-ui/sculpted-solid/react-native';
 
 interface StepperProps {
   max: number;

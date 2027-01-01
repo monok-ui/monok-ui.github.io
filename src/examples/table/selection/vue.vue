@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkTable, type VueTableColumn } from '@monok-ui/vue';
+import { Table, type VueTableColumn } from '@monok-ui/sculpted-solid/vue';
 
 interface FileRow {
   name: string;
@@ -19,7 +19,7 @@ const selected = ref(['Logo.svg']);
 </script>
 
 <template>
-  <MkTable
+  <Table
     v-model:selected-keys="selected"
     :caption="`Files, ${selected.length} selected`"
     :columns="columns"

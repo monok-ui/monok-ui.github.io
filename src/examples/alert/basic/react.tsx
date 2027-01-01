@@ -1,4 +1,4 @@
-import { Alert, Button } from '@monok-ui/react';
+import { Alert, Button } from '@monok-ui/sculpted-solid/react';
 
 export default function AlertBasic() {
   return (
