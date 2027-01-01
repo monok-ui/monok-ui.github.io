@@ -16,8 +16,9 @@
     "generate": "node scripts/generate-props.ts && node scripts/generate-examples.ts && node scripts/generate-search.ts",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-site.ts",
+    "check:docs": "node scripts/check-docs.ts",
     "test": "playwright test",
-    "verify": "pnpm run build && pnpm run typecheck && pnpm run check && pnpm run test"
+    "verify": "pnpm run check:docs && pnpm run build && pnpm run typecheck && pnpm run check && pnpm run test"
   },
   "dependencies": {
     "@angular/animations": "^21.2.0",
