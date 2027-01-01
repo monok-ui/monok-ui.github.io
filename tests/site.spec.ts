@@ -126,12 +126,21 @@ test('the chosen design style switches live demos and follows you across pages',
 test('forms submit real values', async ({ page }) => {
   await page.goto('/start/forms/', { waitUntil: 'networkidle' });
   const form = page.locator('[data-example="forms/native"][data-only="react"] form');
+  await expect(form.locator('xpath=ancestor::astro-island')).not.toHaveAttribute('ssr');
+  await expect
+    .poll(() => form.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactProps'))))
+    .toBe(true);
   await form.getByLabel('Name').fill('Ada');
   await form.getByText('I read the help page').click();
   await form.getByRole('button', { name: 'Send' }).click();
   await expect(form.locator('output')).toContainText('"topic": "bug"');
+
   const hook = page.locator('[data-example="forms/hook"][data-only="react"] form');
   await hook.scrollIntoViewIfNeeded();
+  await expect(hook.locator('xpath=ancestor::astro-island')).not.toHaveAttribute('ssr');
+  await expect
+    .poll(() => hook.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactProps'))))
+    .toBe(true);
   await hook.getByRole('button', { name: 'Join' }).click();
   await expect(hook.getByText('Choose a team')).toBeVisible();
   await expect(hook.getByLabel('Email')).toBeFocused();
