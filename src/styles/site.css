@@ -561,6 +561,11 @@
     font-size: 0.9375rem;
   }
 
+  /* Match React and Vue islands so Angular's wrapper host does not shrink percentage widths to 0. */
+  .demo-stage app-example {
+    display: contents;
+  }
+
   .code {
     position: relative;
     margin-block: 14px 26px;

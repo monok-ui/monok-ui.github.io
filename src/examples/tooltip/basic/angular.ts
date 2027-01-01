@@ -6,7 +6,16 @@ import { MkButtonComponent, MkTooltipDirective } from '@monok-ui/angular';
   standalone: true,
   imports: [MkButtonComponent, MkTooltipDirective],
   template: `
-    <mk-button variant="surface" mkTooltip="Copies the link">Copy</mk-button>
+    <mk-button
+      variant="surface"
+      aria-label="Favorite"
+      [mkTooltip]="starred ? 'Remove from favorites' : 'Add to favorites'"
+      (press)="starred = !starred"
+    >
+      {{ starred ? '★' : '☆' }}
+    </mk-button>
   `,
 })
-export class ExampleComponent {}
+export class ExampleComponent {
+  starred = false;
+}

@@ -5,7 +5,7 @@ export default function Example() {
     <Breadcrumb
       items={[
         { label: 'Home', onPress: () => console.log('home') },
-        { label: 'Components', onPress: () => console.log('components') },
+        { label: 'Market', onPress: () => console.log('market') },
         { label: 'Breadcrumb' },
       ]}
     />

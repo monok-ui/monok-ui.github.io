@@ -5,7 +5,7 @@
 <script setup lang="ts">
 const items = [
   { label: 'Home', href: '/pages/home/index' },
-  { label: 'Components', href: '/pages/components/index' },
+  { label: 'Market', href: '/pages/market/index' },
   { label: 'Breadcrumb' },
 ];
 const open = (item: { href?: string }) => {

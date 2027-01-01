@@ -1,9 +1,13 @@
 <template>
-  <mk-tooltip :content="hint">
-    <mk-button variant="surface">Copy</mk-button>
+  <mk-tooltip :content="starred ? 'Remove from favorites' : 'Add to favorites'">
+    <mk-button variant="surface" aria-label="Favorite" @press="starred = !starred">
+      {{ starred ? '★' : '☆' }}
+    </mk-button>
   </mk-tooltip>
 </template>
 
 <script setup lang="ts">
-const hint = 'Copies the link';
+import { ref } from 'vue';
+
+const starred = ref(false);
 </script>

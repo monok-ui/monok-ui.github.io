@@ -65,7 +65,12 @@ fs.writeFileSync(
 }
 
 [data-mk-design="glass"] body {
-  background: var(--mk-glass-canvas);
+  background: linear-gradient(135deg, #e7edf8 0%, #f1eef9 50%, #e6f2f5 100%);
+  color: var(--mk-glass-fg-primary);
+}
+
+[data-mk-design="glass"][data-mk-mode="dark"] body {
+  background: linear-gradient(135deg, #131826 0%, #1d182b 50%, #112029 100%);
   color: var(--mk-glass-fg-primary);
 }
 

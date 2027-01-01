@@ -6,7 +6,11 @@ import { MkSpinnerComponent } from '@monok-ui/angular';
   standalone: true,
   imports: [MkSpinnerComponent],
   template: `
-    <mk-spinner label="Loading messages" />
+    <div style="display: flex; align-items: center; gap: 20px">
+      <mk-spinner size="sm" label="Loading comments" />
+      <mk-spinner label="Loading messages" />
+      <mk-spinner size="lg" label="Loading the map" />
+    </div>
   `,
 })
 export class ExampleComponent {}
