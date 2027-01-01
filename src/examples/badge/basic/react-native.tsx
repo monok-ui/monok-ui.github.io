@@ -7,8 +7,8 @@ export default function Example() {
       <Badge>Draft</Badge>
       <Badge tone="accent">New</Badge>
       <Badge tone="success">Paid</Badge>
-      <Badge tone="solid">Open</Badge>
-      <Badge tone="ink">Archived</Badge>
+      <Badge tone="warning">Due soon</Badge>
+      <Badge tone="danger">Overdue</Badge>
     </View>
   );
 }

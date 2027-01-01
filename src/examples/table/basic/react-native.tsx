@@ -21,7 +21,7 @@ export default function Example() {
           header: 'Status',
           width: 96,
           cell: (invoice) => (
-            <Badge tone={invoice.paid ? 'success' : 'neutral'}>{invoice.paid ? 'Paid' : 'Open'}</Badge>
+            <Badge tone={invoice.paid ? 'success' : 'warning'}>{invoice.paid ? 'Paid' : 'Open'}</Badge>
           ),
         },
       ]}
