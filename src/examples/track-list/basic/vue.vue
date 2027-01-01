@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkTrackList } from '@monok-ui/vue';
+import { TrackList } from '@monok-ui/track-list/vue';
 
 const tracks = [
   { id: 'ember', title: 'Slow Ember', artist: 'Mira Vale', duration: 184, cover: '/market/ember.jpg' },
@@ -22,5 +22,5 @@ function handlePress(id: string) {
 </script>
 
 <template>
-  <MkTrackList aria-label="Album tracks" :tracks="tracks" :current-id="currentId" :playing="playing" @track-press="handlePress" />
+  <TrackList aria-label="Album tracks" :tracks="tracks" :current-id="currentId" :playing="playing" @track-press="handlePress" />
 </template>

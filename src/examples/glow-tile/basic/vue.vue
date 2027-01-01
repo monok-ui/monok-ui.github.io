@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkGlowTile } from '@monok-ui/vue';
+import { GlowTile } from '@monok-ui/glow-tile/vue';
 
 const rooms = [
   { label: 'Record', glow: '#1e9be0', path: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4' },
@@ -15,7 +15,7 @@ const room = ref('Listen');
 
 <template>
   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
-    <MkGlowTile
+    <GlowTile
       v-for="item in rooms"
       :key="item.label"
       :label="item.label"
@@ -26,6 +26,6 @@ const room = ref('Listen');
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path :d="item.path" />
       </svg>
-    </MkGlowTile>
+    </GlowTile>
   </div>
 </template>

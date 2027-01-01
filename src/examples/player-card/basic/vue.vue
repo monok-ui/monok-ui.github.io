@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { MkPlayerCard } from '@monok-ui/vue';
+import { PlayerCard } from '@monok-ui/player-card/vue';
 
 const tracks = [
   {
@@ -31,7 +31,7 @@ function step(delta: number) {
 </script>
 
 <template>
-  <MkPlayerCard
+  <PlayerCard
     :title="track.title"
     :subtitle="track.subtitle"
     :cover="track.image"

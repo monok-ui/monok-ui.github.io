@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GlowTile } from '@monok-ui/react';
+import { GlowTile } from '@monok-ui/glow-tile/react';
 
 const rooms = [
   { label: 'Record', glow: '#1e9be0', path: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4' },

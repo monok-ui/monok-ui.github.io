@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MkGlowTileComponent } from '@monok-ui/angular';
+import { GlowTile } from '@monok-ui/glow-tile/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkGlowTileComponent],
+  imports: [GlowTile],
   template: `
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
       @for (item of rooms; track item.label) {

@@ -23,7 +23,6 @@ import {
   EmptyState,
   Fab,
   FileUpload,
-  GlowTile,
   HoverCard,
   Input,
   List,
@@ -38,7 +37,6 @@ import {
   PageControl,
   Pagination,
   PinInput,
-  PlayerCard,
   Popover,
   Progress,
   PullToRefresh,
@@ -65,12 +63,14 @@ import {
   ToggleGroup,
   Toolbar,
   Tooltip,
-  TrackList,
-  Waveform,
   WheelDatePicker,
   WheelPicker,
   toast,
 } from '@monok-ui/react';
+import { GlowTile } from '@monok-ui/glow-tile/react';
+import { PlayerCard } from '@monok-ui/player-card/react';
+import { TrackList } from '@monok-ui/track-list/react';
+import { Waveform } from '@monok-ui/waveform/react';
 
 import { DesignStage } from '../runtime/stage';
 

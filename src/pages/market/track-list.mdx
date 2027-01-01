@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: TrackList
-description: Tracks to choose from, with moving bars on the one that plays.
+description: Standalone tracks list with moving bars on the one that plays.
 ---
 
 import Example from '../../components/Example.astro';
@@ -10,6 +10,8 @@ import Props from '../../components/Props.astro';
 
 <Example of="track-list/basic" />
 
+`TrackList` ships as its own package (`@monok-ui/track-list`) with its own look. It works without a provider or style pack, and the Design style switcher does not change it. Use `tone` (`azure`, `amber`, or `jade`) and `mode` (`light` or `dark`) to configure it.
+
 Press a track to play it, and press it again to pause. `TrackList` emits the pressed track id and renders the state you pass. Pair it with [PlayerCard](/market/player-card/) to share the active track and playback state.
 
 Adjust spacing between rows with the CSS custom property `--mk-track-list-gap`.
@@ -17,7 +19,7 @@ Adjust spacing between rows with the CSS custom property `--mk-track-list-gap`.
 ## Accessibility
 
 - Renders a semantic list of buttons so screen readers announce the track count.
-- Each button begins with a visually hidden `"Play"` or `"Pause"` prefix. Pass `labels` to localize both.
+- Each row announces `"Play"` or `"Pause"`. Pass `labels` to localize both.
 - Under `prefers-reduced-motion: reduce`, the active bars remain still.
 
 ## Props

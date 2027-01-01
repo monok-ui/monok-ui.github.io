@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Waveform
-description: A seek bar drawn as the sound itself.
+description: A standalone seek bar drawn as the sound itself.
 ---
 
 import Example from '../../components/Example.astro';
@@ -10,6 +10,8 @@ import Props from '../../components/Props.astro';
 import Shell from '../../components/Shell.astro';
 
 <Example of="waveform/basic" />
+
+`Waveform` ships as its own package (`@monok-ui/waveform`) with its own look. It works without a provider or style pack, and the Design style switcher does not change it. Use `tone` (`azure`, `amber`, or `jade`) and `mode` (`light` or `dark`) to configure it.
 
 Press or drag anywhere on the bars. `Waveform` draws the heights you pass in `peaks` and reports the new position without loading or decoding audio itself.
 
@@ -29,7 +31,7 @@ One bar for every 4 to 5 pixels works well. Control the height with the CSS cust
 | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Moves six times as far |
 | <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the start or end |
 
-Screen readers announce a slider with formatted time such as `"0:38 of 2:00"`. Customize the announcement with `formatValueText`.
+Screen readers announce a slider with formatted time such as `"0:38 of 2:00"`. Customize the announcement with `formatValueText`. On React Native it exposes `adjustable` with increment and decrement actions.
 
 ## Props
 

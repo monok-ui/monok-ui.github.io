@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MkTrackListComponent } from '@monok-ui/angular';
+import { TrackList } from '@monok-ui/track-list/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkTrackListComponent],
+  imports: [TrackList],
   template: `
     <mk-track-list
       aria-label="Album tracks"

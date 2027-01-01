@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MkPlayerCardComponent } from '@monok-ui/angular';
+import { PlayerCard } from '@monok-ui/player-card/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkPlayerCardComponent],
+  imports: [PlayerCard],
   template: `
     <mk-player-card
       [title]="track.title"

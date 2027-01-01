@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: GlowTile
-description: An icon button lit in its own color.
+description: A standalone icon button lit in its own color.
 ---
 
 import Example from '../../components/Example.astro';
@@ -10,14 +10,16 @@ import Props from '../../components/Props.astro';
 
 <Example of="glow-tile/basic" />
 
-Give each tile its own `glow` color so destinations and tools stay recognizable at a glance. Without `glow`, the tile inherits the active design pack's accent or glow token.
+`GlowTile` ships as its own package (`@monok-ui/glow-tile`) with its own look. It works without a provider or style pack, and the Design style switcher does not change it.
+
+Give each tile its own `glow` color so destinations and tools stay recognizable at a glance. Without `glow`, the tile uses the `tone` preset (`azure`, `amber`, or `jade`). Use `mode` to fix `light` or `dark`, or leave it out to follow `prefers-color-scheme`.
 
 Control the tile width with the CSS custom property `--mk-glow-tile-size` (72px by default).
 
 ## Accessibility
 
 - `label` is required because the tile displays only an icon.
-- Pass `aria-pressed` (or `[pressed]` in Angular) to use it as a toggle; pressed tiles also receive a border so state never relies on color alone.
+- Pass `aria-pressed` (or `pressed` in Angular and React Native) to use it as a toggle; pressed tiles also receive a border so state never relies on color alone.
 - Under `prefers-reduced-motion: reduce`, tiles brighten without lifting.
 
 ## Props

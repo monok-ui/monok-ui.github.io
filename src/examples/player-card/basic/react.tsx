@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PlayerCard } from '@monok-ui/react';
+import { PlayerCard } from '@monok-ui/player-card/react';
 
 const tracks = [
   {

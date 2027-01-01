@@ -553,9 +553,9 @@ export function openSources(targets: Target[]): void {
   const roots = new Set<string>();
   for (const target of targets) {
     roots.add(resolveInPackage('react/src', target.react.file));
-    if (target.vue) roots.add(inPackage('vue/src', target.vue.file));
-    if (target.angular) roots.add(inPackage('angular/src', target.angular.file));
-    if (target['react-native']) roots.add(inPackage('react-native/src', target['react-native'].file));
+    if (target.vue) roots.add(resolveInPackage('vue/src', target.vue.file));
+    if (target.angular) roots.add(resolveInPackage('angular/src', target.angular.file));
+    if (target['react-native']) roots.add(resolveInPackage('react-native/src', target['react-native'].file));
     if (target.wc) roots.add(inPackage('wc/src', target.wc.file));
     if (target['uni-app']) roots.add(uniAppSource(target['uni-app'].tag));
   }
@@ -586,7 +586,7 @@ export function readApi(target: Target, platform: string): Api | null {
     case 'react-native': {
       const at = target['react-native'];
       if (!at) return null;
-      const file = inPackage('react-native/src', at.file);
+      const file = resolveInPackage('react-native/src', at.file);
       const inline = at.component !== undefined && at.name === at.component;
       return {
         name: at.component ?? at.name,
@@ -596,7 +596,7 @@ export function readApi(target: Target, platform: string): Api | null {
     case 'vue': {
       const at = target.vue;
       if (!at) return null;
-      const file = inPackage('vue/src', at.file);
+      const file = resolveInPackage('vue/src', at.file);
       if (!isProps) return { name: at.name, tables: isType(readInterface(file, at.name), 'Props') };
       const { props, events, slots } = readVue(file, at.name);
       const comment = componentComment(source(file), at.name);
@@ -612,7 +612,7 @@ export function readApi(target: Target, platform: string): Api | null {
     case 'angular': {
       const at = target.angular;
       if (!at) return null;
-      const file = inPackage('angular/src', at.file);
+      const file = resolveInPackage('angular/src', at.file);
       if (!isProps) return { name: at.name, tables: isType(readInterface(file, at.name), 'Props') };
       const { props, events } = readAngular(file, at.name);
       const node = angularClass(file, at.name);

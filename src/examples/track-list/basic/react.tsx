@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TrackList } from '@monok-ui/react';
+import { TrackList } from '@monok-ui/track-list/react';
 
 const tracks = [
   { id: 'ember', title: 'Slow Ember', artist: 'Mira Vale', duration: 184, cover: <img src="/market/ember.jpg" alt="" /> },

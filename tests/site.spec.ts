@@ -102,7 +102,7 @@ test('the chosen platform follows you to the next page', async ({ page }) => {
 });
 
 test('the chosen design style switches live demos and follows you across pages', async ({ page }) => {
-  await page.goto('/market/player-card/', { waitUntil: 'networkidle' });
+  await page.goto('/market/button/', { waitUntil: 'networkidle' });
   const stage = page.locator('[data-design-stage]').first();
   await expect(stage).toHaveAttribute('data-mk-design', 'solid');
 
@@ -138,7 +138,7 @@ test('the chosen design style switches live demos and follows you across pages',
 
   // Angular Waveform host fills its stage container instead of collapsing to 0px.
   await page.goto('/market/waveform/?platform=angular&design=solid', { waitUntil: 'networkidle' });
-  const waveformRoot = page.locator('.variant[data-only="angular"] [data-scope="waveform"][data-part="root"]').first();
+  const waveformRoot = page.locator('.variant[data-only="angular"] .mk-waveform').first();
   await expect(waveformRoot).toBeVisible();
   const waveformBox = await waveformRoot.boundingBox();
   expect(waveformBox?.width ?? 0).toBeGreaterThanOrEqual(300);
@@ -181,7 +181,7 @@ test('the unified market searches and filters all 66 components', async ({ page 
 
   await page.getByRole('button', { name: 'Clear all' }).click();
   await page.getByRole('button', { name: /Nocturne/ }).click();
-  await expect(status).toHaveText('5 components');
+  await expect(status).toHaveText('1 component');
   await expect(page.locator('html')).toHaveAttribute('data-site-design', 'nocturne');
 });
 

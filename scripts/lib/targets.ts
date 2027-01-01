@@ -10,6 +10,14 @@ import path from 'node:path';
 import type { Target } from './api.ts';
 
 const packages = path.resolve(import.meta.dirname, '../../../monok-ui/packages');
+const worksDir = path.resolve(import.meta.dirname, '../../../monok-ui/components');
+const workMap: Record<string, { dir: string; file: string; component: string }> = {
+  PlayerCardProps: { dir: 'player-card', file: 'player-card', component: 'PlayerCard' },
+  WaveformProps: { dir: 'waveform', file: 'waveform', component: 'Waveform' },
+  TrackListProps: { dir: 'track-list', file: 'track-list', component: 'TrackList' },
+  Track: { dir: 'track-list', file: 'track-list', component: 'Track' },
+  GlowTileProps: { dir: 'glow-tile', file: 'glow-tile', component: 'GlowTile' },
+};
 
 /** React types in the order of the site, and the file that declares them. */
 const react: Array<[name: string, file: string, component?: string]> = [
@@ -103,11 +111,11 @@ const react: Array<[name: string, file: string, component?: string]> = [
   ['MessageListProps', 'message-list.tsx', 'MessageList'],
   ['MessageProps', 'message-list.tsx', 'Message'],
   ['MessageBarProps', 'message-bar.tsx', 'MessageBar'],
-  ['PlayerCardProps', 'player-card.tsx', 'PlayerCard'],
-  ['WaveformProps', 'waveform.tsx', 'Waveform'],
-  ['TrackListProps', 'track-list.tsx', 'TrackList'],
-  ['Track', 'track-list.tsx'],
-  ['GlowTileProps', 'glow-tile.tsx', 'GlowTile'],
+  ['PlayerCardProps', path.join(worksDir, 'player-card/src/react/player-card.tsx'), 'PlayerCard'],
+  ['WaveformProps', path.join(worksDir, 'waveform/src/react/waveform.tsx'), 'Waveform'],
+  ['TrackListProps', path.join(worksDir, 'track-list/src/react/track-list.tsx'), 'TrackList'],
+  ['Track', path.join(worksDir, 'track-list/src/react/track-list.tsx')],
+  ['GlowTileProps', path.join(worksDir, 'glow-tile/src/react/glow-tile.tsx'), 'GlowTile'],
   ['MonokProviderProps', 'provider.tsx', 'MonokProvider'],
   ['MonokI18nProviderProps', 'i18n.tsx', 'MonokI18nProvider'],
 ];
@@ -169,6 +177,22 @@ export function findTargets(platformsOf: (name: string) => string[]): Target[] {
   const problems: string[] = [];
 
   const targets = react.map(([name, file, component]): Target => {
+    const work = workMap[name];
+    if (work) {
+      const isProps = name.endsWith('Props');
+      const base = work.component;
+      return {
+        name,
+        react: { file, component: isProps ? base : undefined },
+        vue: { file: path.join(worksDir, `${work.dir}/src/vue/${work.file}.ts`), name: isProps ? base : name },
+        angular: { file: path.join(worksDir, `${work.dir}/src/angular/${work.file}.ts`), name: isProps ? base : name },
+        'react-native': {
+          file: path.join(worksDir, `${work.dir}/src/react-native/${work.file}.tsx`),
+          name,
+          component: isProps ? base : undefined,
+        },
+      };
+    }
     const target: Target = { name, react: { file, component } };
     if (shared.has(name)) return { ...target, react: { file } };
     const isProps = name.endsWith('Props');

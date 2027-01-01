@@ -58,10 +58,10 @@ for (const { slug, name, platforms: available } of components) {
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
 const allowed: Record<string, RegExp> = {
-  react: /^(react|react-hook-form|@monok-ui\/(react|core|design-[\w-]+)(\/.+)?)$/,
-  vue: /^(vue|vee-validate|@monok-ui\/(vue|core|design-[\w-]+)(\/.+)?)$/,
-  angular: /^(@angular\/(core|forms|common)|@monok-ui\/(angular|core|design-[\w-]+)(\/.+)?)$/,
-  'react-native': /^(react|react-native|react-hook-form|@monok-ui\/(react-native|core|design-[\w-]+)(\/.+)?)$/,
+  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(react|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
+  vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(vue|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
+  angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(angular|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
+  'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(react-native|glow-tile|player-card|track-list|waveform|core|design-[\w-]+)(\/.+)?)$/,
   'uni-app': /^(vue|@dcloudio\/uni-app|@monok-ui\/(mp|core|design-[\w-]+)(\/.+)?)$/,
   wc: /^@monok-ui\/(wc|core|design-[\w-]+)(\/.+)?$/,
 };
@@ -86,6 +86,10 @@ const stylesheets = [
   path.join(root, 'node_modules/@monok-ui/react/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/design-liquid-glass/dist/core.css'),
   path.join(root, 'node_modules/@monok-ui/design-nocturne/dist/index.css'),
+  path.join(root, 'node_modules/@monok-ui/glow-tile/dist/styles.css'),
+  path.join(root, 'node_modules/@monok-ui/player-card/dist/styles.css'),
+  path.join(root, 'node_modules/@monok-ui/track-list/dist/styles.css'),
+  path.join(root, 'node_modules/@monok-ui/waveform/dist/styles.css'),
 ]
   .map((file) => fs.readFileSync(file, 'utf8'))
   .join('\n');

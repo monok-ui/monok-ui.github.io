@@ -42,7 +42,7 @@ export const designs: DesignStyle[] = [
     cssImport: '@monok-ui/design-nocturne/index.css',
     summary: 'Opaque graphite panels, thin lit edges, and colored light.',
     platforms: ['react', 'vue', 'angular', 'wc'],
-    components: ['button', 'player-card', 'waveform', 'track-list', 'glow-tile'],
+    components: ['button'],
   },
 ];
 

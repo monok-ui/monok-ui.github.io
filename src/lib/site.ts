@@ -25,6 +25,8 @@ export interface ComponentEntry {
   platforms: string[];
   /** Ids of the design packs that style it. */
   designs: DesignStyle['id'][];
+  /** True when the component ships its own look and ignores the style switcher. */
+  standalone?: boolean;
 }
 
 const web = ['react', 'vue', 'angular'];
@@ -95,10 +97,10 @@ const list: Array<Omit<ComponentEntry, 'platforms' | 'designs'> & { platforms?: 
   { slug: 'color-well', name: 'ColorWell', category: 'forms', summary: 'Picks a color from swatches or the system picker.' },
   { slug: 'message-list', name: 'MessageList', category: 'chat', summary: 'Shows a chat in bubbles, with the newest at the end.' },
   { slug: 'message-bar', name: 'MessageBar', category: 'chat', summary: 'Takes the next message of a chat.' },
-  { slug: 'player-card', name: 'PlayerCard', category: 'media', summary: 'A music player that fits the width it gets.', platforms: web },
-  { slug: 'waveform', name: 'Waveform', category: 'media', summary: 'A seek bar drawn as the sound itself.', platforms: web },
-  { slug: 'track-list', name: 'TrackList', category: 'media', summary: 'Tracks to choose from, with moving bars on the one that plays.', platforms: web },
-  { slug: 'glow-tile', name: 'GlowTile', category: 'actions', summary: 'An icon button lit in its own color.', platforms: web },
+  { slug: 'player-card', name: 'PlayerCard', category: 'media', summary: 'A standalone music player that fits the width it gets.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'waveform', name: 'Waveform', category: 'media', summary: 'A standalone seek bar drawn as the sound itself.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'track-list', name: 'TrackList', category: 'media', summary: 'Standalone tracks list with moving bars on the one that plays.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'glow-tile', name: 'GlowTile', category: 'actions', summary: 'A standalone icon button lit in its own color.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
 ];
 
 export const components: ComponentEntry[] = list.map(({ platforms = apps, ...entry }) => ({

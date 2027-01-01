@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import angular from '@analogjs/astro-angular';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
@@ -8,6 +9,10 @@ import { redirects } from './redirects.mjs';
 
 /** React Native has no browser build of its own. An absolute path keeps every import on one copy. */
 const reactNativeWeb = fileURLToPath(new URL('./node_modules/react-native-web/dist/index.js', import.meta.url));
+const req = createRequire(import.meta.url);
+const reactNativeSvgWeb = req.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js', {
+  paths: [fileURLToPath(new URL('../monok-ui/components/player-card', import.meta.url))],
+});
 
 export default defineConfig({
   site: 'https://monok-ui.github.io',
@@ -32,10 +37,14 @@ export default defineConfig({
   },
   vite: {
     resolve: {
-      alias: [{ find: /^react-native(-web)?$/, replacement: reactNativeWeb }],
+      alias: [
+        { find: /^react-native(-web)?$/, replacement: reactNativeWeb },
+        { find: /^react-native-svg$/, replacement: reactNativeSvgWeb },
+      ],
+      extensions: ['.web.mjs', '.web.js', '.web.mts', '.web.ts', '.web.jsx', '.web.tsx', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
       dedupe: ['react', 'react-dom', 'vue', '@angular/core', '@angular/common', '@angular/forms', 'rxjs'],
     },
-    ssr: { noExternal: [/^@monok-ui\//, 'react-native-web'] },
+    ssr: { noExternal: [/^@monok-ui\//, 'react-native-web', 'react-native-svg'] },
     optimizeDeps: { include: ['@monok-ui/angular'] },
     server: { fs: { allow: ['..'] } },
   },

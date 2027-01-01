@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MkWaveformComponent } from '@monok-ui/angular';
+import { Waveform } from '@monok-ui/waveform/angular';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [MkWaveformComponent],
+  imports: [Waveform],
   template: `
     <div style="width: min(100%, 420px)">
       <mk-waveform [peaks]="peaks" [value]="position" [duration]="120" aria-label="Track position" (seek)="position = $event" />

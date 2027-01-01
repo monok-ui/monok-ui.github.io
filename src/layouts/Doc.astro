@@ -22,7 +22,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
 /** A component page on a platform or design style that does not cover it yet. */
 const component = components.find((entry) => `/market/${entry.slug}/` === path);
 const without = component ? platforms.filter(({ id }) => !component.platforms.includes(id)) : [];
-const withoutDesigns = component ? designs.filter(({ id }) => !component.designs.includes(id)) : [];
+const withoutDesigns = component && !component.standalone ? designs.filter(({ id }) => !component.designs.includes(id)) : [];
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
 
@@ -60,6 +60,14 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
               : `This page shows the React version. It also exists for ${listNames(component!.platforms.filter((id) => id !== 'react'))}.`}
           </p>
         ))
+      }
+      {
+        component?.standalone && (
+          <p class="notice">
+            <strong>{component.name} ships its own look.</strong>{' '}
+            It works without a provider or style pack. The Design style switcher does not change it; use <code>mode</code> and <code>tone</code> props instead.
+          </p>
+        )
       }
       {
         withoutDesigns.map((design) => (

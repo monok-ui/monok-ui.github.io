@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: PlayerCard
-description: A music player that fits the width it gets.
+description: A standalone music player that fits the width it gets.
 ---
 
 import Example from '../../components/Example.astro';
@@ -10,16 +10,18 @@ import Props from '../../components/Props.astro';
 
 <Example of="player-card/basic" />
 
-`PlayerCard` plays no sound itself. Connect it to an audio element or to the audio engine your app already uses, and switch styles with the Design Style picker in the header (`Sculpted Solid`, `Liquid Glass`, or `Nocturne`).
+`PlayerCard` ships as its own package (`@monok-ui/player-card`) with its own look and embedded waveform. It works without a provider or style pack, and the Design style switcher does not change it. Use `tone` (`azure`, `amber`, or `jade`) and `mode` (`light` or `dark`) to configure it.
+
+`PlayerCard` plays no sound itself. Connect it to an audio element or to the audio engine your app already uses.
 
 ## Container-aware layout
 
-Below 260 pixels the title and play button sit over the cover. From 480 pixels the player sits beside its cover. Because it uses CSS container queries (`container-type: inline-size`), the same component adapts inside a sidebar, a card grid, or a full page.
+Below 260 pixels the title and play button sit over the cover. From 480 pixels the player sits beside its cover. Web uses CSS container queries (`container-type: inline-size`) and React Native uses `onLayout`, so the same component adapts inside a sidebar, a card grid, or a full page.
 
 ## Accessibility
 
 - The card renders a `<section>` named after the track. Pass `aria-label` to override it.
-- The seek bar embeds [Waveform](/market/waveform/) with full keyboard and touch scrubbing.
+- The embedded waveform supports keyboard and touch scrubbing, and exposes `adjustable` increment/decrement actions on React Native.
 - Pass `labels` to localize button names and `formatValueText` for the screen-reader time readout.
 - The compact layout hides the seek bar and skip buttons; expose those controls elsewhere when needed.
 
