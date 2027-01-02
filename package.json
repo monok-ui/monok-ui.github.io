@@ -10,7 +10,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "pnpm run generate && astro dev --port 4321",
+    "dev": "pnpm run generate && astro dev --host 127.0.0.1 --port 4321",
     "build": "pnpm run generate && astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4322",
     "generate": "node scripts/generate-props.ts && node scripts/generate-examples.ts && node scripts/generate-search.ts",
