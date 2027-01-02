@@ -2,21 +2,10 @@
 /** The API of a component or type on every platform that has it, from the source of its package. */
 import api from '../generated/api.json';
 import { platforms } from '../lib/platforms';
+import ApiTables, { type Entry } from './ApiTables.astro';
 
 interface Props {
   of: keyof typeof api;
-}
-
-interface Row {
-  name: string;
-  type: string;
-  required: boolean;
-  default: string | null;
-  description: string;
-}
-interface Entry {
-  name: string;
-  tables: Array<{ title: string; rows: Row[] }>;
 }
 
 const { of } = Astro.props;
@@ -24,62 +13,12 @@ const entries = api[of] as Record<string, Entry>;
 const shown = Object.keys(entries).length === 1
   ? [{ id: undefined as string | undefined, entry: Object.values(entries)[0]! }]
   : platforms.flatMap((platform) => (entries[platform.id] ? [{ id: platform.id, entry: entries[platform.id]! }] : []));
-/** Splits a description so `code` can be marked up. Odd parts are code. */
-const parts = (text: string) => text.split('`');
-/** What the first and last columns hold differs: events carry values, markup has no default. */
-const columns: Record<string, { type: string; fallback: string | null }> = {
-  Props: { type: 'Type', fallback: 'Default' },
-  Inputs: { type: 'Type', fallback: 'Default' },
-  Attributes: { type: 'Type', fallback: null },
-  Events: { type: 'Passes', fallback: null },
-  Outputs: { type: 'Passes', fallback: null },
-  Slots: { type: 'Passes', fallback: null },
-  Templates: { type: 'Passes', fallback: null },
-  Methods: { type: 'Signature', fallback: null },
-};
 ---
 
 {
   shown.map(({ id, entry }) => (
     <div class="variant" data-only={id}>
-        {entry.tables.map((table, index) => {
-          const { fallback } = columns[table.title] ?? { fallback: null };
-          // The section heading says "Props" already, so only another kind of table names itself.
-          const heading = index > 0 || table.title !== 'Props';
-          return (
-            <>
-              {heading && <p class="api-title">{table.title}</p>}
-              <table class="props" aria-label={`${entry.name} ${table.title.toLowerCase()}`}>
-                <thead>
-                  <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">What it does</th>
-                    {fallback && <th scope="col">{fallback}</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {table.rows.map((row) => (
-                    <tr>
-                      <th scope="row">
-                        {row.name}
-                        {row.required && <span class="required">Required</span>}
-                      </th>
-                      <td>
-                        {parts(row.description).map((part, index) => (index % 2 ? <code>{part}</code> : part))}
-                        {row.type && (
-                          <span class="type">
-                            <code>{row.type}</code>
-                          </span>
-                        )}
-                      </td>
-                      {fallback && <td data-label={row.default ? 'Default:' : undefined}>{row.default && <code>{row.default}</code>}</td>}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          );
-        })}
-      </div>
-    ))
+      <ApiTables entry={entry} />
+    </div>
+  ))
 }

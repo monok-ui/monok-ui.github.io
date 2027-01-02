@@ -1,0 +1,27 @@
+---
+/** The props of a component of Liquid Glass and of its parts, from the source of its package. */
+import api from '../generated/glass-api.json';
+import ApiTables, { type Entry } from './ApiTables.astro';
+
+interface Props {
+  /** Its address in the Market, such as `button`. */
+  of: string;
+}
+
+const { of } = Astro.props;
+const entries = (api as Record<string, Entry[]>)[of];
+if (!entries) throw new Error(`<GlassProps of="${of}">: Liquid Glass has no such component`);
+---
+
+{
+  entries.map((entry) => (
+    <>
+      {entries.length > 1 && (
+        <h3>
+          <code>{entry.name}</code>
+        </h3>
+      )}
+      <ApiTables entry={entry} />
+    </>
+  ))
+}

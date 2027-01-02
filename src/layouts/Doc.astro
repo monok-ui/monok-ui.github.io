@@ -1,5 +1,9 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import glassManifest from '@monok-ui/liquid-glass/manifest.json';
+import Example from '../components/Example.astro';
+import GlassProps from '../components/GlassProps.astro';
+import { designs } from '../lib/designs';
 import { listNames, platforms } from '../lib/platforms';
 import { components, docsRepository, sectionFor, sections } from '../lib/site';
 import Base from './Base.astro';
@@ -21,6 +25,12 @@ const toc = headings.filter((heading) => heading.depth === 2);
 /** A component page on a platform that does not have the component. */
 const component = components.find((entry) => `/market/${entry.slug}/` === path);
 const without = component ? platforms.filter(({ id }) => !component.platforms.includes(id)) : [];
+const elsewhere = component?.platforms.filter((id) => id !== 'react') ?? [];
+/** The page is written for the style that has the component. When both do, Liquid Glass gets a part of its own. */
+const both = Boolean(component?.styles.solid && component.styles.glass);
+const withoutStyle = component && !component.standalone ? designs.filter(({ id }) => !component.styles[id]) : [];
+const shownStyle = designs.find(({ id }) => component?.styles[id]);
+const glassLead = both ? glassManifest.components.find(({ name }) => name === component!.name)?.ai.summary : undefined;
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
 
@@ -45,14 +55,25 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
     </nav>
     <main class="prose" id="content">
       <h1>{frontmatter.title}</h1>
-      <p class="lead">{frontmatter.description}</p>
+      <p class="lead" data-only-design={both ? 'solid' : undefined}>{frontmatter.description}</p>
+      {both && <p class="lead" data-only-design="glass">{glassLead}</p>}
       {
         without.map((platform) => (
           <p class="notice" data-only={platform.id}>
             <strong>
               {platform.name} has no {component!.name}.
             </strong>{' '}
-            {`This page shows the React version. It also exists for ${listNames(component!.platforms.filter((id) => id !== 'react'))}.`}
+            {`This page shows the React version.${elsewhere.length > 0 ? ` It also exists for ${listNames(elsewhere)}.` : ''}`}
+          </p>
+        ))
+      }
+      {
+        withoutStyle.map((design) => (
+          <p class="notice" data-only-design={design.id}>
+            <strong>
+              {design.name} has no {component!.name}.
+            </strong>{' '}
+            {`This page shows the one of ${shownStyle!.name}.`}
           </p>
         ))
       }
@@ -64,7 +85,26 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
           </p>
         )
       }
-      <slot />
+      {
+        both ? (
+          <>
+            <div class="only" data-only-design="solid">
+              <slot />
+            </div>
+            <div class="only" data-only-design="glass">
+              <p class="notice" data-only="vue angular react-native">
+                <strong>Liquid Glass is for React only.</strong> Choose Sculpted Solid above for the other platforms.
+              </p>
+              <Example of={`${component!.slug}/basic`} design="glass" />
+              <h2 id="glass-props">Props</h2>
+              <p>Attributes of the HTML element it is made of are accepted too, including <code>ref</code>.</p>
+              <GlassProps of={component!.slug} />
+            </div>
+          </>
+        ) : (
+          <slot />
+        )
+      }
       {(previous || next) && (
         <nav class="pager" aria-label="Previous and next page">
           {previous && (
@@ -105,16 +145,20 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
 </Base>
 
 <script>
+  import { subscribeToDesign } from '../runtime/design';
   import { subscribeToPlatform } from '../runtime/platform';
 
-  /** Hides links to sections that are not there on the chosen platform. */
+  /** Hides links to sections that are not there on the chosen platform or in the chosen style. */
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.doc-toc a')];
   const update = () => {
     for (const link of links) {
       const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       link.parentElement!.hidden = heading?.offsetParent === null;
     }
+    const box = document.querySelector<HTMLElement>('.doc-toc');
+    if (box) box.hidden = links.every((link) => link.parentElement!.hidden);
   };
   subscribeToPlatform(update);
+  subscribeToDesign(update);
   update();
 </script>

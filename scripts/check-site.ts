@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { redirects } from '../redirects.mjs';
-import { platforms } from '../src/lib/platforms.ts';
+import { designIds } from '../src/lib/designs.ts';
+import { fileIn, platforms } from '../src/lib/platforms.ts';
 import { components, sections } from '../src/lib/site.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -27,11 +28,14 @@ const impossible: Record<string, string> = {
   'pagination/links react-native': 'there are no links',
   'forms/native react-native': 'there is no form element',
 };
-for (const { slug, name, platforms: available } of components) {
+for (const { slug, name, platforms: everywhere, styles } of components) {
+  const available = styles.solid ?? (styles.glass ? [] : everywhere);
   const page = read(`src/pages/market/${slug}.mdx`);
   if (!page.includes(`<Example of="${slug}/basic"`)) problems.push(`${name}: the page does not start with its basic example`);
-  else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/examples/${slug}/basic/react.tsx`))) {
-    problems.push(`${name}: the first example does not use the component`);
+  for (const file of [...(available.length > 0 ? ['react.tsx'] : []), ...(styles.glass ? ['react.glass.tsx'] : [])]) {
+    const first = `${slug}/basic/${file}`;
+    if (!exists(first)) problems.push(`${name}: no ${first}`);
+    else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/examples/${first}`))) problems.push(`${first} does not use the component`);
   }
   for (const example of new Set(examples.filter((file) => file.startsWith(`${slug}/`)).map((file) => file.split('/')[1]!))) {
     for (const { id, file } of platforms) {
@@ -42,14 +46,14 @@ for (const { slug, name, platforms: available } of components) {
       if (!available.includes(id) && has) problems.push(`${slug}/${example}: has a ${id} example, but ${name} is not on ${id}`);
     }
   }
-  if (!/<Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
+  if (!/<(Glass)?Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
   if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
 }
 
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
 const allowed: Record<string, RegExp> = {
-  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(sculpted-solid|liquid-glass|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
   vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
   angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
   'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
@@ -64,7 +68,7 @@ const angularTags = new Set(
 );
 for (const file of examples) {
   const code = read(`src/examples/${file}`);
-  const platform = platforms.find((it) => file.endsWith(`/${it.file}`));
+  const platform = platforms.find((it) => designIds.some((design) => file.endsWith(`/${fileIn(it, design)}`)));
   if (!platform) {
     problems.push(`${file}: belongs to no platform`);
     continue;

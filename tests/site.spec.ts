@@ -15,7 +15,11 @@ for (const url of urls) {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.emulateMedia({ colorScheme: mode });
       await page.goto(url, { waitUntil: 'networkidle' });
-      const { violations } = await new AxeBuilder({ page }).analyze();
+      const { violations: found } = await new AxeBuilder({ page }).analyze();
+      // Liquid Glass keeps the original colors of Glisse, by decision of the project owner. See its SPEC.md.
+      const violations = found
+        .map((v) => (v.id === 'color-contrast' ? { ...v, nodes: v.nodes.filter((n) => !String(n.target).includes('.mk-glass-')) } : v))
+        .filter((v) => v.nodes.length > 0);
       expect(violations.map((v) => `${mode} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     }
 
@@ -101,11 +105,13 @@ test('the chosen style changes examples and code, and follows you across pages',
   await page.getByRole('option', { name: 'Liquid Glass', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
   await expect(example).toHaveCount(1);
-  await expect(example.locator('.mk-glass-button')).toBeVisible();
+  await expect(example.locator('.mk-glass-button').first()).toBeVisible();
+  await expect(example.locator('astro-island'), 'the example starts').not.toHaveAttribute('ssr');
   await expect(example).toContainText("from '@monok-ui/liquid-glass/react'");
 
   await page.goto('/market/tooltip/', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-example="tooltip/basic"]:visible')).toContainText("from '@monok-ui/liquid-glass/react'");
+  await expect(page.getByText('Liquid Glass has no Tooltip.')).toBeVisible();
+  await expect(page.locator('[data-example="tooltip/basic"]:visible')).toContainText("from '@monok-ui/sculpted-solid/react'");
 
   // A component that belongs to no style stays as it is, on every platform.
   await page.goto('/market/waveform/?platform=angular', { waitUntil: 'networkidle' });
@@ -163,7 +169,7 @@ test('forms submit real values', async ({ page }) => {
   await expect(hook.getByLabel('Email')).toBeFocused();
 });
 
-test('the unified market searches and filters all 66 components', async ({ page }) => {
+test('the unified market searches and filters all components', async ({ page }) => {
   await page.goto('/market/', { waitUntil: 'networkidle' });
   const status = page.locator('.market-head [role="status"]');
   await expect(status).toHaveText(`${components.length} components`);
@@ -177,7 +183,7 @@ test('the unified market searches and filters all 66 components', async ({ page 
 
   await page.getByRole('button', { name: 'Clear all' }).click();
   await page.getByRole('button', { name: /Liquid Glass/ }).click();
-  await expect(status).toHaveText(`${components.filter((component) => !component.standalone).length} components`);
+  await expect(status).toHaveText(`${components.filter((component) => component.styles.glass).length} components`);
   await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
   await expect(page.locator('.market-card .mk-glass-button').first()).toBeVisible();
 });
@@ -208,5 +214,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(66);
+  expect(components).toHaveLength(71);
 });

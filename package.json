@@ -41,6 +41,7 @@
     "@monok-ui/track-list": "link:../monok-ui/components/track-list",
     "@monok-ui/waveform": "link:../monok-ui/components/waveform",
     "astro": "^7.5.3",
+    "lucide-react": "1.98.0",
     "minisearch": "^7.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

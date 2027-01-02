@@ -13,7 +13,7 @@ const samplePeaks = [0.39, 0.34, 0.29, 0.44, 0.46, 0.43, 0.49, 0.74, 0.64, 0.53,
 
 type Previews = Record<string, () => React.ReactElement>;
 
-/** One small scene per component, in the style whose components are passed. */
+/** One small scene per component of Sculpted Solid, and of the packages that belong to no style. */
 const makePreviews = ({
   Accordion,
   ActionSheet,
@@ -540,10 +540,44 @@ const makePreviews = ({
   ),
 });
 
-const previews: Record<DesignStyle['id'], Previews> = { solid: makePreviews(solid), glass: makePreviews(glass as unknown as typeof solid) };
+/** Liquid Glass shows its examples. Three of them are too large for a card. */
+const examples = import.meta.glob<() => React.ReactElement>('../examples/*/basic/react.glass.tsx', { eager: true, import: 'default' });
+const glassPreviews: Previews = {
+  ...Object.fromEntries(Object.entries(examples).map(([file, Example]) => [file.split('/')[2]!, Example])),
+  sidebar: () => (
+    <div style={{ height: 150 }}>
+      <glass.Sidebar aria-label="Music" defaultValue="home">
+        <glass.SidebarContent>
+          <glass.SidebarMenu>
+            {['Home', 'Radio', 'Albums'].map((name) => (
+              <glass.SidebarMenuItem key={name}>
+                <glass.SidebarMenuButton value={name.toLowerCase()}>{name}</glass.SidebarMenuButton>
+              </glass.SidebarMenuItem>
+            ))}
+          </glass.SidebarMenu>
+        </glass.SidebarContent>
+      </glass.Sidebar>
+    </div>
+  ),
+  toolbar: () => (
+    <glass.Toolbar aria-label="Library" items={[[{ label: 'Day' }, { label: 'Week', pressed: true }, { label: 'Month' }], [{ label: 'Share' }]]} />
+  ),
+  'scroll-area': () => (
+    <div style={{ display: 'flex', width: '100%', height: 136 }}>
+      <glass.ScrollArea role="region" aria-label="Cities" tabIndex={0}>
+        {cities.concat(cities).map(({ label }, index) => (
+          <p key={index} style={{ margin: 0, padding: '8px 4px' }}>{label}</p>
+        ))}
+      </glass.ScrollArea>
+    </div>
+  ),
+};
+
+const solidPreviews = makePreviews(solid);
+const previews: Record<DesignStyle['id'], Previews> = { solid: solidPreviews, glass: glassPreviews };
 
 export default function GalleryPreview({ slug, design }: { slug: string; design: DesignStyle['id'] }) {
-  const Preview = previews[design][slug];
+  const Preview = previews[design][slug] ?? solidPreviews[slug];
   if (!Preview) throw new Error(`No preview for ${slug}`);
   // The key starts the scene afresh in the other style.
   return <Preview key={design} />;

@@ -10,16 +10,16 @@ import Props from '../../components/Props.astro';
 
 <Example of="theming/picker" tall />
 
-`preset` changes the colors and corners within a style, and `mode` is `light` or `dark`<span data-only="react vue angular">, or `system`</span>. Everything inside `Theme` follows, including popups. The presets above belong to Sculpted Solid. Liquid Glass has `frost` and `obsidian`.
+`preset` changes the colors and corners within a style, and `mode` is `light` or `dark`<span data-only="react vue angular">, or `system`</span>. Everything inside `Theme` follows, including popups. This page is about Sculpted Solid. Liquid Glass has no `Theme` and no presets: it follows the nearest `data-theme="light"` or `data-theme="dark"` on the page, and the system without one.
 
 ## Styles
 
 Every style is a package with components of its own. To use another one, install it and change the import. Styles do not disturb each other, so two of them can share a page.
 
 - **Sculpted Solid** (`@monok-ui/sculpted-solid`): solid surfaces with soft light on their edges. Nothing is blurred.
-- **Liquid Glass** (`@monok-ui/liquid-glass`): clear controls that float above the content. They turn solid for people who ask for less transparency.
+- **Liquid Glass** (`@monok-ui/liquid-glass`): clear controls that float above the content, for React only. They turn solid for people who ask for less transparency.
 
-The **Style** selector at the top of the page shows every example in the style you choose. Components that belong to no style, such as [PlayerCard](/market/player-card/), are packages of their own.
+The **Style** selector at the top of the page shows the components in the style you choose. Components that belong to no style, such as [PlayerCard](/market/player-card/), are packages of their own.
 
 ## Follow the operating system
 

@@ -100,21 +100,16 @@
     --mk-solid-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
   }
 
-  .mk-glass {
-    --mk-glass-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
-  }
-
   /* Glass needs something behind it. */
-  .stage-glass,
-  .stage-glass .screen.phone {
+  .demo-stage.stage-glass {
     background: linear-gradient(135deg, #cfdcf5 0%, #e3dcf6 50%, #cfe8ee 100%);
   }
 
-  html[data-mk-mode='dark'] :is(.stage-glass, .stage-glass .screen.phone) {
+  html[data-mk-mode='dark'] .demo-stage.stage-glass {
     background: linear-gradient(135deg, #16203a 0%, #2a2145 50%, #12333f 100%);
   }
 
-  /* Examples in the style the reader chose. `public/theme.js` sets it before the page is drawn. */
+  /* Content for one style. The reader chose which. `public/theme.js` sets it before the page is drawn. */
   [data-site-design='solid'] [data-only-design]:not([data-only-design~='solid']),
   [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']) {
     display: none;
@@ -1320,7 +1315,7 @@
     max-width: 100%;
   }
 
-  .demo-stage app-example > div > :is(mk-solid-alert, mk-glass-alert) > [data-part='root'] {
+  .demo-stage app-example > div > mk-solid-alert > [data-part='root'] {
     width: min(320px, calc(100vw - 80px));
     max-width: 100%;
   }

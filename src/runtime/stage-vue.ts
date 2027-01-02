@@ -1,12 +1,9 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, type Component } from 'vue';
-import { Theme as GlassTheme } from '@monok-ui/liquid-glass/vue';
-import { Theme as SolidTheme } from '@monok-ui/sculpted-solid/vue';
-import type { DesignStyle } from '../lib/designs';
+import { Theme } from '@monok-ui/sculpted-solid/vue';
 import { readMode, subscribeToMode } from './design';
 
 /** Gives a Vue example the color mode of the site. */
-export function onVueStage(Example: Component, design: DesignStyle['id']): Component {
-  const Theme = design === 'glass' ? GlassTheme : SolidTheme;
+export function onVueStage(Example: Component): Component {
   return defineComponent({
     name: 'VueStage',
     setup() {

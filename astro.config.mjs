@@ -46,7 +46,7 @@ export default defineConfig({
     },
     // Linked packages and their icons must use this site's copy of React.
     ssr: { noExternal: [/^@monok-ui\//, /^lucide-react/, /^@lucide\//, 'react-native-web', 'react-native-svg'] },
-    optimizeDeps: { include: ['@monok-ui/sculpted-solid/angular', '@monok-ui/liquid-glass/angular'] },
+    optimizeDeps: { include: ['@monok-ui/sculpted-solid/angular'] },
     server: { fs: { allow: ['..'] } },
   },
 });

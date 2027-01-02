@@ -1,11 +1,11 @@
 ---
 /**
- * An example on every platform that has it, in every style: the running component and its file below. The header
- * selectors pick both the platform and the design style on screen.
+ * An example on every platform that has it: the running component and its file below. The header selector picks
+ * the platform on screen.
  */
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
-import { designs, hasDesigns, inDesign } from '../lib/designs';
-import { listNames, platforms } from '../lib/platforms';
+import { designIds, isStyled, type DesignStyle } from '../lib/designs';
+import { fileIn, listNames, platforms, type Platform } from '../lib/platforms';
 import CodeBlock from './CodeBlock.astro';
 
 interface Props {
@@ -15,20 +15,22 @@ interface Props {
   code?: boolean;
   /** Height of the screen around it on phones and in the HTML page, when the default is too low. */
   tall?: boolean;
+  /** The style to show it in. Without it, the first style that has the example. */
+  design?: DesignStyle['id'];
 }
 
-const { of, code: codeOnly = false, tall = false } = Astro.props;
+const { of, code: codeOnly = false, tall = false, design: asked } = Astro.props;
 const files = import.meta.glob<string>('../examples/*/*/*', { query: '?raw', import: 'default', eager: true });
 const runners = import.meta.glob<{ default: AstroComponentFactory }>('../generated/examples/*/*.astro');
 const load = runners[`../generated/examples/${of}.astro`];
 if (!load && !codeOnly) throw new Error(`No example src/examples/${of}`);
 const Run = load ? (await load()).default : null;
 
+const codeOf = (platform: Platform, design: string) => files[`../examples/${of}/${fileIn(platform, design)}`];
+const look = asked ?? designIds.find((id) => platforms.some((platform) => codeOf(platform, id))) ?? 'solid';
 const shown = platforms.flatMap((platform) => {
-  const code = files[`../examples/${of}/${platform.file}`];
-  if (!code) return [];
-  if (!hasDesigns(code)) return [{ ...platform, design: undefined, code }];
-  return designs.map(({ id }) => ({ ...platform, design: id, code: inDesign(code, id) }));
+  const code = codeOf(platform, look);
+  return code ? [{ ...platform, design: isStyled(code) ? look : undefined, code }] : [];
 });
 const available = [...new Set(shown.map((platform) => platform.id))];
 const missing = platforms.filter((platform) => !available.includes(platform.id)).map((platform) => platform.id);
@@ -36,7 +38,7 @@ const missing = platforms.filter((platform) => !available.includes(platform.id))
 
 {
   shown.map(({ id, design, phone, code, lang }) => (
-    <div class:list={[codeOnly ? null : 'demo', 'variant']} data-only={id} data-only-design={design} data-example={of}>
+    <div class:list={[codeOnly ? null : 'demo', 'variant']} data-only={id} data-example={of}>
       {!codeOnly && Run && (
         <div class:list={['demo-stage', phone && 'framed', design && `stage-${design}`]}>
           {phone ? (

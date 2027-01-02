@@ -8,6 +8,6 @@ Use each word in this one sense on the site.
 - **Preset**: colors and corners within a style, such as `crisp`, `matte` and `warm` in Sculpted Solid.
 - **Mode**: `light`, `dark` or `system`.
 - **Token**: a CSS variable of a style, such as `--mk-solid-accent`.
-- **Theme**: the component that sets preset, mode and built-in text for everything inside it.
+- **Theme**: the component of Sculpted Solid that sets preset, mode and built-in text for everything inside it.
 - **Machine**: a store made with `createStoreMachine`.
 - **Registry**: the list of styles and components that the command line and the MCP server read.

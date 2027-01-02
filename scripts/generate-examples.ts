@@ -1,18 +1,16 @@
 /**
  * Turns the files in `src/examples` into what the pages need to run them:
  *
- * - `<component>/<example>.astro` starts the example of every platform in every style.
- * - Examples are written for Sculpted Solid. The copy for another style is made from them.
+ * - `<component>/<example>.astro` starts the example of every platform in every style that has one.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { designs, hasDesigns, inDesign } from '../src/lib/designs.ts';
-import { platforms } from '../src/lib/platforms.ts';
+import { designIds, isStyled } from '../src/lib/designs.ts';
+import { fileIn, platforms } from '../src/lib/platforms.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const examples = path.join(root, 'src/examples');
 const generated = path.join(root, 'src/generated');
-const fileOf = Object.fromEntries(platforms.map(({ id, file }) => [id, file]));
 
 /** Writes only what changed, so the dev server does not reload everything. */
 const written = new Set<string>();
@@ -32,11 +30,7 @@ function sweep(folder: string): void {
 }
 
 const all = fs.readdirSync(examples).flatMap((component) =>
-  fs.readdirSync(path.join(examples, component)).map((example) => ({
-    component,
-    example,
-    has: (platform: string) => fs.existsSync(path.join(examples, component, example, fileOf[platform]!)),
-  }))
+  fs.readdirSync(path.join(examples, component)).map((example) => ({ component, example }))
 );
 
 /** Examples that pages show as code only, because they only wrap other content. */
@@ -48,46 +42,42 @@ const pagesText = fs
 const codeOnly = (name: string) => pagesText.includes(`<Example of="${name}" code`);
 
 const runtime = '../../../runtime';
-for (const { component, example, has } of all) {
+for (const { component, example } of all) {
   if (codeOnly(`${component}/${example}`)) continue;
   const folder = path.join(generated, 'examples', component);
   const original = `../../../examples/${component}/${example}`;
   const imports: string[] = [];
   const markup: string[] = [];
 
-  for (const platform of platforms.filter(({ id }) => has(id))) {
-    const code = fs.readFileSync(path.join(examples, component, example, platform.file), 'utf8');
-    // A component that belongs to no style looks the same whichever style the reader chose.
-    for (const design of hasDesigns(code) ? designs.map(({ id }) => id) : [undefined]) {
-      const look = design ?? 'solid';
+  for (const platform of platforms) {
+    for (const look of designIds) {
+      const file = fileIn(platform, look);
+      const full = path.join(examples, component, example, file);
+      if (!fs.existsSync(full)) continue;
+      // A component that belongs to no style looks the same whichever style the reader chose.
+      const design = isStyled(fs.readFileSync(full, 'utf8')) ? look : undefined;
       const name = `${platform.id.replace('-n', 'N').replace(/^./, (it) => it.toUpperCase())}${design ?? ''}`;
       const suffix = design ? `.${design}` : '';
-      let from = `${original}/${platform.file.replace(/\.tsx?$/, '')}`;
-      if (look !== 'solid') {
-        const copy = `${example}.${look}.source.${platform.file}`;
-        write(path.join(folder, copy), inDesign(code, look));
-        from = `./${copy.replace(/\.tsx?$/, '')}`;
-      }
-      const shown = `platform === '${platform.id}'${design ? ` && design === '${design}'` : ''}`;
+      const from = `${original}/${file.replace(/\.tsx?$/, '')}`;
       // `client:visible` waits until the example is on screen. Hidden platforms and styles never are.
       if (platform.id === 'angular') {
         // Angular needs a component of its own to put the theme around the example.
         write(
           path.join(folder, `${example}${suffix}.angular.ts`),
-          `import { Component } from '@angular/core';\nimport { ExampleComponent } from '${from}';\nimport { ${look === 'glass' ? 'GlassStage' : 'SolidStage'} } from '${runtime}/stage-angular';\n\n` +
-            `@Component({\n  selector: 'site-example',\n  standalone: true,\n  imports: [ExampleComponent, ${look === 'glass' ? 'GlassStage' : 'SolidStage'}],\n` +
-            `  template: \`<site-${look}-stage><app-example /></site-${look}-stage>\`,\n})\nexport class StagedExample {}\n`
+          `import { Component } from '@angular/core';\nimport { ExampleComponent } from '${from}';\nimport { SolidStage } from '${runtime}/stage-angular';\n\n` +
+            `@Component({\n  selector: 'site-example',\n  standalone: true,\n  imports: [ExampleComponent, SolidStage],\n` +
+            `  template: \`<site-solid-stage><app-example /></site-solid-stage>\`,\n})\nexport class StagedExample {}\n`
         );
         imports.push(`import { StagedExample as ${name} } from './${example}${suffix}.angular';`);
       } else {
         const [wrap, module, extension] = { react: ['onStage', 'stage', 'tsx'], vue: ['onVueStage', 'stage-vue', 'ts'], 'react-native': ['onPhone', 'native', 'tsx'] }[platform.id]!;
         write(
           path.join(folder, `${example}${suffix}.${platform.id}.${extension}`),
-          `import Example from '${from}';\nimport { ${wrap} } from '${runtime}/${module}';\n\nexport default ${wrap}(Example, '${look}');\n`
+          `import Example from '${from}';\nimport { ${wrap} } from '${runtime}/${module}';\n\nexport default ${wrap}(Example${platform.id === 'react' ? `, '${look}'` : ''});\n`
         );
         imports.push(`import ${name} from './${example}${suffix}.${platform.id}';`);
       }
-      markup.push(`{${shown} && <${name} client:visible />}`);
+      markup.push(`{platform === '${platform.id}'${design ? ` && design === '${design}'` : ''} && <${name} client:visible />}`);
     }
   }
   write(

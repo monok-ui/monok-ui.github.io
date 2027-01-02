@@ -45,6 +45,10 @@ h2 { max-inline-size: 15ch; font-size: clamp(38px, 6vw, 84px); }
 .world-solid .world-stage { background: #f0b429; }
 .table-form { display: grid; gap: 18px; inline-size: min(100%, 360px); }
 .table-fields { display: grid; gap: 20px; }
+.table-card { display: grid; gap: 16px; padding: 24px; border-radius: 28px; }
+.table-card h3 { font-size: 19px; }
+.table-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 15px; }
+.table-row > span { flex: none; }
 .table-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .world-text { padding: clamp(24px, 3vw, 40px); }
 .world-text h3 { font-size: clamp(26px, 2.6vw, 38px); }

@@ -105,7 +105,8 @@ const fullTitle = `${title} | Monok UI`;
       // Examples start when they come into view. Until then they get a color mode that was chosen here.
       const colorWaiting = () => {
         const mode = root.getAttribute('data-mk-mode')!;
-        for (const part of document.querySelectorAll('astro-island[ssr] :is(.mk-solid, .mk-glass)')) part.setAttribute('data-mode', mode);
+        for (const part of document.querySelectorAll('astro-island[ssr] .mk-solid')) part.setAttribute('data-mode', mode);
+        for (const part of document.querySelectorAll('astro-island[ssr] [data-glass-stage]')) part.setAttribute('data-theme', mode);
       };
       colorWaiting();
       new MutationObserver(colorWaiting).observe(root, { attributeFilter: ['data-mk-mode'] });

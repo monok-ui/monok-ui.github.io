@@ -1,5 +1,6 @@
 /**
- * Writes the API tables of every platform to `src/generated/api.json`. The types, defaults and
+ * Writes the API tables of every platform to `src/generated/api.json`, and those of Liquid Glass to
+ * `src/generated/glass-api.json`. The types, defaults and
  * descriptions come from the source of each package, so they cannot drift from the code.
  */
 import fs from 'node:fs';
@@ -7,6 +8,7 @@ import path from 'node:path';
 import { platforms } from '../src/lib/platforms.ts';
 import { components } from '../src/lib/site.ts';
 import { openSources, readApi, undocumented, type Api } from './lib/api.ts';
+import { glassTargets } from './lib/glass.ts';
 import { findTargets, isShared } from './lib/targets.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -32,7 +34,8 @@ function platformsOf(name: string): string[] {
 }
 
 const targets = findTargets(platformsOf);
-openSources(targets);
+const glass = glassTargets();
+openSources([...targets, ...glass.map(({ target }) => target)]);
 
 const api: Record<string, Record<string, Api>> = {};
 const missing: string[] = [];
@@ -51,6 +54,17 @@ for (const target of targets) {
   }
 }
 
+const glassApi: Record<string, Api[]> = {};
+for (const { slug, target } of glass) {
+  const found = readApi(target, 'react')!;
+  if (found.tables.length === 0) continue;
+  (glassApi[slug] ??= []).push(found);
+  for (const row of found.tables.flatMap((table) => table.rows)) {
+    rows += 1;
+    if (!row.description) missing.push(`Liquid Glass ${target.name}: ${row.name}`);
+  }
+}
+
 const problems = [...new Set([...missing, ...undocumented])];
 if (process.argv.includes('--report')) {
   console.log(problems.join('\n'));
@@ -64,4 +78,5 @@ if (problems.length > 0) {
 
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, `${JSON.stringify(api, null, 2)}\n`);
-console.log(`Documented ${rows} rows of ${targets.length} types on ${all.length} platforms.`);
+fs.writeFileSync(path.join(path.dirname(output), 'glass-api.json'), `${JSON.stringify(glassApi, null, 2)}\n`);
+console.log(`Documented ${rows} rows of ${targets.length + glass.length} types on ${all.length} platforms.`);

@@ -30,30 +30,34 @@ type Chosen = Record<Facet | 'q', string>;
 
 const nothing: Chosen = { q: '', category: '', design: '', platform: '' };
 
-const has = (item: ComponentEntry, facet: Facet, value: string) =>
-  facet === 'platform'
-    ? item.platforms.includes(value)
-    : facet === 'design'
-      ? !item.standalone
-      : item.category === value;
+/** What an item can be found under. A platform counts for the chosen style, and a style for the chosen platform. */
+const valuesOf = (item: ComponentEntry, facet: Facet, chosen: Chosen): string[] => {
+  if (facet === 'category') return [item.category];
+  if (facet === 'platform') return chosen.design ? (item.styles[designById(chosen.design).id] ?? []) : item.platforms;
+  return Object.entries(item.styles).flatMap(([design, on]) => (!chosen.platform || on.includes(chosen.platform) ? [design] : []));
+};
 
 function MarketCard({ item }: { item: ComponentEntry }) {
   const design = useSyncExternalStore(subscribeToDesign, readDesign, readDesignOnServer);
   const href = `/market/${item.slug}/`;
+  // A component that the chosen style does not have is shown in the one that has it.
+  const look = item.standalone || item.styles[design] ? design : (designs.find(({ id }) => item.styles[id])?.id ?? design);
+  const available = item.styles[look] ?? item.platforms;
 
   return (
     <article className="market-card">
-      <div className={`demo-stage market-card-stage stage-${item.standalone ? 'plain' : design}`}>
-        <Stage design={design}>
-          <GalleryPreview slug={item.slug} design={design} />
+      <div className={`demo-stage market-card-stage stage-${item.standalone ? 'plain' : look}`}>
+        <Stage design={look}>
+          <GalleryPreview slug={item.slug} design={look} />
         </Stage>
       </div>
       <h2>
         <a href={href}>{item.name}</a>
       </h2>
-      <p>{item.summary}</p>
+      <p>{(look === 'glass' && item.glassSummary) || item.summary}</p>
+      {look !== design ? <p className="absent">Not in {designById(design).name}</p> : null}
       {platforms
-        .filter((platform) => !item.platforms.includes(platform.id))
+        .filter((platform) => !available.includes(platform.id))
         .map((platform) => (
           <p key={platform.id} className="absent" data-only={platform.id}>
             Not in {platform.name}
@@ -110,7 +114,7 @@ export default function Market() {
         words: item.name.replace(/([a-z])([A-Z])/g, '$1 $2'),
         summary: item.summary,
         category: categories[item.category],
-        styles: item.standalone ? '' : designs.map(({ name }) => name).join(' '),
+        styles: designs.filter(({ id }) => item.styles[id]).map(({ name }) => name).join(' '),
       }))
     );
     return search;
@@ -122,7 +126,7 @@ export default function Market() {
   );
 
   const matches = (item: ComponentEntry, except?: Facet) =>
-    facets.every(({ id }) => id === except || chosen[id] === '' || has(item, id, chosen[id]));
+    facets.every(({ id }) => id === except || chosen[id] === '' || valuesOf(item, id, chosen).includes(chosen[id]));
 
   const shown = found.filter((item) => matches(item));
   const filtered = facets.some(({ id }) => chosen[id] !== '');
@@ -169,8 +173,7 @@ export default function Market() {
             const counts = new Map<string, number>();
             for (const item of found) {
               if (!matches(item, id)) continue;
-              const values = id === 'platform' ? item.platforms : id === 'design' ? (item.standalone ? [] : designs.map((design) => design.id)) : [item.category];
-              for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+              for (const value of valuesOf(item, id, chosen)) counts.set(value, (counts.get(value) ?? 0) + 1);
             }
             const visibleOptions = options.filter((option) => counts.has(option.id) || chosen[id] === option.id);
             return (

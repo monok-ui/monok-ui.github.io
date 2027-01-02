@@ -7,7 +7,7 @@ export interface DesignStyle {
   summary: string;
 }
 
-/** The styles on the site. Examples are written for the first one, see `inDesign`. */
+/** The styles on the site. Each has components and examples of its own, see `fileIn`. */
 export const designs: DesignStyle[] = [
   {
     id: 'solid',
@@ -19,7 +19,7 @@ export const designs: DesignStyle[] = [
     id: 'glass',
     name: 'Liquid Glass',
     package: '@monok-ui/liquid-glass',
-    summary: 'Clear controls that float above the content.',
+    summary: 'Clear controls that float above the content. For React only.',
   },
 ];
 
@@ -29,17 +29,5 @@ export function designById(id: string): DesignStyle {
   return designs.find((design) => design.id === id) ?? designs[0]!;
 }
 
-/**
- * The same example in another style. Both styles on the site have the same components and props, so only
- * the package and the prefix differ. A style with components of its own needs examples of its own.
- */
-export function inDesign(code: string, id: DesignStyle['id']): string {
-  if (id === 'solid') return code;
-  return code
-    .replaceAll('@monok-ui/sculpted-solid', designById(id).package)
-    .replaceAll('mk-solid-', `mk-${id}-`)
-    .replace(/\bmkSolid(?=[A-Z])/g, `mk${id[0]!.toUpperCase()}${id.slice(1)}`);
-}
-
-/** Whether an example looks different in another style. Single components and plain code do not. */
-export const hasDesigns = (code: string): boolean => code.includes('@monok-ui/sculpted-solid');
+/** Whether an example shows components of a style. Single components and plain code belong to none. */
+export const isStyled = (code: string): boolean => designs.some((design) => code.includes(design.package));

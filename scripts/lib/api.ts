@@ -155,17 +155,28 @@ function readDefaults(file: ts.SourceFile, component: string): Map<string, strin
   return defaults;
 }
 
+const isMarkup = (node: ts.Expression): boolean =>
+  ts.isParenthesizedExpression(node) ? isMarkup(node.expression) : ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node);
+
 /** A default as a reader would write it. A named constant is followed to its value. */
 function literal(node: ts.Expression): string {
   if (ts.isAsExpression(node) || ts.isParenthesizedExpression(node)) return literal(node.expression);
   // A function says nothing in a table. What it does is up to the description.
   if (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) return '';
+  if (ts.isStringLiteral(node)) return `'${node.text}'`;
+  // Built-in text, such as `MESSAGES.close`.
+  if (ts.isPropertyAccessExpression(node)) {
+    const text = checker.getSymbolAtLocation(node)?.valueDeclaration;
+    if (text && ts.isPropertyAssignment(text)) return literal(text.initializer);
+  }
   if (ts.isIdentifier(node) && node.text !== 'undefined') {
     const symbol = checker.getSymbolAtLocation(node);
     const target = symbol && symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
     const declaration = target?.valueDeclaration;
     if (declaration && ts.isVariableDeclaration(declaration) && declaration.initializer) {
       const initializer = declaration.initializer;
+      // An icon or a function has no value to read.
+      if (ts.isArrowFunction(initializer) || isMarkup(initializer)) return '';
       if (ts.isStringLiteral(initializer) || ts.isNumericLiteral(initializer) || /^(true|false|null|-?\d)/.test(initializer.getText())) {
         return literal(initializer);
       }

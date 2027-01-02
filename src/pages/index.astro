@@ -78,13 +78,13 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
     <main id="content">
       <section class="block" aria-labelledby="styles">
         <h2 id="styles">Same form, different&nbsp;world</h2>
-        <p class="lead">Each style is designed from scratch, down to the last switch. Two are ready to explore, with 62 components each.</p>
+        <p class="lead">Each style is designed from scratch, down to the last switch. Two are ready to explore.</p>
         <div class="worlds">
           <article class="world world-glass">
             <div class="world-stage"><TableForm look="glass" client:visible /></div>
             <div class="world-text">
               <h3>Liquid Glass</h3>
-              <p>Clear controls that float above your content and bend the light behind them.</p>
+              <p>Clear controls that float above your content and bend the light behind them. For React.</p>
               <a href="/market/?design=glass">See Liquid Glass</a>
             </div>
           </article>
@@ -112,7 +112,7 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
         <h2 id="platforms">Your framework is in</h2>
         <ul>
           {platforms.map(([name, path]) => (
-            <li><span>{name}</span><code>@monok-ui/liquid-glass/<b>{path}</b></code></li>
+            <li><span>{name}</span><code>@monok-ui/sculpted-solid/<b>{path}</b></code></li>
           ))}
         </ul>
         <p class="lead">Free and open source under the MIT License. The packages are not on npm yet, so for now you build them from source.</p>

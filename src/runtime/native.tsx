@@ -1,9 +1,7 @@
 import { useSyncExternalStore, type ComponentType } from 'react';
 import * as ReactNative from 'react-native-web';
 import { setRnPrimitives } from '@monok-ui/adapters/react-native';
-import { Theme as GlassTheme } from '@monok-ui/liquid-glass/react-native';
-import { Theme as SolidTheme } from '@monok-ui/sculpted-solid/react-native';
-import type { DesignStyle } from '../lib/designs';
+import { Theme } from '@monok-ui/sculpted-solid/react-native';
 import { readMode, subscribeToMode } from './design';
 
 // Metro defines `global` in apps, and the animations of react-native-web use it.
@@ -17,8 +15,7 @@ setRnPrimitives({
 } as never);
 
 /** Puts a React Native example on a phone screen that follows the color mode of the site. */
-export function onPhone(Example: ComponentType, design: DesignStyle['id']): ComponentType {
-  const Theme = design === 'glass' ? GlassTheme : SolidTheme;
+export function onPhone(Example: ComponentType): ComponentType {
   return function Phone() {
     const mode = useSyncExternalStore(subscribeToMode, readMode, () => 'light' as const);
     return (

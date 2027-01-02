@@ -1,17 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 import * as glass from '@monok-ui/liquid-glass/react';
-import { enableGlassMotion } from '@monok-ui/liquid-glass/motion';
 import { PlayerCard } from '@monok-ui/player-card/react';
 import * as solid from '@monok-ui/sculpted-solid/react';
 
 const clock = (half: number) => `${Math.floor(half / 2)}:${half % 2 ? '30' : '00'}`;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 900));
 
-/** The same small form in either style, so the style is the only thing that differs. */
+/** The same small form in either style, each with the parts that style has. */
 export function TableForm({ look }: { look: 'glass' | 'solid' }) {
-  const { Button, Card, NumberInput, Slider, Switch, Theme } = look === 'glass' ? glass : solid;
-  useEffect(() => (look === 'glass' ? enableGlassMotion() : undefined), [look]);
+  return look === 'glass' ? <GlassForm /> : <SolidForm />;
+}
 
+function GlassForm() {
+  const [guests, setGuests] = useState(2);
+  const [time, setTime] = useState(39);
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <div className="table-form" data-theme="light">
+      <glass.Glass variant="regular" className="table-card">
+        <h3>A table for tonight</h3>
+        <div className="table-row">
+          <span>Guests: {guests}</span>
+          <glass.Stepper aria-label="Guests" value={guests} onValueChange={setGuests} min={1} max={12} />
+        </div>
+        <div className="table-row">
+          <span>{clock(time)}</span>
+          <glass.Slider aria-label="Time" aria-valuetext={clock(time)} min={36} max={44} value={time} onValueChange={setTime} />
+        </div>
+        <label className="table-row">
+          Sit outside <glass.Switch defaultChecked />
+        </label>
+      </glass.Glass>
+      <div className="table-actions">
+        <glass.Button variant="filled" loading={busy} onClick={() => (setBusy(true), void wait().then(() => setBusy(false)))}>Book it</glass.Button>
+        <glass.Button>Not tonight</glass.Button>
+      </div>
+    </div>
+  );
+}
+
+function SolidForm() {
+  const { Button, Card, NumberInput, Slider, Switch, Theme } = solid;
   return (
     <Theme mode="light">
       <div className="table-form">
