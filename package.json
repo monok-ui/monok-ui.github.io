@@ -30,6 +30,8 @@
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/react": "^7.1.11",
     "@astrojs/vue": "^7.1.7",
+    "@fontsource-variable/geist-mono": "^6.0.2",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
     "@fontsource-variable/mona-sans": "^6.0.0",
     "@fontsource/commit-mono": "^6.0.0",
     "@fontsource/nunito": "^6.0.0",

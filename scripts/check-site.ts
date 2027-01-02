@@ -47,6 +47,7 @@ for (const { slug, name, platforms: everywhere, styles, standalone } of componen
     }
   }
   if (!/<(Style)?Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
+  if (styles.glass && !fs.existsSync(path.join(root, `public/liquid-glass/${slug}.jpg`))) problems.push(`${name}: no picture for the Liquid Glass overview`);
   if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
 }
 

@@ -161,6 +161,14 @@ export const sections: Section[] = [
     ],
   },
   {
+    title: 'Liquid Glass',
+    href: '/liquid-glass/',
+    items: [
+      { title: 'Overview', href: '/liquid-glass/' },
+      ...components.filter(({ styles }) => styles.glass).map(({ name, slug }) => ({ title: name, href: `/liquid-glass/${slug}/` })),
+    ],
+  },
+  {
     title: 'Theming',
     href: '/theming/',
     items: [

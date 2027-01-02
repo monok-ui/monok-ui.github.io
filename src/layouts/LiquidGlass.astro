@@ -1,0 +1,61 @@
+---
+/** The shell of every Liquid Glass page. It loads this style only, and nothing of the rest of the site. */
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource-variable/geist-mono/index.css';
+import '@monok-ui/liquid-glass/styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title === 'Liquid Glass' ? 'Liquid Glass | Monok UI' : `${title}, Liquid Glass | Monok UI`;
+---
+
+<!doctype html>
+<html lang="en" data-mk-mode="light" data-theme="light" data-site-design="glass" data-platform="react">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      @layer base;
+    </style>
+    <script is:inline src="/theme.js"></script>
+    <script is:inline>
+      // Glass reads `data-theme`, and the site keeps the reader's choice in `data-mk-mode`.
+      (function () {
+        var root = document.documentElement;
+        function follow() {
+          root.setAttribute('data-theme', root.getAttribute('data-mk-mode') === 'dark' ? 'dark' : 'light');
+        }
+        follow();
+        new MutationObserver(follow).observe(root, { attributeFilter: ['data-mk-mode'] });
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @layer base {
+    *, *::before, *::after { box-sizing: border-box; }
+    h1, h2, h3, p, ul, pre, dl, dd { margin: 0; padding: 0; }
+  }
+  html {
+    --ink: #131316; --soft: #5d5d66; --line: #00000016; --fill: #f3f4f6; --page: #fff; --focus: #0a5fd0;
+    --sans: 'Hanken Grotesk Variable', sans-serif; --mono: 'Geist Mono Variable', monospace;
+    background: var(--page); color-scheme: light; -webkit-text-size-adjust: 100%;
+  }
+  html[data-theme='dark'] { --ink: #f2f3f5; --soft: #a4aab5; --line: #ffffff1f; --fill: #24262b; --page: #17181b; --focus: #8dbcff; color-scheme: dark; }
+  body { margin: 0; color: var(--ink); font: 450 16px/1.4 var(--sans); }
+</style>

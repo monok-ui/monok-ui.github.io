@@ -22,6 +22,7 @@ function slugify(heading: string): string {
 
 const entries: SearchEntry[] = [
   { value: '/market/', label: 'Market', description: 'Browse every component across design styles and platforms.', page: true },
+  { value: '/liquid-glass/', label: 'Liquid Glass', description: 'Every component of the style, on pages made with it.', page: true },
 ];
 
 for (const file of fs.readdirSync(pages, { recursive: true, encoding: 'utf8' }).sort()) {

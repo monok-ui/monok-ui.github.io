@@ -38,6 +38,12 @@ importers:
       '@astrojs/vue':
         specifier: ^7.1.7
         version: 7.1.7(@types/node@22.20.8)(astro@7.5.3(@types/node@22.20.8)(esbuild@0.28.1)(sass@1.97.3)(yaml@2.9.1))(esbuild@0.28.1)(sass@1.97.3)(vue@3.5.48(typescript@5.9.3))(yaml@2.9.1)
+      '@fontsource-variable/geist-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/hanken-grotesk':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@fontsource-variable/mona-sans':
         specifier: ^6.0.0
         version: 6.0.0
@@ -859,6 +865,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/geist-mono@6.0.2':
+    resolution: {integrity: sha512-RP9ishAvx0A6oybL9Xw+r/BmeQH7uxGfstap9KNO9UkXc4Ces+yRRoO8vW+GgFl3juKSOE0rqUGarwi07ymJPw==}
+
+  '@fontsource-variable/hanken-grotesk@6.0.2':
+    resolution: {integrity: sha512-+Gfh8xjP4Tn5gUDwGA10Bi/eA15Wr31ywQFbDasXr15nxsHOnLVivy6BghXwZvsNLNP+L2t4HVSi4igkV0nxdA==}
 
   '@fontsource-variable/mona-sans@6.0.0':
     resolution: {integrity: sha512-Ym78L9bxle4Laf1Z4KNo+5hnuaRxOnOaJZaTzz9la6V4lpOx3mvSHOonSnXLlXN6OzV2ljHpffazIzTxOTWWHw==}
@@ -4476,6 +4488,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.1':
     optional: true
+
+  '@fontsource-variable/geist-mono@6.0.2': {}
+
+  '@fontsource-variable/hanken-grotesk@6.0.2': {}
 
   '@fontsource-variable/mona-sans@6.0.0': {}
 

@@ -18,7 +18,8 @@ interface Props {
 const { frontmatter, headings, file } = Astro.props;
 const path = Astro.url.pathname;
 const section = sectionFor(path);
-const order = sections.flatMap((entry) => entry.items);
+/** The pages in this layout, one after another. Liquid Glass has a layout of its own. */
+const order = sections.filter(({ href }) => href !== '/liquid-glass/').flatMap((entry) => entry.items);
 const index = order.findIndex((item) => item.href === path);
 const previous = index < 0 ? undefined : order[index - 1];
 const next = index < 0 ? undefined : order[index + 1];
