@@ -6,13 +6,11 @@ import styleApi from '../../generated/style-api.json';
 import LiquidGlass from '../../layouts/LiquidGlass.astro';
 import { CopyButton } from '../../components/liquid-glass/CopyButton';
 import { GlassScrollArea } from '../../components/liquid-glass/GlassScrollArea';
-import { GlassSidebar, type SidebarGroupData } from '../../components/liquid-glass/GlassSidebar';
 import { GlassToolbar } from '../../components/liquid-glass/GlassToolbar';
 import { ModeSwitch } from '../../components/liquid-glass/ModeSwitch';
-import { designs } from '../../lib/designs';
 import { getGlassText } from '../../lib/glass-text';
-import { glassComponents, install, libraryHome } from '../../lib/liquid-glass';
-import { categories, components, repository, type ComponentCategory } from '../../lib/site';
+import { glassComponents, install, libraryHome, stageSizes, stageStyleFor } from '../../lib/liquid-glass';
+import { components, repository } from '../../lib/site';
 
 interface ApiRow {
   name: string;
@@ -58,549 +56,115 @@ const apiEntries = (styleApi as unknown as Record<string, Record<string, ApiEntr
 if (!apiEntries?.length) throw new Error(`Missing Liquid Glass API entries for "${slug}"`);
 
 const text = getGlassText(slug, entry.name, Boolean(siteEntry.styles.island));
-
-// Sidebar groups follow the mock's order with entries alphabetised inside each group.
-const groupOrder: ComponentCategory[] = ['actions', 'forms', 'overlays', 'navigation', 'feedback', 'layout', 'media', 'chat'];
-const groups: SidebarGroupData[] = groupOrder
-  .map((category) => ({
-    title: categories[category],
-    items: glassComponents
-      .filter((item) => item.category === category)
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map(({ slug: itemSlug, name, href }) => ({ slug: itemSlug, name, href })),
-  }))
-  .filter((group) => group.items.length > 0);
-
-const styleOptions = [...designs]
-  .sort((a, b) => (a.id === 'glass' ? -1 : b.id === 'glass' ? 1 : 0))
-  .map(({ id, name }) => ({ id, name }));
-
+const spec = stageSizes[slug] ?? {};
+const noZoom = spec.zoom === undefined;
+const stageStyle = stageStyleFor(slug);
 const splitTicks = (description: string) => description.split('`');
+const glassRepo = `${repository}/tree/master/styles/liquid-glass`;
 ---
 
-<LiquidGlass title={entry.name} description={entry.summary}>
-  <div class="lg-window">
-    <section class="lg-scene" aria-label={`${entry.name} preview`}>
-      <div class="lg-wall" data-mk-glass-backdrop>
-        <img src="/liquid-glass/wall.jpg" alt="" />
-      </div>
+<LiquidGlass
+  title={entry.name}
+  description={entry.summary}
+  route="component"
+  active={slug}
+  worldLight={`/liquid-glass/${slug}-wide.jpg`}
+  worldDark={`/liquid-glass/${slug}-wide-dark.jpg`}
+>
+  <section slot="stage" class="lg-stage" aria-label={`${entry.name} preview`}>
+    <div class="lg-stage-art" data-mk-glass-backdrop="">
+      <img class="lg-img-light" src={`/liquid-glass/${slug}-wide.jpg`} alt="" loading="lazy" />
+      <img class="lg-img-dark" src={`/liquid-glass/${slug}-wide-dark.jpg`} alt="" loading="lazy" />
+    </div>
+    <div class="lg-stage-top">
       <a class="mk-glass mk-glass-glass mk-glass-button lg-back" data-size="sm" data-icon="" href={libraryHome}>
         <ChevronLeft size={16} aria-hidden />
         <span>All components</span>
       </a>
-      <div class="lg-rail">
-        <GlassSidebar client:load groups={groups} active={slug} homeHref={libraryHome} styles={styleOptions} />
+      <ModeSwitch client:load />
+    </div>
+    <div class="lg-live">
+      <div class="lg-live-inner" data-no-zoom={noZoom ? '' : undefined} style={stageStyle}>
+        <Run platform="react" design="glass" />
       </div>
-      <div class="lg-float">
-        <div class="lg-live">
-          <Run platform="react" design="glass" />
-        </div>
-      </div>
-      <div class="lg-look">
-        <ModeSwitch client:load />
-      </div>
-    </section>
+    </div>
+  </section>
 
+  <nav class="lg-bar" aria-label="On this page">
+    <GlassToolbar client:load mode="component" githubUrl={glassRepo} />
+  </nav>
+  <GlassScrollArea client:load>
     <main class="lg-read">
-      <div class="lg-bar">
-        <GlassToolbar client:load githubUrl={repository} />
-      </div>
-      <GlassScrollArea client:load>
-        <div class="lg-main">
-          <h1>{entry.name}</h1>
-          <p class="lg-summary">{entry.summary}</p>
+      <h1>{entry.name}</h1>
+      <p class="lg-summary">{entry.summary}</p>
 
-          <div id="code" class="lg-code">
-            <div class="lg-code-bar">
-              <span>React</span>
-              <CopyButton client:load text={exampleCode} />
-            </div>
-            <Code code={exampleCode} lang="tsx" theme="css-variables" />
-          </div>
-
-          <div class="lg-code lg-install">
-            <pre><code>{install}</code></pre>
-            <CopyButton client:load text={install} />
-          </div>
-          <p class="lg-note">Not on npm yet. <a href="/start/">Build it from source</a>.</p>
-
-          {text.intro && <div class="lg-text" set:html={text.intro} />}
-
-          <div id="props">
-            {apiEntries.flatMap((apiEntry, entryIndex) =>
-              apiEntry.tables.map((table) => (
-                <section>
-                  <h2>{entryIndex ? apiEntry.name : table.title}</h2>
-                  <dl>
-                    {table.rows.map((row) => (
-                      <div>
-                        <dt>
-                          {row.name}
-                          {row.required && <em>Required</em>}
-                        </dt>
-                        <dd>
-                          {splitTicks(row.description).map((part, index) => (index % 2 ? <code>{part}</code> : part))}
-                          <span>
-                            {row.type}
-                            {row.default ? `, ${row.default} by default` : ''}
-                          </span>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )),
-            )}
-          </div>
-
-          {text.notes.map((note) => (
-            <section>
-              <h2>{note.title}</h2>
-              <div class="lg-text" set:html={note.html} />
-            </section>
-          ))}
+      <div id="code" class="lg-code">
+        <div class="lg-code-bar">
+          <span>React</span>
+          <CopyButton client:load text={exampleCode} />
         </div>
-      </GlassScrollArea>
+        <Code code={exampleCode} lang="tsx" theme="css-variables" />
+      </div>
+
+      <div class="lg-code lg-install">
+        <pre><code>{install}</code></pre>
+        <CopyButton client:load text={install} />
+      </div>
+      <p class="lg-note">Not on npm yet. <a href="/start/">Build it from source</a>.</p>
+
+      {text.intro && <div class="lg-text" set:html={text.intro} />}
+
+      <div id="props">
+        {apiEntries.flatMap((apiEntry, entryIndex) =>
+          apiEntry.tables.map((table) => (
+            <section>
+              <h2>{entryIndex ? apiEntry.name : table.title}</h2>
+              <dl>
+                {table.rows.map((row) => (
+                  <div>
+                    <dt>
+                      {row.name}
+                      {row.required && <em>Required</em>}
+                    </dt>
+                    <dd>
+                      {splitTicks(row.description).map((part, index) => (index % 2 ? <code>{part}</code> : part))}
+                      <span>
+                        {row.type}
+                        {row.default ? `, ${row.default} by default` : ''}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )),
+        )}
+      </div>
+
+      {text.notes.map((note) => (
+        <section>
+          <h2>{note.title}</h2>
+          <div class="lg-text" set:html={note.html} />
+        </section>
+      ))}
     </main>
-  </div>
+  </GlassScrollArea>
 </LiquidGlass>
 
 <script>
-  const scene = document.querySelector<HTMLElement>('.lg-scene');
-  if (scene) {
-    // Forward wheel gestures over the open photo to the reading column on desktop split view.
-    scene.addEventListener(
+  const stage = document.querySelector<HTMLElement>('.lg-stage');
+  if (stage) {
+    // Forward wheel gestures over the open stage photo to the reading column on desktop split view.
+    stage.addEventListener(
       'wheel',
       (event) => {
-        if (window.innerWidth <= 1100) return;
+        if (window.innerWidth < 1100) return;
         const target = event.target as HTMLElement | null;
-        if (target?.closest('.lg-rail, .lg-live > *')) return;
-        const scroller = document.querySelector<HTMLElement>('.lg-read .mk-glass-scroll-view');
+        if (target?.closest('.lg-live-inner > *')) return;
+        const scroller = document.querySelector<HTMLElement>('.lg-sheet .mk-glass-scroll-view');
         scroller?.scrollBy(0, event.deltaY);
       },
       { passive: true },
     );
   }
 </script>
-
-<style is:global>
-  .lg-window {
-    --k: #9a2f86;
-    --s: #17693a;
-    --f: #0a5fd0;
-    --red: #c8102e;
-    --req: #b0321f;
-    --astro-code-foreground: var(--ink);
-    --astro-code-background: transparent;
-    --astro-code-token-constant: var(--f);
-    --astro-code-token-string: var(--s);
-    --astro-code-token-comment: var(--soft);
-    --astro-code-token-keyword: var(--k);
-    --astro-code-token-parameter: var(--k);
-    --astro-code-token-function: var(--f);
-    --astro-code-token-string-expression: var(--s);
-    --astro-code-token-punctuation: var(--soft);
-    --astro-code-token-link: var(--f);
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(480px, 43%);
-    height: 100vh;
-    background: var(--page);
-    color: var(--ink);
-    font: 450 15.5px/1.5 var(--sans);
-  }
-
-  html[data-theme='dark'] .lg-window {
-    --k: #f0a3dd;
-    --s: #8fd6a6;
-    --f: #8dbcff;
-    --red: #ff8a80;
-    --req: #ff9d8c;
-  }
-
-  .lg-scene {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-
-  .lg-wall {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-  }
-
-  .lg-wall img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Keep the dark filter on the image itself so glass refraction can write its own filter on the wrapper. */
-  html[data-theme='dark'] .lg-wall img {
-    filter: brightness(0.42) saturate(0.85);
-  }
-
-  .lg-back {
-    display: none;
-    text-decoration: none;
-  }
-
-  .lg-back > svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .lg-rail {
-    position: absolute;
-    z-index: 2;
-    inset: 0 auto 0 0;
-    width: 252px;
-  }
-
-  /* Controls on glass get their fainter look only once they run. Here they have it from the start, so nothing flashes. */
-  .lg-rail .mk-glass-glass .mk-glass-glass.mk-glass-glass {
-    --mk-glass-glass: var(--mk-glass-within);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .lg-rail-head {
-    display: grid;
-    gap: 8px;
-    width: 100%;
-    padding-top: 2px;
-  }
-
-  .lg-float {
-    position: absolute;
-    inset: 0 0 0 252px;
-    display: grid;
-  }
-
-  .lg-live {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    place-items: center;
-    align-content: center;
-    min-width: 0;
-    padding: 32px;
-  }
-
-  .lg-look {
-    position: absolute;
-    inset: auto 0 24px 252px;
-    display: grid;
-    justify-content: center;
-  }
-
-  .lg-look > * {
-    width: 180px;
-  }
-
-  .lg-read {
-    position: relative;
-    min-width: 0;
-    height: 100vh;
-  }
-
-  .lg-bar {
-    position: absolute;
-    z-index: 3;
-    inset: 14px 28px auto;
-  }
-
-  .lg-scroll {
-    height: 100vh;
-  }
-
-  .lg-main {
-    padding: 12px 40px 80px;
-  }
-
-  .lg-main h1 {
-    font-size: 58px;
-    font-weight: 680;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    overflow-wrap: anywhere;
-  }
-
-  .lg-summary {
-    margin: 12px 0 26px;
-    color: var(--soft);
-    font-size: 20px;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-
-  .lg-code {
-    position: relative;
-    scroll-margin-top: 80px;
-    border-radius: 20px;
-    background: var(--fill);
-  }
-
-  .lg-code-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px 0 22px;
-    color: var(--soft);
-    font-size: 14.5px;
-  }
-
-  .lg-code pre {
-    overflow: auto;
-    max-height: 460px;
-    padding: 10px 22px 20px;
-    font: 400 13px/1.65 var(--mono);
-    tab-size: 2;
-  }
-
-  .lg-code code {
-    font-family: inherit;
-  }
-
-  .lg-code button {
-    flex: none;
-  }
-
-  .lg-code button > svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  .lg-install {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    padding-right: 12px;
-  }
-
-  .lg-install pre {
-    flex: 1;
-    min-width: 0;
-    padding-block: 14px;
-  }
-
-  .lg-note {
-    margin: 8px 4px 0;
-    color: var(--soft);
-    font-size: 13.5px;
-    line-height: 1.45;
-  }
-
-  .lg-note a {
-    color: inherit;
-    text-underline-offset: 3px;
-  }
-
-  .lg-text {
-    margin-top: 24px;
-    font-size: 16.5px;
-  }
-
-  .lg-text :is(p, ul) + * {
-    margin-top: 10px;
-  }
-
-  .lg-text ul {
-    display: grid;
-    gap: 7px;
-    padding-left: 18px;
-  }
-
-  .lg-text a {
-    color: inherit;
-    text-underline-offset: 3px;
-  }
-
-  .lg-text code,
-  .lg-main dd code {
-    padding: 1px 5px;
-    border-radius: 5px;
-    background: var(--fill);
-    font: 400 0.87em var(--mono);
-  }
-
-  .lg-text kbd {
-    padding: 1px 5px;
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    background: var(--fill);
-    font: 500 0.85em var(--mono);
-  }
-
-  #props {
-    scroll-margin-top: 70px;
-  }
-
-  .lg-main section {
-    margin-top: 40px;
-  }
-
-  .lg-main h2 {
-    margin-bottom: 6px;
-    font-size: 24px;
-    font-weight: 660;
-    letter-spacing: -0.028em;
-  }
-
-  .lg-main dl > div {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 18px;
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .lg-main dl > div:first-child {
-    border: 0;
-  }
-
-  .lg-main dt {
-    font: 560 13.5px/1.65 var(--mono);
-    overflow-wrap: anywhere;
-  }
-
-  .lg-main dt em {
-    display: block;
-    color: var(--req);
-    font: 500 13.5px/1.4 var(--sans);
-  }
-
-  .lg-main dd {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .lg-main dd span {
-    display: block;
-    margin-top: 2px;
-    color: var(--soft);
-    font: 400 12.5px/1.55 var(--mono);
-    overflow-wrap: anywhere;
-  }
-
-  .lg-main a:focus-visible,
-  .lg-back:focus-visible,
-  .lg-code pre:focus-visible,
-  .lg-scroll .mk-glass-scroll-view:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-
-  @media (max-width: 1100px) {
-    .lg-window {
-      display: block;
-      height: auto;
-      min-height: 100vh;
-    }
-
-    .lg-scene {
-      display: flex;
-      flex-direction: column;
-      min-height: 60svh;
-    }
-
-    .lg-back {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-self: flex-start;
-      margin: 16px 16px 0;
-    }
-
-    .lg-rail {
-      display: none;
-    }
-
-    .lg-float {
-      position: relative;
-      inset: auto;
-      flex: 1;
-      display: grid;
-      align-content: center;
-    }
-
-    .lg-live {
-      padding: 20px 16px;
-    }
-
-    .lg-look {
-      position: relative;
-      inset: auto;
-      padding: 4px 16px 20px;
-    }
-
-    .lg-read {
-      height: auto;
-    }
-
-    .lg-bar {
-      position: sticky;
-      top: 0;
-      inset: auto;
-      padding: 12px 16px 8px;
-    }
-
-    .lg-scroll {
-      height: auto;
-    }
-
-    .lg-scroll > .mk-glass-scroll-view {
-      overflow: visible;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      margin-inline-end: 0 !important;
-    }
-
-    .lg-scroll > .mk-glass-scroll-edge,
-    .lg-scroll > .mk-glass-scroller {
-      display: none !important;
-    }
-
-    .lg-main {
-      padding: 12px 20px 64px;
-    }
-
-    .lg-main h1 {
-      font-size: clamp(38px, 10vw, 58px);
-    }
-
-    .lg-code {
-      scroll-margin-top: 72px;
-    }
-
-    #props {
-      scroll-margin-top: 72px;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .lg-main {
-      padding: 12px 16px 56px;
-    }
-
-    .lg-code pre {
-      padding: 10px 16px 16px;
-    }
-
-    .lg-install pre {
-      padding: 12px 0 12px 14px;
-      font-size: 12px;
-    }
-
-    .lg-code-bar {
-      padding: 10px 12px 0 16px;
-    }
-
-    .lg-main dl > div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-    }
-  }
-</style>

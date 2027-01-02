@@ -47,7 +47,10 @@ for (const { slug, name, platforms: everywhere, styles, standalone } of componen
     }
   }
   if (!/<(Style)?Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
-  if (styles.glass && !fs.existsSync(path.join(root, `public/liquid-glass/${slug}.jpg`))) problems.push(`${name}: no picture for the Liquid Glass overview`);
+  // A card, the scene it grows into, and both at night.
+  for (const view of styles.glass ? ['', '-dark', '-wide', '-wide-dark'] : []) {
+    if (!fs.existsSync(path.join(root, `public/liquid-glass/${slug}${view}.jpg`))) problems.push(`${name}: no picture public/liquid-glass/${slug}${view}.jpg`);
+  }
   if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SearchField, Toolbar, ToolbarTitle } from '@monok-ui/liquid-glass/react';
+import { Toolbar } from '@monok-ui/liquid-glass/react';
 import { ChevronLeft, ChevronRight, LayoutGrid, List, Plus, Share } from 'lucide-react';
 
 export default function Example() {
@@ -7,13 +7,12 @@ export default function Example() {
   return (
     <Toolbar
       aria-label="Library"
-      style={{ width: 'min(100%, 560px)' }}
+      style={{ width: 'min(100%, 320px)' }}
       items={[
         [
           { label: 'Back', icon: <ChevronLeft size={18} strokeWidth={1.6} aria-hidden /> },
           { label: 'Forward', icon: <ChevronRight size={18} strokeWidth={1.6} aria-hidden />, disabled: true },
         ],
-        <ToolbarTitle title="Library" subtitle="24 albums" />,
         'spacer',
         [
           { label: 'Grid', icon: <LayoutGrid size={18} strokeWidth={1.6} aria-hidden />, pressed: view === 'grid', onSelect: () => setView('grid') },
@@ -23,7 +22,6 @@ export default function Example() {
           { label: 'Share', icon: <Share size={18} strokeWidth={1.6} aria-hidden /> },
           { label: 'Add', icon: <Plus size={18} strokeWidth={1.6} aria-hidden /> },
         ],
-        <SearchField aria-label="Search" placeholder="Search" style={{ width: 150 }} />,
       ]}
     />
   );

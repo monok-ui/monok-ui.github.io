@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import {
   SearchField,
   Select,
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -13,6 +14,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@monok-ui/liquid-glass/react';
+import { ModeSwitch } from './ModeSwitch';
+import { getSearchQuery, RAIL_SCROLL_KEY, readScroll, saveScroll, setSearchQuery, subscribeSearchQuery } from './state';
 
 export interface SidebarGroupData {
   title: string;
@@ -21,17 +24,38 @@ export interface SidebarGroupData {
 
 interface GlassSidebarProps {
   groups: SidebarGroupData[];
+  /** Component slug, or empty string on the overview page. */
   active: string;
   homeHref: string;
   styles: Array<{ id: string; name: string }>;
 }
 
 export function GlassSidebar({ groups, active, homeHref, styles }: GlassSidebarProps) {
-  const [query, setQuery] = useState('');
+  const query = useSyncExternalStore(subscribeSearchQuery, getSearchQuery, () => '');
   const navRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
+  useLayoutEffect(() => {
+    const scroller = navRef.current?.querySelector<HTMLElement>('.mk-glass-sidebar-content');
+    if (!scroller) return;
+
+    const saved = readScroll(RAIL_SCROLL_KEY);
+    if (saved !== null) {
+      scroller.scrollTop = saved;
+    }
+
+    // Ensure the active row is visible after restoring the saved sidebar scroll position.
+    const current = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) {
+      const sBox = scroller.getBoundingClientRect();
+      const cBox = current.getBoundingClientRect();
+      if (cBox.top < sBox.top || cBox.bottom > sBox.bottom) {
+        current.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    const keep = () => saveScroll(RAIL_SCROLL_KEY, scroller.scrollTop);
+    scroller.addEventListener('scroll', keep, { passive: true });
+    return () => scroller.removeEventListener('scroll', keep);
   }, [active]);
 
   const filtered = useMemo(() => {
@@ -69,7 +93,7 @@ export function GlassSidebar({ groups, active, homeHref, styles }: GlassSidebarP
               aria-label="Find a component"
               placeholder="Find a component"
               value={query}
-              onValueChange={setQuery}
+              onValueChange={setSearchQuery}
             />
           </div>
         </SidebarHeader>
@@ -79,7 +103,7 @@ export function GlassSidebar({ groups, active, homeHref, styles }: GlassSidebarP
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton render={<a href={homeHref} />}>
+                    <SidebarMenuButton isActive={!active} render={<a href={homeHref} />}>
                       <span>Overview</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -104,6 +128,11 @@ export function GlassSidebar({ groups, active, homeHref, styles }: GlassSidebarP
             </SidebarGroup>
           ))}
         </SidebarContent>
+        <SidebarFooter>
+          <div className="lg-rail-foot">
+            <ModeSwitch />
+          </div>
+        </SidebarFooter>
       </Sidebar>
     </SidebarProvider>
   );

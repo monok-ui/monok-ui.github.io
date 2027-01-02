@@ -23,7 +23,7 @@ cd ../monok-ui-docs && pnpm install && pnpm run dev
 | `src/runtime` | What starts an example in its platform and style |
 | `scripts` | Generators for props tables, examples and search, and the checks. `home-wall.py` draws the wall on the home page in Blender, `glass-cards.py` the pictures of the Liquid Glass overview |
 | `public/home` | Pictures of the home page. The oak is a scan from Poly Haven (CC0), the rest is rendered |
-| `public/liquid-glass` | Pictures of the Liquid Glass pages. `wall.jpg` is from Cape Hill on Poly Haven (CC0), the rest is rendered |
+| `public/liquid-glass` | Rendered pictures of the Liquid Glass pages: a card for each component, the wide scene of its page, and both at night |
 | `redirects.mjs` | Old addresses. Never remove one |
 
 ## Add a component
@@ -32,7 +32,7 @@ cd ../monok-ui-docs && pnpm install && pnpm run dev
 2. Write its React example in `src/examples/<slug>/basic/react.tsx` (Cozy Island) or `react.glass.tsx` (Liquid Glass). If it belongs to Cozy Island, add its slug to `inIsland` in `src/lib/site.ts`; for Liquid Glass, `inGlass`. For a feature component of its own, write one file per platform (`react.tsx`, `vue.vue`, `angular.ts`, `react-native.tsx`) with `standalone: true`.
 3. Write its page in `src/pages/market`. It starts with the basic example, and has a props table and a section on keyboard or accessibility.
 
-A Liquid Glass component also needs its place in `src/lib/liquid-glass.ts`, a piece in `src/components/liquid-glass/Overview.tsx` and a picture from `scripts/glass-cards.py`.
+A Liquid Glass component also needs its place in `src/lib/liquid-glass.ts`, its size on the page there, a piece in `src/components/liquid-glass/pieces.tsx` and four pictures from `scripts/glass-cards.py`.
 
 `pnpm run check` finds what is missing.
 

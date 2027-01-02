@@ -1,0 +1,922 @@
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, p, ul, pre, dl, dd { margin: 0; padding: 0; }
+}
+
+@property --lg-stage-w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 560px;
+}
+
+/* Native cross-document view transitions (disabled when reduced motion is preferred). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+html {
+  --ink: #131316;
+  --soft: #5d5d66;
+  --line: #00000016;
+  --fill: #f5f3f4;
+  --page: #fff;
+  --focus: #0a5fd0;
+  --world-bg: #f59bb8;
+  --k: #9a2f86;
+  --s: #17693a;
+  --f: #0a5fd0;
+  --req: #b0321f;
+  --sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono', monospace;
+  --lg-rail: 256px;
+  --lg-gap: 8px;
+  --lg-split: 57%;
+  --lg-piece-ink: rgb(0 0 0 / 0.88);
+  --lg-piece-ink-soft: rgb(0 0 0 / 0.82);
+  --lg-piece-muted: rgb(0 0 0 / 0.68);
+  --lg-piece-soft: rgb(0 0 0 / 0.58);
+  --lg-piece-on: rgb(0 0 0 / 0.1);
+  --lg-piece-on-soft: rgb(0 0 0 / 0.08);
+  --lg-piece-red: #a80a22;
+  --lg-piece-line: rgb(0 0 0 / 0.15);
+  --lg-piece-hairline: rgb(0 0 0 / 0.09);
+  --lg-piece-grab: rgb(0 0 0 / 0.25);
+  --lg-piece-paper: rgb(255 255 255 / 0.82);
+  --lg-piece-shadow: 0 12px 32px rgb(0 0 0 / 0.14), inset 0 0 0 0.5px rgb(0 0 0 / 0.1);
+  background: var(--world-bg);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-theme='dark'] {
+  --ink: #f2f3f5;
+  --soft: #a4aab5;
+  --line: #ffffff1f;
+  --fill: #24262b;
+  --page: #17181b;
+  --focus: #8dbcff;
+  --world-bg: #2a0f22;
+  --k: #f0a3dd;
+  --s: #8fd6a6;
+  --f: #8dbcff;
+  --req: #ff9d8c;
+  --lg-piece-ink: rgb(255 255 255 / 0.92);
+  --lg-piece-ink-soft: rgb(255 255 255 / 0.86);
+  --lg-piece-muted: rgb(255 255 255 / 0.72);
+  --lg-piece-soft: rgb(255 255 255 / 0.62);
+  --lg-piece-on: rgb(255 255 255 / 0.16);
+  --lg-piece-on-soft: rgb(255 255 255 / 0.14);
+  --lg-piece-red: #ff6961;
+  --lg-piece-line: rgb(255 255 255 / 0.18);
+  --lg-piece-hairline: rgb(255 255 255 / 0.1);
+  --lg-piece-grab: rgb(255 255 255 / 0.32);
+  --lg-piece-paper: rgb(28 28 32 / 0.84);
+  --lg-piece-shadow: 0 12px 32px rgb(0 0 0 / 0.42), inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--world-bg);
+  font: 450 16px/1.45 var(--sans);
+}
+
+/* Dual light/dark pictures: match container img specificity so display:none wins and loading="lazy" skips the hidden one. */
+.lg-world .lg-img-dark,
+.lg-stage-art .lg-img-dark,
+.lg-art .lg-img-dark {
+  display: none;
+}
+
+html[data-theme='dark'] .lg-world .lg-img-light,
+html[data-theme='dark'] .lg-stage-art .lg-img-light,
+html[data-theme='dark'] .lg-art .lg-img-light {
+  display: none;
+}
+
+html[data-theme='dark'] .lg-world .lg-img-dark,
+html[data-theme='dark'] .lg-stage-art .lg-img-dark,
+html[data-theme='dark'] .lg-art .lg-img-dark {
+  display: block;
+}
+
+.lg-window {
+  --astro-code-foreground: var(--ink);
+  --astro-code-background: transparent;
+  --astro-code-token-constant: var(--f);
+  --astro-code-token-string: var(--s);
+  --astro-code-token-comment: var(--soft);
+  --astro-code-token-keyword: var(--k);
+  --astro-code-token-parameter: var(--k);
+  --astro-code-token-function: var(--f);
+  --astro-code-token-string-expression: var(--s);
+  --astro-code-token-punctuation: var(--soft);
+  --astro-code-token-link: var(--f);
+
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  overflow: clip;
+  background: var(--world-bg);
+  color: var(--ink);
+}
+
+.lg-world {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.lg-world img,
+.lg-stage-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 37.8% 50%;
+}
+
+.lg-window[data-route='overview'] .lg-world img {
+  object-position: 0 50%;
+}
+
+/* The stage is the part of the scene not under the sheet. Its picture lies exactly over the world behind it. */
+.lg-stage {
+  position: absolute;
+  z-index: 0;
+  isolation: isolate;
+  inset: 0 auto 0 0;
+  width: var(--lg-split);
+  overflow: clip;
+  view-transition-name: scene;
+}
+
+.lg-stage-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 100vw;
+  height: 100%;
+}
+
+.lg-stage-top {
+  display: none;
+}
+
+.lg-live {
+  position: absolute;
+  inset: 0 0 0 var(--lg-rail);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  container-type: inline-size;
+}
+
+.lg-live-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /* Resolve 100cqw against .lg-live, not its parent .lg-stage. */
+  --lg-stage-w: 100cqw;
+  /* Never smaller than its own size, or than the size it has on a wide stage: small text would be lost. */
+  zoom: max(min(1, var(--lg-stage-zoom, 1)), tan(atan2(min(var(--lg-stage-w), 560px), 560px)) * var(--lg-stage-zoom, 1));
+}
+
+/* Components whose popups portal to <body> or use native menus avoid CSS zoom so popup and control match. */
+.lg-live-inner[data-no-zoom] {
+  zoom: 1;
+}
+
+.lg-rail {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto 0 0;
+  width: var(--lg-rail);
+  view-transition-name: rail;
+}
+
+.lg-rail .mk-glass-sidebar-wrapper {
+  --mk-glass-sidebar-width: 240px;
+  --mk-glass-sidebar-inset: 8px;
+}
+
+/* Controls on glass get their fainter look only once they run. Here they have it from the start, so nothing flashes. */
+.lg-rail .mk-glass-glass .mk-glass-glass.mk-glass-glass {
+  --mk-glass-glass: var(--mk-glass-within);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lg-rail-head {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding-top: 2px;
+}
+
+.lg-rail-foot {
+  display: grid;
+  width: 100%;
+}
+
+.lg-rail-foot .mk-glass-segmented {
+  width: 100%;
+  --mk-glass-tab-width: 108px;
+  --mk-glass-control-size: 32px;
+}
+
+.lg-sheet {
+  position: absolute;
+  z-index: 2;
+  inset: var(--lg-gap) var(--lg-gap) var(--lg-gap) var(--lg-rail);
+  overflow: clip;
+  border-radius: 22px;
+  background: var(--page);
+  view-transition-name: sheet;
+}
+
+.lg-window[data-route='component'] .lg-sheet {
+  left: var(--lg-split);
+}
+
+.lg-bar {
+  position: absolute;
+  z-index: 3;
+  inset: 14px 20px auto;
+}
+
+.lg-scroll {
+  height: 100%;
+}
+
+.lg-note {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+
+.lg-note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* Overview */
+.lg-over {
+  padding: 12px 32px 56px;
+  container-type: inline-size;
+}
+
+.lg-over header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 22px 40px;
+  padding-bottom: 36px;
+}
+
+.lg-over h1 {
+  grid-column: 1 / -1;
+  margin-left: -0.05em;
+  font-size: clamp(72px, 11.4cqi, 156px);
+  font-weight: 660;
+  line-height: 0.9;
+  letter-spacing: -0.062em;
+}
+
+.lg-over header p {
+  max-width: 26em;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.lg-over-controls {
+  display: none;
+}
+
+.lg-get {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.lg-command.lg-command {
+  --mk-glass-control-size: 44px;
+  --mk-glass-control-pad: 18px;
+  background-color: var(--ink);
+  color: var(--page);
+}
+
+.lg-command code {
+  font: 450 14px var(--mono);
+}
+
+.lg-command svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 10px;
+}
+
+.lg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 16px;
+}
+
+.lg-grid > a {
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lg-grid > a:focus-visible,
+.lg-note a:focus-visible,
+.lg-back:focus-visible,
+.lg-read a:focus-visible,
+.lg-code pre:focus-visible,
+.lg-scroll .mk-glass-scroll-view:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.lg-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.lg-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lg-grid h2 {
+  margin: 13px 0 1px;
+  font-size: 19px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.lg-grid > a:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.lg-grid > a > p,
+.lg-none {
+  color: var(--soft);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+/* Component page */
+.lg-read {
+  padding: 12px 32px 72px;
+  container-type: inline-size;
+}
+
+.lg-read h1 {
+  margin-left: -0.04em;
+  font-size: clamp(42px, 10.6cqi, 74px);
+  font-weight: 660;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  overflow-wrap: break-word;
+}
+
+.lg-summary {
+  margin: 14px 0 26px;
+  font-size: 20px;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lg-code {
+  position: relative;
+  scroll-margin-top: 76px;
+  border-radius: 20px;
+  background: var(--fill);
+}
+
+.lg-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 0 20px;
+  color: var(--soft);
+  font-size: 14.5px;
+}
+
+.lg-code pre {
+  overflow: auto;
+  max-height: 460px;
+  padding: 8px 20px 20px;
+  font: 400 13px/1.65 var(--mono);
+  tab-size: 2;
+}
+
+.lg-code code {
+  font-family: inherit;
+}
+
+.lg-code button {
+  flex: none;
+}
+
+.lg-code button > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lg-install {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 8px;
+  padding-right: 12px;
+}
+
+.lg-install pre {
+  flex: 1;
+  min-width: 0;
+  padding-block: 14px;
+}
+
+.lg-read .lg-note {
+  margin-left: 4px;
+}
+
+.lg-text {
+  margin-top: 24px;
+}
+
+.lg-text :is(p, ul) + * {
+  margin-top: 10px;
+}
+
+.lg-text ul {
+  display: grid;
+  gap: 7px;
+  padding-left: 18px;
+}
+
+.lg-text a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.lg-text code,
+.lg-read dd code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--fill);
+  font: 400 0.87em var(--mono);
+}
+
+.lg-text kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--fill);
+  font: 500 0.85em var(--mono);
+}
+
+#props {
+  scroll-margin-top: 60px;
+}
+
+.lg-read section {
+  margin-top: 36px;
+}
+
+.lg-read h2 {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.028em;
+}
+
+.lg-read dl > div {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lg-read dl > div:first-child {
+  border: 0;
+}
+
+.lg-read dt {
+  font: 560 13.5px/1.65 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.lg-read dt em {
+  display: block;
+  color: var(--req);
+  font: 500 13.5px/1.4 var(--sans);
+}
+
+.lg-read dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lg-read dd span {
+  display: block;
+  margin-top: 2px;
+  color: var(--soft);
+  font: 400 12.5px/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.lg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lg-back > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* View transitions: scene grows between card and stage, old images fade via explicit keyframes to prevent white flash. */
+::view-transition-group(*) {
+  animation-duration: 0.56s;
+  animation-timing-function: cubic-bezier(0.3, 0.8, 0.25, 1);
+}
+
+::view-transition-group(sheet) {
+  z-index: 1;
+  overflow: clip;
+  border-radius: 22px;
+  background: var(--page);
+}
+
+::view-transition-group(scene) {
+  z-index: 2;
+  overflow: clip;
+}
+
+::view-transition-group(rail) {
+  z-index: 3;
+}
+
+::view-transition-old(scene),
+::view-transition-new(scene) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(sheet),
+::view-transition-new(sheet) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: 0 0;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: lg-vt-hide 0.2s both;
+}
+
+::view-transition-new(root) {
+  animation: lg-vt-show 0.2s both;
+}
+
+:active-view-transition-type(in)::view-transition-group(scene) {
+  animation-name: -ua-view-transition-group-anim-scene, lg-vt-unround;
+}
+
+:active-view-transition-type(in)::view-transition-new(scene) {
+  animation: none;
+}
+
+:active-view-transition-type(in)::view-transition-old(scene) {
+  z-index: 1;
+  animation: lg-vt-hide 0.2s both;
+}
+
+:active-view-transition-type(out)::view-transition-group(scene) {
+  animation-name: -ua-view-transition-group-anim-scene, lg-vt-round;
+}
+
+:active-view-transition-type(out)::view-transition-old(scene) {
+  animation: none;
+  opacity: 1;
+}
+
+:active-view-transition-type(out)::view-transition-new(scene) {
+  z-index: 1;
+  animation: lg-vt-show 0.2s 0.34s both;
+}
+
+:active-view-transition-type(in)::view-transition-old(sheet),
+:active-view-transition-type(out)::view-transition-old(sheet) {
+  animation: lg-vt-hide 0.16s both;
+}
+
+:active-view-transition-type(in)::view-transition-new(sheet),
+:active-view-transition-type(out)::view-transition-new(sheet) {
+  animation: lg-vt-show 0.3s 0.18s both;
+}
+
+/* Between two component pages, scenes cross-fade while sidebar and sheet stay in place. */
+:active-view-transition-type(swap)::view-transition-old(scene) {
+  animation: lg-vt-hide 0.28s both;
+}
+
+:active-view-transition-type(swap)::view-transition-new(scene) {
+  animation: lg-vt-show 0.28s both;
+}
+
+:active-view-transition-type(swap)::view-transition-old(sheet) {
+  animation: lg-vt-hide 0.16s both;
+}
+
+:active-view-transition-type(swap)::view-transition-new(sheet) {
+  animation: lg-vt-show 0.28s 0.06s both;
+}
+
+:active-view-transition-type(swap)::view-transition-old(rail) {
+  animation: lg-vt-hide 0.16s both;
+}
+
+:active-view-transition-type(swap)::view-transition-new(rail) {
+  animation: lg-vt-show 0.16s both;
+}
+
+@keyframes lg-vt-show {
+  from { opacity: 0; }
+}
+
+@keyframes lg-vt-hide {
+  to { opacity: 0; }
+}
+
+@keyframes lg-vt-unround {
+  from { border-radius: 24px; }
+  to { border-radius: 0; }
+}
+
+@keyframes lg-vt-round {
+  from { border-radius: 0; }
+  to { border-radius: 24px; }
+}
+
+/* Narrow viewports (below 1100px): no sidebar, document scrolls naturally. */
+@media (max-width: 1099px) {
+  body {
+    overflow: auto;
+  }
+
+  .lg-window {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .lg-rail {
+    display: none;
+  }
+
+  .lg-window[data-route='overview'] .lg-world {
+    inset: 0 0 auto 0;
+    height: 180px;
+  }
+
+  /* Taller than the strip, so that the ring at the top right is large enough to lie behind the toolbar. */
+  .lg-window[data-route='overview'] .lg-world {
+    overflow: clip;
+  }
+
+  .lg-window[data-route='overview'] .lg-world img {
+    height: max(420px, 62.5vw);
+    object-position: 100% 0;
+  }
+
+  .lg-window[data-route='overview'] .lg-sheet {
+    position: relative;
+    inset: auto;
+    margin-top: 72px;
+    border-radius: 22px 22px 0 0;
+    min-height: calc(100svh - 72px);
+    overflow: visible;
+  }
+
+  .lg-window[data-route='overview'] .lg-bar {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    inset: 12px 16px auto;
+  }
+
+  .lg-window[data-route='component'] .lg-world {
+    display: none;
+  }
+
+  .lg-stage {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 58svh;
+  }
+
+  .lg-stage-art {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* In 2240x1400 wide pictures the card scene center is at 37.8% x; shifting toward 26% keeps it centered on narrow screens. */
+  .lg-stage-art img {
+    object-position: 26% 50%;
+  }
+
+  .lg-stage-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px 0;
+  }
+
+  .lg-stage-top .mk-glass-segmented {
+    --mk-glass-tab-width: 54px;
+    --mk-glass-control-size: 30px;
+    --mk-glass-control-font: 13px;
+  }
+
+  .lg-live {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    padding: 20px 16px 40px;
+  }
+
+  .lg-window[data-route='component'] .lg-sheet {
+    position: relative;
+    inset: auto;
+    margin-top: -22px;
+    border-radius: 22px 22px 0 0;
+    overflow: visible;
+  }
+
+  .lg-window[data-route='component'] .lg-bar {
+    position: sticky;
+    top: 0;
+    inset: auto;
+    padding: 12px 16px 8px;
+  }
+
+  .lg-scroll {
+    height: auto;
+  }
+
+  .lg-scroll > .mk-glass-scroll-view {
+    overflow: visible;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-inline-end: 0 !important;
+  }
+
+  .lg-scroll > .mk-glass-scroll-edge,
+  .lg-scroll > .mk-glass-scroller {
+    display: none !important;
+  }
+
+  .lg-over {
+    padding: 24px 20px 56px;
+  }
+
+  .lg-over header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+
+  .lg-over-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lg-over-controls > :first-child {
+    flex: 1 1 220px;
+    max-width: 360px;
+  }
+
+  .lg-over-controls .mk-glass-segmented {
+    --mk-glass-tab-width: 56px;
+    --mk-glass-control-size: 36px;
+  }
+
+  .lg-get {
+    justify-items: start;
+  }
+
+  .lg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
+  .lg-read {
+    padding: 10px 20px 64px;
+  }
+}
+
+@media (max-width: 680px) {
+  .lg-over {
+    padding: 20px 16px 48px;
+  }
+
+  .lg-over h1 {
+    font-size: clamp(46px, 14vw, 72px);
+  }
+
+  .lg-over header p {
+    font-size: 18px;
+  }
+
+  .lg-command.lg-command {
+    max-width: 100%;
+    --mk-glass-control-size: 40px;
+    --mk-glass-control-pad: 14px;
+  }
+
+  .lg-command code {
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lg-over-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lg-over-controls > :first-child {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .lg-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .lg-read {
+    padding: 10px 16px 56px;
+  }
+
+  .lg-read h1 {
+    font-size: clamp(38px, 10.5vw, 56px);
+  }
+
+  .lg-summary {
+    font-size: 18px;
+  }
+
+  .lg-code pre {
+    padding: 8px 14px 16px;
+  }
+
+  .lg-install pre {
+    padding: 12px 0 12px 14px;
+    font-size: 12px;
+  }
+
+  .lg-code-bar {
+    padding: 10px 12px 0 14px;
+  }
+
+  .lg-read dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

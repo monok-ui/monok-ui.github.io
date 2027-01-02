@@ -1,6 +1,7 @@
 import { Toolbar } from '@monok-ui/liquid-glass/react';
 
 interface GlassToolbarProps {
+  mode: 'overview' | 'component';
   githubUrl: string;
 }
 
@@ -11,7 +12,23 @@ const jump = (id: string) => {
   target.scrollIntoView({ behavior });
 };
 
-export function GlassToolbar({ githubUrl }: GlassToolbarProps) {
+export function GlassToolbar({ mode, githubUrl }: GlassToolbarProps) {
+  if (mode === 'overview') {
+    return (
+      <Toolbar
+        aria-label="Monok UI"
+        items={[
+          [
+            { label: 'Get started', href: '/start/' },
+            { label: 'Market', href: '/market/' },
+          ],
+          'spacer',
+          [{ label: 'GitHub', href: githubUrl, target: '_blank' }],
+        ]}
+      />
+    );
+  }
+
   return (
     <Toolbar
       aria-label="On this page"

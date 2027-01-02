@@ -1,16 +1,41 @@
 ---
-/** The shell of every Liquid Glass page. It loads this style only, and nothing of the rest of the site. */
+/** Shared shell for every Liquid Glass page: world picture, glass sidebar, stage (on component pages), and white sheet. */
 import '@fontsource-variable/hanken-grotesk/index.css';
 import '@fontsource-variable/geist-mono/index.css';
-import '@monok-ui/liquid-glass/styles.css';
+import libraryStyles from '@monok-ui/liquid-glass/styles.css?url';
+import '../components/liquid-glass/shell.css';
+import { GlassSidebar, type SidebarGroupData } from '../components/liquid-glass/GlassSidebar';
+import { designs } from '../lib/designs';
+import { glassComponents, libraryHome } from '../lib/liquid-glass';
+import { categories, type ComponentCategory } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  route: 'overview' | 'component';
+  active?: string;
+  worldLight: string;
+  worldDark: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, route, active = '', worldLight, worldDark } = Astro.props;
 const fullTitle = title === 'Liquid Glass' ? 'Liquid Glass | Monok UI' : `${title}, Liquid Glass | Monok UI`;
+
+// Sidebar groups follow the mock's order with entries alphabetised inside each group.
+const groupOrder: ComponentCategory[] = ['actions', 'forms', 'overlays', 'navigation', 'feedback', 'layout', 'media', 'chat'];
+const groups: SidebarGroupData[] = groupOrder
+  .map((category) => ({
+    title: categories[category],
+    items: glassComponents
+      .filter((item) => item.category === category)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(({ slug: itemSlug, name, href }) => ({ slug: itemSlug, name, href })),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const styleOptions = [...designs]
+  .sort((a, b) => (a.id === 'glass' ? -1 : b.id === 'glass' ? 1 : 0))
+  .map(({ id, name }) => ({ id, name }));
 ---
 
 <!doctype html>
@@ -20,7 +45,13 @@ const fullTitle = title === 'Liquid Glass' ? 'Liquid Glass | Monok UI' : `${titl
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style is:inline>
       @layer base;
+      /* Hide the inactive theme image before shell.css loads so loading="lazy" skips fetching it. */
+      .lg-world .lg-img-dark, .lg-stage-art .lg-img-dark, .lg-art .lg-img-dark { display: none; }
+      html[data-theme='dark'] .lg-world .lg-img-light, html[data-theme='dark'] .lg-stage-art .lg-img-light, html[data-theme='dark'] .lg-art .lg-img-light { display: none; }
+      html[data-theme='dark'] .lg-world .lg-img-dark, html[data-theme='dark'] .lg-stage-art .lg-img-dark, html[data-theme='dark'] .lg-art .lg-img-dark { display: block; }
     </style>
+    {/* By address and before the page's own styles. Imported, a build puts it in a file shared with other pages, after them, and it overrides them. */}
+    <link rel="stylesheet" href={libraryStyles} />
     <script is:inline src="/theme.js"></script>
     <script is:inline>
       // Glass reads `data-theme`, and the site keeps the reader's choice in `data-mk-mode`.
@@ -33,6 +64,152 @@ const fullTitle = title === 'Liquid Glass' ? 'Liquid Glass | Monok UI' : `${titl
         new MutationObserver(follow).observe(root, { attributeFilter: ['data-mk-mode'] });
       })();
     </script>
+    <script is:inline>
+      // Cross-document view transitions: name only the card connecting to the stage, set transition type, and keep scroll positions.
+      (function () {
+        var RAIL_KEY = 'lg-scroll-rail';
+        var OVER_KEY = 'lg-scroll-overview';
+
+        function slugOf(href) {
+          try {
+            var u = new URL(href, location.href);
+            if (u.origin !== location.origin) return null;
+            var p = u.pathname.replace(/\/+$/, '');
+            if (p === '/liquid-glass') return '';
+            var m = /^\/liquid-glass\/([^/]+)$/.exec(p);
+            return m ? m[1] : null;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function cardEl(slug) {
+          if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null;
+          return document.querySelector('.lg-card-stage[data-card="' + slug + '"]');
+        }
+
+        function readNum(key) {
+          try {
+            var raw = sessionStorage.getItem(key);
+            if (raw === null) return 0;
+            var n = Number(raw);
+            return isFinite(n) && n > 0 ? n : 0;
+          } catch (err) {
+            return 0;
+          }
+        }
+
+        function writeNum(key, value) {
+          try {
+            sessionStorage.setItem(key, String(Math.max(0, Math.round(value))));
+          } catch (err) {}
+        }
+
+        function restoreScroll() {
+          var rail = document.querySelector('.lg-rail .mk-glass-sidebar-content');
+          var railTop = readNum(RAIL_KEY);
+          if (rail && railTop > 0) rail.scrollTop = railTop;
+          if (document.querySelector('.lg-window[data-route="overview"]')) {
+            var view = document.querySelector('.lg-sheet .mk-glass-scroll-view');
+            var overTop = readNum(OVER_KEY);
+            if (view && overTop > 0) view.scrollTop = overTop;
+          }
+        }
+
+        function saveScroll() {
+          var rail = document.querySelector('.lg-rail .mk-glass-sidebar-content');
+          if (rail) writeNum(RAIL_KEY, rail.scrollTop);
+          if (document.querySelector('.lg-window[data-route="overview"]')) {
+            var view = document.querySelector('.lg-sheet .mk-glass-scroll-view');
+            if (view) writeNum(OVER_KEY, view.scrollTop);
+          }
+        }
+
+        // The scene of a page is loaded when a link to it is pointed at, so that it is there when it starts to grow.
+        var asked = {};
+        function warm(event) {
+          var link = event.target.closest && event.target.closest('a[href]');
+          var slug = link && slugOf(link.href);
+          if (slug === null || slug === undefined) return;
+          var file = '/liquid-glass/' + (slug || 'overview') + '-wide' + (document.documentElement.getAttribute('data-theme') === 'dark' ? '-dark' : '') + '.jpg';
+          if (asked[file]) return;
+          asked[file] = new Image();
+          asked[file].src = file;
+        }
+        ['pointerover', 'focusin', 'touchstart'].forEach(function (name) {
+          document.addEventListener(name, warm, { passive: true });
+        });
+
+        window.__lgRestoreScroll = restoreScroll;
+        addEventListener('pagehide', saveScroll);
+
+        addEventListener('pageswap', function (event) {
+          saveScroll();
+          var vt = event.viewTransition;
+          if (!vt) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            vt.skipTransition();
+            return;
+          }
+          var from = slugOf(location.href);
+          var toUrl = event.activation && event.activation.entry && event.activation.entry.url;
+          var to = toUrl ? slugOf(toUrl) : null;
+          if (from === null || to === null) {
+            vt.skipTransition();
+            return;
+          }
+          if (from === '' && to) {
+            if (vt.types) vt.types.add('in');
+            var card = cardEl(to);
+            if (card) {
+              card.style.viewTransitionName = 'scene';
+              vt.finished.finally(function () {
+                card.style.viewTransitionName = '';
+              });
+            }
+          } else if (from && to === '') {
+            if (vt.types) vt.types.add('out');
+          } else if (from && to && from !== to) {
+            if (vt.types) vt.types.add('swap');
+          } else {
+            vt.skipTransition();
+          }
+        });
+
+        addEventListener('pagereveal', function (event) {
+          restoreScroll();
+          var vt = event.viewTransition;
+          if (!vt) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            vt.skipTransition();
+            return;
+          }
+          var act = window.navigation && window.navigation.activation;
+          var from = act && act.from && act.from.url ? slugOf(act.from.url) : null;
+          var to = slugOf(location.href);
+          if (from === null || to === null) {
+            vt.skipTransition();
+            return;
+          }
+          if (from === '' && to) {
+            if (vt.types) vt.types.add('in');
+          } else if (from && to === '') {
+            if (vt.types) vt.types.add('out');
+            var card = cardEl(from);
+            if (card) {
+              card.style.viewTransitionName = 'scene';
+              vt.finished.finally(function () {
+                card.style.viewTransitionName = '';
+              });
+            }
+          } else if (from && to && from !== to) {
+            if (vt.types) vt.types.add('swap');
+          } else {
+            vt.skipTransition();
+          }
+        });
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -42,20 +219,25 @@ const fullTitle = title === 'Liquid Glass' ? 'Liquid Glass | Monok UI' : `${titl
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <slot />
+    <div class="lg-window" data-route={route}>
+      <div class="lg-world" data-mk-glass-backdrop="">
+        <img class="lg-img-light" src={worldLight} alt="" loading="lazy" />
+        <img class="lg-img-dark" src={worldDark} alt="" loading="lazy" />
+      </div>
+
+      <slot name="stage" />
+
+      <div class="lg-sheet">
+        <slot />
+      </div>
+
+      <div class="lg-rail">
+        <GlassSidebar client:load groups={groups} active={active} homeHref={libraryHome} styles={styleOptions} />
+      </div>
+    </div>
+    <script is:inline>
+      // Restore scroll positions before the first paint when view transitions do not run.
+      if (window.__lgRestoreScroll) window.__lgRestoreScroll();
+    </script>
   </body>
 </html>
-
-<style is:global>
-  @layer base {
-    *, *::before, *::after { box-sizing: border-box; }
-    h1, h2, h3, p, ul, pre, dl, dd { margin: 0; padding: 0; }
-  }
-  html {
-    --ink: #131316; --soft: #5d5d66; --line: #00000016; --fill: #f3f4f6; --page: #fff; --focus: #0a5fd0;
-    --sans: 'Hanken Grotesk Variable', sans-serif; --mono: 'Geist Mono Variable', monospace;
-    background: var(--page); color-scheme: light; -webkit-text-size-adjust: 100%;
-  }
-  html[data-theme='dark'] { --ink: #f2f3f5; --soft: #a4aab5; --line: #ffffff1f; --fill: #24262b; --page: #17181b; --focus: #8dbcff; color-scheme: dark; }
-  body { margin: 0; color: var(--ink); font: 450 16px/1.4 var(--sans); }
-</style>

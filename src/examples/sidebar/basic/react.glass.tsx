@@ -15,9 +15,10 @@ const rows = [
 
 export default function Example() {
   const [page, setPage] = useState<string | null>('home');
+  const [open, setOpen] = useState(true);
   return (
     <div style={{ height: 360, width: '100%', maxWidth: 640, overflow: 'hidden', borderRadius: 14, border: '1px solid color-mix(in srgb, currentColor 14%, transparent)' }}>
-      <SidebarProvider breakpoint={480} shortcut={false} style={{ height: '100%', minHeight: 0 }}>
+      <SidebarProvider open={open} onOpenChange={setOpen} breakpoint={360} shortcut={false} style={{ height: '100%', minHeight: 0 }}>
         <Sidebar aria-label="Music" value={page} onValueChange={setPage}>
           <SidebarHeader>
             <SidebarTrigger />
@@ -40,7 +41,8 @@ export default function Example() {
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
-        <div style={{ flex: 1, padding: 24 }}>
+        {/* The panel floats over the page, so the page keeps its text clear of it. */}
+        <div style={{ flex: 1, padding: 24, paddingInlineStart: open ? 268 : 64, transition: 'padding 0.35s' }}>
           <p style={{ margin: 0 }}>Showing {rows.find((row) => row.value === page)?.label ?? 'Home'}.</p>
         </div>
       </SidebarProvider>

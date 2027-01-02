@@ -1,11 +1,19 @@
 ---
 import LiquidGlass from '../../layouts/LiquidGlass.astro';
+import { GlassToolbar } from '../../components/liquid-glass/GlassToolbar';
 import { Overview } from '../../components/liquid-glass/Overview';
+import { repository } from '../../lib/site';
 ---
 
 <LiquidGlass
   title="Liquid Glass"
   description="React components made of glass that bends, frosts and lights what is behind it."
+  route="overview"
+  worldLight="/liquid-glass/overview-wide.jpg"
+  worldDark="/liquid-glass/overview-wide-dark.jpg"
 >
+  <nav class="lg-bar" aria-label="Site">
+    <GlassToolbar client:load mode="overview" githubUrl={repository} />
+  </nav>
   <Overview client:load />
 </LiquidGlass>

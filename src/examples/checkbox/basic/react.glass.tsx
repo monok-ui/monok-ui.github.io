@@ -1,17 +1,19 @@
-import { Checkbox } from '@monok-ui/liquid-glass/react';
+import { Checkbox, Glass } from '@monok-ui/liquid-glass/react';
+
+const row = { display: 'flex', alignItems: 'center', gap: 10 };
 
 export default function Example() {
   return (
-    <div style={{ display: 'grid', gap: 12 }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <Glass variant="regular" style={{ display: 'grid', gap: 12, padding: '16px 20px', borderRadius: 24 }}>
+      <label style={row}>
         <Checkbox defaultChecked /> Show hidden files
       </label>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <label style={row}>
         <Checkbox /> Keep folders on top
       </label>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <label style={row}>
         <Checkbox indeterminate /> Sync all albums
       </label>
-    </div>
+    </Glass>
   );
 }
