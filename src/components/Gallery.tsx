@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import type * as React from 'react';
+import * as island from '@monok-ui/cozy-island/react';
 import * as glass from '@monok-ui/liquid-glass/react';
 import * as solid from '@monok-ui/sculpted-solid/react';
 import { GlowTile } from '@monok-ui/glow-tile/react';
@@ -9,6 +11,11 @@ import { Waveform } from '@monok-ui/waveform/react';
 import type { DesignStyle } from '../lib/designs';
 
 const cities = ['Lisbon', 'Lagos', 'Lima', 'London'].map((city) => ({ value: city, label: city }));
+const picture =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#b7e4d8"/><circle cx="240" cy="55" r="26" fill="#ffd166"/><path d="M0 160 90 90l60 50 50-36 120 70v26H0z" fill="#5fae7b"/></svg>'
+  );
 const samplePeaks = [0.39, 0.34, 0.29, 0.44, 0.46, 0.43, 0.49, 0.74, 0.64, 0.53, 0.57, 0.45, 0.39, 1, 0.88, 0.75, 0.72, 0.45, 0.5, 0.8, 0.87, 0.71, 0.65, 0.47, 0.79, 0.66, 0.55, 0.89, 0.85, 0.76];
 
 type Previews = Record<string, () => React.ReactElement>;
@@ -540,10 +547,11 @@ const makePreviews = ({
   ),
 });
 
-/** Liquid Glass shows its examples. Three of them are too large for a card. */
-const examples = import.meta.glob<() => React.ReactElement>('../examples/*/basic/react.glass.tsx', { eager: true, import: 'default' });
+/** The styles for React only show their examples. Those that are too large for a card have a small scene here. */
+const fromExamples = (files: Record<string, () => React.ReactElement>): Previews =>
+  Object.fromEntries(Object.entries(files).map(([file, Example]) => [file.split('/')[2]!, Example]));
 const glassPreviews: Previews = {
-  ...Object.fromEntries(Object.entries(examples).map(([file, Example]) => [file.split('/')[2]!, Example])),
+  ...fromExamples(import.meta.glob<() => React.ReactElement>('../examples/*/basic/react.glass.tsx', { eager: true, import: 'default' })),
   sidebar: () => (
     <div style={{ height: 150 }}>
       <glass.Sidebar aria-label="Music" defaultValue="home">
@@ -573,8 +581,68 @@ const glassPreviews: Previews = {
   ),
 };
 
+const wide = { width: '100%' };
+const islandPreviews: Previews = {
+  ...fromExamples(import.meta.glob<() => React.ReactElement>('../examples/*/basic/react.island.tsx', { eager: true, import: 'default' })),
+  'back-top': () => {
+    const box = useRef<HTMLDivElement>(null);
+    return (
+      <div ref={box} role="region" aria-label="Release notes" tabIndex={0} style={{ ...wide, height: 136, overflowY: 'auto' }}>
+        {cities.concat(cities, cities).map(({ label }, index) => (
+          <p key={index} style={{ margin: 0, padding: '6px 4px' }}>{label}</p>
+        ))}
+        <island.BackTop target={() => box.current ?? window} visibilityHeight={40} style={{ position: 'sticky', insetInlineStart: '100%', bottom: 0, width: 'fit-content' }} />
+      </div>
+    );
+  },
+  background: () => (
+    <island.Background type="sprinkles" style={{ borderRadius: 16, padding: 24 }}>
+      <island.Card>On a wallpaper</island.Card>
+    </island.Background>
+  ),
+  calendar: () => (
+    <div style={{ ...wide, height: 136, overflow: 'hidden' }}>
+      <island.Calendar aria-label="June" defaultValue="2026-06-03" events={[{ title: 'Trip', start: '2026-06-02', end: '2026-06-04' }]} />
+    </div>
+  ),
+  card: () => <island.Card color="app-yellow" pattern="app-yellow">Water the herbs</island.Card>,
+  collapse: () => <island.Collapse style={wide} question="Can I export my notes?" answer="Yes, at any time." />,
+  divider: () => (
+    <div style={{ ...wide, display: 'grid', gap: 24 }}>
+      <island.Divider type="wave-yellow" />
+      <island.Divider type="ocean-wave" />
+    </div>
+  ),
+  form: () => (
+    <island.Form layout="vertical" style={wide}>
+      <island.FormItem name="name" label="Name" rules={[{ required: true }]}>
+        <island.Input placeholder="Alex" />
+      </island.FormItem>
+    </island.Form>
+  ),
+  image: () => <island.Image src={picture} alt="Hills in the sun" width={170} height={106} variant="stamp" stampYear="2026" />,
+  'no-data': () => <island.NoData size="small" />,
+  pagination: () => <island.Pagination total={50} defaultCurrent={2} />,
+  skeleton: () => (
+    <div style={wide}>
+      <island.Skeleton variant="paragraph" rows={3} />
+    </div>
+  ),
+  table: () => (
+    <div style={wide}>
+      <island.Table
+        columns={[{ title: 'Task', dataIndex: 'task' }, { title: 'Owner', dataIndex: 'owner' }]}
+        dataSource={[{ key: 1, task: 'Write draft', owner: 'Alex' }, { key: 2, task: 'Check links', owner: 'Casey' }]}
+      />
+    </div>
+  ),
+  time: () => <island.Time />,
+  title: () => <island.Title color="app-teal">Weekly menu</island.Title>,
+  upload: () => <island.Upload drag />,
+};
+
 const solidPreviews = makePreviews(solid);
-const previews: Record<DesignStyle['id'], Previews> = { solid: solidPreviews, glass: glassPreviews };
+const previews: Record<DesignStyle['id'], Previews> = { solid: solidPreviews, glass: glassPreviews, island: islandPreviews };
 
 export default function GalleryPreview({ slug, design }: { slug: string; design: DesignStyle['id'] }) {
   const Preview = previews[design][slug] ?? solidPreviews[slug];

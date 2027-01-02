@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import * as island from '@monok-ui/cozy-island/react';
 import * as glass from '@monok-ui/liquid-glass/react';
 import { PlayerCard } from '@monok-ui/player-card/react';
 import * as solid from '@monok-ui/sculpted-solid/react';
@@ -6,9 +7,38 @@ import * as solid from '@monok-ui/sculpted-solid/react';
 const clock = (half: number) => `${Math.floor(half / 2)}:${half % 2 ? '30' : '00'}`;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 900));
 
-/** The same small form in either style, each with the parts that style has. */
-export function TableForm({ look }: { look: 'glass' | 'solid' }) {
-  return look === 'glass' ? <GlassForm /> : <SolidForm />;
+/** The same small form in every style, each with the parts that style has. */
+export function TableForm({ look }: { look: 'glass' | 'solid' | 'island' }) {
+  const Form = { glass: GlassForm, solid: SolidForm, island: IslandForm }[look];
+  return <Form />;
+}
+
+function IslandForm() {
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <div className="table-form mk-island" data-theme="light">
+      <island.Title size="small" color="app-teal">A table for tonight</island.Title>
+      <island.Card className="table-card">
+        <div className="table-field">
+          <span id="island-guests">Guests</span>
+          <island.Radio aria-labelledby="island-guests" size="small" defaultValue={2} options={[1, 2, 4].map((value) => ({ value, label: String(value) }))} />
+        </div>
+        <div className="table-field">
+          <span id="island-time">Time</span>
+          <island.TimePicker aria-labelledby="island-time" format="HH:mm" minuteStep={30} defaultValue="19:30:00" />
+        </div>
+        <div className="table-row">
+          <span id="island-outside">Sit outside</span>
+          <island.Switch aria-labelledby="island-outside" defaultChecked />
+        </div>
+      </island.Card>
+      <div className="table-actions">
+        <island.Button type="primary" loading={busy} onClick={() => (setBusy(true), void wait().then(() => setBusy(false)))}>Book it</island.Button>
+        <island.Button>Not tonight</island.Button>
+      </div>
+    </div>
+  );
 }
 
 function GlassForm() {

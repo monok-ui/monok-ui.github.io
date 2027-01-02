@@ -7,10 +7,11 @@ import { readMode, readModeOnServer, subscribeToMode } from './design';
 export function Stage({ design, children }: { design: DesignStyle['id']; children: ReactNode }) {
   const mode = useSyncExternalStore(subscribeToMode, readMode, readModeOnServer);
   if (design === 'solid') return <Theme mode={mode}>{children}</Theme>;
-  // Liquid Glass has no provider. It follows the nearest `data-theme`. This element needs a box of its own:
+  // The other styles need no provider. They follow the nearest `data-theme`. This element needs a box of its own:
   // `client:visible` watches it, and an example inside `display: contents` would never start.
+  // With its class, plain text in an example of Cozy Island has the font and the color of the style.
   return (
-    <div data-glass-stage="" data-theme={mode === 'system' ? undefined : mode} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', placeItems: 'center', width: '100%' }}>
+    <div data-style-stage="" className={design === 'island' ? 'mk-island' : undefined} data-theme={mode === 'system' ? undefined : mode} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', placeItems: 'center', width: '100%' }}>
       {children}
     </div>
   );

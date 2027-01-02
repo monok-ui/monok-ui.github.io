@@ -54,7 +54,7 @@ function MarketCard({ item }: { item: ComponentEntry }) {
       <h2>
         <a href={href}>{item.name}</a>
       </h2>
-      <p>{(look === 'glass' && item.glassSummary) || item.summary}</p>
+      <p>{item.summaries?.[look] ?? item.summary}</p>
       {look !== design ? <p className="absent">Not in {designById(design).name}</p> : null}
       {platforms
         .filter((platform) => !available.includes(platform.id))

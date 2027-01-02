@@ -1,0 +1,22 @@
+---
+layout: ../../layouts/Doc.astro
+title: Footer
+description: Displays a copyright line with a year and text.
+---
+
+import Example from '../../components/Example.astro';
+import StyleProps from '../../components/StyleProps.astro';
+
+<Example of="footer/basic" />
+
+Use `Footer` to render a single copyright line at the bottom of a page or section. You can pair it with a [Divider](/market/divider/) above it.
+
+Pass `text` to replace the default `"All Rights Reserved."` label, and pass `year` to set the displayed year. When `year` is omitted, it falls back to `new Date().getFullYear()`.
+
+## Accessibility
+
+- Renders a semantic `footer` landmark element containing the copyright text.
+
+## Props
+
+<StyleProps of="footer" design="island" />

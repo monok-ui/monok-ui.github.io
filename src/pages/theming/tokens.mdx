@@ -18,11 +18,11 @@ React Native has no CSS variables. `useMonokNative()` returns the same values as
 
 ## Override a token
 
-Set the variable on `.mk-solid`, the class that every component of Sculpted Solid carries. Your rule wins because the library keeps its own styles in a cascade layer. In Liquid Glass, do the same on `.mk-glass`, for example with `--mk-glass-fill`.
+Set the variable on `.mk-solid`, the class that every component of Sculpted Solid carries. Your rule wins because the library keeps its own styles in a cascade layer. In Liquid Glass, do the same on `.mk-glass`, for example with `--mk-glass-fill`, and in Cozy Island on `.mk-island`, for example with `--mk-island-accent`.
 
 <Shell file="theming-tokens.css" />
 
-If you support dark mode, repeat the rule inside `@media (prefers-color-scheme: dark)`, and for `.mk-solid[data-mode="dark"]` if you set `mode` yourself. Keep text at a contrast of 4.5 to 1 or more.
+If you support dark mode, repeat the rule inside `@media (prefers-color-scheme: dark)`, and for `.mk-solid[data-mode="dark"]` if you set `mode` yourself.
 
 </Only>
 

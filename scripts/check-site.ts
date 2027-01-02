@@ -28,11 +28,11 @@ const impossible: Record<string, string> = {
   'pagination/links react-native': 'there are no links',
   'forms/native react-native': 'there is no form element',
 };
-for (const { slug, name, platforms: everywhere, styles } of components) {
-  const available = styles.solid ?? (styles.glass ? [] : everywhere);
+for (const { slug, name, platforms: everywhere, styles, standalone } of components) {
+  const available = styles.solid ?? (standalone ? everywhere : []);
   const page = read(`src/pages/market/${slug}.mdx`);
   if (!page.includes(`<Example of="${slug}/basic"`)) problems.push(`${name}: the page does not start with its basic example`);
-  for (const file of [...(available.length > 0 ? ['react.tsx'] : []), ...(styles.glass ? ['react.glass.tsx'] : [])]) {
+  for (const file of [...(available.length > 0 ? ['react.tsx'] : []), ...designIds.filter((id) => id !== 'solid' && styles[id]).map((id) => `react.${id}.tsx`)]) {
     const first = `${slug}/basic/${file}`;
     if (!exists(first)) problems.push(`${name}: no ${first}`);
     else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/examples/${first}`))) problems.push(`${first} does not use the component`);
@@ -46,14 +46,14 @@ for (const { slug, name, platforms: everywhere, styles } of components) {
       if (!available.includes(id) && has) problems.push(`${slug}/${example}: has a ${id} example, but ${name} is not on ${id}`);
     }
   }
-  if (!/<(Glass)?Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
+  if (!/<(Style)?Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
   if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
 }
 
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
 const allowed: Record<string, RegExp> = {
-  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(sculpted-solid|liquid-glass|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(sculpted-solid|liquid-glass|cozy-island|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
   vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
   angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
   'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
@@ -89,6 +89,7 @@ for (const file of examples) {
 const stylesheets = [
   path.join(root, 'node_modules/@monok-ui/sculpted-solid/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/liquid-glass/dist/styles.css'),
+  path.join(root, 'node_modules/@monok-ui/cozy-island/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/glow-tile/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/player-card/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/track-list/dist/styles.css'),

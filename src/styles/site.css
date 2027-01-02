@@ -109,9 +109,19 @@
     background: linear-gradient(135deg, #16203a 0%, #2a2145 50%, #12333f 100%);
   }
 
+  /* The page color of Cozy Island. */
+  .demo-stage.stage-island {
+    background: #f8f8f0;
+  }
+
+  html[data-mk-mode='dark'] .demo-stage.stage-island {
+    background: #211d19;
+  }
+
   /* Content for one style. The reader chose which. `public/theme.js` sets it before the page is drawn. */
   [data-site-design='solid'] [data-only-design]:not([data-only-design~='solid']),
-  [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']) {
+  [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']),
+  [data-site-design='island'] [data-only-design]:not([data-only-design~='island']) {
     display: none;
   }
 

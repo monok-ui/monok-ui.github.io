@@ -44,12 +44,18 @@ importers:
       '@fontsource/commit-mono':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/nunito':
+        specifier: ^6.0.0
+        version: 6.0.2
       '@monok-ui/adapters':
         specifier: link:../monok-ui/packages/adapters
         version: link:../monok-ui/packages/adapters
       '@monok-ui/core':
         specifier: link:../monok-ui/packages/core
         version: link:../monok-ui/packages/core
+      '@monok-ui/cozy-island':
+        specifier: link:../monok-ui/styles/cozy-island
+        version: link:../monok-ui/styles/cozy-island
       '@monok-ui/glow-tile':
         specifier: link:../monok-ui/components/glow-tile
         version: link:../monok-ui/components/glow-tile
@@ -862,6 +868,9 @@ packages:
 
   '@fontsource/commit-mono@6.0.0':
     resolution: {integrity: sha512-Df2a69CZS0NWTxty6SVwZu5a9uNYCf1zyWapTcnkCOBTE2LI6RyzClT4TPMx20QPOHsUUqGZw7jIY+VxEXIN2Q==}
+
+  '@fontsource/nunito@6.0.2':
+    resolution: {integrity: sha512-MFhvsl+AgWl63KousEHUOQ0Dz+r+5fioOsal3kXdsNEf6ojWCpH8fEKhgpbSUST9+tyZ/CBZbm+zLi23vht+RA==}
 
   '@harperfast/extended-iterable@1.0.7':
     resolution: {integrity: sha512-e2q9txmNwrRWx1Ftatl5HJrayT/EmMISTHVN2kYnNjvc3Yg8ckl+bW5Y5gKTUGTmL6lzVQ2z/jKwXB0E2ZYNnw==}
@@ -4474,6 +4483,8 @@ snapshots:
   '@fontsource-variable/mona-sans@6.0.0': {}
 
   '@fontsource/commit-mono@6.0.0': {}
+
+  '@fontsource/nunito@6.0.2': {}
 
   '@harperfast/extended-iterable@1.0.7':
     optional: true

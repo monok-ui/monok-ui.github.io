@@ -3,7 +3,7 @@
 Use each word in this one sense on the site.
 
 - **Market**: the catalog of everything listed on the site.
-- **Style**: a set of components designed together, with a package of its own, such as Sculpted Solid or Liquid Glass. Another style has other components.
+- **Style**: a set of components designed together, with a package of its own, such as Sculpted Solid, Liquid Glass or Cozy Island. Another style has other components.
 - **Component**: one listed part, such as Select. Most belong to a style. A few, such as PlayerCard, are packages of their own.
 - **Preset**: colors and corners within a style, such as `crisp`, `matte` and `warm` in Sculpted Solid.
 - **Mode**: `light`, `dark` or `system`.

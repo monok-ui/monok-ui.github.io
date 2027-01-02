@@ -139,7 +139,10 @@ function readDefaults(file: ts.SourceFile, component: string): Map<string, strin
     const named =
       (ts.isFunctionExpression(node) || ts.isFunctionDeclaration(node)) && node.name?.text === component
         ? node
-        : undefined;
+        : // `export const Button: React.FC<ButtonProps> = ({ size = 'middle' }) => ...`
+          ts.isVariableDeclaration(node) && node.name.getText(file) === component && node.initializer && ts.isArrowFunction(node.initializer)
+          ? node.initializer
+          : undefined;
     const binding = named?.parameters[0]?.name;
     if (binding && ts.isObjectBindingPattern(binding)) {
       for (const element of binding.elements) {
@@ -188,10 +191,10 @@ function literal(node: ts.Expression): string {
 // ---------------------------------------------------------------------------------------------
 // React and React Native: interfaces
 
-function readInterface(file: string, name: string, component?: string): ApiRow[] {
+function readInterface(file: string, name: string, component?: string, componentFile = file): ApiRow[] {
   const from = source(file);
   const declaration = findInterface(from, name);
-  const defaults = component ? readDefaults(from, component) : new Map<string, string>();
+  const defaults = component ? readDefaults(source(componentFile), component) : new Map<string, string>();
   return sorted(readMembers(checker.getTypeAtLocation(declaration), defaults));
 }
 
@@ -460,7 +463,8 @@ function withComments(rows: ApiRow[], comment: string, tag = 'slot'): ApiRow[] {
 export interface Target {
   /** Name on the site and in React. */
   name: string;
-  react: { file: string; name?: string; component?: string };
+  /** `from` is the file of the component, when its props are written in another one. */
+  react: { file: string; name?: string; component?: string; from?: string };
   vue?: { file: string; name: string };
   angular?: { file: string; name: string };
   'react-native'?: { file: string; name: string; component?: string };
@@ -470,6 +474,7 @@ export function openSources(targets: Target[]): void {
   const roots = new Set<string>();
   for (const target of targets) {
     roots.add(resolveInPackage('react', target.react.file));
+    if (target.react.from) roots.add(resolveInPackage('react', target.react.from));
     if (target.vue) roots.add(resolveInPackage('vue', target.vue.file));
     if (target.angular) roots.add(resolveInPackage('angular', target.angular.file));
     if (target['react-native']) roots.add(resolveInPackage('react-native', target['react-native'].file));
@@ -491,8 +496,9 @@ export function readApi(target: Target, platform: string): Api | null {
   const isProps = target.name.endsWith('Props');
   switch (platform) {
     case 'react': {
-      const { file, name = target.name, component } = target.react;
-      return { name: component ?? name, tables: isType(readInterface(resolveInPackage('react', file), name, component), 'Props') };
+      const { file, name = target.name, component, from } = target.react;
+      const rows = readInterface(resolveInPackage('react', file), name, component, from && resolveInPackage('react', from));
+      return { name: component ?? name, tables: isType(rows, 'Props') };
     }
     case 'react-native': {
       const at = target['react-native'];

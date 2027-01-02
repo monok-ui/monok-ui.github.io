@@ -1,6 +1,10 @@
 ---
 import '@fontsource-variable/mona-sans/standard.css';
 import '@fontsource/commit-mono/400.css';
+import '@fontsource/nunito/latin-500.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-900.css';
+import '@monok-ui/cozy-island/styles.css';
 import '@monok-ui/liquid-glass/styles.css';
 import '@monok-ui/player-card/styles.css';
 import '@monok-ui/sculpted-solid/styles.css';
@@ -78,7 +82,7 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
     <main id="content">
       <section class="block" aria-labelledby="styles">
         <h2 id="styles">Same form, different&nbsp;world</h2>
-        <p class="lead">Each style is designed from scratch, down to the last switch. Two are ready to explore.</p>
+        <p class="lead">Each style is designed from scratch, down to the last switch. Three are ready to explore.</p>
         <div class="worlds">
           <article class="world world-glass">
             <div class="world-stage"><TableForm look="glass" client:visible /></div>
@@ -94,6 +98,14 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
               <h3>Sculpted Solid</h3>
               <p>Solid surfaces with soft light on their edges. Nothing is blurred, nothing shines through.</p>
               <a href="/market/?design=solid">See Sculpted Solid</a>
+            </div>
+          </article>
+          <article class="world world-island">
+            <div class="world-stage"><TableForm look="island" client:visible /></div>
+            <div class="world-text">
+              <h3>Cozy Island</h3>
+              <p>Warm paper, round shapes and buttons that sink when you press them. For React.</p>
+              <a href="/market/?design=island">See Cozy Island</a>
             </div>
           </article>
         </div>

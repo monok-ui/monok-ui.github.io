@@ -1,8 +1,9 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import islandManifest from '@monok-ui/cozy-island/manifest.json';
 import glassManifest from '@monok-ui/liquid-glass/manifest.json';
 import Example from '../components/Example.astro';
-import GlassProps from '../components/GlassProps.astro';
+import StyleProps from '../components/StyleProps.astro';
 import { designs } from '../lib/designs';
 import { listNames, platforms } from '../lib/platforms';
 import { components, docsRepository, sectionFor, sections } from '../lib/site';
@@ -26,11 +27,13 @@ const toc = headings.filter((heading) => heading.depth === 2);
 const component = components.find((entry) => `/market/${entry.slug}/` === path);
 const without = component ? platforms.filter(({ id }) => !component.platforms.includes(id)) : [];
 const elsewhere = component?.platforms.filter((id) => id !== 'react') ?? [];
-/** The page is written for the style that has the component. When both do, Liquid Glass gets a part of its own. */
-const both = Boolean(component?.styles.solid && component.styles.glass);
+/** The page is written for the first style that has the component. Every other one gets a part of its own. */
+const [shownStyle, ...otherStyles] = designs.filter(({ id }) => component?.styles[id]);
 const withoutStyle = component && !component.standalone ? designs.filter(({ id }) => !component.styles[id]) : [];
-const shownStyle = designs.find(({ id }) => component?.styles[id]);
-const glassLead = both ? glassManifest.components.find(({ name }) => name === component!.name)?.ai.summary : undefined;
+/** A style that lacks the component shows the page as it is written. */
+const written = otherStyles.length > 0 ? [shownStyle!, ...withoutStyle].map(({ id }) => id).join(' ') : undefined;
+const manifests = { glass: glassManifest, island: islandManifest };
+const leadIn = (id: string) => manifests[id as keyof typeof manifests].components.find(({ name }) => name === component!.name)?.ai.summary;
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
 
@@ -55,8 +58,8 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
     </nav>
     <main class="prose" id="content">
       <h1>{frontmatter.title}</h1>
-      <p class="lead" data-only-design={both ? 'solid' : undefined}>{frontmatter.description}</p>
-      {both && <p class="lead" data-only-design="glass">{glassLead}</p>}
+      <p class="lead" data-only-design={written}>{frontmatter.description}</p>
+      {otherStyles.map(({ id }) => <p class="lead" data-only-design={id}>{leadIn(id)}</p>)}
       {
         without.map((platform) => (
           <p class="notice" data-only={platform.id}>
@@ -86,20 +89,26 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
         )
       }
       {
-        both ? (
+        otherStyles.length > 0 ? (
           <>
-            <div class="only" data-only-design="solid">
+            <div class="only" data-only-design={written}>
               <slot />
             </div>
-            <div class="only" data-only-design="glass">
-              <p class="notice" data-only="vue angular react-native">
-                <strong>Liquid Glass is for React only.</strong> Choose Sculpted Solid above for the other platforms.
-              </p>
-              <Example of={`${component!.slug}/basic`} design="glass" />
-              <h2 id="glass-props">Props</h2>
-              <p>Attributes of the HTML element it is made of are accepted too, including <code>ref</code>.</p>
-              <GlassProps of={component!.slug} />
-            </div>
+            {otherStyles.map(({ id, name }) => (
+              <div class="only" data-only-design={id}>
+                {component!.styles.solid && (
+                  <p class="notice" data-only="vue angular react-native">
+                    <strong>{name} is for React only.</strong> Choose Sculpted Solid above for the other platforms.
+                  </p>
+                )}
+                <Example of={`${component!.slug}/basic`} design={id} />
+                <h2 id={`${id}-props`}>Props</h2>
+                {id === 'glass' && (
+                  <p>Attributes of the HTML element it is made of are accepted too, including <code>ref</code>.</p>
+                )}
+                <StyleProps of={component!.slug} design={id} />
+              </div>
+            ))}
           </>
         ) : (
           <slot />

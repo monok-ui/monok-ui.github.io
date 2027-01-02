@@ -3,7 +3,7 @@
   var root = document.documentElement;
   var query = matchMedia('(prefers-color-scheme: dark)');
   var platforms = ['react', 'vue', 'angular', 'react-native'];
-  var designs = ['solid', 'glass'];
+  var designs = ['solid', 'glass', 'island'];
   function read(key) {
     try {
       return localStorage.getItem(key);

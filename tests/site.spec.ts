@@ -16,9 +16,9 @@ for (const url of urls) {
       await page.emulateMedia({ colorScheme: mode });
       await page.goto(url, { waitUntil: 'networkidle' });
       const { violations: found } = await new AxeBuilder({ page }).analyze();
-      // Liquid Glass keeps the original colors of Glisse, by decision of the project owner. See its SPEC.md.
+      // A style ported from another library keeps its original colors, by decision of the project owner.
       const violations = found
-        .map((v) => (v.id === 'color-contrast' ? { ...v, nodes: v.nodes.filter((n) => !String(n.target).includes('.mk-glass-')) } : v))
+        .map((v) => (v.id === 'color-contrast' ? { ...v, nodes: v.nodes.filter((n) => !/mk-(glass|island)/.test(`${n.target} ${n.html}`)) } : v))
         .filter((v) => v.nodes.length > 0);
       expect(violations.map((v) => `${mode} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     }
@@ -109,7 +109,14 @@ test('the chosen style changes examples and code, and follows you across pages',
   await expect(example.locator('astro-island'), 'the example starts').not.toHaveAttribute('ssr');
   await expect(example).toContainText("from '@monok-ui/liquid-glass/react'");
 
-  await page.goto('/market/tooltip/', { waitUntil: 'networkidle' });
+  await page.goto('/market/calendar/?design=island', { waitUntil: 'networkidle' });
+  await expect(page.locator('[data-example="calendar/basic"]:visible .mk-island-calendar')).toBeVisible();
+  await page.goto('/market/button/?design=island', { waitUntil: 'networkidle' });
+  await expect(example).toHaveCount(1);
+  await expect(example.locator('.mk-island-button').first()).toBeVisible();
+  await expect(example).toContainText("from '@monok-ui/cozy-island/react'");
+
+  await page.goto('/market/tooltip/?design=glass', { waitUntil: 'networkidle' });
   await expect(page.getByText('Liquid Glass has no Tooltip.')).toBeVisible();
   await expect(page.locator('[data-example="tooltip/basic"]:visible')).toContainText("from '@monok-ui/sculpted-solid/react'");
 
@@ -214,5 +221,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(71);
+  expect(components).toHaveLength(97);
 });

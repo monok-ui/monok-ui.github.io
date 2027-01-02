@@ -10,7 +10,7 @@ import Props from '../../components/Props.astro';
 
 <Example of="theming/picker" tall />
 
-`preset` changes the colors and corners within a style, and `mode` is `light` or `dark`<span data-only="react vue angular">, or `system`</span>. Everything inside `Theme` follows, including popups. This page is about Sculpted Solid. Liquid Glass has no `Theme` and no presets: it follows the nearest `data-theme="light"` or `data-theme="dark"` on the page, and the system without one.
+`preset` changes the colors and corners within a style, and `mode` is `light` or `dark`<span data-only="react vue angular">, or `system`</span>. Everything inside `Theme` follows, including popups. This page is about Sculpted Solid. Liquid Glass has no `Theme` and no presets: it follows the nearest `data-theme="light"` or `data-theme="dark"` on the page, and the system without one. So does Cozy Island, which also has a `ThemeProvider` to switch and remember the theme.
 
 ## Styles
 
@@ -18,6 +18,7 @@ Every style is a package with components of its own. To use another one, install
 
 - **Sculpted Solid** (`@monok-ui/sculpted-solid`): solid surfaces with soft light on their edges. Nothing is blurred.
 - **Liquid Glass** (`@monok-ui/liquid-glass`): clear controls that float above the content, for React only. They turn solid for people who ask for less transparency.
+- **Cozy Island** (`@monok-ui/cozy-island`): warm paper, round shapes and playful motion, for React only. It is drawn for the font Nunito, which your app loads itself.
 
 The **Style** selector at the top of the page shows the components in the style you choose. Components that belong to no style, such as [PlayerCard](/market/player-card/), are packages of their own.
 

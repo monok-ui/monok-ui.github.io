@@ -1,5 +1,5 @@
 export interface DesignStyle {
-  id: 'solid' | 'glass';
+  id: 'solid' | 'glass' | 'island';
   name: string;
   /** Its npm package. */
   package: string;
@@ -20,6 +20,12 @@ export const designs: DesignStyle[] = [
     name: 'Liquid Glass',
     package: '@monok-ui/liquid-glass',
     summary: 'Clear controls that float above the content. For React only.',
+  },
+  {
+    id: 'island',
+    name: 'Cozy Island',
+    package: '@monok-ui/cozy-island',
+    summary: 'Warm paper, round shapes and playful motion. For React only.',
   },
 ];
 

@@ -1,14 +1,13 @@
 /**
- * Writes the API tables of every platform to `src/generated/api.json`, and those of Liquid Glass to
- * `src/generated/glass-api.json`. The types, defaults and
- * descriptions come from the source of each package, so they cannot drift from the code.
+ * Writes the API tables of every platform to `src/generated/api.json`, and those of the styles for React
+ * only to `src/generated/style-api.json`. The types, defaults and descriptions come from the source of each package, so they cannot drift from the code.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { platforms } from '../src/lib/platforms.ts';
 import { components } from '../src/lib/site.ts';
 import { openSources, readApi, undocumented, type Api } from './lib/api.ts';
-import { glassTargets } from './lib/glass.ts';
+import { styleTargets } from './lib/styles.ts';
 import { findTargets, isShared } from './lib/targets.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -34,8 +33,8 @@ function platformsOf(name: string): string[] {
 }
 
 const targets = findTargets(platformsOf);
-const glass = glassTargets();
-openSources([...targets, ...glass.map(({ target }) => target)]);
+const ofStyles = styleTargets();
+openSources([...targets, ...ofStyles.map(({ target }) => target)]);
 
 const api: Record<string, Record<string, Api>> = {};
 const missing: string[] = [];
@@ -54,14 +53,14 @@ for (const target of targets) {
   }
 }
 
-const glassApi: Record<string, Api[]> = {};
-for (const { slug, target } of glass) {
+const styleApi: Record<string, Record<string, Api[]>> = {};
+for (const { design, slug, target } of ofStyles) {
   const found = readApi(target, 'react')!;
   if (found.tables.length === 0) continue;
-  (glassApi[slug] ??= []).push(found);
+  ((styleApi[design] ??= {})[slug] ??= []).push(found);
   for (const row of found.tables.flatMap((table) => table.rows)) {
     rows += 1;
-    if (!row.description) missing.push(`Liquid Glass ${target.name}: ${row.name}`);
+    if (!row.description) missing.push(`${design} ${target.name}: ${row.name}`);
   }
 }
 
@@ -78,5 +77,5 @@ if (problems.length > 0) {
 
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, `${JSON.stringify(api, null, 2)}\n`);
-fs.writeFileSync(path.join(path.dirname(output), 'glass-api.json'), `${JSON.stringify(glassApi, null, 2)}\n`);
-console.log(`Documented ${rows} rows of ${targets.length + glass.length} types on ${all.length} platforms.`);
+fs.writeFileSync(path.join(path.dirname(output), 'style-api.json'), `${JSON.stringify(styleApi, null, 2)}\n`);
+console.log(`Documented ${rows} rows of ${targets.length + ofStyles.length} types on ${all.length} platforms.`);

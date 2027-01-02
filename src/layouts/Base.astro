@@ -2,6 +2,10 @@
 import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource/commit-mono/400.css';
 import '@fontsource/commit-mono/700.css';
+import '@fontsource/nunito/latin-500.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-900.css';
+import '@monok-ui/cozy-island/styles.css';
 import '@monok-ui/liquid-glass/styles.css';
 import '@monok-ui/sculpted-solid/styles.css';
 import '@monok-ui/glow-tile/styles.css';
@@ -106,7 +110,7 @@ const fullTitle = `${title} | Monok UI`;
       const colorWaiting = () => {
         const mode = root.getAttribute('data-mk-mode')!;
         for (const part of document.querySelectorAll('astro-island[ssr] .mk-solid')) part.setAttribute('data-mode', mode);
-        for (const part of document.querySelectorAll('astro-island[ssr] [data-glass-stage]')) part.setAttribute('data-theme', mode);
+        for (const part of document.querySelectorAll('astro-island[ssr] [data-style-stage]')) part.setAttribute('data-theme', mode);
       };
       colorWaiting();
       new MutationObserver(colorWaiting).observe(root, { attributeFilter: ['data-mk-mode'] });
