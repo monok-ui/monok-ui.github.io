@@ -419,3 +419,73 @@
   font-size: 13px;
   opacity: 0.72;
 }
+
+/* AI chat. Text lies on paper, as in an app; only the composer and what floats is glass. */
+.lg-p-sheet-of-paper {
+  display: grid;
+  gap: 16px;
+  width: 340px;
+  padding: 20px;
+  border-radius: 26px;
+  background: var(--lg-piece-paper);
+  color: var(--lg-piece-ink);
+  box-shadow: var(--lg-piece-shadow);
+  zoom: 1.15;
+}
+
+.lg-p-flush {
+  padding: 0;
+}
+
+.lg-p-flush > * {
+  border-radius: 26px;
+}
+
+.lg-p-conversation {
+  padding-bottom: 12px;
+}
+
+.lg-p-conversation .mk-glass-composer {
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+}
+
+.lg-p-composer {
+  width: 320px;
+  zoom: 1.3;
+}
+
+.lg-p-actions.lg-p-actions {
+  padding: 8px 12px;
+  border-radius: 99px;
+  color: var(--lg-piece-ink);
+  zoom: 1.7;
+}
+
+.lg-p-tooltip {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  zoom: 1.5;
+}
+
+.lg-p-tooltip .mk-glass-button svg {
+  width: 26px;
+  height: 26px;
+}
+
+.lg-p-tip.lg-p-tip {
+  padding: 6px 12px;
+  border-radius: 12px;
+  color: var(--lg-piece-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lg-p-disclosure.lg-p-disclosure {
+  width: 270px;
+  padding: 14px 20px;
+  border-radius: 26px;
+  color: var(--lg-piece-ink);
+  zoom: 1.35;
+}

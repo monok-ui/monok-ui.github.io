@@ -116,8 +116,8 @@ test('the chosen style changes examples and code, and follows you across pages',
   await page.goto('/market/calendar/?design=island', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-example="calendar/basic"]:visible .mk-island-calendar')).toBeVisible();
 
-  await page.goto('/market/tooltip/?design=glass', { waitUntil: 'networkidle' });
-  await expect(page.getByText('Liquid Glass has no Tooltip.')).toBeVisible();
+  await page.goto('/market/calendar/?design=glass', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Liquid Glass has no Calendar.')).toBeVisible();
 
   // A component that belongs to no style stays as it is, on every platform.
   await page.goto('/market/waveform/?platform=angular', { waitUntil: 'networkidle' });
@@ -195,5 +195,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(63);
+  expect(components).toHaveLength(73);
 });

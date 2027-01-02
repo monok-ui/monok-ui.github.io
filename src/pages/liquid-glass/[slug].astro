@@ -84,7 +84,7 @@ const glassRepo = `${repository}/tree/master/styles/liquid-glass`;
       <ModeSwitch client:load />
     </div>
     <div class="lg-live">
-      <div class="lg-live-inner" data-no-zoom={noZoom ? '' : undefined} style={stageStyle}>
+      <div class="lg-live-inner" data-no-zoom={noZoom ? '' : undefined} data-paper={spec.paper ? '' : undefined} style={stageStyle}>
         <Run platform="react" design="glass" />
       </div>
     </div>

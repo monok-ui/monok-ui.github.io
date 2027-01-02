@@ -32,7 +32,7 @@ cd ../monok-ui-docs && pnpm install && pnpm run dev
 2. Write its React example in `src/examples/<slug>/basic/react.tsx` (Cozy Island) or `react.glass.tsx` (Liquid Glass). If it belongs to Cozy Island, add its slug to `inIsland` in `src/lib/site.ts`; for Liquid Glass, `inGlass`. For a feature component of its own, write one file per platform (`react.tsx`, `vue.vue`, `angular.ts`, `react-native.tsx`) with `standalone: true`.
 3. Write its page in `src/pages/market`. It starts with the basic example, and has a props table and a section on keyboard or accessibility.
 
-A Liquid Glass component also needs its place in `src/lib/liquid-glass.ts`, its size on the page there, a piece in `src/components/liquid-glass/pieces.tsx` and four pictures from `scripts/glass-cards.py`.
+A Liquid Glass component also needs its place in `src/lib/liquid-glass.ts`, its size on the page there (and `paper` when its text has no glass of its own), a piece in `src/components/liquid-glass/pieces.tsx` and four pictures from `scripts/glass-cards.py`.
 
 `pnpm run check` finds what is missing.
 

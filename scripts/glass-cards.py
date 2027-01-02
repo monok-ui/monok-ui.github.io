@@ -310,7 +310,7 @@ def tube(points, r, m):
 def scenes(p, wide=False):
     a, b, c = mat(p['a']), mat(p['b']), mat(p['c'])
 
-    # Approved six (kept verbatim so the script can reproduce all 23).
+    # Approved six (kept verbatim so the script can reproduce them).
     def button():
         torus(1.62, 0.62, (0.95, -0.95, 0.62), a)
 
@@ -440,6 +440,79 @@ def scenes(p, wide=False):
         capsule(5.8, 0.48, (0.12, -0.18, 0.48), a, rot=(0, 0, math.radians(-24)))
         rbox((4.8, 0.72, 0.46), (0.88, 0.58, 0.0), c, rot=(0, 0, math.radians(48)), bevel=0.2)
 
+    # Twelve for AI chat and its helpers.
+    def chevron(x, y, arm, r, m, turn=0):
+        # Two capsules that meet in a point; turn is where the point looks, in degrees.
+        for side in (-1, 1):
+            ang = math.radians(turn + side * 135)
+            # A little higher than the other, so that no two faces lie in one plane.
+            capsule(arm, r, (x + arm / 2 * math.cos(ang), y + arm / 2 * math.sin(ang), r + (side + 1) * 0.006), m, rot=(0, 0, ang))
+
+    def conversation():
+        # Two voices: a red disc from below on the left, a yellow ball answering on the right.
+        disc(1.62, 0.5, (-0.95, -0.7, 0), a, bevel=0.18)
+        ball(0.86, (1.25, 0.72, 0.86), b)
+
+    def message():
+        # One short and one long bar on opposite sides, as question and answer stand.
+        capsule(1.5, 0.56, (1.05, 0.82, 0.56), b)
+        capsule(2.6, 0.62, (-0.75, -0.62, 0.62), a)
+
+    def message_actions():
+        # Four balls in a row, one of them chosen.
+        for i, m in enumerate((a, a, b, a)):
+            ball(0.62, ((i - 1.5) * 1.34, 0.0, 0.62), m)
+
+    def composer():
+        # A tray along the bottom with a ball about to leave it.
+        rbox((5.6, 1.5, 0.5), (0.0, -0.75, 0.0), a, bevel=0.24)
+        ball(0.66, (1.2, 0.92, 0.66), b)
+
+    def markdown():
+        # Lines of different length from one edge.
+        for y, length, m in ((1.15, 1.9, c), (0.0, 3.9, a), (-1.15, 2.9, b)):
+            capsule(length, 0.42, (-2.1 + length / 2, y, 0.42), m)
+
+    def code_block():
+        # An opening and a closing bracket.
+        chevron(-1.7, 0.0, 1.45, 0.4, a, turn=180)
+        chevron(1.7, 0.0, 1.45, 0.4, b, turn=0)
+
+    def reasoning():
+        # A thought rising in three steps.
+        ball(1.3, (0.85, 0.35, 1.3), a)
+        ball(0.62, (-0.95, -0.55, 0.62), b)
+        ball(0.3, (-1.72, -1.12, 0.3), c)
+
+    def tool_call():
+        # A nut with a ball in its thread.
+        prism(1.72, 0.62, 6, (-0.35, 0.0, 0.0), a, rot=(0, 0, math.radians(12)), bevel=0.2)
+        disc(0.84, 0.3, (-0.35, 0.0, 0.62), c, bevel=0.08)
+        ball(0.52, (1.68, -0.88, 0.52), b)
+
+    def sources():
+        # Three cards fanned out.
+        rbox((1.9, 2.5, 0.3), (-1.05, 0.0, 0.0), a, rot=(0, 0, math.radians(18)), bevel=0.14)
+        rbox((1.9, 2.5, 0.3), (0.05, -0.05, 0.3), b, rot=(0, 0, math.radians(-2)), bevel=0.14)
+        rbox((1.9, 2.5, 0.3), (1.2, -0.15, 0.6), c, rot=(0, 0, math.radians(-22)), bevel=0.14)
+
+    def suggestions():
+        # Pills of three lengths, tilted the same way.
+        ang = math.radians(20)
+        capsule(1.7, 0.46, (-1.05, 0.72, 0.46), b, rot=(0, 0, ang))
+        capsule(2.4, 0.46, (1.0, 0.1, 0.46), a, rot=(0, 0, ang))
+        capsule(1.2, 0.46, (-1.4, -1.25, 0.46), c, rot=(0, 0, ang))
+
+    def tooltip():
+        # A label and the point that leads to what it names.
+        prism(0.92, 0.5, 3, (0.0, -0.62, 0.0), b, rot=(0, 0, math.radians(180)), bevel=0.2)
+        capsule(2.7, 0.7, (0.0, 0.52, 0.7), a)
+
+    def disclosure():
+        # Two arrows that open downwards.
+        chevron(0.0, 0.05, 1.9, 0.42, a, turn=-90)
+        chevron(0.0, -1.3, 1.9, 0.42, b, turn=-90)
+
     return {
         'button': button,
         'slider': slider,
@@ -464,6 +537,18 @@ def scenes(p, wide=False):
         'progress': progress,
         'spinner': spinner,
         'glass': glass,
+        'conversation': conversation,
+        'message': message,
+        'message-actions': message_actions,
+        'composer': composer,
+        'markdown': markdown,
+        'code-block': code_block,
+        'reasoning': reasoning,
+        'tool-call': tool_call,
+        'sources': sources,
+        'suggestions': suggestions,
+        'tooltip': tooltip,
+        'disclosure': disclosure,
     }
 
 
@@ -560,6 +645,51 @@ def wide_extras(slug, a, b, c):
         disc(1.4, 0.44, (-3.25, 2.25, 0), c, bevel=0.14)
         rbox((3.2, 1.0, 0.44), (-3.15, -1.85, 0), a, rot=(0, 0, math.radians(-24)), bevel=0.2)
         ball(1.18, (4.55, 1.65, 1.18), b)
+    elif slug == 'conversation':
+        ball(0.72, (-3.1, 2.3, 0.72), b)
+        disc(1.9, 0.46, (4.7, -1.5, 0), c, bevel=0.18)
+    elif slug == 'message':
+        capsule(2.2, 0.6, (-3.5, 2.3, 0.6), c)
+        capsule(3.0, 0.62, (4.6, -2.1, 0.62), a)
+        ball(0.7, (4.6, 2.2, 0.7), c)
+    elif slug == 'message-actions':
+        ball(0.62, (-3.35, 0.0, 0.62), a)
+        ball(0.62, (3.35, 0.0, 0.62), a)
+        ball(0.62, (4.69, 0.0, 0.62), c)
+        ball(0.62, (6.03, 0.0, 0.62), a)
+    elif slug == 'composer':
+        disc(1.25, 0.44, (-3.2, 1.85, 0), c, bevel=0.14)
+        torus(1.5, 0.5, (4.9, 1.5, 0.5), a)
+    elif slug == 'markdown':
+        capsule(2.6, 0.42, (-0.8, 2.3, 0.42), a)
+        capsule(3.4, 0.42, (4.6, -2.3, 0.42), a)
+        ball(0.95, (4.7, 1.6, 0.95), b)
+        ball(0.7, (-3.4, 0.0, 0.7), c)
+    elif slug == 'code-block':
+        ang = math.radians(68)
+        capsule(3.2, 0.42, (4.75, 0.2, 0.42), c, rot=(0, 0, ang))
+        ball(0.66, (-3.1, 2.3, 0.66), b)
+    elif slug == 'reasoning':
+        ball(1.1, (4.7, -1.4, 1.1), b)
+        ball(0.5, (3.3, 2.2, 0.5), c)
+        disc(1.3, 0.44, (-3.3, 1.9, 0), a, bevel=0.14)
+    elif slug == 'tool-call':
+        prism(1.5, 0.56, 6, (4.8, 1.4, 0.0), c, rot=(0, 0, math.radians(-8)), bevel=0.2)
+        ball(0.8, (-3.2, -2.1, 0.8), b)
+    elif slug == 'sources':
+        rbox((1.9, 2.5, 0.3), (4.8, 1.0, 0.0), a, rot=(0, 0, math.radians(-38)), bevel=0.14)
+        ball(0.85, (-3.3, -2.0, 0.85), b)
+    elif slug == 'suggestions':
+        ang = math.radians(20)
+        capsule(2.2, 0.46, (4.5, 1.9, 0.46), b, rot=(0, 0, ang))
+        capsule(2.6, 0.46, (4.3, -1.5, 0.46), a, rot=(0, 0, ang))
+        capsule(1.8, 0.46, (-3.2, 2.3, 0.46), a, rot=(0, 0, ang))
+    elif slug == 'tooltip':
+        disc(1.3, 0.44, (-3.3, -1.9, 0), c, bevel=0.14)
+        ball(1.0, (4.6, -1.2, 1.0), a)
+    elif slug == 'disclosure':
+        disc(1.5, 0.45, (4.7, 1.3, 0), c, bevel=0.16)
+        ball(0.8, (-3.1, 1.9, 0.8), b)
 
 
 def overview(p):

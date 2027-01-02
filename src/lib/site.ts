@@ -38,12 +38,14 @@ const apps = native;
 const inGlass = new Set([
   'button', 'checkbox', 'combobox', 'context-menu', 'dialog', 'glass', 'input', 'menu', 'modal', 'progress', 'radio-group', 'scroll-area',
   'search-field', 'segmented-control', 'select', 'sheet', 'sidebar', 'slider', 'spinner', 'stepper', 'switch', 'tab-bar', 'toolbar',
+  'code-block', 'composer', 'conversation', 'disclosure', 'markdown', 'message', 'message-actions', 'reasoning', 'sources', 'suggestions', 'tool-call', 'tooltip',
 ]);
 const inIsland = new Set([
   'avatar', 'back-top', 'background', 'badge', 'button', 'calendar', 'card', 'carousel', 'checkbox', 'code-block', 'collapse', 'count-up',
   'countdown', 'cursor', 'date-picker', 'divider', 'drawer', 'footer', 'form', 'image', 'input', 'loading', 'modal', 'no-data', 'notification',
   'pagination', 'progress', 'radio', 'rate', 'scrollbar', 'select', 'skeleton', 'switch', 'table', 'tabs', 'tag', 'time', 'time-picker',
   'title', 'tooltip', 'typewriter', 'upload', 'uptime-bar',
+  'composer', 'conversation', 'markdown', 'message', 'message-actions', 'reasoning', 'sources', 'suggestions', 'tool-call',
 ]);
 
 /** The listed components in the Market. Styles are for React only; feature components name their platforms. */
@@ -105,6 +107,16 @@ const list: Array<Omit<ComponentEntry, 'platforms' | 'styles'> & { platforms?: s
   { slug: 'count-up', name: 'CountUp', category: 'feedback', summary: 'Counts up to a number.' },
   { slug: 'time', name: 'Time', category: 'feedback', summary: 'Shows the time and the date, and keeps running.' },
   { slug: 'typewriter', name: 'Typewriter', category: 'feedback', summary: 'Types text out letter by letter.' },
+  { slug: 'disclosure', name: 'Disclosure', category: 'layout', summary: 'Folds details away under a heading.' },
+  { slug: 'conversation', name: 'Conversation', category: 'chat', summary: 'Holds the messages of a chat and follows the answer as it grows.' },
+  { slug: 'message', name: 'Message', category: 'chat', summary: 'Shows what the reader or the assistant said.' },
+  { slug: 'message-actions', name: 'MessageActions', category: 'chat', summary: 'Copies, rates or repeats an answer, and steps through its versions.' },
+  { slug: 'composer', name: 'Composer', category: 'chat', summary: 'Takes a message and files, and stops an answer.' },
+  { slug: 'markdown', name: 'Markdown', category: 'chat', summary: 'Shows the text of an answer, also while it is being written.' },
+  { slug: 'reasoning', name: 'Reasoning', category: 'chat', summary: 'Folds away what the model thought before it answered.' },
+  { slug: 'tool-call', name: 'ToolCall', category: 'chat', summary: 'Shows a tool the model uses, and asks before it runs.' },
+  { slug: 'sources', name: 'Sources', category: 'chat', summary: 'Lists what an answer is based on.' },
+  { slug: 'suggestions', name: 'Suggestions', category: 'chat', summary: 'Offers questions to start with.' },
   { slug: 'image', name: 'Image', category: 'media', summary: 'Frames a picture and opens it large.' },
   { slug: 'carousel', name: 'Carousel', category: 'media', summary: 'Shows slides one after another.' },
   { slug: 'player-card', name: 'PlayerCard', category: 'media', summary: 'A standalone music player that fits the width it gets.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },

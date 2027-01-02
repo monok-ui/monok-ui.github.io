@@ -53,6 +53,14 @@ const glassPreviews: Previews = {
   toolbar: () => (
     <glass.Toolbar aria-label="Library" items={[[{ label: 'Day' }, { label: 'Week', pressed: true }, { label: 'Month' }], [{ label: 'Share' }]]} />
   ),
+  conversation: () => (
+    <div style={{ ...wide, display: 'grid', gap: 14 }}>
+      <glass.Message from="user">When is low tide?</glass.Message>
+      <glass.Message from="assistant">At 16:42 on Saturday.</glass.Message>
+    </div>
+  ),
+  markdown: () => <glass.Markdown style={wide} text={'Go on **Saturday at 15:00**.\n\n- Shoes that may get wet\n- A *light* jacket'} />,
+  'tool-call': () => <glass.ToolCall style={wide} name="look_up_tides" title="Look up the tides" status="done" output={{ low: '16:42' }} />,
   'scroll-area': () => (
     <div style={{ display: 'flex', width: '100%', height: 136 }}>
       <glass.ScrollArea role="region" aria-label="Cities" tabIndex={0}>
@@ -88,6 +96,14 @@ const islandPreviews: Previews = {
       <island.Calendar aria-label="June" defaultValue="2026-06-03" events={[{ title: 'Trip', start: '2026-06-02', end: '2026-06-04' }]} />
     </div>
   ),
+  conversation: () => (
+    <div style={{ ...wide, display: 'grid', gap: 14 }}>
+      <island.Message from="user">When is low tide?</island.Message>
+      <island.Message from="assistant">At 16:42 on Saturday.</island.Message>
+    </div>
+  ),
+  markdown: () => <island.Markdown style={wide} text={'Go on **Saturday at 15:00**.\n\n- Shoes that may get wet\n- A *light* jacket'} />,
+  'tool-call': () => <island.ToolCall style={wide} name="look_up_tides" title="Look up the tides" status="done" output={{ low: '16:42' }} />,
   card: () => <island.Card color="app-yellow" pattern="app-yellow">Water the herbs</island.Card>,
   collapse: () => <island.Collapse style={wide} question="Can I export my notes?" answer="Yes, at any time." />,
   divider: () => (

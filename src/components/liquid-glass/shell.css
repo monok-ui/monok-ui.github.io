@@ -186,6 +186,21 @@ html[data-theme='dark'] .lg-art .lg-img-dark {
   zoom: max(min(1, var(--lg-stage-zoom, 1)), tan(atan2(min(var(--lg-stage-w), 560px), 560px)) * var(--lg-stage-zoom, 1));
 }
 
+/* Examples of text, which lies on paper in an app too. */
+.lg-live-inner[data-paper] {
+  width: fit-content;
+  min-width: min(100%, 300px);
+  max-width: 100%;
+  padding: 22px;
+  border-radius: 26px;
+  background: var(--lg-piece-paper);
+  box-shadow: var(--lg-piece-shadow);
+}
+
+.lg-live-inner[data-paper]:has([style*='width: 100%'], [style*='width:100%']) {
+  width: min(100%, 480px);
+}
+
 /* Components whose popups portal to <body> or use native menus avoid CSS zoom so popup and control match. */
 .lg-live-inner[data-no-zoom] {
   zoom: 1;

@@ -1,0 +1,23 @@
+---
+layout: ../../layouts/Doc.astro
+title: Suggestions
+description: "Offers questions to start with."
+---
+
+import Example from '../../components/Example.astro';
+import StyleProps from '../../components/StyleProps.astro';
+
+<Example of="suggestions/basic" />
+
+Pass texts, or objects with a `label`, a longer `value` that is sent, a `description` and an `icon`. `layout="list"` sets them one below the other.
+
+Show them while a [Conversation](/market/conversation/) is empty, or after an answer.
+
+## Accessibility
+
+- It is a list with a name, and every suggestion is a button.
+- `disabled` keeps the buttons in reach for the keyboard, but they do nothing.
+
+## Props
+
+<StyleProps of="suggestions" design="island" />

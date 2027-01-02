@@ -5,6 +5,7 @@ import { components } from './site.ts';
 const order = [
   'button', 'slider', 'tab-bar', 'menu', 'dialog', 'sidebar', 'toolbar', 'switch', 'segmented-control', 'select', 'combobox', 'context-menu',
   'input', 'search-field', 'stepper', 'modal', 'sheet', 'scroll-area', 'checkbox', 'radio-group', 'progress', 'spinner', 'glass',
+  'conversation', 'composer', 'message', 'markdown', 'tool-call', 'reasoning', 'sources', 'suggestions', 'message-actions', 'code-block', 'tooltip', 'disclosure',
 ];
 
 export const libraryHome = '/liquid-glass/';
@@ -16,6 +17,8 @@ export interface StageSize {
   zoom?: number;
   /** CSS variable overrides for controls whose popup should keep matching them without CSS `zoom`. */
   vars?: Record<string, string>;
+  /** Lays the example on paper. Its text has no glass of its own and would be lost on the colors of the scene. */
+  paper?: boolean;
 }
 
 /** A field whose list opens at the end of `<body>`, where the sizes set here do not reach. */
@@ -52,6 +55,18 @@ export const stageSizes: Record<string, StageSize> = {
   progress: { zoom: 1.35 },
   spinner: { zoom: 1.7 },
   glass: { zoom: 1.15 },
+  conversation: { zoom: 1, paper: true },
+  composer: { zoom: 1.1 },
+  message: { zoom: 1.1, paper: true },
+  markdown: { zoom: 1.1, paper: true },
+  'tool-call': { zoom: 1.15, paper: true },
+  reasoning: { zoom: 1.15, paper: true },
+  sources: { zoom: 1.1, paper: true },
+  suggestions: { zoom: 1.15, paper: true },
+  'message-actions': { zoom: 1.5, paper: true },
+  'code-block': { zoom: 1.15, paper: true },
+  tooltip: { vars: triggerVars },
+  disclosure: { zoom: 1.4 },
 };
 
 export function stageStyleFor(slug: string): CSSProperties {

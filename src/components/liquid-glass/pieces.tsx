@@ -20,10 +20,17 @@ import {
 import {
   Button,
   Checkbox,
+  CodeBlock,
+  Composer,
+  Disclosure,
   Glass,
   Input,
+  Markdown,
+  Message,
+  MessageActions,
   Progress,
   RadioGroup,
+  Reasoning,
   ScrollArea,
   SearchField,
   SegmentedControl,
@@ -38,10 +45,13 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   Slider,
+  Sources,
   Spinner,
   Stepper,
+  Suggestions,
   Switch,
   TabBar,
+  ToolCall,
   Toolbar,
   ToolbarTitle,
 } from '@monok-ui/liquid-glass/react';
@@ -399,6 +409,80 @@ export const pieces: Record<string, ReactNode> = {
         <span>For controls</span>
       </Glass>
     </div>
+  ),
+  conversation: (
+    <div className="lg-p-sheet-of-paper lg-p-conversation">
+      <Message from="user">When is low tide?</Message>
+      <Message from="assistant">At 16:42. The sand is widest for three hours around it.</Message>
+      <Composer placeholder="Ask about the sea" />
+    </div>
+  ),
+  composer: (
+    <div className="lg-p-composer">
+      <Composer attachable defaultValue="Plan a walk on the beach" />
+    </div>
+  ),
+  message: (
+    <div className="lg-p-sheet-of-paper">
+      <Message from="user">Can I walk there on Saturday?</Message>
+      <Message from="assistant">Yes, from about 15:00. Be back on the path by 19:00.</Message>
+    </div>
+  ),
+  markdown: (
+    <div className="lg-p-sheet-of-paper">
+      <Markdown text={'Go on **Saturday at 15:00**.\n\n| Time | Water |\n| --- | ---: |\n| 15:00 | 0.9 m |\n| 16:42 | 0.3 m |\n\n- Shoes that may get wet\n- A *light* jacket'} />
+    </div>
+  ),
+  'tool-call': (
+    <div className="lg-p-sheet-of-paper lg-p-flush">
+      <ToolCall name="look_up_tides" title="Look up the tides" status="approval" input={{ station: 'North Beach' }} onApprove={() => {}} onDeny={() => {}} />
+    </div>
+  ),
+  reasoning: (
+    <div className="lg-p-sheet-of-paper">
+      <Reasoning duration={6} defaultOpen>
+        Low tide is at 16:42 and the sun sets at 20:10. That leaves about three hours of light.
+      </Reasoning>
+    </div>
+  ),
+  sources: (
+    <div className="lg-p-sheet-of-paper">
+      <Sources
+        defaultOpen
+        sources={[
+          { id: '1', title: 'Tides and Water Levels', description: 'How the Moon moves the sea.' },
+          { id: '2', title: 'Field notes, spring', description: 'Heights at North Beach.' },
+        ]}
+      />
+    </div>
+  ),
+  suggestions: (
+    <div className="lg-p-sheet-of-paper">
+      <Suggestions items={['Why two high tides?', 'Plan a walk', 'Explain spring tides']} onSelect={() => {}} />
+    </div>
+  ),
+  'message-actions': (
+    <Glass variant="regular" className="lg-p-actions">
+      <MessageActions text="Low tide is at 16:42." onRegenerate={() => {}} defaultFeedback="up" branch={{ index: 0, count: 2, onChange: () => {} }} />
+    </Glass>
+  ),
+  'code-block': (
+    <div className="lg-p-sheet-of-paper lg-p-flush">
+      <CodeBlock language="ts" title="tides.ts" code={'const low = levels.reduce(\n  (a, b) => (b.height < a.height ? b : a),\n);\n\nconsole.log(`Low at ${low.time}`);'} />
+    </div>
+  ),
+  tooltip: (
+    <div className="lg-p-tooltip">
+      <Glass variant="regular" className="lg-p-tip">Share</Glass>
+      <Button aria-label="Share" icon={<Share />} style={big(64, 22, 24)} />
+    </div>
+  ),
+  disclosure: (
+    <Glass variant="regular" className="lg-p-disclosure">
+      <Disclosure title="Advanced" defaultOpen>
+        Heights are measured from the lowest water of the year.
+      </Disclosure>
+    </Glass>
   ),
 };
 
