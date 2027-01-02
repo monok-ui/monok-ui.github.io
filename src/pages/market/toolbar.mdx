@@ -1,69 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Toolbar
-description: Floats groups of buttons over the page.
+description: "Floats groups of buttons over the page."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="toolbar/basic" />
+<Example of="toolbar/basic" design="glass" />
 
-Use it for the actions of a page. Each list inside `items` is a group of buttons that belong together, and `'spacer'` pushes groups apart.
+Use `Toolbar` for the actions of a page or window. `items` is an array of groups; each group is an array of buttons (`{ label, icon?, onSelect?, href?, target?, disabled?, pressed? }`), React elements of your own (such as `ToolbarTitle` or a [SearchField](/market/search-field/)), or the string `'spacer'` to push groups apart.
 
-<Only on="react react-native">
-
-An element of your own can stand between them too.
-
-</Only>
-
-<Only on="vue angular">
-
-For an element of your own, put `{ slot: 'name' }` in the list and fill that slot.
-
-</Only>
-
-`placement` keeps the bar at the top or bottom of the screen.
-
-## Buttons that stay on
-
-With `pressed`, true or false, a button shows that it is on or off, such as Bold.<span data-only="react vue angular"> With <code>href</code> it is a link.</span> <Name of="ToolbarProps.onSelect" /> on the bar gives you the `id` of every pressed button.
-
-<Only on="react vue angular">
-
-## Keyboard
-
-| Key | What it does |
-| --- | --- |
-| <kbd>Tab</kbd> | Moves focus into and between enabled buttons. |
-| <kbd>→</kbd> <kbd>←</kbd> | Moves to the next or previous enabled button. Reversed in RTL. |
-| <kbd>Home</kbd> <kbd>End</kbd> | Moves to the first or last enabled button. |
-
-</Only>
+Set `pressed` to `true` or `false` on a button to make it a toggle that shows whether it is on. Wrap the whole bar in a `Glass` surface or give it a `className` for placement.
 
 ## Accessibility
 
-- It is called "Toolbar" unless you pass an `aria-label`.
-- A button with an icon shows no text, but screen readers read its `label`.
+- Give the bar `aria-label` so screen readers announce it as a toolbar.
+- Toggle buttons expose `pressed` to assistive technology.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `div`.
 
-Also accepts the attributes of an HTML `div`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `div`.
-
-</Only>
-
-<Props of="ToolbarProps" />
-
-### ToolbarItem
-
-<Props of="ToolbarItem" />
+<StyleProps of="toolbar" design="glass" />

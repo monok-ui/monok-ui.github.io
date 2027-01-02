@@ -1,20 +1,12 @@
-import { defineComponent, h, onBeforeUnmount, onMounted, ref, type Component } from 'vue';
-import { Theme } from '@monok-ui/sculpted-solid/vue';
-import { readMode, subscribeToMode } from './design';
+import { defineComponent, h } from 'vue';
+import type { Component } from 'vue';
 
-/** Gives a Vue example the color mode of the site. */
+/** Wraps a Vue example of a feature component (styles on this site are React only). */
 export function onVueStage(Example: Component): Component {
   return defineComponent({
     name: 'VueStage',
     setup() {
-      const mode = ref<'light' | 'dark' | 'system'>('system');
-      let stop = () => {};
-      onMounted(() => {
-        mode.value = readMode();
-        stop = subscribeToMode(() => (mode.value = readMode()));
-      });
-      onBeforeUnmount(() => stop());
-      return () => h(Theme, { mode: mode.value }, () => h(Example));
+      return () => h('div', { class: 'mk-feature-stage', 'data-style-stage': '', style: { width: '100%' } }, [h(Example)]);
     },
   });
 }

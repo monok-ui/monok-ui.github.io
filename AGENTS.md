@@ -23,8 +23,8 @@ Every fact has one home, and both repositories share them.
 
 - **Props tables are generated.** Types, defaults and descriptions come from the source in monok-ui. Correct them there.
 - **Examples show what readers can use.** They import only published packages and use no styles of the site.
-- **Every style has examples of its own.** `react.tsx` and the files next to it show Sculpted Solid, `react.glass.tsx` shows Liquid Glass, and `react.island.tsx` Cozy Island. A page is written for the first style in `src/lib/designs.ts` that has the component, and `src/layouts/Doc.astro` adds a part for each of the others.
-- **Every example exists for every platform of the component**, or `scripts/check-site.ts` says why it cannot.
+- **Styles are for React.** Cozy Island examples are `react.tsx` and Liquid Glass examples are `react.glass.tsx`. A page is written for the first style in `src/lib/designs.ts` that has the component, and `src/layouts/Doc.astro` adds a part for each of the others. Feature components that belong to no style (`player-card`, `waveform`, `track-list`, `glow-tile`) keep one example per platform (`react.tsx`, `vue.vue`, `angular.ts`, `react-native.tsx`).
+- **Every style example exists on React, and every feature component example exists on every platform of the component**, or `scripts/check-site.ts` says why it cannot.
 - **Addresses stay.** A page that moves or goes gets an entry in `redirects.mjs`, and no entry is ever removed.
 
 ## Checks

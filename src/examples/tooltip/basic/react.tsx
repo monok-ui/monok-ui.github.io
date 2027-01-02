@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Button, Tooltip } from '@monok-ui/sculpted-solid/react';
+import { Button, Tooltip } from '@monok-ui/cozy-island/react';
 
-export default function TooltipBasic() {
-  const [starred, setStarred] = useState(false);
-
+export default function Example() {
   return (
-    <Tooltip content={starred ? 'Remove from favorites' : 'Add to favorites'}>
-      <Button variant="surface" aria-label="Favorite" aria-pressed={starred} onClick={() => setStarred(!starred)}>
-        {starred ? '★' : '☆'}
-      </Button>
-    </Tooltip>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, width: '100%', maxWidth: 320 }}>
+      <Tooltip title="Saves a local copy of your changes" placement="top">
+        <Button>Save draft</Button>
+      </Tooltip>
+      <Tooltip title="Click again to close" trigger="click" variant="blob" placement="bottom">
+        <Button type="primary">More info</Button>
+      </Tooltip>
+    </div>
   );
 }

@@ -1,20 +1,20 @@
 ---
 /** Token names here are checked against the published stylesheet by scripts/check-site.ts. */
 const colors = [
-  ['canvas', 'Page background'],
-  ['surface', 'Panels and fields'],
-  ['well', 'Hover and tracks'],
-  ['fg-primary', 'Text'],
-  ['fg-secondary', 'Secondary text'],
-  ['fg-muted', 'Placeholders'],
-  ['action-background', 'Primary action'],
-  ['action-text', 'Links and checks'],
-  ['action-soft', 'Focus ring'],
-  ['accent', 'Focus outline'],
-  ['danger', 'Errors'],
-  ['success-background', 'Success'],
-  ['control-border', 'Field outline'],
-  ['border', 'Panel outline'],
+  ['bg-page', 'Page background'],
+  ['bg-color', 'Panels'],
+  ['bg-color-secondary', 'Wells and tracks'],
+  ['bg-surface', 'Elevated cards'],
+  ['text-color', 'Text'],
+  ['text-color-secondary', 'Secondary text'],
+  ['text-color-disabled', 'Disabled text'],
+  ['primary-color', 'Primary accent'],
+  ['primary-color-hover', 'Accent on hover'],
+  ['primary-color-bg', 'Accent background'],
+  ['success-color', 'Success'],
+  ['warning-color', 'Warning'],
+  ['error-color', 'Danger'],
+  ['border-color', 'Border'],
 ] as const;
 ---
 
@@ -22,12 +22,14 @@ const colors = [
   {
     colors.map(([token, use]) => (
       <li>
-        <i style={`background: var(--mk-solid-${token})`} />
+        <i style={`background: var(--mk-island-${token})`} />
         <span>
-          <code>--mk-solid-{token}</code>
+          <code>--mk-island-{token}</code>
           <small>{use}</small>
         </span>
       </li>
     ))
   }
 </ul>
+
+---

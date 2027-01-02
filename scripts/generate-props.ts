@@ -1,11 +1,10 @@
 /**
- * Writes the API tables of every platform to `src/generated/api.json`, and those of the styles for React
- * only to `src/generated/style-api.json`. The types, defaults and descriptions come from the source of each package, so they cannot drift from the code.
+ * Writes the cross-platform API tables of feature components that belong to no style to
+ * `src/generated/api.json`, and the React API tables of every style to `src/generated/style-api.json`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { platforms } from '../src/lib/platforms.ts';
-import { components } from '../src/lib/site.ts';
 import { openSources, readApi, undocumented, type Api } from './lib/api.ts';
 import { styleTargets } from './lib/styles.ts';
 import { findTargets, isShared } from './lib/targets.ts';
@@ -14,25 +13,11 @@ const root = path.resolve(import.meta.dirname, '..');
 const output = path.join(root, 'src/generated/api.json');
 const all = platforms.map((platform) => platform.id);
 
-/** Parts of another component, such as the items of a list, follow the platforms of their owner. */
-const owners: Record<string, string> = {
-  BackButton: 'NavigationBar', ListItem: 'List', Message: 'MessageList', Toaster: 'Toast', ToastOptions: 'Toast',
-  RadioOption: 'RadioGroup', SelectItem: 'Select', ComboboxItem: 'Combobox', DropdownMenuItem: 'DropdownMenu',
-  CommandPaletteItem: 'CommandPalette', TabOption: 'Tabs', ToggleOption: 'ToggleGroup', AccordionOption: 'Accordion',
-  BreadcrumbItem: 'Breadcrumb', StepperStep: 'Stepper', TableColumn: 'Table', ToolbarItem: 'Toolbar', TabBarItem: 'TabBar',
-  SidebarGroup: 'Sidebar', SidebarItem: 'Sidebar', ListIndexItem: 'ListIndex', SwipeAction: 'SwipeActions',
-  ReorderListItem: 'ReorderList', FabItem: 'Fab', ActionSheetItem: 'ActionSheet', EditMenuItem: 'EditMenu',
-  TipAction: 'Tip', WheelColumn: 'WheelPicker', WheelItem: 'WheelPicker', Track: 'TrackList',
-};
-function platformsOf(name: string): string[] {
-  const base = name.replace(/Props$/, '');
-  if (base === 'Theme') return all;
-  const component = components.find((it) => it.name === (owners[name] ?? owners[base] ?? base));
-  if (!component) throw new Error(`${name} belongs to no component on the site`);
-  return component.platforms ?? all;
-}
-
-const targets = findTargets(platformsOf);
+const targets = findTargets((name) => {
+  const rows: Record<string, string> = { Track: 'track-list' };
+  const slug = name.replace(/Props$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+  return (rows[name] === 'track-list' || name.startsWith('Track')) ? ['react', 'vue', 'angular', 'react-native'] : ['react', 'vue', 'angular', 'react-native'];
+});
 const ofStyles = styleTargets();
 openSources([...targets, ...ofStyles.map(({ target }) => target)]);
 
@@ -40,9 +25,7 @@ const api: Record<string, Record<string, Api>> = {};
 const missing: string[] = [];
 let rows = 0;
 for (const target of targets) {
-  const available = platformsOf(target.name);
   for (const platform of all) {
-    if (!available.includes(platform)) continue;
     const found = isShared(target.name) ? readApi(target, 'react') : readApi(target, platform);
     if (!found) continue;
     (api[target.name] ??= {})[platform] = found;

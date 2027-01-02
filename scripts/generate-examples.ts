@@ -64,9 +64,9 @@ for (const { component, example } of all) {
         // Angular needs a component of its own to put the theme around the example.
         write(
           path.join(folder, `${example}${suffix}.angular.ts`),
-          `import { Component } from '@angular/core';\nimport { ExampleComponent } from '${from}';\nimport { SolidStage } from '${runtime}/stage-angular';\n\n` +
-            `@Component({\n  selector: 'site-example',\n  standalone: true,\n  imports: [ExampleComponent, SolidStage],\n` +
-            `  template: \`<site-solid-stage><app-example /></site-solid-stage>\`,\n})\nexport class StagedExample {}\n`
+          `import { Component } from '@angular/core';\nimport { ExampleComponent } from '${from}';\nimport { FeatureStage } from '${runtime}/stage-angular';\n\n` +
+            `@Component({\n  selector: 'site-example',\n  standalone: true,\n  imports: [ExampleComponent, FeatureStage],\n` +
+            `  template: \`<site-feature-stage><app-example /></site-feature-stage>\`,\n})\nexport class StagedExample {}\n`
         );
         imports.push(`import { StagedExample as ${name} } from './${example}${suffix}.angular';`);
       } else {

@@ -7,7 +7,6 @@ import '@fontsource/nunito/latin-900.css';
 import '@monok-ui/cozy-island/styles.css';
 import '@monok-ui/liquid-glass/styles.css';
 import '@monok-ui/player-card/styles.css';
-import '@monok-ui/sculpted-solid/styles.css';
 import '../styles/home.css';
 import { Player, TableForm } from '../components/HomeShowcase';
 import { docsRepository, repository } from '../lib/site';
@@ -15,7 +14,7 @@ import layouts from '../lib/wall.json';
 
 // This page has a layout of its own, without the header and the selectors of the other pages.
 const title = 'Monok UI: buttons worth pressing';
-const description = 'Component styles that look and move nothing alike, for React, Vue, Angular and React Native.';
+const description = 'Component styles that look and move nothing alike, and standalone components for every platform.';
 
 /** Puts the text on the plates of the picture. */
 const place = (name: keyof typeof layouts) => {
@@ -33,7 +32,7 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style is:inline>@layer base, monok.tokens, monok.components;</style>
+    <style is:inline>@layer base;</style>
     <style is:inline set:html={plates} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -82,7 +81,7 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
     <main id="content">
       <section class="block" aria-labelledby="styles">
         <h2 id="styles">Same form, different&nbsp;world</h2>
-        <p class="lead">Each style is designed from scratch, down to the last switch. Three are ready to explore.</p>
+        <p class="lead">Each style is designed from scratch, down to the last switch. Two are ready to explore.</p>
         <div class="worlds">
           <article class="world world-glass">
             <div class="world-stage"><TableForm look="glass" client:visible /></div>
@@ -90,14 +89,6 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
               <h3>Liquid Glass</h3>
               <p>Clear controls that float above your content and bend the light behind them. For React.</p>
               <a href="/market/?design=glass">See Liquid Glass</a>
-            </div>
-          </article>
-          <article class="world world-solid">
-            <div class="world-stage"><TableForm look="solid" client:visible /></div>
-            <div class="world-text">
-              <h3>Sculpted Solid</h3>
-              <p>Solid surfaces with soft light on their edges. Nothing is blurred, nothing shines through.</p>
-              <a href="/market/?design=solid">See Sculpted Solid</a>
             </div>
           </article>
           <article class="world world-island">
@@ -122,9 +113,10 @@ const platforms = [['React', 'react'], ['Vue', 'vue'], ['Angular', 'angular'], [
 
       <section class="block platforms" aria-labelledby="platforms">
         <h2 id="platforms">Your framework is in</h2>
+        <p class="lead">Styles come first on React. Standalone components such as PlayerCard, Waveform, TrackList and GlowTile ship for React, Vue, Angular and React Native:</p>
         <ul>
           {platforms.map(([name, path]) => (
-            <li><span>{name}</span><code>@monok-ui/sculpted-solid/<b>{path}</b></code></li>
+            <li><span>{name}</span><code>@monok-ui/player-card/<b>{path}</b></code></li>
           ))}
         </ul>
         <p class="lead">Free and open source under the MIT License. The packages are not on npm yet, so for now you build them from source.</p>

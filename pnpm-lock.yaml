@@ -65,9 +65,6 @@ importers:
       '@monok-ui/player-card':
         specifier: link:../monok-ui/components/player-card
         version: link:../monok-ui/components/player-card
-      '@monok-ui/sculpted-solid':
-        specifier: link:../monok-ui/styles/sculpted-solid
-        version: link:../monok-ui/styles/sculpted-solid
       '@monok-ui/track-list':
         specifier: link:../monok-ui/components/track-list
         version: link:../monok-ui/components/track-list

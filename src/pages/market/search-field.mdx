@@ -1,48 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: SearchField
-description: Takes a search, with Clear and Cancel.
+description: "Takes a search, with Clear and Cancel."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="search-field/basic" />
+<Example of="search-field/basic" design="glass" />
 
-Use it to filter a list or to search. A clear button appears once there is text.
+Use it to filter a list or run a search. It is built on Liquid Glass's [Input](/market/input/) with a search icon and a clear button that appears once there is text.
 
-With `cancelable`, a Cancel button appears while people search. It clears the field, leaves it, and runs <Name of="SearchFieldProps.onCancel" />. <span data-only="react-native">The search key of the keyboard runs <code>onSubmit</code>.</span>
-
-<Only on="react vue angular">
-
-## Keyboard
-
-| Key | What it does |
-| --- | --- |
-| <kbd>Enter</kbd> | Runs <Name of="SearchFieldProps.onSubmit" except="react-native" /> with the text. |
-| <kbd>Esc</kbd> | Clears the field when it has text and keeps focus in it. |
-
-</Only>
+Pass `value` and `onChange` (or `defaultValue`) and handle the form's `onSubmit` or `onChange` for your search. Name it with `aria-label`.
 
 ## Accessibility
 
-- Screen readers find it as a search area.
-- It is called "Search" unless you pass an `aria-label` or a `placeholder`.
+- Uses `type="search"`, which browsers expose as a search box.
+- The clear button has its own accessible label.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `input`.
 
-Also accepts the attributes of an HTML `input`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `input`.
-
-</Only>
-
-<Props of="SearchFieldProps" />
+<StyleProps of="search-field" design="glass" />

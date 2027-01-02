@@ -1,49 +1,23 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Skeleton
-description: Holds the place of content that is loading.
+description: "Holds the place of content that is loading."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="skeleton/basic" />
 
-Match the size of what will appear, so nothing jumps when it arrives. Numbers in `width` and `height` are pixels<span data-only="react vue angular">, and text can be any CSS length</span>.
+Wrap content in `Skeleton` with `loading` set while it loads; when `loading` is false, `children` render directly. `variant` picks the shape (`text`, `paragraph`, `circle`, `rect`, `button` and input-like presets), `rows` and `rowWidths` shape paragraphs, and `width` / `height` (or `widthValue` / `heightValue`) size single shapes. `active` turns the shimmer on.
 
-<Only on="!react-native">
-
-The animation stops for people who prefer less motion.
-
-</Only>
+Cozy Island also exports `Skeleton.Button` and `Skeleton.Input` for matching common controls.
 
 ## Accessibility
 
-<Only on="react vue angular">
-
-Screen readers skip it. Put `aria-busy` on the section while it loads, as in the example.
-
-</Only>
-
-<Only on="react-native">
-
-Screen readers skip it. Give one of them a `label`, such as "Loading messages", and it is announced.
-
-</Only>
+- Skeletons are decorative. Put `aria-busy="true"` on the container that is loading so screen readers know content is on the way.
 
 ## Props
 
-<Only on="react">
-
-Also accepts the attributes of an HTML `div`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `div`.
-
-</Only>
-
-<Props of="SkeletonProps" />
+<StyleProps of="skeleton" design="island" />

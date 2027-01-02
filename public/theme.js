@@ -3,7 +3,7 @@
   var root = document.documentElement;
   var query = matchMedia('(prefers-color-scheme: dark)');
   var platforms = ['react', 'vue', 'angular', 'react-native'];
-  var designs = ['solid', 'glass', 'island'];
+  var designs = ['island', 'glass'];
   function read(key) {
     try {
       return localStorage.getItem(key);
@@ -25,7 +25,7 @@
   function applyDesign() {
     var asked = new URLSearchParams(location.search).get('design');
     var saved = read('monok-design');
-    var design = designs.indexOf(asked) >= 0 ? asked : designs.indexOf(saved) >= 0 ? saved : 'solid';
+    var design = designs.indexOf(asked) >= 0 ? asked : designs.indexOf(saved) >= 0 ? saved : 'island';
     root.setAttribute('data-site-design', design);
   }
   applyMode();

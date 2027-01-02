@@ -1,49 +1,57 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Themes and dark mode
-description: Choose a style, a color preset, and light or dark mode for the whole app or one part of it.
+description: "Choose a style and light or dark mode for the whole app or one part of it."
 ---
 
 import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
-import Props from '../../components/Props.astro';
+
+<Only on="!react">
+
+Both styles, Cozy Island and Liquid Glass, are for React only. Switch the platform selector above to React to try their themes. Feature components on this platform take a `mode` (`"light"` or `"dark"`) and `tone` prop directly.
+
+</Only>
+
+<Only on="react">
 
 <Example of="theming/picker" tall />
 
-`preset` changes the colors and corners within a style, and `mode` is `light` or `dark`<span data-only="react vue angular">, or `system`</span>. Everything inside `Theme` follows, including popups. This page is about Sculpted Solid. Liquid Glass has no `Theme` and no presets: it follows the nearest `data-theme="light"` or `data-theme="dark"` on the page, and the system without one. So does Cozy Island, which also has a `ThemeProvider` to switch and remember the theme.
+Neither style has `crisp` or `matte` presets. Both follow `data-theme="light"` or `data-theme="dark"` on an ancestor, and the system setting without one. Cozy Island also has `ThemeProvider`, which takes `theme` (`'light'`, `'dark'` or `'system'`), optional `tokens` overrides and `messages` for built-in text.
 
 ## Styles
 
-Every style is a package with components of its own. To use another one, install it and change the import. Styles do not disturb each other, so two of them can share a page.
+Every style is a package with components of its own, and both are for React. Styles do not disturb each other, so two of them can share a page.
 
-- **Sculpted Solid** (`@monok-ui/sculpted-solid`): solid surfaces with soft light on their edges. Nothing is blurred.
-- **Liquid Glass** (`@monok-ui/liquid-glass`): clear controls that float above the content, for React only. They turn solid for people who ask for less transparency.
-- **Cozy Island** (`@monok-ui/cozy-island`): warm paper, round shapes and playful motion, for React only. It is drawn for the font Nunito, which your app loads itself.
+- **Cozy Island** (`@monok-ui/cozy-island`): warm paper, round shapes and playful motion. It is drawn for the font Nunito, which your app loads itself.
+- **Liquid Glass** (`@monok-ui/liquid-glass`): clear controls that float above the content and bend light behind them. They turn solid for people who ask for less transparency.
 
-The **Style** selector at the top of the page shows the components in the style you choose. Components that belong to no style, such as [PlayerCard](/market/player-card/), are packages of their own.
+The **Style** selector at the top of the page shows components in the style you choose. Components that belong to no style, such as [PlayerCard](/market/player-card/), are packages of their own and look the same in every style.
 
 ## Follow the operating system
 
 <Example of="theming/system" code />
 
-<Only on="react vue angular">
-
-On the web this is also what you get without `Theme`. It is done in CSS, so a page rendered on the server never flashes the wrong colors.
-
-</Only>
+This is also what you get without `ThemeProvider`: styles read the nearest `data-theme` attribute in CSS, so a page rendered on the server never flashes the wrong colors.
 
 ## Theme one part of the page
 
-`Theme` can be nested, for example for a dark sidebar in a light page.<span data-only="react-native"> A nested one starts again from the defaults, so pass it `mode` and `messages` too.</span>
-
-<Only on="!react-native">
+`ThemeProvider` in Cozy Island can wrap any subtree (for example a dark sidebar in a light page), and its `tokens` prop overrides theme variables for everything inside it. Setting `data-theme="dark"` on a `div` around a subtree also switches descendants to dark tokens in CSS.
 
 ## Change single values
 
-Override a [token](/theming/tokens/) to change one color, corner or font.
+Override a [token](/theming/tokens/) to change one color or corner.
+
+## `ThemeProvider` props
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `theme` | `'light' \| 'dark' \| 'system'` | Controlled theme mode. Leave it out to manage it yourself with `defaultTheme`. |
+| `defaultTheme` | `'light' \| 'dark' \| 'system'` | Starting mode when `theme` is not passed (`'light'` by default). |
+| `onThemeChange` | `(theme: ThemeMode) => void` | Runs when the mode changes. |
+| `storageKey` | `string` | `localStorage` key to remember the choice (used only when `theme` is not passed). |
+| `global` | `boolean` | Applies `data-theme` to `<html>`; use only at the application root. |
+| `tokens` | `ThemeTokens` | Overrides individual CSS variables for everything inside. |
+| `messages` | `Partial<Messages>` | Replaces built-in English text for everything inside. |
 
 </Only>
-
-## Props
-
-<Props of="ThemeProps" />

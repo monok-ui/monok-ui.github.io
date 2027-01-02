@@ -42,7 +42,6 @@ h2 { max-inline-size: 15ch; font-size: clamp(38px, 6vw, 84px); }
 .world { display: flex; flex-direction: column; overflow: hidden; border-radius: 36px; background: #fff; }
 .world-stage { display: grid; flex: 1; place-items: center; padding: clamp(28px, 5vw, 72px) 20px; }
 .world-glass .world-stage { background: url('/home/pool.webp') center / cover; }
-.world-solid .world-stage { background: #f0b429; }
 .world-island .world-stage { background: radial-gradient(#ffffff73 2px, #0000 2.5px) 0 0 / 28px 28px, #a9dcc6; }
 .table-form { display: grid; gap: 18px; inline-size: min(100%, 360px); }
 .table-fields { display: grid; gap: 20px; }

@@ -1,56 +1,44 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Tokens
-description: CSS variables behind every color, corner and shadow. Override them to match your brand.
+description: "CSS variables behind every color and corner. Override them to match your brand."
 ---
 
 import Only from '../../components/Only.astro';
 import Shell from '../../components/Shell.astro';
 import Swatches from '../../components/Swatches.astro';
 
-<Only on="react-native">
-
-React Native has no CSS variables. `useMonokNative()` returns the same values as `tokens`, for your own views. To change them, pass your own `design` to `Theme`.
-
-</Only>
-
-<Only on="!react-native">
-
 ## Override a token
 
-Set the variable on `.mk-solid`, the class that every component of Sculpted Solid carries. Your rule wins because the library keeps its own styles in a cascade layer. In Liquid Glass, do the same on `.mk-glass`, for example with `--mk-glass-fill`, and in Cozy Island on `.mk-island`, for example with `--mk-island-accent`.
+Set the variable on `.mk-island` (for Cozy Island) or `.mk-glass` (for Liquid Glass), the class their components carry. A rule on that class wins over the token defaults. In Cozy Island you can also pass `tokens` to `ThemeProvider` to override variables for one subtree.
 
 <Shell file="theming-tokens.css" />
 
-If you support dark mode, repeat the rule inside `@media (prefers-color-scheme: dark)`, and for `.mk-solid[data-mode="dark"]` if you set `mode` yourself.
-
-</Only>
+For dark mode, scope your overrides under `[data-theme='dark']` (for example `.mk-island[data-theme='dark']` or `[data-theme='dark'] .mk-island`) as well.
 
 ## Colors
 
-The colors of Sculpted Solid. They follow the light or dark setting of this site.
+Cozy Island colors. They follow the light or dark setting of this site.
 
+<div class="mk-island">
 <Swatches />
+</div>
 
-## Corners
+Cozy Island uses named colors (`bg-*`, `text-*`, `primary-color`, `border-color`); Liquid Glass uses its material tokens such as `--mk-glass-fill`.
+
+## Corners and motion
 
 | Token | Used by |
 | --- | --- |
-| `--mk-solid-radius-button` | Buttons |
-| `--mk-solid-radius-control` | Input, Select, Combobox, Tabs |
-| `--mk-solid-radius-inner` | Menus, popovers, toasts |
-| `--mk-solid-radius-card` | Dialogs |
+| `--mk-island-border-radius-base` | Default corner radius of Cozy Island controls |
+| `--mk-island-border-radius-sm` | Small controls and tags |
+| `--mk-island-border-radius-lg` | Larger cards and panels |
+| `--mk-island-border-width` | Border thickness |
 
 ## Style one component
 
-<Only on="react vue angular">
+<Only on="react">
 
-Every component accepts <code data-only="react">className</code><code data-only="vue angular">class</code>. Because of the cascade layer, a plain class is enough and you never need `!important`. State is available as attributes, such as `data-state="open"` on the Select button.
-
-</Only>
-
-<Only on="react-native">
-
-Most layout components accept `style`. The others take their look from `Theme`.
+Most Cozy Island components accept `className` and `style`. Set them on your own wrapper class and override the tokens above there.
 
 </Only>

@@ -1,5 +1,5 @@
 export interface DesignStyle {
-  id: 'solid' | 'glass' | 'island';
+  id: 'island' | 'glass';
   name: string;
   /** Its npm package. */
   package: string;
@@ -7,25 +7,19 @@ export interface DesignStyle {
   summary: string;
 }
 
-/** The styles on the site. Each has components and examples of its own, see `fileIn`. */
+/** The styles on the site. The first one owns `react.tsx` and is the style pages are written for. */
 export const designs: DesignStyle[] = [
   {
-    id: 'solid',
-    name: 'Sculpted Solid',
-    package: '@monok-ui/sculpted-solid',
-    summary: 'Solid surfaces with soft light on their edges.',
+    id: 'island',
+    name: 'Cozy Island',
+    package: '@monok-ui/cozy-island',
+    summary: 'Warm paper, round shapes and playful motion. For React.',
   },
   {
     id: 'glass',
     name: 'Liquid Glass',
     package: '@monok-ui/liquid-glass',
-    summary: 'Clear controls that float above the content. For React only.',
-  },
-  {
-    id: 'island',
-    name: 'Cozy Island',
-    package: '@monok-ui/cozy-island',
-    summary: 'Warm paper, round shapes and playful motion. For React only.',
+    summary: 'Clear controls that float above the content. For React.',
   },
 ];
 

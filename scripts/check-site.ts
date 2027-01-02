@@ -29,10 +29,10 @@ const impossible: Record<string, string> = {
   'forms/native react-native': 'there is no form element',
 };
 for (const { slug, name, platforms: everywhere, styles, standalone } of components) {
-  const available = styles.solid ?? (standalone ? everywhere : []);
+  const available = standalone ? everywhere : (styles.island ?? []);
   const page = read(`src/pages/market/${slug}.mdx`);
   if (!page.includes(`<Example of="${slug}/basic"`)) problems.push(`${name}: the page does not start with its basic example`);
-  for (const file of [...(available.length > 0 ? ['react.tsx'] : []), ...designIds.filter((id) => id !== 'solid' && styles[id]).map((id) => `react.${id}.tsx`)]) {
+  for (const file of [...(standalone ? ['react.tsx', 'vue.vue', 'angular.ts', 'react-native.tsx'] : []), ...designIds.filter((id) => styles[id]).map((id) => fileIn({ id: 'react', name: 'React', file: 'react.tsx', lang: 'tsx' }, id))]) {
     const first = `${slug}/basic/${file}`;
     if (!exists(first)) problems.push(`${name}: no ${first}`);
     else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/examples/${first}`))) problems.push(`${first} does not use the component`);
@@ -53,14 +53,14 @@ for (const { slug, name, platforms: everywhere, styles, standalone } of componen
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
 const sources = list('src/pages').filter((file) => file.endsWith('.mdx')).map((file) => read(`src/pages/${file}`)).join('\n');
 const allowed: Record<string, RegExp> = {
-  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(sculpted-solid|liquid-glass|cozy-island|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
-  vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
-  angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
-  'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(sculpted-solid|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  react: /^(react|react-hook-form|lucide-react(\/.+)?|@monok-ui\/(liquid-glass|cozy-island|adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  vue: /^(vue|vee-validate|@lucide\/vue|@monok-ui\/(adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  angular: /^(@angular\/(core|forms|common)|@lucide\/angular|@monok-ui\/(adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
+  'react-native': /^(react|react-native|react-hook-form|lucide-react-native(\/.+)?|@monok-ui\/(adapters|glow-tile|player-card|track-list|waveform|core)(\/.+)?)$/,
 };
 /** Angular leaves a tag it does not know empty, without an error, so compare with what the packages have. */
 const angularTags = new Set(
-  ['sculpted-solid', 'glow-tile', 'player-card', 'track-list', 'waveform'].flatMap((name) => {
+  ['glow-tile', 'player-card', 'track-list', 'waveform'].flatMap((name) => {
     const folder = path.join(root, `node_modules/@monok-ui/${name}/dist/angular`);
     return fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.js'))
       .flatMap((file) => [...fs.readFileSync(path.join(folder, file), 'utf8').matchAll(/selector: ["']([^"']+)["']/g)].map(([, selector]) => selector!));
@@ -87,7 +87,6 @@ for (const file of examples) {
 
 // 3. CSS variables named on the site exist in the published stylesheets.
 const stylesheets = [
-  path.join(root, 'node_modules/@monok-ui/sculpted-solid/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/liquid-glass/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/cozy-island/dist/styles.css'),
   path.join(root, 'node_modules/@monok-ui/glow-tile/dist/styles.css'),
@@ -97,7 +96,7 @@ const stylesheets = [
 ]
   .map((file) => fs.readFileSync(file, 'utf8'))
   .join('\n');
-const swatches = [...read('src/components/Swatches.astro').matchAll(/^ {2}\['([\w-]+)'/gm)].map(([, name]) => `--mk-solid-${name}`);
+const swatches = [...read('src/components/Swatches.astro').matchAll(/^ {2}\['([\w-]+)'/gm)].map(([, name]) => `--mk-island-${name}`);
 const mentioned = [sources, ...list('src/snippets').map((file) => read(`src/snippets/${file}`))].join('\n').match(/--mk-[\w-]+/g) ?? [];
 for (const token of new Set([...swatches, ...mentioned])) {
   if (!stylesheets.includes(`${token}:`) && !stylesheets.includes(`var(${token}`)) {

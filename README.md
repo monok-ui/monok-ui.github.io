@@ -27,7 +27,7 @@ cd ../monok-ui-docs && pnpm install && pnpm run dev
 ## Add a component
 
 1. Add it to `src/lib/site.ts`, `src/components/Gallery.tsx` and `scripts/lib/targets.ts`.
-2. Write its examples in `src/examples`, one file per platform, with Sculpted Solid. The first one is called `basic`. For a style for React only, add `react.glass.tsx` or `react.island.tsx` to that folder, and the component to `onReact` in `src/lib/site.ts`.
+2. Write its React example in `src/examples/<slug>/basic/react.tsx` (Cozy Island) or `react.glass.tsx` (Liquid Glass). If it belongs to Cozy Island, add its slug to `inIsland` in `src/lib/site.ts`; for Liquid Glass, `inGlass`. For a feature component of its own, write one file per platform (`react.tsx`, `vue.vue`, `angular.ts`, `react-native.tsx`) with `standalone: true`.
 3. Write its page in `src/pages/market`. It starts with the basic example, and has a props table and a section on keyboard or accessibility.
 
 `pnpm run check` finds what is missing.

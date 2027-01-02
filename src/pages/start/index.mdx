@@ -1,38 +1,14 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Get started
-description: Install a style, import its stylesheet, and render your first component.
+description: "Install a package, import its stylesheet, and render your first component."
 ---
 
 import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
 import Shell from '../../components/Shell.astro';
 
-Pick your platform and a style at the top of the page. This page, every example and every table on the site then follow them, and the site remembers your choice.
-
-<Only on="react">
-
-You need React 18 or 19, with any setup that can import CSS, such as Vite or Next.js.
-
-</Only>
-
-<Only on="vue">
-
-You need Vue 3.5, with any setup that can import CSS, such as Vite or Nuxt.
-
-</Only>
-
-<Only on="angular">
-
-You need Angular 17.1 or newer. The components are standalone and work with and without zone.js.
-
-</Only>
-
-<Only on="react-native">
-
-You need React Native 0.79 or newer, with or without Expo.
-
-</Only>
+Styles are for **React** (18 or 19, with any setup that can import CSS, such as Vite or Next.js). The four feature components — PlayerCard, Waveform, TrackList and GlowTile — also ship **Vue 3.5+**, **Angular 17.1+** and **React Native 0.79+** builds. Pick a platform at the top of the page and the site shows the code for it.
 
 ## 1. Install
 
@@ -40,39 +16,25 @@ You need React Native 0.79 or newer, with or without Expo.
 
 <Shell file="install.sh" />
 
-This packs Sculpted Solid and the small packages it needs. For Liquid Glass or Cozy Island, which are for React only, write `liquid-glass` or `cozy-island` in place of `sculpted-solid`. Then add the files to your own app:
+This packs Cozy Island, Liquid Glass and PlayerCard with their small shared packages into `vendor/`. Swap any folder name in `install.sh` for `glow-tile`, `waveform` or `track-list` to pack another feature component. Then add the files to your own app:
 
 <Shell file="install-app.sh" />
 
-One package holds a whole style for all its platforms, and your app loads only what it imports.
+On React, a style is one package and your app loads only what it imports.
 
 ## 2. Render a component
 
-<Only on="react vue">
+<Only on="react">
 
-Import the stylesheet once. There is nothing else to set up. Components follow the light or dark setting of the system.
-
-</Only>
-
-<Only on="angular">
-
-Add the stylesheet to `styles` in `angular.json`. There is nothing else to set up. Components follow the light or dark setting of the system.
-
-</Only>
-
-<Only on="react-native">
-
-There is no stylesheet. Put `Theme` around your app once. It holds the colors and the layer that popups open in.
-
-</Only>
+Import the stylesheet once. Styles follow `data-theme="light"` or `data-theme="dark"` on any ancestor, and the system setting without one.
 
 <Example of="start/app" />
 
-<Only on="react-native">
+</Only>
 
-In a real app, pass the safe area on, so that bars, sheets and toasts stay clear of the notch and the home bar:
+<Only on="!react">
 
-<Shell file="setup-react-native.tsx" />
+Import the feature component's entry for your platform and its stylesheet, then pass it its title, duration, position and waveform peaks.
 
 </Only>
 
@@ -80,31 +42,11 @@ In a real app, pass the safe area on, so that bars, sheets and toasts stay clear
 
 Browse the [components](/market/). Every example on this site is a complete file that you can copy.
 
-Then [build a form](/start/forms/), [change the colors](/theming/), or [translate the built-in text](/start/languages/).
-
-<Only on="react">
+Then [build a form](/start/forms/) or [change the colors](/theming/).
 
 ## Next.js
 
 The components are client components. Import them from a server component as usual. Load the stylesheet in `app/layout.tsx`.
-
-</Only>
-
-<Only on="vue">
-
-## Nuxt
-
-Add the stylesheet to `css` in `nuxt.config.ts`. The components render on the server.
-
-</Only>
-
-<Only on="angular">
-
-## Server rendering
-
-The components render on the server and hydrate. The examples on this site run that way.
-
-</Only>
 
 ## Where it is tested
 

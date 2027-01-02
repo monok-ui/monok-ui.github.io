@@ -1,89 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Input
-description: One line of text with a label, help and error text.
+description: "One line of text with a label, help and error text."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="input/basic" />
 
-`label`, `description` and `error` are linked to the field, so screen readers announce them together.
+`Input` is a styled text field. Its value and change handler follow native inputs: `value` and `onChange(event)`, with `defaultValue` for uncontrolled use. `prefix` and `suffix` put an icon or unit inside the field, and `allowClear` adds a clear button that runs `onClear`.
 
-## Show an error
-
-Pass `error` to mark the field invalid and explain how to fix it. Pass an empty string when everything is fine.
-
-<Example of="input/error" />
-
-## Add a unit or a clear button
-
-<Only on="react vue angular">
-
-<Name of="InputProps.startSlot" except="react-native" /> and <Name of="InputProps.endSlot" except="react-native" /> sit inside the field. With `clearable`, a clear button appears once there is text, and <kbd>Esc</kbd> does the same.
-
-</Only>
-
-<Only on="react-native">
-
-With `clearable`, a clear button appears once there is text.
-
-</Only>
-
-<Example of="input/slots" />
-
-## Controlled or not
-
-<Only on="react">
-
-Without `value`, the browser owns the text. You can read and write it through `ref`, which is how form libraries such as React Hook Form work. With `value` and `onValueChange`, your state owns it. See [Build a form](/start/forms/).
-
-</Only>
-
-<Only on="vue">
-
-With `v-model`, your state owns the text. Without it, the field keeps the text itself, starting with `defaultValue`. See [Build a form](/start/forms/).
-
-</Only>
-
-<Only on="angular">
-
-With `[(value)]`, `[(ngModel)]` or a form control, your state owns the text. Without them, the field keeps the text itself, starting with `defaultValue`. See [Build a form](/start/forms/).
-
-</Only>
-
-<Only on="react-native">
-
-With `value` and `onValueChange`, your state owns the text. Without them, the field keeps the text itself, starting with `defaultValue`. See [Build a form](/start/forms/).
-
-</Only>
+Show validation feedback with `status="error"` or `status="warning"`, and write the explanation next to the field yourself so screen readers and sighted readers both get it.
 
 ## Accessibility
 
-- Always give a `label`. If the design has no room for one, use `aria-label`.
-- A placeholder disappears as soon as someone types, so never use it as the label.
+- `Input` does not draw a label. Pass `aria-label` or `aria-labelledby`, or wrap it in a `<label>` as Cozy Island's [Form](/market/form/) does.
+- Pressing <kbd>Esc</kbd> or clicking the clear button empties the field and calls `onChange` and `onClear`.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `input` (except `size`, which sets the visual size of the field).
 
-Also accepts every attribute of an HTML `input`, including `ref`. `className` and `style` apply to the wrapper.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts every attribute and event of an HTML `input`. `class` and `style` apply to the wrapper.
-
-</Only>
-
-<Only on="react-native">
-
-`inputProps` passes anything else to the `TextInput` inside, such as `keyboardType`.
-
-</Only>
-
-<Props of="InputProps" />
+<StyleProps of="input" design="island" />

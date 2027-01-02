@@ -1,89 +1,24 @@
 ---
 layout: ../../layouts/Doc.astro
 title: DatePicker
-description: Picks one day from a calendar.
+description: "Picks one day from a calendar."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="date-picker/basic" />
 
-Use it when the day of the week matters, such as for a booking. For a date people know by heart, such as a birthday, typing into an [Input](/market/input/) is faster.
+Values are plain strings in `YYYY-MM-DD` (`YYYY-MM` when `picker="month"`), so a day never shifts across time zones. Control the value with `value` and `onChange`, or start with `defaultValue`. `range` switches to a start and end date.
 
-Values are plain text in the form `YYYY-MM-DD`. They have no time and no time zone, so a day never shifts when people travel.
-
-## Limit the days
-
-`min` and `max` set the range. `isDateDisabled` blocks single days, such as weekends.
-
-<Example of="date-picker/limits" />
-
-<Only on="react vue angular">
-
-## In a form
-
-Give it a `name` and it submits the day as `YYYY-MM-DD`. A form reset restores `defaultValue`. The browser cannot check `required` here, so check the value yourself and pass the message to `error`.
-
-</Only>
-
-## Languages
-
-<Only on="!react-native">
-
-Month names and weekdays are in [American English](/start/languages/)<span data-only="react-native"> unless `Theme` has another `locale`</span>, and the week starts on Sunday. `weekStart` sets another first day.
-
-</Only>
-
-<Only on="react-native">
-
-Weeks start on Sunday unless you set `weekStart`. Month and day names are in English.
-
-</Only>
-
-<Only on="react vue angular">
-
-## Keyboard
-
-| Key | What it does |
-| --- | --- |
-| <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Space</kbd> | Opens the calendar. |
-| <kbd>←</kbd> <kbd>→</kbd> | One day back or forward. |
-| <kbd>↑</kbd> <kbd>↓</kbd> | One week back or forward. |
-| <kbd>Home</kbd> <kbd>End</kbd> | First or last day of the week. |
-| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | One month back or forward. With <kbd>Shift</kbd>, one year. |
-| <kbd>Enter</kbd> <kbd>Space</kbd> | Picks the day and closes the calendar. |
-| <kbd>Esc</kbd> | Closes the calendar without a change. |
-
-</Only>
-
-<Only on="react-native">
+Set `min` and `max` to bound the range, and `allowClear` to add a clear button. `status` shows `error` or `warning` feedback next to the field.
 
 ## Accessibility
 
-<Only on="react-native">
-
-- The calendar opens next to the field. A touch outside or the Android back button closes it without a change.
-
-</Only>
-
-- Screen readers announce every day with its full date.
-
-</Only>
+- The trigger is a combobox-like control. Name it with `aria-label` or `aria-labelledby`.
+- Built-in panel text can be replaced with `messages`.
 
 ## Props
 
-<Only on="react">
-
-Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `button`. `class` and `style` apply to the wrapper.
-
-</Only>
-
-<Props of="DatePickerProps" />
+<StyleProps of="date-picker" design="island" />

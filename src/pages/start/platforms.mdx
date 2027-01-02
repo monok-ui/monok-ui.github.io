@@ -1,23 +1,25 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Platforms
-description: What each platform covers, how it is tested, and how its names differ.
+description: "What each platform covers and how names differ."
 ---
 
 import Only from '../../components/Only.astro';
 
-All platforms use the same state machines, so a component opens, closes and selects by the same rules everywhere. Pick yours at the top of the page, and the site shows its code, its names and its own version of each component.
+Styles (**Cozy Island** and **Liquid Glass**) are for **React only**. A work starts on React (or React Native when native-backed) and reaches the other platforms only after the project owner has approved how it looks there.
+
+The four feature components — **GlowTile**, **PlayerCard**, **TrackList** and **Waveform** — ship React, Vue, Angular and React Native packages today. Shared behavior helpers in `@monok-ui/core` and `@monok-ui/dom` are framework-neutral and work on any platform.
 
 ## What each platform covers
 
-| Platform | Components | How it is tested |
+| Platform | Styles (Cozy Island, Liquid Glass) | Feature components |
 | --- | --- | --- |
-| React 18 and 19 | All | Chrome, Firefox and WebKit, mouse and keyboard |
-| Vue 3.5 | All | The same tests as React |
-| Angular 17.1 and newer | All | The same tests as React, on Angular 19 |
-| React Native 0.79 and newer | All but HoverCard | On an iPhone simulator with iOS 26.5 and an Android 15 emulator, and in Chrome through react-native-web |
+| React 18 and 19 | Yes | Yes |
+| Vue 3.5 | Not yet | Yes |
+| Angular 17.1 and newer | Not yet | Yes |
+| React Native 0.79 and newer | Not yet | Yes |
 
-WebKit is the engine inside Safari, not Safari itself. Nothing has been tested on a physical phone.
+Nothing has been tested on a physical phone.
 
 ## How the examples run here
 
@@ -30,35 +32,24 @@ Each example is one file, and the code you copy is the code that runs above it.
 
 <Only on="react">
 
-React names are used as they are.
-
-- Values come in pairs: `value` with `onValueChange`, `open` with `onOpenChange`. Leave both out and the component keeps the value itself.
-- Parts such as `trigger`, `footer` and `icon` take elements.
+React names are used as they are. Values come in pairs such as `value` and `onChange` (`onPlayingChange` on PlayerCard), or `value` and `onValueChange` in Liquid Glass.
 
 </Only>
 
 <Only on="vue">
 
-- Values use `v-model`, and open states use `v-model:open`. Leave them out and the component keeps the value itself.
-- Parts such as the trigger, the footer and icons are slots: `#trigger`, `#footer`, `#icon`.
-- Work that takes time goes in `action`, which can return a promise. `@press` and `@confirm` only tell you that it happened.
+On feature components, values that have a two-way binding use `v-model` (or `v-model:playing` on PlayerCard), and events use `@event` (such as `@seek`). Classes come from the package's `/vue` entry.
 
 </Only>
 
 <Only on="angular">
 
-- Fields work with `[(ngModel)]`, reactive forms, or `[(value)]` and `[(checked)]`. Open states use `[(open)]`.
-- Mark the button that opens something with `mkSolidTrigger`.
-- Put the content of dialogs and popovers in `<ng-template mkSolidSlot="content">`, so it is created only when needed. Other parts, such as icons and footers, have a `mkSolidSlot` too.
-- Work that takes time goes in `[action]`, which can return a promise.
+Feature components are standalone components and directives imported from `/angular` (tags such as `<mk-player-card>`). Inputs use `[title]`, outputs use `(seek)` or `(playingChange)`, and two-way bindings use `[(...)]` where the component provides one. Add `node_modules/@monok-ui/<package>/dist/styles.css` to `styles` in `angular.json`.
 
 </Only>
 
 <Only on="react-native">
 
-- Names are the same as in React, with `onPress` instead of `onClick`.
-- Tooltips open on a long press, and menus and dialogs close with the Android back button.
-- `useRnMachine` connects a [state machine](/advanced/state-machines/) to a component.
-- Props that only mean something in a browser, such as `name` and `required` on a checkbox, are accepted and do nothing.
+Import feature components from `/react-native` (`import { PlayerCard } from '@monok-ui/player-card/react-native'`). There is no stylesheet to import on React Native. Props use `onPress` / `onPlayingChange` rather than DOM events, and touch handling uses React Native gestures.
 
 </Only>

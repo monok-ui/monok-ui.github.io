@@ -1,35 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Avatar
-description: Shows a person as a picture or initials.
+description: "Shows a person as a picture or initials."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="avatar/basic" />
 
-The initials stay until the picture has loaded, and they come back when it fails. There is no empty circle in between.
+Put the image URL in `src` and describe the person in `alt`. Until the picture loads, and when it fails, Cozy Island shows `icon` (a user icon by default) or the text in `children`, so there is never an empty circle. Use `shape` for a circle or rounded square, and `size` for a preset (`'small'`, `'middle'`, `'large'`) or a pixel number.
 
-`name` is always needed. It supplies the initials and the text for screen readers.
+Group avatars with `AvatarGroup`: extra ones collapse into `+N`, set by `maxCount`.
 
 ## Accessibility
 
-Screen readers read the avatar as an image with the person's name. <span data-only="react vue angular">When the name is written next to it, pass <code>aria-hidden</code> so it is not read twice.</span>
+- Pass `alt` on image avatars so screen readers name the person.
+- `onError` runs when the picture fails; return `false` to stop the fallback from replacing it.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `span`.
 
-Also accepts the attributes of an HTML `span`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `span`.
-
-</Only>
-
-<Props of="AvatarProps" />
+<StyleProps of="avatar" design="island" />

@@ -1,72 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Dialog
-description: Asks for a decision or input before anything else.
+description: "Asks for a decision or input before anything else."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="dialog/basic" />
+<Example of="dialog/basic" design="glass" />
 
-<Only on="react react-native">
+Control visibility with `open` and `onOpenChange` (or `defaultOpen` to manage itself). `title` and `description` name and explain the dialog, `actions` holds the buttons along the bottom (put the primary or most likely button last), and `children` holds anything else in between.
 
-Pass a `trigger` and the dialog manages itself. To open it from code, use `open` and `onOpenChange` instead.
-
-</Only>
-
-<Only on="vue">
-
-Put a button in the `#trigger` slot and the dialog manages itself. To open it from code, use `v-model:open` instead.
-
-</Only>
-
-<Only on="angular">
-
-Put `mkSolidTrigger` on a button inside it and the dialog manages itself. To open it from code, use `[(open)]` instead. The content goes in `<ng-template mkSolidSlot="content">`, so it is created only when needed.
-
-</Only>
-
-To ask before something that cannot be undone, use [AlertDialog](/market/alert-dialog/). For a panel at the side of the screen, use [Sheet](/market/sheet/).
+Set `dismissible={false}` when the reader has to answer before going on: <kbd>Esc</kbd> and a press outside then do not close it. For a form with scrolling fields, [Modal](/market/modal/) or [Sheet](/market/sheet/) often fit better.
 
 ## Accessibility
 
-<Only on="react vue angular">
-
-- <kbd>Tab</kbd> stays inside the dialog, and the page behind it cannot be reached or scrolled.
-- Focus returns to the trigger on close.
-- <Name of="DialogProps.onOpenChange" except="react-native" /> gives the reason it closed, such as `escape` or `backdrop`.
-
-</Only>
-
-<Only on="react-native">
-
-- Screen readers cannot reach the page behind the dialog.
-- A press beside the dialog closes it<span data-only="react-native">, and so does the Android back button</span>.
-- <Name of="DialogProps.onOpenChange" except="react vue angular" /> gives the reason it closed.
-
-</Only>
-
-<Only on="react vue angular">
-
-- Without a `title`, pass an `aria-label`.
-
-</Only>
+- Uses a real `<dialog>` element with a proper title association, focus trapping and scroll locking through the shared overlay manager.
+- Escape and outside presses close it only while `dismissible` is true.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `dialog`.
 
-Also accepts the attributes of an HTML `div` for the panel, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `div` for the panel.
-
-</Only>
-
-<Props of="DialogProps" />
+<StyleProps of="dialog" design="glass" />

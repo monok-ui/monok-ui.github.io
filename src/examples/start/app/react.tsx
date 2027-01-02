@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Button, Select } from '@monok-ui/sculpted-solid/react';
-import '@monok-ui/sculpted-solid/styles.css';
+import { Button, Select } from '@monok-ui/cozy-island/react';
+import '@monok-ui/cozy-island/styles.css';
 
 const sizes = [
-  { value: 'small', label: 'Small' },
-  { value: 'large', label: 'Large' },
+  { key: 'small', label: 'Small' },
+  { key: 'large', label: 'Large' },
 ];
 
 export default function App() {
@@ -13,8 +13,8 @@ export default function App() {
 
   return (
     <div style={{ display: 'grid', gap: 16, width: 240 }}>
-      <Select label="Coffee" items={sizes} value={size} onValueChange={setSize} />
-      <Button onClick={() => setOrders(orders + 1)}>Order {size}</Button>
+      <Select aria-label="Coffee" options={sizes} value={size} onChange={setSize} />
+      <Button type="primary" onClick={() => setOrders(orders + 1)}>Order {size}</Button>
       <span role="status">Orders: {orders}</span>
     </div>
   );

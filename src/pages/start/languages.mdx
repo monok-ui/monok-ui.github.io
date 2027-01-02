@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Text and RTL
-description: Translate the built-in text and support right-to-left layouts.
+description: "Translate the built-in text and support right-to-left layouts."
 ---
 
 import Example from '../../components/Example.astro';
@@ -9,38 +9,26 @@ import Only from '../../components/Only.astro';
 
 ## Built-in text
 
-The components carry a few words of their own, such as placeholders and the names of close buttons. They are in English. Pass `messages` to `Theme` to translate them or to change the wording. Text you leave out stays in English.
+Components carry a few words of their own, such as placeholders and the names of clear or close buttons. They are in English.
 
-<Example of="languages/messages" tall />
+<Only on="react">
 
-Labels, options and errors are always yours, so they are not part of this.
+In **Cozy Island**, pass `messages` to a component or to `ThemeProvider` to translate them or change the wording. Text you leave out stays in English. In **Liquid Glass**, components accept English text overrides through props such as labels and placeholders.
+
+</Only>
+
+<Only on="!react">
+
+Built-in text is in English and is replaced through `labels` or `messages` props on the component. On feature components, pass `labels` (a partial object of the label strings) to override them.
+
+</Only>
+
+<Example of="languages/messages" code />
+
+Labels, options and errors are always yours, so they are not part of `messages`.
 
 ## Right to left
 
-<Only on="react vue angular">
+Set `dir="rtl"` on your `html` element. CSS logical properties mirror layouts automatically in Liquid Glass and on feature components; Cozy Island supports right-to-left styling through logical properties and CSS direction.
 
-Set `dir="rtl"` on your `html` element. Layouts, menus and popovers mirror by themselves.
-
-</Only>
-
-<Only on="react-native">
-
-The components follow `I18nManager`, so they mirror when the app runs right to left.
-
-</Only>
-
-<Only on="react vue angular">
-
-## Dates and numbers
-
-Month names, weekdays and numbers are in American English. Only WheelDatePicker takes a `locale` of its own.
-
-</Only>
-
-<Only on="react-native">
-
-## Dates and numbers
-
-`locale` on `Theme` sets the language of month names, weekdays and numbers. English, Simplified Chinese and Arabic also bring their own built-in text.
-
-</Only>
+Cozy Island components that format dates or numbers use `dayjs` (for example [DatePicker](/market/date-picker/) and [TimePicker](/market/time-picker/) with a `locale` prop).

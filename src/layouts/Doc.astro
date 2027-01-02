@@ -96,11 +96,6 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
             </div>
             {otherStyles.map(({ id, name }) => (
               <div class="only" data-only-design={id}>
-                {component!.styles.solid && (
-                  <p class="notice" data-only="vue angular react-native">
-                    <strong>{name} is for React only.</strong> Choose Sculpted Solid above for the other platforms.
-                  </p>
-                )}
                 <Example of={`${component!.slug}/basic`} design={id} />
                 <h2 id={`${id}-props`}>Props</h2>
                 {id === 'glass' && (

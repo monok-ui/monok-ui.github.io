@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { Button, Progress } from '@monok-ui/sculpted-solid/react';
+import { Button, Progress } from '@monok-ui/cozy-island/react';
 
-export default function ProgressBasic() {
-  const [done, setDone] = useState(3);
-
+export default function Example() {
+  const [percent, setPercent] = useState(40);
   return (
-    <div style={{ display: 'grid', gap: 20, justifyItems: 'start', width: 280 }}>
-      <Progress label="Uploading" value={done} max={8} valueText={`${done} of 8 files`} style={{ width: '100%' }} />
-      <Button variant="surface" onClick={() => setDone((done + 1) % 9)}>
-        Next file
-      </Button>
+    <div style={{ display: 'grid', gap: 12, width: '100%', maxWidth: 320 }}>
+      <Progress percent={percent} aria-label="Upload progress" wave />
+      <Progress percent={72} tone="pink" size="small" infoFormat={(p) => `${Math.round(p)}% synced`} aria-label="Sync progress" />
+      <div>
+        <Button onClick={() => setPercent((p) => (p >= 100 ? 0 : p + 20))}>Advance</Button>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
-  SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
+  SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
   SidebarProvider, SidebarTrigger,
 } from '@monok-ui/liquid-glass/react';
 import { Clock, Disc3, Home, Radio } from 'lucide-react';
@@ -40,9 +40,9 @@ export default function Example() {
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
-        <SidebarInset style={{ padding: 24 }}>
+        <div style={{ flex: 1, padding: 24 }}>
           <p style={{ margin: 0 }}>Showing {rows.find((row) => row.value === page)?.label ?? 'Home'}.</p>
-        </SidebarInset>
+        </div>
       </SidebarProvider>
     </div>
   );

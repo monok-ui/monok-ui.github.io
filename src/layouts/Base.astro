@@ -7,7 +7,6 @@ import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-900.css';
 import '@monok-ui/cozy-island/styles.css';
 import '@monok-ui/liquid-glass/styles.css';
-import '@monok-ui/sculpted-solid/styles.css';
 import '@monok-ui/glow-tile/styles.css';
 import '@monok-ui/waveform/styles.css';
 import '@monok-ui/track-list/styles.css';
@@ -32,12 +31,12 @@ const fullTitle = `${title} | Monok UI`;
 ---
 
 <!doctype html>
-<html lang="en" data-mk-mode="light" data-site-design="solid" data-platform="react">
+<html lang="en" data-mk-mode="light" data-site-design="island" data-platform="react">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style is:inline>
-      @layer base, monok.tokens, monok.components, site;
+      @layer base, site;
     </style>
     <script is:inline src="/theme.js"></script>
     <title>{fullTitle}</title>
@@ -109,7 +108,7 @@ const fullTitle = `${title} | Monok UI`;
       // Examples start when they come into view. Until then they get a color mode that was chosen here.
       const colorWaiting = () => {
         const mode = root.getAttribute('data-mk-mode')!;
-        for (const part of document.querySelectorAll('astro-island[ssr] .mk-solid')) part.setAttribute('data-mode', mode);
+        for (const part of document.querySelectorAll('astro-island[ssr] .mk-island')) part.setAttribute('data-theme', mode);
         for (const part of document.querySelectorAll('astro-island[ssr] [data-style-stage]')) part.setAttribute('data-theme', mode);
       };
       colorWaiting();

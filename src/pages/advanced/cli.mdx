@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Command line
-description: Find styles and components, and add their packages to your app with the monok command.
+description: "Find styles and components, and add their packages to your app with the monok command."
 ---
 
 import Shell from '../../components/Shell.astro';
@@ -14,14 +14,14 @@ The `monok` command finds components in the Market registry and installs the rig
 
 ## Add a component
 
-`monok add sculpted-solid/select` does four things:
+`monok add cozy-island/button` does four things:
 
 1. It finds the framework of your app in `package.json`.
 2. It shows the packages it is about to install.
 3. It installs them with your own package manager, without running install scripts.
 4. It prints the import of the component and of its stylesheet.
 
-`monok add sculpted-solid` adds the whole style, and `monok add player-card` a component that belongs to no style. A name that exists in several styles, such as `select` alone, lists them so you can choose. Components always come as packages. Their source is never copied into your app.
+`monok add cozy-island` adds the whole style, and `monok add player-card` a component that belongs to no style. A name that exists in several styles, such as `button` alone, lists them so you can choose. Components always come as packages. Their source is never copied into your app.
 
 | Option | What it does |
 | --- | --- |

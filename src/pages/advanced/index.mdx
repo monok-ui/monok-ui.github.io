@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Doc.astro
 title: How it fits together
-description: The shared parts behind every platform, and when you would use them directly.
+description: "The shared parts behind every platform, and when you would use them directly."
 ---
 
 Most apps only need the package of a style or of a single component. It is built from smaller packages, and each knows only about the ones below it.
 
 | Package | What it does |
 | --- | --- |
-| `@monok-ui/sculpted-solid`, `@monok-ui/liquid-glass`, `@monok-ui/cozy-island` | A style: its components for the platforms it has, with colors, corners and motion |
+| `@monok-ui/liquid-glass`, `@monok-ui/cozy-island` | A style: its components for the platforms it has, with colors, corners and motion |
 | `@monok-ui/adapters` | Connects the shared behavior to React, Vue, Angular and React Native |
 | `@monok-ui/dom` | Overlays, positioning, focus and keyboard handling in the browser |
 | `@monok-ui/core` | State and behavior, without any browser or framework code |
@@ -26,5 +26,5 @@ Popups, dialogs and tooltips register with one manager per page. It decides whic
 A component appears on this site only when:
 
 - its example here is the real component,
-- the example for each platform compiles with that platform's own compiler,
+- on React (and on Vue, Angular and React Native for feature components), its example compiles with that platform's own compiler,
 - an automated accessibility check finds no problems on its page, in light and dark.

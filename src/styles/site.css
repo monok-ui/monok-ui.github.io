@@ -95,9 +95,20 @@
 }
 
 @layer site {
-  /* Components pick up the site font through the same token an app would override. */
-  .mk-solid {
-    --mk-solid-font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  /* Site chrome uses Cozy Island controls with a readable site font. */
+  .site-tools .mk-island,
+  .menu-links .mk-island {
+    --mk-island-font-family: 'Mona Sans Variable', system-ui, sans-serif;
+    font-family: 'Mona Sans Variable', system-ui, sans-serif;
+  }
+
+  .site-tools .mk-island-select-wrapper,
+  .menu-links .mk-island-select-wrapper {
+    width: 100%;
+  }
+
+  .mk-island [class*='mk-island-select'] {
+    font-family: inherit;
   }
 
   /* Glass needs something behind it. */
@@ -119,7 +130,6 @@
   }
 
   /* Content for one style. The reader chose which. `public/theme.js` sets it before the page is drawn. */
-  [data-site-design='solid'] [data-only-design]:not([data-only-design~='solid']),
   [data-site-design='glass'] [data-only-design]:not([data-only-design~='glass']),
   [data-site-design='island'] [data-only-design]:not([data-only-design~='island']) {
     display: none;
@@ -1310,8 +1320,7 @@
   /* What Angular puts around an example takes no part in the layout. */
 
   site-example,
-  site-solid-stage,
-  site-glass-stage,
+  site-feature-stage,
   app-example {
     display: contents;
   }
@@ -1325,10 +1334,6 @@
     max-width: 100%;
   }
 
-  .demo-stage app-example > div > mk-solid-alert > [data-part='root'] {
-    width: min(320px, calc(100vw - 80px));
-    max-width: 100%;
-  }
 
   /* Small layouts used on the home page and in the gallery */
 

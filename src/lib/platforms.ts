@@ -1,7 +1,8 @@
+import { designIds } from './designs.ts';
 export interface Platform {
   id: string;
   name: string;
-  /** Name of its file inside `src/examples/<component>/<example>`. */
+  /** Name of its file inside `src/examples/<component>/<example>` in the first style. */
   file: string;
   lang: 'tsx' | 'vue' | 'ts';
   /** Runs on a phone, so its examples are shown on a phone screen. */
@@ -15,9 +16,9 @@ export const platforms: Platform[] = [
   { id: 'react-native', name: 'React Native', file: 'react-native.tsx', lang: 'tsx', phone: true },
 ];
 
-/** The file of an example in a style: `react.tsx` shows Sculpted Solid, `react.glass.tsx` Liquid Glass. */
+/** The file of an example in a style: `react.tsx` shows Cozy Island, `react.glass.tsx` Liquid Glass. */
 export const fileIn = (platform: Platform, design: string): string =>
-  design === 'solid' ? platform.file : platform.file.replace(/\.(\w+)$/, `.${design}.$1`);
+  design === designIds[0] ? platform.file : platform.file.replace(/\.(\w+)$/, `.${design}.$1`);
 
 export const platformIds = platforms.map((platform) => platform.id);
 

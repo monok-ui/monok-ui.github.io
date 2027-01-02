@@ -1,27 +1,33 @@
-import { Badge, Table } from '@monok-ui/sculpted-solid/react';
+import { Table, Tag, type TableColumn } from '@monok-ui/cozy-island/react';
 
-const invoices = [
-  { id: 'INV-204', client: 'Northwind', amount: 1840, paid: true },
-  { id: 'INV-205', client: 'Contoso', amount: 320, paid: false },
-  { id: 'INV-206', client: 'Fabrikam', amount: 2475, paid: true },
+const COLUMNS: TableColumn[] = [
+  { title: 'Task', dataIndex: 'task', fixed: 'left' },
+  { title: 'Owner', dataIndex: 'owner' },
+  {
+    title: 'Status',
+    dataIndex: 'status',
+    render: (value) => (
+      <Tag color={value === 'Done' ? 'app-green' : 'app-blue'}>{String(value ?? '')}</Tag>
+    ),
+  },
 ];
 
-export default function TableBasic() {
+const ROWS: Record<string, unknown>[] = [
+  { key: '1', task: 'Write draft', owner: 'Alex', status: 'Done' },
+  { key: '2', task: 'Review notes', owner: 'Blake', status: 'Open' },
+  { key: '3', task: 'Check links', owner: 'Casey', status: 'Open' },
+  { key: '4', task: 'Publish guide', owner: 'Drew', status: 'Done' },
+];
+
+export default function Example() {
   return (
-    <Table
-      caption="Invoices"
-      rows={invoices}
-      rowKey={(invoice) => invoice.id}
-      defaultSort={{ columnId: 'amount', direction: 'desc' }}
-      columns={[
-        { id: 'client', header: 'Client', accessor: (invoice) => invoice.client, sortable: true },
-        { id: 'amount', header: 'Amount', accessor: (invoice) => invoice.amount, sortable: true, align: 'end' },
-        {
-          id: 'status',
-          header: 'Status',
-          cell: (invoice) => <Badge tone={invoice.paid ? 'success' : 'warning'}>{invoice.paid ? 'Paid' : 'Open'}</Badge>,
-        },
-      ]}
-    />
+    <div style={{ width: '100%', maxWidth: 520 }}>
+      <Table
+        columns={COLUMNS}
+        dataSource={ROWS}
+        scroll={{ x: 360 }}
+        pagination={{ defaultPageSize: 2 }}
+      />
+    </div>
   );
 }

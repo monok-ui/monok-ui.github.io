@@ -1,64 +1,24 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Checkbox
-description: Turns one option on or off inside a form.
+description: "Turns one option on or off inside a form."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="checkbox/basic" />
 
-Use a checkbox when the choice takes effect on submit. For a setting that applies right away, use [Switch](/market/switch/).
+`Checkbox` in Cozy Island is a **group of checkboxes**: pass `options` and the chosen values in `value` (or `defaultValue`), and read changes in `onChange`, which gets the new array. Use [Switch](/market/switch/) for a single setting that applies right away.
 
-## Select all
-
-<Name of="CheckboxProps.checked" /> takes `'indeterminate'` besides true and false, and shows a dash. Use it for a parent whose children are only partly chosen.
-
-<Example of="checkbox/group" />
-
-<Only on="react vue angular">
-
-## In a form
-
-Give it a `name` and it submits like a native checkbox. With `required`, the browser blocks the form until it is checked and shows its own message. A form reset restores `defaultChecked`.
-
-</Only>
-
-<Only on="react vue angular">
-
-## Keyboard
-
-| Key | What it does |
-| --- | --- |
-| <kbd>Tab</kbd> | Moves to the checkbox. |
-| <kbd>Space</kbd> | Checks or unchecks it. |
-
-</Only>
-
-<Only on="react-native">
+Set `direction="vertical"` for a column, `size` for the box size, and `disabled` on one option or the whole group. Name the group with `aria-label`.
 
 ## Accessibility
 
-- The label is part of the checkbox, so a tap on the text works too.
-- Without a visible `label`, pass an `aria-label`.
-
-</Only>
+- Every option is a real checkbox inside its `<label>`, so clicking the text toggles it and <kbd>Space</kbd> toggles it from the keyboard.
+- The group container is a `div`. Give it `role="group"` and `aria-label` when you want it announced as a named group.
 
 ## Props
 
-<Only on="react">
-
-Also accepts the attributes of an HTML `button`, including `ref`. `className` and `style` apply to the wrapper.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `button`. `class` and `style` apply to the wrapper.
-
-</Only>
-
-<Props of="CheckboxProps" />
+<StyleProps of="checkbox" design="island" />

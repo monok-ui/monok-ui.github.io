@@ -3,10 +3,10 @@ import { designById, designIds, type DesignStyle } from '../lib/designs';
 /** The design style the reader chose. `public/theme.js` sets it before the page is drawn. */
 export const readDesign = (): DesignStyle['id'] => {
   const value = document.documentElement.getAttribute('data-site-design');
-  return designIds.includes(value as DesignStyle['id']) ? (value as DesignStyle['id']) : 'solid';
+  return designIds.includes(value as DesignStyle['id']) ? (value as DesignStyle['id']) : designIds[0]!;
 };
 
-export const readDesignOnServer = (): DesignStyle['id'] => 'solid';
+export const readDesignOnServer = (): DesignStyle['id'] => designIds[0]!;
 
 export function subscribeToDesign(onChange: () => void): () => void {
   const observer = new MutationObserver(onChange);

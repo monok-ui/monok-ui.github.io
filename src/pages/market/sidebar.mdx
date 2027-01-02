@@ -1,72 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Sidebar
-description: Lists the places of an app beside the page.
+description: "Lists the places of an app beside the page."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="sidebar/basic" />
+<Example of="sidebar/basic" design="glass" />
 
-Use it for the places of an app, sorted into `groups`. <Name of="SidebarProps.header" /> and <Name of="SidebarProps.footer" /> hold what stays above and below them, and the page itself goes between the tags.
+Liquid Glass builds a sidebar from composable parts inside `SidebarProvider`, rather than one props object. `SidebarProvider` holds whether the panel is open (`open`, `defaultOpen`, `onOpenChange`), the keyboard `shortcut` (held with ⌘ or Ctrl) and the `breakpoint` in pixels below which the sidebar floats over the content instead of sitting beside it.
 
-With `collapsible`, the heading of a group folds its rows away, and `defaultCollapsed` starts it folded. `side="end"` puts the panel on the other side.
-
-## On a phone
-
-<Only on="react vue angular">
-
-On screens narrower than 768 pixels, it covers the page instead of sitting beside it, and starts closed. A press on a place or beside the panel closes it.
-
-</Only>
-
-<Only on="react-native">
-
-It covers the page and starts closed. Open it from a button with <Name of="SidebarProps.open" except="react vue angular" />. A press on a place or beside the panel closes it.
-
-</Only>
-
-<Only on="react vue angular">
-
-## Keyboard
-
-| Key | What it does |
-| --- | --- |
-| <kbd>↓</kbd> <kbd>↑</kbd> | Moves focus between visible rows and collapsible group headings. |
-| <kbd>Home</kbd> <kbd>End</kbd> | Moves focus to the first or last visible row or heading. |
-| <kbd>Esc</kbd> | Closes the sidebar when it is open as an overlay. |
-
-</Only>
+Put `Sidebar` (with `value` and `onValueChange` for the selected row) beside your page content — `SidebarInset` or your own element. Inside `Sidebar`, use `SidebarHeader`, `SidebarTrigger`, `SidebarContent`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupContent`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` and `SidebarMenuAction`.
 
 ## Accessibility
 
-- Screen readers find it as a navigation area with the name in `label`.
-- The current place is announced as the current page.
-- Headings that fold say whether they are open.
+- Use `SidebarMenuButton` with a `value` so the open row is announced as current, and keep a `SidebarTrigger` reachable for keyboard and screen reader users.
+- Name the navigation landmark on `Sidebar` with `aria-label`.
 
 ## Props
 
-<Only on="react">
+`Sidebar` itself takes:
 
-Also accepts the attributes of an HTML `div`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `div`.
-
-</Only>
-
-<Props of="SidebarProps" />
-
-### SidebarGroup
-
-<Props of="SidebarGroup" />
-
-### SidebarItem
-
-<Props of="SidebarItem" />
+<StyleProps of="sidebar" design="glass" />

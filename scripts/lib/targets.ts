@@ -1,16 +1,10 @@
 /**
- * The components and types with a table on the site, and where each platform keeps them.
- *
- * Platforms follow one naming scheme: `SelectProps` in React is `Select` in Vue and Angular,
- * and `NativeSelectProps` or `SelectProps` in React Native.
- * Only names that break it are written down here.
+ * The four feature components that belong to no style. They ship React, Vue, Angular and React Native.
+ * Styles on this site are for React only and use `styleTargets()` in `styles.ts`.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import type { Target } from './api.ts';
 
-const packages = path.resolve(import.meta.dirname, '../../../monok-ui/packages');
-const style = path.resolve(import.meta.dirname, '../../../monok-ui/styles/sculpted-solid/src');
 const worksDir = path.resolve(import.meta.dirname, '../../../monok-ui/components');
 const workMap: Record<string, { dir: string; file: string; component: string }> = {
   PlayerCardProps: { dir: 'player-card', file: 'player-card', component: 'PlayerCard' },
@@ -20,201 +14,22 @@ const workMap: Record<string, { dir: string; file: string; component: string }> 
   GlowTileProps: { dir: 'glow-tile', file: 'glow-tile', component: 'GlowTile' },
 };
 
-/** React types in the order of the site, and the file that declares them. */
-const react: Array<[name: string, file: string, component?: string]> = [
-  ['ButtonProps', 'button.tsx', 'Button'],
-  ['InputProps', 'input.tsx', 'Input'],
-  ['TextareaProps', 'textarea.tsx', 'Textarea'],
-  ['NumberInputProps', 'number-input.tsx', 'NumberInput'],
-  ['RadioGroupProps', 'radio-group.tsx', 'RadioGroup'],
-  ['RadioOption', 'radio-group.tsx'],
-  ['SliderProps', 'slider.tsx', 'Slider'],
-  ['CheckboxProps', 'checkbox.tsx', 'Checkbox'],
-  ['SwitchProps', 'switch.tsx', 'Switch'],
-  ['SelectProps', 'select.tsx', 'Select'],
-  ['SelectItem', 'select.tsx'],
-  ['ComboboxProps', 'combobox.tsx', 'Combobox'],
-  ['ComboboxItem', 'combobox.tsx'],
-  ['DropdownMenuProps', 'dropdown-menu.tsx', 'DropdownMenu'],
-  ['DropdownMenuItem', 'menu-entries.tsx'],
-  ['ContextMenuProps', 'context-menu.tsx', 'ContextMenu'],
-  ['CommandPaletteProps', 'command-palette.tsx', 'CommandPalette'],
-  ['CommandPaletteItem', 'command-palette.tsx'],
-  ['HoverCardProps', 'hover-card.tsx', 'HoverCard'],
-  ['AlertDialogProps', 'alert-dialog.tsx', 'AlertDialog'],
-  ['SheetProps', 'sheet.tsx', 'Sheet'],
-  ['PopoverProps', 'popover.tsx', 'Popover'],
-  ['TooltipProps', 'tooltip.tsx', 'Tooltip'],
-  ['DialogProps', 'dialog.tsx', 'Dialog'],
-  ['TabsProps', 'tabs.tsx', 'Tabs'],
-  ['TabOption', 'tabs.tsx'],
-  ['ToasterProps', 'toast.tsx', 'Toaster'],
-  ['ToastOptions', path.join(packages, 'core/src/primitives/toast-api.ts')],
-  ['PinInputProps', 'pin-input.tsx', 'PinInput'],
-  ['ToggleGroupProps', 'toggle-group.tsx', 'ToggleGroup'],
-  ['ToggleOption', 'toggle-group.tsx'],
-  ['DatePickerProps', 'date-picker.tsx', 'DatePicker'],
-  ['FileUploadProps', 'file-upload.tsx', 'FileUpload'],
-  ['AlertProps', 'alert.tsx', 'Alert'],
-  ['ProgressProps', 'progress.tsx', 'Progress'],
-  ['SpinnerProps', 'spinner.tsx', 'Spinner'],
-  ['SkeletonProps', 'skeleton.tsx', 'Skeleton'],
-  ['CardProps', 'card.tsx', 'Card'],
-  ['BadgeProps', 'badge.tsx', 'Badge'],
-  ['AvatarProps', 'avatar.tsx', 'Avatar'],
-  ['EmptyStateProps', 'empty-state.tsx', 'EmptyState'],
-  ['SeparatorProps', 'separator.tsx', 'Separator'],
-  ['AccordionProps', 'accordion.tsx', 'Accordion'],
-  ['AccordionOption', 'accordion.tsx'],
-  ['BreadcrumbProps', 'breadcrumb.tsx', 'Breadcrumb'],
-  ['BreadcrumbItem', 'breadcrumb.tsx'],
-  ['PaginationProps', 'pagination.tsx', 'Pagination'],
-  ['StepperProps', 'stepper.tsx', 'Stepper'],
-  ['StepperStep', 'stepper.tsx'],
-  ['TableProps', 'table.tsx', 'TableInner'],
-  ['TableColumn', 'table.tsx'],
-  ['NavigationBarProps', 'navigation-bar.tsx', 'NavigationBar'],
-  ['BackButtonProps', 'navigation-bar.tsx', 'BackButton'],
-  ['ToolbarProps', 'toolbar.tsx', 'Toolbar'],
-  ['ToolbarItem', 'toolbar.tsx'],
-  ['TabBarProps', 'tab-bar.tsx', 'TabBar'],
-  ['TabBarItem', 'tab-bar.tsx'],
-  ['SidebarProps', 'sidebar.tsx', 'Sidebar'],
-  ['SidebarGroup', 'sidebar.tsx'],
-  ['SidebarItem', 'sidebar.tsx'],
-  ['SearchFieldProps', 'search-field.tsx', 'SearchField'],
-  ['ListProps', 'list.tsx', 'List'],
-  ['ListItemProps', 'list.tsx', 'ListItem'],
-  ['ListIndexProps', 'list-index.tsx', 'ListIndex'],
-  ['ListIndexItem', path.join(packages, 'core/src/machines/touch.ts')],
-  ['SwipeActionsProps', 'swipe-actions.tsx', 'SwipeActions'],
-  ['SwipeAction', 'swipe-actions.tsx'],
-  ['ReorderListProps', 'reorder-list.tsx', 'ReorderList'],
-  ['ReorderListItem', 'reorder-list.tsx'],
-  ['PullToRefreshProps', 'pull-to-refresh.tsx', 'PullToRefresh'],
-  ['PageControlProps', 'page-control.tsx', 'PageControl'],
-  ['ScrollEdgeProps', 'scroll-edge.tsx', 'ScrollEdge'],
-  ['ChipProps', 'chip.tsx', 'Chip'],
-  ['FabProps', 'fab.tsx', 'Fab'],
-  ['FabItem', 'fab.tsx'],
-  ['ActionSheetProps', 'action-sheet.tsx', 'ActionSheet'],
-  ['ActionSheetItem', 'action-sheet.tsx'],
-  ['EditMenuProps', 'edit-menu.tsx', 'EditMenu'],
-  ['EditMenuItem', 'edit-menu.tsx'],
-  ['TipProps', 'tip.tsx', 'Tip'],
-  ['TipAction', 'tip.tsx'],
-  ['NotificationProps', 'notification.tsx', 'Notification'],
-  ['WheelPickerProps', 'wheel-picker.tsx', 'WheelPicker'],
-  ['WheelColumn', path.join(packages, 'core/src/machines/wheel.ts')],
-  ['WheelItem', path.join(packages, 'core/src/machines/wheel.ts')],
-  ['WheelDatePickerProps', 'wheel-date-picker.tsx', 'WheelDatePicker'],
-  ['ColorWellProps', 'color-well.tsx', 'ColorWell'],
-  ['MessageListProps', 'message-list.tsx', 'MessageList'],
-  ['MessageProps', 'message-list.tsx', 'Message'],
-  ['MessageBarProps', 'message-bar.tsx', 'MessageBar'],
-  ['PlayerCardProps', path.join(worksDir, 'player-card/src/react/player-card.tsx'), 'PlayerCard'],
-  ['WaveformProps', path.join(worksDir, 'waveform/src/react/waveform.tsx'), 'Waveform'],
-  ['TrackListProps', path.join(worksDir, 'track-list/src/react/track-list.tsx'), 'TrackList'],
-  ['Track', path.join(worksDir, 'track-list/src/react/track-list.tsx')],
-  ['GlowTileProps', path.join(worksDir, 'glow-tile/src/react/glow-tile.tsx'), 'GlowTile'],
-  ['ThemeProps', 'theme.tsx', 'Theme'],
-];
-
-/** Names that differ from the scheme. `null`: the platform has no such type. */
-const names: Record<string, Partial<Record<'vue' | 'angular' | 'react-native', string | null>>> = {
-  DropdownMenuItem: { vue: 'VueMenuItem', angular: 'MenuItem', 'react-native': 'NativeMenuItem' },
-  CommandPaletteItem: { vue: 'VueCommandItem', angular: 'CommandItem' },
-  TabOption: { vue: 'VueTabItem', angular: 'TabItem' },
-  AccordionOption: { vue: 'VueAccordionItem', angular: 'AccordionItem' },
-  SwipeAction: { angular: 'SwipeActionRef' },
-  ActionSheetItem: { vue: 'ActionSheetItemRef', angular: 'ActionSheetItemRef' },
-  ThemeProps: { 'react-native': 'MonokNativeProviderProps' },
-};
-
-/** The same declaration on every platform. */
-const shared = new Set(['ToastOptions', 'ListIndexItem', 'WheelColumn', 'WheelItem']);
-
-type Files = Array<{ file: string; text: string }>;
-const read = (folder: string, pattern: RegExp): Files =>
-  fs
-    .readdirSync(folder, { recursive: true, encoding: 'utf8' })
-    .filter((file) => pattern.test(file) && !/\.(test|spec)\./.test(file))
-    .map((file) => ({ file: file.replaceAll('\\', '/'), text: fs.readFileSync(path.join(folder, file), 'utf8') }));
-
-const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-const holds = (files: Files, pattern: (name: string) => RegExp, candidates: string[]) => {
-  for (const name of candidates) {
-    const found = files.find(({ text }) => pattern(name).test(text));
-    if (found) return { file: found.file, name };
-  }
-  return undefined;
-};
-const declared = (name: string) => new RegExp(`^export (?:interface|type) ${name}\\b`, 'm');
-
-/** Every table of the site, with its place on each platform. Fails on a name that no longer exists. */
-export function findTargets(platformsOf: (name: string) => string[]): Target[] {
-  // Vue and Angular use some item types straight from the shared DOM package.
-  const dom = read(path.join(packages, 'dom/src'), /\.ts$/).map((it) => ({ ...it, file: path.join(packages, 'dom/src', it.file) }));
-  const vue = [...read(path.join(style, 'vue'), /\.ts$/), ...dom];
-  const angular = [...read(path.join(style, 'angular'), /\.ts$/), ...dom];
-  const native = read(path.join(style, 'react-native'), /\.tsx?$/);
-  const problems: string[] = [];
-
-  const targets = react.map(([name, file, component]): Target => {
-    const work = workMap[name];
-    if (work) {
-      const isProps = name.endsWith('Props');
-      const base = work.component;
-      return {
-        name,
-        react: { file, component: isProps ? base : undefined },
-        vue: { file: path.join(worksDir, `${work.dir}/src/vue/${work.file}.ts`), name: isProps ? base : name },
-        angular: { file: path.join(worksDir, `${work.dir}/src/angular/${work.file}.ts`), name: isProps ? base : name },
-        'react-native': {
-          file: path.join(worksDir, `${work.dir}/src/react-native/${work.file}.tsx`),
-          name,
-          component: isProps ? base : undefined,
-        },
-      };
-    }
-    const target: Target = { name, react: { file, component } };
-    if (shared.has(name)) return { ...target, react: { file } };
+export function findTargets(_platformsOf: (name: string) => string[]): Target[] {
+  return Object.entries(workMap).map(([name, work]) => {
     const isProps = name.endsWith('Props');
-    const base = name.replace(/Props$/, '');
-    const other = names[name] ?? {};
-    const wanted = platformsOf(name);
-    const pick = (platform: keyof typeof other, fallback: string[]) => (other[platform] === undefined ? fallback : other[platform] === null ? [] : [other[platform]!]);
-    const expect = <T>(platform: string, found: T | undefined, tried: string[]): T | undefined => {
-      if (!found && tried.length > 0 && wanted.includes(platform)) problems.push(`${name}: none of ${tried.join(', ')} on ${platform}`);
-      return found;
+    const base = work.component;
+    return {
+      name,
+      react: { file: path.join(worksDir, `${work.dir}/src/react/${work.file}.tsx`), component: isProps ? base : undefined },
+      vue: { file: path.join(worksDir, `${work.dir}/src/vue/${work.file}.ts`), name: isProps ? base : name },
+      angular: { file: path.join(worksDir, `${work.dir}/src/angular/${work.file}.ts`), name: isProps ? base : name },
+      'react-native': {
+        file: path.join(worksDir, `${work.dir}/src/react-native/${work.file}.tsx`),
+        name,
+        component: isProps ? base : undefined,
+      },
     };
-
-    const vueNames = pick('vue', [isProps ? base : `Vue${base}`]);
-    target.vue = expect(
-      'vue',
-      isProps ? holds(vue, (it) => new RegExp(`^export const ${it} = `, 'm'), vueNames) : holds(vue, declared, vueNames),
-      vueNames
-    );
-    const angularNames = pick('angular', [base === 'Tooltip' ? 'TooltipDirective' : base]);
-    target.angular = expect(
-      'angular',
-      isProps ? holds(angular, (it) => new RegExp(`^export (?:abstract )?class ${it}\\b`, 'm'), angularNames) : holds(angular, declared, angularNames),
-      angularNames
-    );
-    const nativeNames = pick('react-native', isProps ? [`Native${name}`, name] : [`Native${name}`, name]);
-    const typed = holds(native, declared, nativeNames);
-    const written = isProps && !typed ? holds(native, (it) => new RegExp(`^export function ${it}\\b`, 'm'), [base]) : undefined;
-    const nativeComponent = name === 'ThemeProps' ? 'Theme' : base;
-    target['react-native'] = expect(
-      'react-native',
-      typed ? { ...typed, component: isProps ? nativeComponent : undefined } : written && { ...written, component: base },
-      nativeNames
-    );
-    return target;
   });
-  if (problems.length > 0) throw new Error(`Types that moved or were renamed:\n  ${problems.join('\n  ')}`);
-  return targets;
 }
 
-/** Types that are the same on every platform, because all of them use the one in core. */
-export const isShared = (name: string) => shared.has(name);
+export const isShared = (_name: string) => false;

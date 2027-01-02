@@ -1,40 +1,22 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Progress
-description: Shows how far a task has come.
+description: "Shows how far a task has come."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="progress/basic" />
 
-Use it when you know how much is left. For a wait without a number that lasts a few seconds, use [Spinner](/market/spinner/).
-
-## Without a number
-
-Leave out `value` while you cannot tell how much is left.
-
-<Example of="progress/unknown" />
+Pass `percent` from `0` to `100` for a determinate bar. `wave` animates a wave fill, `size` sets the thickness, and `tone` colors the fill from the palette (`'pink'`, `'blue'`, `'green'` and so on). `infoFormat` replaces the percentage text at the end of the bar.
 
 ## Accessibility
 
-- Give it a `label`, or an `aria-label` when there is no room for text.
-- Screen readers read `valueText` instead of the bare number, so write what it means, such as "3 of 8 files".
+- Pass `aria-label` or `aria-labelledby` so screen readers know what is progressing.
+- Use a custom `infoFormat` when the raw percentage is not what people care about.
 
 ## Props
 
-<Only on="react">
-
-Also accepts the attributes of an HTML `div`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `div`.
-
-</Only>
-
-<Props of="ProgressProps" />
+<StyleProps of="progress" design="island" />

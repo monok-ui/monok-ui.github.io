@@ -1,27 +1,19 @@
 import { useState } from 'react';
-import { Button, Card, Checkbox, Input, Select, Switch, Theme } from '@monok-ui/sculpted-solid/react';
-
-const presets = [
-  { value: 'crisp', label: 'Crisp' },
-  { value: 'matte', label: 'Matte' },
-  { value: 'warm', label: 'Warm' },
-];
+import { Button, Card, Checkbox, Input, Select, Switch, ThemeProvider } from '@monok-ui/cozy-island/react';
 
 export default function ThemePicker() {
-  const [preset, setPreset] = useState('warm');
   const [dark, setDark] = useState(false);
 
   return (
-    <Theme preset={preset} mode={dark ? 'dark' : 'light'}>
-      <Card title="Reserve a table" headingLevel={2} style={{ width: 'min(100%, 340px)' }}>
+    <ThemeProvider theme={dark ? 'dark' : 'light'} tokens={{ '--mk-island-primary-color': '#3b82f6' }}>
+      <Card style={{ width: 'min(100%, 340px)', padding: 20 }}>
         <div style={{ display: 'grid', gap: 18 }}>
-          <Select label="Preset" items={presets} value={preset} onValueChange={setPreset} />
-          <Switch label="Dark" checked={dark} onCheckedChange={setDark} />
-          <Input label="Table for" defaultValue="Sam" />
-          <Checkbox label="Window seat" defaultChecked />
-          <Button>Reserve</Button>
+          <Switch aria-label="Dark" checked={dark} onChange={setDark} checkedChildren="Dark" unCheckedChildren="Light" />
+          <Input aria-label="Table for" defaultValue="Sam" />
+          <Checkbox defaultValue={['window']} options={[{ label: 'Window seat', value: 'window' }]} />
+          <Button type="primary">Reserve</Button>
         </div>
       </Card>
-    </Theme>
+    </ThemeProvider>
   );
 }

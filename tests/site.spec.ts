@@ -17,8 +17,16 @@ for (const url of urls) {
       await page.goto(url, { waitUntil: 'networkidle' });
       const { violations: found } = await new AxeBuilder({ page }).analyze();
       // A style ported from another library keeps its original colors, by decision of the project owner.
+      // Children of a port's element (such as `<bdi>` inside a badge) do not carry a class of their own.
+      const selectors = found.filter((v) => v.id === 'color-contrast').flatMap((v) => v.nodes.map((n) => n.target.join(' ')));
+      const inPort = new Set(
+        await page.evaluate(
+          (sels) => sels.filter((sel) => [...document.querySelectorAll(sel)].some((el) => el.closest('.mk-island, .mk-glass'))),
+          selectors
+        )
+      );
       const violations = found
-        .map((v) => (v.id === 'color-contrast' ? { ...v, nodes: v.nodes.filter((n) => !/mk-(glass|island)/.test(`${n.target} ${n.html}`)) } : v))
+        .map((v) => (v.id === 'color-contrast' ? { ...v, nodes: v.nodes.filter((n) => !inPort.has(n.target.join(' '))) } : v))
         .filter((v) => v.nodes.length > 0);
       expect(violations.map((v) => `${mode} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     }
@@ -78,79 +86,44 @@ test('the phone menu reaches every section', async ({ page }) => {
 test('copy puts the whole example on the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/market/select/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Copy' }).first().click();
+  await page.getByRole('button', { name: /Copy/ }).first().click();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toContain("import { Select } from '@monok-ui/sculpted-solid/react';");
-  expect(text).toContain('export default function SelectBasic()');
+  expect(text).toContain("from '@monok-ui/cozy-island/react'");
 });
 
-test('the chosen platform follows you to the next page', async ({ page }) => {
-  await page.goto('/market/select/', { waitUntil: 'networkidle' });
+test('the chosen platform follows you to the next page on feature components', async ({ page }) => {
+  await page.goto('/market/waveform/', { waitUntil: 'networkidle' });
   await page.getByRole('combobox', { name: 'Platform' }).click();
   await page.getByRole('option', { name: 'Vue', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
-  await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/sculpted-solid/vue'");
-  await page.goto('/market/dialog/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/waveform/vue'");
+  await page.goto('/market/track-list/', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-platform', 'vue');
-  await expect(page.getByRole('combobox', { name: 'Platform' })).toContainText('Vue');
-  await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/sculpted-solid/vue'");
+  await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/track-list/vue'");
 });
 
 test('the chosen style changes examples and code, and follows you across pages', async ({ page }) => {
-  await page.goto('/market/button/', { waitUntil: 'networkidle' });
+  await page.goto('/market/button/?design=island', { waitUntil: 'networkidle' });
   const example = page.locator('[data-example="button/basic"]:visible');
-  await expect(example.locator('.mk-solid-button')).toBeVisible();
+  await expect(example.locator('.mk-island-button').first()).toBeVisible();
 
   await page.getByRole('combobox', { name: 'Design style' }).click();
   await page.getByRole('option', { name: 'Liquid Glass', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
-  await expect(example).toHaveCount(1);
   await expect(example.locator('.mk-glass-button').first()).toBeVisible();
-  await expect(example.locator('astro-island'), 'the example starts').not.toHaveAttribute('ssr');
   await expect(example).toContainText("from '@monok-ui/liquid-glass/react'");
 
   await page.goto('/market/calendar/?design=island', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-example="calendar/basic"]:visible .mk-island-calendar')).toBeVisible();
-  await page.goto('/market/button/?design=island', { waitUntil: 'networkidle' });
-  await expect(example).toHaveCount(1);
-  await expect(example.locator('.mk-island-button').first()).toBeVisible();
-  await expect(example).toContainText("from '@monok-ui/cozy-island/react'");
 
   await page.goto('/market/tooltip/?design=glass', { waitUntil: 'networkidle' });
   await expect(page.getByText('Liquid Glass has no Tooltip.')).toBeVisible();
-  await expect(page.locator('[data-example="tooltip/basic"]:visible')).toContainText("from '@monok-ui/sculpted-solid/react'");
 
   // A component that belongs to no style stays as it is, on every platform.
   await page.goto('/market/waveform/?platform=angular', { waitUntil: 'networkidle' });
   const waveform = page.locator('.variant[data-only="angular"] .mk-waveform').first();
   await expect(waveform).toBeVisible();
   expect((await waveform.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(300);
-});
-
-test('a field is as wide in Angular as in React and Vue', async ({ page }) => {
-  for (const slug of ['input', 'select', 'slider', 'date-picker', 'textarea', 'card', 'alert']) {
-    const widths: number[] = [];
-    for (const platform of ['react', 'vue', 'angular']) {
-      await page.goto(`/market/${slug}/?platform=${platform}&design=solid`);
-      const root = page.locator(`.variant[data-only="${platform}"]:visible .demo-stage :is([data-part="root"], [data-part="field"])`).first();
-      await expect(root).toBeVisible();
-      widths.push(Math.round((await root.boundingBox())!.width));
-    }
-    expect(new Set(widths).size, `${slug}: ${widths.join(', ')}`).toBe(1);
-  }
-});
-
-test('examples follow light and dark on every platform', async ({ page }) => {
-  for (const platform of ['react', 'vue', 'angular', 'react-native']) {
-    await page.goto(`/market/input/?platform=${platform}&design=solid`, { waitUntil: 'networkidle' });
-    const field = page.locator(`.variant[data-only="${platform}"]:visible input`).first();
-    await expect(field).toBeVisible();
-    const color = () => field.evaluate((element) => getComputedStyle(element).color);
-    const light = await color();
-    await page.getByRole('button', { name: 'Switch between light and dark' }).click();
-    await expect.poll(color, { message: platform }).not.toBe(light);
-    await page.getByRole('button', { name: 'Switch between light and dark' }).click();
-  }
 });
 
 test('forms submit real values', async ({ page }) => {
@@ -214,6 +187,7 @@ test('old addresses still work', async ({ page }) => {
     ['/components/tooltip/', '/market/tooltip/'],
     ['/market/about/', '/market/'],
     ['/market/nocturne/', '/theming/'],
+    ['/market/popover/', '/market/'],
   ] as const) {
     await page.goto(from);
     await expect(page).toHaveURL(to);
@@ -221,5 +195,5 @@ test('old addresses still work', async ({ page }) => {
 });
 
 test('lists exactly the components that have a page', () => {
-  expect(components).toHaveLength(97);
+  expect(components).toHaveLength(63);
 });

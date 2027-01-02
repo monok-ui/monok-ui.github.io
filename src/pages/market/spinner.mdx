@@ -1,33 +1,23 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Spinner
-description: Shows that something is loading.
+description: "Shows that something is loading."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="spinner/basic" />
+<Example of="spinner/basic" design="glass" />
 
-Use it for short waits. While a whole section loads, [Skeleton](/market/skeleton/) keeps the layout still. A [Button](/market/button/) shows its own spinner while its action runs.
+Use it for short waits. `size` is `'sm'` (16 px), `'md'` (20 px, the default) or `'lg'` (32 px). While a whole panel loads, prefer skeleton-style placeholders or dimming the panel so its layout does not jump.
 
 ## Accessibility
 
-Screen readers announce the label. It says "Loading" until you pass a more exact `label` or [translate it](/start/languages/).
+- Pass `role="status"` and a `aria-label` (or `aria-label` on the surrounding status region) so screen readers announce the wait. The motion respects reduced-motion settings.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `span`.
 
-Also accepts the attributes of an HTML `span`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `span`.
-
-</Only>
-
-<Props of="SpinnerProps" />
+<StyleProps of="spinner" design="glass" />

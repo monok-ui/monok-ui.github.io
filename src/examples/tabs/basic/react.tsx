@@ -1,15 +1,27 @@
-import { Tabs } from '@monok-ui/sculpted-solid/react';
+import { Tabs, type TabItem } from '@monok-ui/cozy-island/react';
 
-export default function TabsBasic() {
+const ITEMS: TabItem[] = [
+  {
+    key: 'overview',
+    label: 'Overview',
+    children: <p style={{ margin: 0 }}>Track milestones, assigned owners, and upcoming deadlines.</p>,
+  },
+  {
+    key: 'notes',
+    label: 'Notes',
+    children: <p style={{ margin: 0 }}>Share short meeting summaries and follow-up actions.</p>,
+  },
+  {
+    key: 'files',
+    label: 'Files',
+    children: <p style={{ margin: 0 }}>Store project briefs and exported reports in one place.</p>,
+  },
+];
+
+export default function Example() {
   return (
-    <Tabs
-      label="Invoice"
-      style={{ width: 'min(100%, 420px)' }}
-      items={[
-        { value: 'summary', label: 'Summary', content: 'Invoice 1042, due 14 January. Total $480.00.' },
-        { value: 'items', label: 'Items', content: 'Two workshops at $240.00 each.' },
-        { value: 'history', label: 'History', content: 'Sent on 26 December. Opened twice.' },
-      ]}
-    />
+    <div style={{ width: '100%', maxWidth: 420 }}>
+      <Tabs items={ITEMS} defaultActiveKey="overview" aria-label="Workspace sections" />
+    </div>
   );
 }

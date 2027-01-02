@@ -1,47 +1,23 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Stepper
-description: Shows how far a task with several steps has come.
+description: "Shows how far a task with several steps has come."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="stepper/basic" />
+<Example of="stepper/basic" design="glass" />
 
-It only shows progress. Which step is current, and what each step contains, is up to your app.
+In Liquid Glass, `Stepper` is a numeric **stepper** with minus and plus buttons, not a progress tracker for steps in a wizard. Use it for quantities such as guests or copies.
 
-Use <Name of="StepperProps.onStepClick" /> and people can go back to a finished step. Steps that are still to come are never clickable.
-
-## Vertical
-
-Use it when the steps need more explanation, or in a narrow column. <span data-only="react vue angular">On a phone, a horizontal stepper turns vertical by itself.</span>
-
-<Example of="stepper/vertical" />
+Control it with `value` and `onValueChange`, or start with `defaultValue`. `min`, `max` and `step` bound it, `disabled` turns it off, and `decreaseLabel` / `increaseLabel` replace the button names.
 
 ## Accessibility
 
-- Screen readers find it as a numbered list with the current step marked.
-- The state of every step is also there as text, not only as a color or an icon.
+- Both buttons are real buttons with accessible names and disable themselves at `min` and `max`.
 
 ## Props
 
-<Only on="react">
-
-Also accepts the attributes of an HTML `ol`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `ol`.
-
-</Only>
-
-<Props of="StepperProps" />
-
-### Step
-
-<Props of="StepperStep" />
+<StyleProps of="stepper" design="glass" />

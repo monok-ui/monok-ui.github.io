@@ -1,6 +1,6 @@
 import { createStoreMachine } from '@monok-ui/core/kernel';
 import { useMachine } from '@monok-ui/adapters/react';
-import { Button } from '@monok-ui/sculpted-solid/react';
+import { Button } from '@monok-ui/cozy-island/react';
 
 interface StepperProps {
   max: number;
@@ -26,15 +26,11 @@ export default function Stepper({ max = 5 }: Partial<StepperProps>) {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-      <Button variant="surface" aria-label="Remove one" onClick={() => send({ type: 'REMOVE' })}>
-        −
-      </Button>
+      <Button aria-label="Remove one" onClick={() => send({ type: 'REMOVE' })}>−</Button>
       <output aria-live="polite">
         {count} of {max} tickets
       </output>
-      <Button variant="surface" aria-label="Add one" onClick={() => send({ type: 'ADD' })}>
-        +
-      </Button>
+      <Button aria-label="Add one" onClick={() => send({ type: 'ADD' })}>+</Button>
     </div>
   );
 }

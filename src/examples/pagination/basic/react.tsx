@@ -1,15 +1,25 @@
 import { useState } from 'react';
-import { Pagination } from '@monok-ui/sculpted-solid/react';
+import { Pagination } from '@monok-ui/cozy-island/react';
 
-export default function PaginationBasic() {
+export default function Example() {
   const [page, setPage] = useState(2);
+  const [pageSize, setPageSize] = useState(10);
 
   return (
-    <div style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
-      <span>
-        Orders {(page - 1) * 20 + 1} to {Math.min(page * 20, 236)} of 236
+    <div style={{ display: 'grid', gap: 8, width: '100%', maxWidth: 480 }}>
+      <Pagination
+        total={60}
+        current={page}
+        pageSize={pageSize}
+        showTotal
+        onChange={(nextPage, nextSize) => {
+          setPage(nextPage);
+          setPageSize(nextSize);
+        }}
+      />
+      <span style={{ fontSize: 13 }}>
+        Page {page} ({pageSize} per page)
       </span>
-      <Pagination totalItems={236} pageSize={20} page={page} onPageChange={setPage} />
     </div>
   );
 }

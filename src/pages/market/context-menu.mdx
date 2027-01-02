@@ -1,81 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: ContextMenu
-description: Opens a menu of actions at the pointer.
+description: "Opens a menu of actions at the pointer."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="context-menu/basic" />
+<Example of="context-menu/basic" design="glass" />
 
-<Only on="react vue angular">
+Wrap any area in `ContextMenu` and give it `items`. An item is `{ label, onSelect?, disabled?, destructive? }`, or `'separator'` for a divider. `aria-label` names the menu and is required.
 
-Right-click the area, or press and hold it on a touch screen.
-
-</Only>
-
-<Only on="react-native">
-
-Press and hold the area. The menu opens where the finger is.
-
-</Only>
-
-People often do not notice a context menu. Offer the same actions somewhere they can see, such as in a [DropdownMenu](/market/dropdown-menu/).
-
-<Only on="react vue angular">
-
-It takes the same `items` as DropdownMenu. The area is an element around your content, and it leaves clicks and links alone.
-
-</Only>
-
-<Only on="react-native">
-
-It takes the same `items` as DropdownMenu, and it leaves taps inside the area alone.
-
-</Only>
-
-<Only on="react vue angular">
-
-## Keyboard
-
-| Key | What it does |
-| --- | --- |
-| <kbd>Shift</kbd> <kbd>F10</kbd> or the menu key | Opens the menu at the focused element. |
-| <kbd>↓</kbd> <kbd>↑</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Moves through the items. |
-| Any letter | Jumps to the next item that starts with what you type. |
-| <kbd>Enter</kbd> <kbd>Space</kbd> | Runs the item. |
-| <kbd>Esc</kbd> | Closes the menu and returns to where you were. |
-
-The keyboard only reaches the menu when something in the area can take focus, such as a link or a button.
-
-</Only>
-
-<Only on="react-native">
+People often do not discover a right-click menu. Offer the same actions somewhere visible too, for example in a [Menu](/market/menu/) or [Toolbar](/market/toolbar/).
 
 ## Accessibility
 
-- Pressing and holding is hard for some people, and screen readers announce no hint. Offer the same actions in a visible menu.
-
-</Only>
+- Right-clicking opens the menu at the pointer; pressing <kbd>Shift</kbd> + <kbd>F10</kbd> on a focused area opens it from the keyboard.
+- <kbd>Esc</kbd> closes it and returns focus to the area.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `div`.
 
-Also accepts the attributes of an HTML `div` for the area, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `div` for the area.
-
-</Only>
-
-<Props of="ContextMenuProps" />
-
-### Item
-
-<Props of="DropdownMenuItem" />
+<StyleProps of="context-menu" design="glass" />

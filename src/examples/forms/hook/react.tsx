@@ -1,5 +1,5 @@
 import { Controller, useForm } from 'react-hook-form';
-import { Button, Input, Select } from '@monok-ui/sculpted-solid/react';
+import { Button, Input, Select } from '@monok-ui/cozy-island/react';
 
 interface Values {
   email: string;
@@ -7,8 +7,8 @@ interface Values {
 }
 
 const teams = [
-  { value: 'design', label: 'Design' },
-  { value: 'sales', label: 'Sales' },
+  { key: 'design', label: 'Design' },
+  { key: 'sales', label: 'Sales' },
 ];
 
 export default function FormHook() {
@@ -19,9 +19,10 @@ export default function FormHook() {
   return (
     <form style={{ display: 'grid', gap: 16 }} noValidate onSubmit={handleSubmit(() => {})}>
       <Input
-        label="Email"
+        aria-label="Email"
         type="email"
-        error={formState.errors.email?.message}
+        placeholder="Email"
+        status={formState.errors.email ? 'error' : undefined}
         {...register('email', { required: 'Enter an email address' })}
       />
       <Controller
@@ -29,18 +30,18 @@ export default function FormHook() {
         control={control}
         rules={{ required: 'Choose a team' }}
         render={({ field, fieldState }) => (
-          <Select
-            ref={field.ref}
-            label="Team"
-            items={teams}
-            value={field.value}
-            onValueChange={field.onChange}
-            onBlur={field.onBlur}
-            error={fieldState.error?.message}
-          />
+          <div style={{ display: 'grid', gap: 6 }}>
+            <Select
+              aria-label="Team"
+              options={teams}
+              value={field.value}
+              onChange={field.onChange}
+            />
+            {fieldState.error && <span role="alert">{fieldState.error.message}</span>}
+          </div>
         )}
       />
-      <Button type="submit">Join</Button>
+      <Button type="primary" htmlType="submit">Join</Button>
       <span role="status">{formState.isSubmitSuccessful ? 'Joined' : null}</span>
     </form>
   );

@@ -1,44 +1,24 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Pagination
-description: Splits a long list into numbered pages.
+description: "Splits a long list into numbered pages."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="pagination/basic" />
 
-Give it `totalItems` and `pageSize`, and it works out the pages. It does not cut your list, so show the right part of it yourself.
+Give it `total` items and `pageSize`, and it works out the pages. It does not cut your list, so show the right slice of data yourself. Control the page with `current` and `onChange(page, pageSize)`, or start with `defaultCurrent`.
 
-<Only on="react vue angular">
-
-## Pages with their own address
-
-With `getHref`, the pages and the arrows are real links. People can then open a page in a new tab, and search engines can follow them.
-
-<Example of="pagination/links" />
-
-</Only>
+`showSizeChanger` lets readers change how many items a page holds, `showTotal` shows the count, and `size="small"` makes a compact bar.
 
 ## Accessibility
 
-- Every page is announced as "Page 3", and the current one is marked.
-- The arrows stay in place at the first and last page.
+- Current page is marked with `aria-current`.
+- Keep the bar in a `<nav aria-label="Pagination">` when it is the main paging control of a page.
 
 ## Props
 
-<Only on="react">
-
-Also accepts the attributes of an HTML `nav`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `nav`.
-
-</Only>
-
-<Props of="PaginationProps" />
+<StyleProps of="pagination" design="island" />

@@ -1,44 +1,46 @@
-import { useEffect, useRef, useState } from 'react';
-import { Combobox } from '@monok-ui/sculpted-solid/react';
+import { useEffect, useState } from 'react';
+import { Select } from '@monok-ui/cozy-island/react';
 import entries from '../generated/search.json';
-import { SiteChrome } from '../runtime/stage';
 
-const pages = entries.filter((entry) => entry.page);
+const pages = entries.filter((entry) => entry.page).map((entry) => ({ key: entry.value, label: entry.label }));
 
-/** Header search, built on the library's own Combobox. */
+/** Header search, built on Cozy Island's searchable Select. */
 export default function Search() {
-  const ref = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
+  const options = [
+    ...pages,
+    ...(query.trim() ? [{ key: `/market/?q=${encodeURIComponent(query.trim())}`, label: `Search the market for “${query.trim()}”` }] : []),
+  ];
 
   useEffect(() => {
     const focusOnSlash = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
       if (event.key !== '/' || target.closest('input, textarea, [contenteditable]')) return;
-      if (!ref.current?.offsetParent) return;
+      const input = document.querySelector<HTMLInputElement>('.site-search input');
+      if (!input?.offsetParent) return;
       event.preventDefault();
-      ref.current.focus();
+      input.click();
+      input.focus();
     };
     document.addEventListener('keydown', focusOnSlash);
     return () => document.removeEventListener('keydown', focusOnSlash);
   }, []);
 
   return (
-    <SiteChrome>
-      <Combobox
-        ref={ref}
-        className="site-search"
+    <div className="site-search mk-island">
+      <Select
+        showSearch
         aria-label="Search the docs"
         placeholder="Search"
-        emptyLabel="Nothing matches"
-        align="end"
-        items={query ? [...entries, { value: `/market/?q=${encodeURIComponent(query)}`, label: `Search the market for “${query}”`, description: '', page: true }] : pages}
+        options={options}
         value=""
-        inputValue={query}
-        onInputValueChange={setQuery}
-        onValueChange={(url) => {
-          if (url) window.location.assign(url);
+        onSearch={setQuery}
+        notFoundContent="Nothing matches"
+        onChange={(key) => {
+          setQuery('');
+          if (key) window.location.assign(key);
         }}
       />
-    </SiteChrome>
+    </div>
   );
 }

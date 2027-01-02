@@ -1,17 +1,16 @@
 ---
 layout: ../../layouts/Doc.astro
 title: State machines
-description: Write behavior once with the store that powers every component.
+description: "Write behavior once with the store that powers components."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 
 <Example of="state-machines/counter" />
 
-A machine holds state and takes events. `reduce` returns the next state for each event. <span data-only="react vue">`useMachine` connects it to a component.</span><span data-only="react-native">`useRnMachine` connects it to a component.</span><span data-only="angular">`createMachineSignal` turns its state into a signal.</span>
+A machine holds state and takes events. `reduce` returns the next state for each event. In React, `useMachine` from `@monok-ui/adapters/react` connects it to a component; `@monok-ui/adapters` also ships `useMachine` for Vue and `createMachineSignal` for Angular.
 
-These helpers come from `@monok-ui/adapters`.
+These helpers come from `@monok-ui/adapters` and `@monok-ui/core`. A style does not have to use them; they are optional tools for building your own controls or extending existing behavior.
 
 ## Rules that prevent bugs
 

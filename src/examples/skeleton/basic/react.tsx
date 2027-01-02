@@ -1,18 +1,26 @@
 import { useState } from 'react';
-import { Avatar, Button, Skeleton } from '@monok-ui/sculpted-solid/react';
+import { Button, Skeleton, SkeletonAvatar, SkeletonButton } from '@monok-ui/cozy-island/react';
 
-export default function SkeletonBasic() {
+export default function Example() {
   const [loading, setLoading] = useState(true);
-
   return (
-    <div style={{ display: 'grid', gap: 20, justifyItems: 'start', width: 280 }}>
-      <div aria-busy={loading} style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 48 }}>
-        {loading ? <Skeleton shape="circle" width={40} height={40} /> : <Avatar name="Ada Lovelace" />}
-        {loading ? <Skeleton shape="text" lines={2} width={160} /> : <span>Ada Lovelace joined the team.</span>}
+    <div style={{ display: 'grid', gap: 12, width: '100%', maxWidth: 320 }}>
+      <div>
+        <Button onClick={() => setLoading(!loading)}>{loading ? 'Show content' : 'Show skeleton'}</Button>
       </div>
-      <Button variant="surface" onClick={() => setLoading(!loading)}>
-        {loading ? 'Finish loading' : 'Load again'}
-      </Button>
+      <Skeleton loading={loading} variant="rect" heightValue={96}>
+        <div>Quarterly summary is ready to read.</div>
+      </Skeleton>
+      <Skeleton loading={loading} variant="paragraph" rows={3}>
+        <p>Revenue grew steadily across all regions last quarter, led by repeat subscriptions and new team plans.</p>
+      </Skeleton>
+      {loading && (
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+          <SkeletonAvatar size="small" />
+          <Skeleton width="50%" />
+          <SkeletonButton size="small" />
+        </div>
+      )}
     </div>
   );
 }

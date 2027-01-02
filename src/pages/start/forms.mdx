@@ -1,84 +1,36 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Build a form
-description: Read a form with what your platform offers, or connect a form library.
+description: "Read a form with native HTML, or connect a form library."
 ---
 
 import Example from '../../components/Example.astro';
 import Only from '../../components/Only.astro';
 
-<Only on="react vue">
+<Only on="!react">
 
-## With plain HTML
-
-Give each field a `name`. The fields then submit, validate and reset like native ones, so `FormData` holds every value.
-
-</Only>
-
-<Only on="angular">
-
-## With ngModel
-
-The fields work with `[(ngModel)]` like native ones. `ngNativeValidate` keeps the messages of the browser.
-
-</Only>
-
-<Only on="react-native">
-
-## Keep the values yourself
-
-React Native has no form element. Keep the values in state, or let a form library do it, as shown below.
-
-</Only>
-
-<Only on="react vue angular">
-
-<Example of="forms/native" />
-
-</Only>
-
-<Only on="react vue">
-
-The browser checks `required` on [Input](/market/input/) and [Checkbox](/market/checkbox/). It cannot check a [Select](/market/select/) or [Combobox](/market/combobox/), so set their `error` yourself.
-
-</Only>
-
-<Only on="react react-native">
-
-## With React Hook Form
+Style works are for React only, so form pages show Cozy Island on React. Feature components on <span data-only="vue">Vue</span><span data-only="angular">Angular</span><span data-only="react-native">React Native</span> are controlled inputs you bind to your own form state.
 
 </Only>
 
 <Only on="react">
 
-[Input](/market/input/) works with `register`. Wrap the others in `Controller`, and pass the message to `error`. This library is only an example: any other works the same way through `value`, `onValueChange` and `ref`.
+## With plain HTML
 
-</Only>
+Give fields a `name` where they forward native attributes, and keep array-valued groups such as `Checkbox` in state, mirroring them into hidden inputs if you submit with `FormData`. Cozy Island's [Form](/market/form/) handles field names, rules and validation for you with `Form.Item` and `useForm`.
 
-<Only on="react-native">
+<Example of="forms/native" />
 
-Wrap each field in `Controller`, and pass the message to `error`. This library is only an example: any other works the same way through `value` and `onValueChange`.
+The browser checks `required` on native inputs such as [Input](/market/input/). Custom controls such as [Select](/market/select/) validate through `Form.Item` rules instead.
 
-</Only>
+## With React Hook Form
 
-<Only on="vue">
-
-## With VeeValidate
-
-`defineField` gives you a value for `v-model`, and `errors` the message for `error`. This library is only an example: any other works the same way.
-
-</Only>
-
-<Only on="angular">
-
-## With reactive forms
-
-Every field is a form control, so `formControlName` works on all of them. Pass the message to `error`.
-
-</Only>
+Wrap controlled fields in `Controller` and pass `value` and `onChange` through. Spread `register` directly onto [Input](/market/input/) since it forwards native input attributes. This library is only an example: any form library works the same way.
 
 <Example of="forms/hook" />
 
 ## Where errors go
 
-Show an error next to its field, and say how to fix it. “Enter an email address” helps, “Invalid input” does not. After a failed submit, move to the first field with an error<span data-only="react react-native">. React Hook Form does this for you where a field can take the focus</span>.
+Show an error next to its field, and say how to fix it. “Enter an email address” helps, “Invalid input” does not. On `Input`, set `status="error"` alongside the message so the field shows an error border. Cozy Island's `Form.Item` links its help message to the child control with `aria-errormessage` and focuses invalid fields after a failed submit when configured with `scrollToFirstError`.
+
+</Only>

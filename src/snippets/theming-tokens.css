@@ -1,7 +1,5 @@
-.mk-solid {
-  --mk-solid-action-top: #0f8a5f;
-  --mk-solid-action-bottom: #0b7350;
-  --mk-solid-action-background: #0b7350;
-  --mk-solid-action-text: #0b7350;
-  --mk-solid-font-sans: "Your Font", sans-serif;
+.mk-island {
+  --mk-island-primary-color: #3b82f6;
+  --mk-island-primary-color-hover: #2563eb;
+  --mk-island-bg-page: #fdfbf7;
 }

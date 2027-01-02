@@ -27,7 +27,7 @@ if (!load && !codeOnly) throw new Error(`No example src/examples/${of}`);
 const Run = load ? (await load()).default : null;
 
 const codeOf = (platform: Platform, design: string) => files[`../examples/${of}/${fileIn(platform, design)}`];
-const look = asked ?? designIds.find((id) => platforms.some((platform) => codeOf(platform, id))) ?? 'solid';
+const look = asked ?? designIds.find((id) => platforms.some((platform) => codeOf(platform, id))) ?? designIds[0]!;
 const shown = platforms.flatMap((platform) => {
   const code = codeOf(platform, look);
   return code ? [{ ...platform, design: isStyled(code) ? look : undefined, code }] : [];

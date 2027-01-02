@@ -24,9 +24,12 @@ const defaults: Record<string, string> = {
 };
 
 export function styleTargets(): Array<{ design: DesignStyle['id']; slug: string; target: Target }> {
-  return designs.filter(({ id }) => id !== 'solid').flatMap(({ id: design, package: name }) => {
+  return designs.flatMap(({ id: design, package: name }) => {
     const folder = path.join(styles, name.replace('@monok-ui/', ''), 'src/react');
     return components.filter((component) => component.styles[design]).flatMap(({ slug }) => {
+      if (slug === 'notification') {
+        return [{ design, slug, target: { name: 'NotificationConfig', react: { file: path.join(folder, 'internal/notification/types.ts'), component: undefined, from: path.join(folder, 'notification.ts') } } }];
+      }
       const own = ['.tsx', '.ts'].map((extension) => path.join(folder, slug + extension)).find((file) => fs.existsSync(file))!;
       const text = fs.readFileSync(own, 'utf8');
       const here = [...text.matchAll(/^export (?:interface (\w+)|type (\w+(?:Props|Item|Option)) =)/gm)].map(([, one, other]): [string, string] => [own, (one ?? other)!]);

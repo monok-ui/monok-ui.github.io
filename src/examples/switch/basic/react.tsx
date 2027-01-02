@@ -1,15 +1,27 @@
-import { useState } from 'react';
-import { Switch } from '@monok-ui/sculpted-solid/react';
+import { useId, useState } from 'react';
+import { Switch } from '@monok-ui/cozy-island/react';
 
-export default function SwitchBasic() {
-  const [quiet, setQuiet] = useState(false);
+export default function Example() {
+  const [enabled, setEnabled] = useState(true);
+  const labelId = useId();
+  const compactId = useId();
 
   return (
-    <Switch
-      label="Quiet hours"
-      description={quiet ? 'No alerts from 22:00 to 07:00' : 'Alerts arrive at any time'}
-      checked={quiet}
-      onCheckedChange={setQuiet}
-    />
+    <div style={{ display: 'grid', gap: 12, width: '100%', maxWidth: 300 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <span id={labelId}>Daily reminders</span>
+        <Switch
+          checked={enabled}
+          onChange={setEnabled}
+          aria-labelledby={labelId}
+          checkedChildren="On"
+          unCheckedChildren="Off"
+        />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <span id={compactId}>Compact view</span>
+        <Switch size="small" defaultChecked={false} aria-labelledby={compactId} />
+      </div>
+    </div>
   );
 }

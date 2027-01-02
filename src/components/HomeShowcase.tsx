@@ -2,15 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import * as island from '@monok-ui/cozy-island/react';
 import * as glass from '@monok-ui/liquid-glass/react';
 import { PlayerCard } from '@monok-ui/player-card/react';
-import * as solid from '@monok-ui/sculpted-solid/react';
 
 const clock = (half: number) => `${Math.floor(half / 2)}:${half % 2 ? '30' : '00'}`;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 900));
 
 /** The same small form in every style, each with the parts that style has. */
-export function TableForm({ look }: { look: 'glass' | 'solid' | 'island' }) {
-  const Form = { glass: GlassForm, solid: SolidForm, island: IslandForm }[look];
-  return <Form />;
+export function TableForm({ look }: { look: 'glass' | 'island' }) {
+  return look === 'glass' ? <GlassForm /> : <IslandForm />;
 }
 
 function IslandForm() {
@@ -67,27 +65,6 @@ function GlassForm() {
         <glass.Button>Not tonight</glass.Button>
       </div>
     </div>
-  );
-}
-
-function SolidForm() {
-  const { Button, Card, NumberInput, Slider, Switch, Theme } = solid;
-  return (
-    <Theme mode="light">
-      <div className="table-form">
-        <Card title="A table for tonight" headingLevel={3}>
-          <div className="table-fields">
-            <NumberInput label="Guests" defaultValue={2} min={1} max={12} />
-            <Slider label="Time" min={36} max={44} defaultValue={39} formatValue={clock} showValue />
-            <Switch label="Sit outside" defaultChecked />
-          </div>
-        </Card>
-        <div className="table-actions">
-          <Button size="lg" onPress={wait} doneLabel="Booked">Book it</Button>
-          <Button size="lg" variant="surface">Not tonight</Button>
-        </div>
-      </div>
-    </Theme>
   );
 }
 

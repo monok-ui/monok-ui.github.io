@@ -39,7 +39,6 @@
     "@monok-ui/glow-tile": "link:../monok-ui/components/glow-tile",
     "@monok-ui/liquid-glass": "link:../monok-ui/styles/liquid-glass",
     "@monok-ui/player-card": "link:../monok-ui/components/player-card",
-    "@monok-ui/sculpted-solid": "link:../monok-ui/styles/sculpted-solid",
     "@monok-ui/track-list": "link:../monok-ui/components/track-list",
     "@monok-ui/waveform": "link:../monok-ui/components/waveform",
     "astro": "^7.5.3",

@@ -1,25 +1,9 @@
-import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
-import { Theme as SolidTheme } from '@monok-ui/sculpted-solid/angular';
-import { readMode, subscribeToMode } from './design';
+import { Component } from '@angular/core';
 
-/** The color mode of the site. What the server draws follows the system. */
-export function siteMode() {
-  const mode = signal<'light' | 'dark' | 'system'>('system');
-  const destroyed = inject(DestroyRef);
-  afterNextRender(() => {
-    mode.set(readMode());
-    destroyed.onDestroy(subscribeToMode(() => mode.set(readMode())));
-  });
-  return mode.asReadonly();
-}
-
-/** Gives an Angular example the color mode of the site. */
+/** Wraps an Angular example of a feature component in a container element of its own. */
 @Component({
-  selector: 'site-solid-stage',
+  selector: 'site-feature-stage',
   standalone: true,
-  imports: [SolidTheme],
-  template: `<mk-solid-theme [mode]="mode()"><ng-content /></mk-solid-theme>`,
+  template: `<div class="mk-feature-stage" data-style-stage="" style="display:block;width:100%"><ng-content /></div>`,
 })
-export class SolidStage {
-  readonly mode = siteMode();
-}
+export class FeatureStage {}

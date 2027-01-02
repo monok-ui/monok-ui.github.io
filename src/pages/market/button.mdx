@@ -1,82 +1,28 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Button
-description: Runs an action, and shows progress while it runs.
+description: "Runs an action, and shows progress while it runs."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="button/basic" />
 
-Return a promise from <Name of="ButtonProps.onPress" /> and the button tracks it: it shows a spinner, ignores further presses, then shows <Name of="ButtonProps.doneLabel" />. It keeps its width and its keyboard focus the whole time.
+`Button` uses `onClick` like a native button. Give each view one `type="primary"` button; `default` is the everyday choice, `dashed`, `text` and `link` sit further back, and `ghost` removes the fill. `danger` marks an action that cannot be undone. `icon` puts an icon before the label, `block` stretches the button to the width of its container, and `htmlType` sets the native `type` (`button` by default, so use `htmlType="submit"` to submit a form).
 
-<Only on="react">
+## Loading
 
-Use `onClick` when you want the plain DOM event. You can pass both.
-
-</Only>
-
-<Only on="vue">
-
-Use `@click` when you want the plain DOM event, or `@press` for an action that returns no promise.
-
-</Only>
-
-<Only on="angular">
-
-Use `(click)` when you want the plain DOM event, or `(press)` for an action that returns no promise.
-
-</Only>
-
-## Variants
-
-Give each view one `primary` button. `ink` is a strong second choice, `surface` suits everyday actions, and `ghost` is for actions that should stay in the background. Keep `danger` for what cannot be undone, and ask first with [AlertDialog](/market/alert-dialog/).
-
-<Example of="button/variants" />
-
-## Sizes
-
-<Example of="button/sizes" />
-
-## Loading from your own state
-
-Set `loading` when the work happens somewhere else, such as a data library. Add <Name of="ButtonProps.loadingLabel" /> if the wait is long enough to deserve words.
-
-<Example of="button/loading" />
-
-<Only on="!react-native">
-
-## Submit a form
-
-<Only on="react vue angular">
-
-The default `type` is `button`, so a button inside a form does nothing until you ask. Pass `type="submit"` or `type="reset"`.
-
-</Only>
-
-</Only>
+Pass `loading` while work runs, for example from your own state. The button shows a spinner and stops taking presses until `loading` is false again. It does not manage a promise for you.
 
 ## Accessibility
 
 - A button with only an icon needs an `aria-label`.
-- While loading, the button reports `aria-busy` and stays focusable.
-- If the action fails and there is no `onError`, the error goes to the global error handler. It is never swallowed.
+- While `loading`, the button sets `aria-busy` and stays disabled.
 
 ## Props
 
-<Only on="react">
+Also accepts every attribute of an HTML `button` (except `type`, which is the visual style; use `htmlType` for the native type).
 
-Also accepts every attribute of an HTML `button`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts every attribute and event of an HTML `button`.
-
-</Only>
-
-<Props of="ButtonProps" />
+<StyleProps of="button" design="island" />

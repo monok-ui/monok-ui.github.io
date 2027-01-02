@@ -1,83 +1,27 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Slider
-description: Picks a number from a range by dragging.
+description: "Picks a number from a range by dragging."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="slider/basic" />
+<Example of="slider/basic" design="glass" />
 
-Use a slider when the exact number does not matter and the effect is visible right away. For exact numbers, use [NumberInput](/market/number-input/).
-
-`formatValue` sets the text of the value, on screen and for screen readers.
-
-## Wait for the end
-
-<Only on="react react-native">
-
-`onValueChange` runs all the time while people drag. For slow work, such as a search, use `onValueCommit`. It runs once, when they let go.
-
-</Only>
-
-<Only on="vue">
-
-`v-model` changes all the time while people drag. For slow work, such as a search, listen to `@commit`. It fires once, when they let go.
-
-</Only>
-
-<Only on="angular">
-
-`[(value)]` changes all the time while people drag. For slow work, such as a search, listen to `(valueCommit)`. It fires once, when they let go.
-
-</Only>
-
-<Example of="slider/commit" />
-
-<Only on="react vue angular">
-
-## In a form
-
-Give it a `name` and it submits its number. A form reset restores `defaultValue`.
-
-</Only>
-
-<Only on="react vue angular">
+Use a slider when the rough value matters and the effect is visible right away. Control it with `value` and `onValueChange`, or start with `defaultValue`. `min`, `max` and `step` set the range and increments. Give it a width with `style` so it fits your layout.
 
 ## Keyboard
 
-| Key | What it does |
-| --- | --- |
-| <kbd>↑</kbd> <kbd>→</kbd> | One step up. |
-| <kbd>↓</kbd> <kbd>←</kbd> | One step down. |
-| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | A larger step. The browser decides how large. |
-| <kbd>Home</kbd> <kbd>End</kbd> | Jumps to the lowest or highest value. |
-
-</Only>
-
-<Only on="react-native">
+- <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> and <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> move by one step; <kbd>Home</kbd> and <kbd>End</kbd> jump to `min` and `max`.
 
 ## Accessibility
 
-- Without a visible `label`, pass an `aria-label`.
-- For an exact number, offer a [NumberInput](/market/number-input/) as well. Dragging to one value is hard for some people.
-
-</Only>
+- Built on a native range input underneath, with `aria-valuetext` supported if you want spoken values such as times instead of bare numbers.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML range `input`.
 
-Also accepts the attributes of an HTML range `input`, including `ref`. `className` and `style` apply to the wrapper.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML range `input`. `class` and `style` apply to the wrapper.
-
-</Only>
-
-<Props of="SliderProps" />
+<StyleProps of="slider" design="glass" />

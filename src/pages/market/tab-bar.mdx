@@ -1,59 +1,26 @@
 ---
 layout: ../../layouts/Doc.astro
 title: TabBar
-description: Switches between the main places of an app.
+description: "Switches between the main places of an app."
 ---
 
 import Example from '../../components/Example.astro';
-import Name from '../../components/Name.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
-<Example of="tab-bar/basic" />
+<Example of="tab-bar/basic" design="glass" />
 
-Use it for the main places of an app. Three to five fit well. For panels on the same page, use [Tabs](/market/tabs/).
+Use `TabBar` for the main places of an app. Three to five items fit well. Pass `items` with `value`, `label` and an optional `icon` drawn above the label.
 
-`fixed` keeps the bar at the bottom of the screen. <Name of="TabBarProps.action" /> puts a round button beside it, such as search.
-
-<Only on="react vue angular">
-
-## Make room while people read
-
-With `minimizeOnScroll`, the bar gets small while people scroll down, and comes back when they scroll up.
-
-</Only>
-
-## A press on the current tab
-
-<Name of="TabBarProps.onReselect" /> runs when people press the tab they are on. Most apps scroll back to the top then.
+Control the current tab with `value` and `onValueChange`, or start with `defaultValue`. Give an item `href` to render it as a link (`link` swaps in a router's Link component such as Next.js's `Link`).
 
 ## Accessibility
 
-- Name the bar with an `aria-label`, such as "Main".
-- The current tab is announced as the current one, and icons are skipped.
-
-<Only on="react vue angular">
-
-- Tabs with an `href` are real links, so people can open them in a new browser tab.
-
-</Only>
+- The current tab is marked with `aria-current` when using `href`, and exposed through selection state otherwise.
+- Name the bar with `aria-label`, such as `"Main"`.
 
 ## Props
 
-<Only on="react">
+Also accepts the attributes of an HTML `div`.
 
-Also accepts the attributes of an HTML `nav`, including `ref`.
-
-</Only>
-
-<Only on="vue">
-
-Also accepts the attributes and events of an HTML `nav`.
-
-</Only>
-
-<Props of="TabBarProps" />
-
-### TabBarItem
-
-<Props of="TabBarItem" />
+<StyleProps of="tab-bar" design="glass" />

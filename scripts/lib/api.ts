@@ -21,7 +21,7 @@ export interface ApiTable {
 }
 
 export interface Api {
-  /** How the platform writes it: `Select`, `mk-solid-select`. */
+  /** How the component is written in the template or JSX. */
   name: string;
   tables: ApiTable[];
 }
@@ -33,8 +33,6 @@ interface Drafted {
 }
 
 const library = path.resolve(import.meta.dirname, '../../../monok-ui');
-/** Examples and tables show the components of this style. */
-const style = path.join(library, 'styles/sculpted-solid');
 
 const options: ts.CompilerOptions = {
   jsx: ts.JsxEmit.ReactJSX,
@@ -52,7 +50,7 @@ function createHost(): ts.CompilerHost {
 }
 
 /** A file in the folder of a platform, or an absolute path for what lives elsewhere. */
-const resolveInPackage = (folder: string, file: string) => (path.isAbsolute(file) ? file : path.join(style, 'src', folder, file)).replaceAll('\\', '/');
+const resolveInPackage = (_folder: string, file: string) => (path.isAbsolute(file) ? file : path.join(library, file)).replaceAll('\\', '/');
 
 // ---------------------------------------------------------------------------------------------
 // Reading types

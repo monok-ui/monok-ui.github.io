@@ -1,67 +1,23 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Tooltip
-description: Names a control on hover or keyboard focus.
+description: "Names a control on hover or keyboard focus."
 ---
 
 import Example from '../../components/Example.astro';
-import Only from '../../components/Only.astro';
 import Props from '../../components/Props.astro';
+import StyleProps from '../../components/StyleProps.astro';
 
 <Example of="tooltip/basic" />
 
-<Only on="!react-native">
+In Cozy Island the tooltip text goes in `title`, and the element it describes is `children`. Touch screens have no hover, so keep tooltips to hints and put anything people need on the page itself.
 
-Touch screens have no hover, so a tooltip may never be seen. Keep it to hints, and put anything people need on the page.
-
-</Only>
-
-<Only on="react-native">
-
-A long press shows it, and few people try that. Keep it to hints, and put anything people need on the screen.
-
-</Only>
-
-## Explain a detail in text
-
-<Only on="react vue">
-
-Plain text becomes focusable, so the keyboard can reach it too.
-
-</Only>
-
-<Only on="angular">
-
-Give the text a `tabindex="0"`, so the keyboard can reach it too.
-
-</Only>
-
-<Only on="react-native">
-
-Underline the text, so people see that there is more to it.
-
-</Only>
-
-<Example of="tooltip/text" />
+`placement` chooses a side such as `top` (default), `bottom`, `left` or `right`. `trigger` chooses how it opens (`hover`, `focus` or `click`), and `color` or `variant` adjusts its look.
 
 ## Accessibility
 
-<Only on="react vue angular">
-
-- The tooltip describes its element. It does not name it, so an icon button still needs its own `aria-label`.
-- It appears <span data-only="react vue angular">after a short hover, and at once</span> on keyboard focus. <kbd>Esc</kbd> hides it.
-- It stays open while the pointer is over it, so people can read or zoom in on it.
-- A disabled button gets no focus and no tooltip. Explain nearby why it is disabled.
-
-</Only>
-
-<Only on="react-native">
-
-- The tooltip describes its element. It does not name it, so an icon button still needs its own `aria-label`.
-- It hides by itself after a moment. `durationMs` sets how long it stays.
-
-</Only>
+- The tooltip names or describes the element on hover or keyboard focus. An icon-only button inside it still needs its own `aria-label`.
 
 ## Props
 
-<Props of="TooltipProps" />
+<StyleProps of="tooltip" design="island" />
