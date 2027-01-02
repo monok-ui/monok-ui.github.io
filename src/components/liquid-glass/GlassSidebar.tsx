@@ -27,7 +27,7 @@ interface GlassSidebarProps {
   /** Component slug, or empty string on the overview page. */
   active: string;
   homeHref: string;
-  styles: Array<{ id: string; name: string }>;
+  styles: Array<{ id: string; name: string; home: string }>;
 }
 
 export function GlassSidebar({ groups, active, homeHref, styles }: GlassSidebarProps) {
@@ -72,9 +72,8 @@ export function GlassSidebar({ groups, active, homeHref, styles }: GlassSidebarP
   const styleItems = useMemo(() => styles.map((style) => ({ value: style.id, label: style.name })), [styles]);
 
   const handleStyleChange = (next: string) => {
-    if (next === 'island') {
-      window.location.href = '/market/?design=island';
-    }
+    const home = styles.find((style) => style.id === next)?.home;
+    if (home && next !== 'glass') window.location.href = home;
   };
 
   return (

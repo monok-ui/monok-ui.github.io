@@ -4,6 +4,8 @@ The documentation site of Monok UI. It is built with Astro, and every example ru
 
 **Every change follows `../monok-ui/.agents/skills/monok-change/SKILL.md`**, the same steps as in monok-ui: what to read first, which records change along with the code, and how to write the commit message. This file holds only what is different here.
 
+**The hard rule against wasting tokens in `../monok-ui/AGENTS.md` applies here too.**
+
 ## Records
 
 Every fact has one home, and both repositories share them.
@@ -23,9 +25,10 @@ Every fact has one home, and both repositories share them.
 
 - **Props tables are generated.** Types, defaults and descriptions come from the source in monok-ui. Correct them there.
 - **Examples show what readers can use.** They import only published packages and use no styles of the site.
-- **Styles are for React.** Cozy Island examples are `react.tsx` and Liquid Glass examples are `react.glass.tsx`. A page is written for the first style in `src/lib/designs.ts` that has the component, and `src/layouts/Doc.astro` adds a part for each of the others. Feature components that belong to no style (`player-card`, `waveform`, `track-list`, `glow-tile`) keep one example per platform (`react.tsx`, `vue.vue`, `angular.ts`, `react-native.tsx`).
-- **A style's own library pages are made with its own components.** They share content with the Market, but no layout, header or stylesheet. Liquid Glass has them in `src/pages/liquid-glass`.
-- **Every style example exists on React, and every feature component example exists on every platform of the component**, or `scripts/check-site.ts` says why it cannot.
+- **Styles are for React.** Cozy Island examples are `react.tsx` and Liquid Glass examples are `react.glass.tsx`. Components that belong to no style (`player-card`, `waveform`, `track-list`, `glow-tile`) keep one example per platform (`react.tsx`, `vue.vue`, `angular.ts`, `react-native.tsx`).
+- **The Market is only an entrance.** It shows each style with a poster and finds components in all of them. The pages of a component are in its style.
+- **The pages of a style are made with its own components.** Styles share texts, examples and props, but no layout or stylesheet.
+- **Every style example exists on React, and every example of a component without a style exists on all its platforms.** `scripts/check-site.ts` checks it.
 - **Addresses stay.** A page that moves or goes gets an entry in `redirects.mjs`, and no entry is ever removed.
 
 ## Checks

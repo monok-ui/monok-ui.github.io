@@ -1,0 +1,107 @@
+/* The Market: a poster for each style, and the components that belong to none. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, p { margin: 0; padding: 0; }
+}
+
+html { --mk-page: #e6e3dd; --mk-ink: #17171a; --mk-soft: #4b4944; --mk-field: #fff; background: var(--mk-page); color-scheme: light; -webkit-text-size-adjust: 100%; }
+html[data-theme='dark'] { --mk-page: #121214; --mk-ink: #f3f1ed; --mk-soft: #b5b1a9; --mk-field: #242428; color-scheme: dark; }
+
+/* The pieces of Liquid Glass are on light pictures here. */
+.mk { --lg-piece-ink: rgb(0 0 0 / 0.88); --lg-piece-ink-soft: rgb(0 0 0 / 0.82); --lg-piece-muted: rgb(0 0 0 / 0.68); --lg-piece-soft: rgb(0 0 0 / 0.58); --lg-piece-on: rgb(0 0 0 / 0.1); --lg-piece-on-soft: rgb(0 0 0 / 0.08); --lg-piece-red: #a80a22; --lg-piece-line: rgb(0 0 0 / 0.15); --lg-piece-hairline: rgb(0 0 0 / 0.09); --lg-piece-grab: rgb(0 0 0 / 0.25); --lg-piece-paper: rgb(255 255 255 / 0.82); --lg-piece-shadow: 0 12px 32px rgb(0 0 0 / 0.14), inset 0 0 0 0.5px rgb(0 0 0 / 0.1); }
+.mk { margin: 0; padding: 0 28px; background: var(--mk-page); color: var(--mk-ink); font: 500 17px/1.45 'Mona Sans Variable', system-ui, sans-serif; }
+.mk > header a, .mk > footer a, .mk main a { color: inherit; text-decoration: none; }
+.mk a:focus-visible, .mk-search:focus-within { outline: 3px solid #2f6bff; outline-offset: 3px; }
+.mk-skip { position: absolute; z-index: 9; inset: 8px auto auto 8px; padding: 10px 16px; border-radius: 12px; background: #fff; color: #17171a; translate: 0 -80px; }
+.mk-skip:focus { translate: 0 0; }
+
+.mk-top { display: flex; align-items: center; justify-content: space-between; padding: 26px 4px; }
+.mk-top nav { display: flex; gap: 34px; }
+.mk-top nav a:hover, .mk-foot a { text-decoration: underline; text-underline-offset: 4px; }
+.mk-top [aria-current] { font-weight: 720; }
+.mk-brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 750; font-stretch: 108%; white-space: nowrap; }
+.mk-brand svg { width: 29px; }
+.mk-head { display: grid; grid-template-columns: auto minmax(0, 620px); align-items: end; justify-content: space-between; gap: 24px 48px; padding: 26px 4px 30px; }
+.mk h1, .mk-h2 { font-weight: 780; font-stretch: 110%; line-height: 0.95; letter-spacing: -0.04em; }
+.mk h1 { margin-left: -0.04em; font-size: clamp(64px, 9vw, 132px); }
+.mk-search { display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 26px; border-radius: 24px; background: var(--mk-field); }
+.mk-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 20px; }
+.mk-search input::placeholder { color: var(--mk-soft); opacity: 1; }
+.mk-search button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 14px; background: none; color: inherit; cursor: pointer; }
+.mk-status:empty { display: none; }
+.mk-status { padding: 0 4px 22px; font-size: 19px; }
+
+/* Posters. The name is the link and covers the poster; what stands on it can be used. */
+.mk-posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px; }
+.mk-poster { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; min-height: 810px; padding: 40px; overflow: clip; border-radius: 40px; }
+.mk-art { position: absolute; z-index: -1; inset: 0; }
+.mk-art img { width: 100%; height: 100%; object-fit: cover; }
+.mk-poster h2 { font-size: clamp(44px, 5.6vw, 84px); line-height: 0.95; }
+.mk-poster h2 a::after, .mk-tile h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.mk-poster h2 a:hover, .mk-tile h3 a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
+.mk-poster p { max-width: 24em; margin-top: 16px; font-size: 19px; line-height: 1.38; }
+.mk-poster-glass { color: #26060f; font-family: 'Hanken Grotesk Variable', sans-serif; }
+.mk-poster-glass h2 { font-weight: 640; letter-spacing: -0.045em; }
+.mk-poster-island { color: #6b4420; font-family: Nunito, sans-serif; }
+.mk-poster-island h2 { font-weight: 900; letter-spacing: -0.035em; }
+.mk-poster-island p { font-weight: 700; }
+html[data-theme='dark'] .mk-poster { color: #fff3ea; }
+.mk-poster > astro-island { position: relative; z-index: 1; pointer-events: none; }
+.mk-live { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 24px; }
+.mk-live :is(button, input, textarea, [role='switch'], .mk-wide, .mk-slider) { pointer-events: auto; }
+.mk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.mk-wide { width: 100%; }
+.mk-slider { width: min(250px, 100%); zoom: 1.5; }
+
+.mk-h2 { margin: 104px 4px 0; font-size: clamp(40px, 5.6vw, 80px); }
+.mk-lead { max-width: 36em; margin: 20px 4px 40px; color: var(--mk-soft); font-size: 20px; }
+.mk-solo { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 16px; }
+.mk-tile { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 32px 28px 24px; overflow: clip; border-radius: 36px; }
+.mk-tile-stage { position: relative; z-index: 1; display: grid; flex: 1; place-items: center; min-width: 0; pointer-events: none; }
+.mk-tile-stage :is(button, [role='slider'], input) { pointer-events: auto; }
+.mk-tile-stage > astro-island { display: block; width: 100%; }
+.mk-tile h3 { margin-top: 22px; font-size: 24px; font-weight: 720; letter-spacing: -0.02em; }
+.mk-tile p { font-size: 16px; }
+.mk-tile-player-card { grid-row: span 2; background: #b98150 url('/home/oak.webp') center / cover; color: #1c1108; }
+.mk-tile-waveform { grid-column: span 2; background: #fff; color: #17171a; color-scheme: light; }
+.mk-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.mk-tile-glow-tile { background: #101013; color: #f3f1ed; }
+.mk-tile-track-list { background: #c9d2d6; color: #17171a; }
+html[data-theme='dark'] .mk-tile-glow-tile { background: #26262b; }
+.mk-foot { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 72px 4px 40px; color: var(--mk-soft); font-size: 15px; }
+.mk-foot span { margin-right: auto; }
+
+/* Results */
+.mk-hits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.mk-hit { display: flex; flex-direction: column; padding: 10px; border-radius: 34px; background: var(--mk-field); }
+.mk-hit .ci-pic, .mk-hit .lg-card-stage, .mk-hit-stage { border-radius: 24px; }
+.mk-hit .lg-art { position: absolute; z-index: -1; inset: 0; }
+.mk-hit .lg-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mk-hit[data-look='glass'] .lg-piece { font-family: 'Hanken Grotesk Variable', sans-serif; }
+.mk-hit-stage { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 20px; overflow: clip; background: #101013; color: #f3f1ed; }
+.mk-hit-stage > * { max-width: 100%; }
+.mk-hit-stage > .mk-player-card { width: 340px; max-width: none; zoom: 0.5; }
+.mk-hit-text { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 18px 16px 14px; }
+.mk-hit-text b { font-size: 26px; font-weight: 740; line-height: 1.2; letter-spacing: -0.02em; }
+.mk-hit-text svg { grid-area: 1 / 2 / 3; }
+.mk-hit-text small { grid-column: 1 / -1; margin-top: 8px; color: var(--mk-soft); font-size: 15px; }
+.mk-hit:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+@media (max-width: 860px) {
+  .mk-solo { grid-template-columns: minmax(0, 1fr); }
+  .mk-tile-player-card, .mk-tile-waveform { grid-area: auto; }
+  .mk-tile-waveform { min-height: 220px; }
+}
+
+@media (max-width: 760px) {
+  .mk { padding: 0 12px; }
+  .mk-top { padding-block: 16px; }
+  .mk-top nav { gap: 20px; }
+  .mk-head { grid-template-columns: minmax(0, 1fr); padding-block: 8px 20px; }
+  .mk-search { height: 60px; padding: 0 20px; }
+  .mk-search input { font-size: 17px; }
+  .mk-poster { min-height: 590px; padding: 26px; border-radius: 30px; }
+  .mk-poster p { font-size: 18px; }
+  .mk-live { zoom: 0.84; }
+  .mk-h2 { margin-top: 72px; }
+}

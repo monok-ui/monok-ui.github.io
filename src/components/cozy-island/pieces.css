@@ -1,0 +1,127 @@
+/* The cards of Cozy Island: a place on the island, with the component in front. Also used by the Market. */
+@property --ci-card-w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 380px;
+}
+
+:root {
+  --ci-paper: #fffdf7;
+  --ci-paper-ink: #725d42;
+  --ci-paper-edge: rgb(90 70 40 / 0.2);
+}
+
+[data-theme='dark'] {
+  --ci-paper: #40362c;
+  --ci-paper-ink: #f2e4ce;
+  --ci-paper-edge: rgb(0 0 0 / 0.35);
+}
+
+.ci-pic {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  container-type: inline-size;
+}
+
+.ci-pic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pieces are made for a card 380px wide and grow with it. */
+.ci-piece {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ci-paper-ink);
+  font: 500 15px/1.5 Nunito, system-ui, sans-serif;
+  --ci-card-w: 100cqw;
+  zoom: tan(atan2(var(--ci-card-w), 380px));
+}
+
+.ci-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ci-paper {
+  padding: 18px 22px;
+  border-radius: 24px;
+  background: var(--ci-paper);
+  box-shadow: 0 5px 0 var(--ci-paper-edge);
+  color: var(--ci-paper-ink);
+}
+
+.ci-p-calendar {
+  align-self: start;
+  margin-top: 30px;
+  padding: 14px 14px 0;
+  border-radius: 28px;
+  background: var(--ci-paper);
+  zoom: 0.68;
+}
+
+.ci-p-cursor {
+  display: block;
+  width: 76px;
+  height: 76px;
+  background: var(--mk-island-cursor-img) center / contain no-repeat;
+}
+
+.ci-p-drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 14px;
+  width: 200px;
+  padding: 24px 20px;
+  border-radius: 24px 0 0 24px;
+  background: var(--ci-paper);
+  box-shadow: -6px 0 18px rgb(61 52 40 / 0.18);
+}
+
+.ci-p-drawer > b,
+.ci-p-modal > b {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ci-p-modal {
+  display: grid;
+  gap: 14px;
+  width: 230px;
+}
+
+.ci-p-modal .ci-row {
+  justify-content: flex-end;
+}
+
+/* BackTop stays in a corner of the window. Here it stands on the summit trail. */
+.ci-p-top {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  transform: translate(0);
+}
+
+.ci-p-top > * {
+  inset: 28px !important;
+}
+
+/* Loading covers the window. Here it covers the card. */
+.ci-p-loading {
+  position: absolute;
+  inset: 0;
+  transform: translate(0);
+}

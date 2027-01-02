@@ -1,6 +1,8 @@
 /** Builds the header search list from page titles and second-level headings. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { designs } from '../src/lib/designs.ts';
+import { components } from '../src/lib/site.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pages = path.join(root, 'src/pages');
@@ -21,8 +23,11 @@ function slugify(heading: string): string {
 }
 
 const entries: SearchEntry[] = [
-  { value: '/market/', label: 'Market', description: 'Browse every component across design styles and platforms.', page: true },
-  { value: '/liquid-glass/', label: 'Liquid Glass', description: 'Every component of the style, on pages made with it.', page: true },
+  { value: '/market/', label: 'Market', description: 'Every style, and the components that belong to none.', page: true },
+  ...designs.flatMap(({ id, name, home }) => [
+    { value: home, label: name, description: 'Every component of the style, on pages made with it.', page: true },
+    ...components.filter(({ styles }) => styles[id]).map((component) => ({ value: `${home}${component.slug}/`, label: `${component.name}, ${name}`, description: component.summary, page: true })),
+  ]),
 ];
 
 for (const file of fs.readdirSync(pages, { recursive: true, encoding: 'utf8' }).sort()) {

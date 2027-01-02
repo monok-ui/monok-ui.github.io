@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { designs } from '../src/lib/designs';
 import { components, sections } from '../src/lib/site';
 
 const urls = ['/', ...sections.flatMap((section) => section.items.map((item) => item.href))];
@@ -68,7 +69,8 @@ test('search opens a page, and the color mode is remembered', async ({ page }) =
   await page.keyboard.press('/');
   await page.keyboard.type('tooltip');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/market/tooltip/');
+  await expect(page).toHaveURL(/\/(cozy-island|liquid-glass)\/tooltip\/$/);
+  await page.goto('/start/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Switch between light and dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-mk-mode', 'dark');
   await page.reload();
@@ -85,10 +87,10 @@ test('the phone menu reaches every section', async ({ page }) => {
 
 test('copy puts the whole example on the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/market/select/', { waitUntil: 'networkidle' });
+  await page.goto('/market/player-card/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /Copy/ }).first().click();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text).toContain("from '@monok-ui/cozy-island/react'");
+  expect(text).toContain("from '@monok-ui/player-card/react'");
 });
 
 test('the chosen platform follows you to the next page on feature components', async ({ page }) => {
@@ -102,28 +104,30 @@ test('the chosen platform follows you to the next page on feature components', a
   await expect(page.locator('.variant[data-only="vue"]:visible').first()).toContainText("from '@monok-ui/track-list/vue'");
 });
 
-test('the chosen style changes examples and code, and follows you across pages', async ({ page }) => {
-  await page.goto('/market/button/?design=island', { waitUntil: 'networkidle' });
-  const example = page.locator('[data-example="button/basic"]:visible');
-  await expect(example.locator('.mk-island-button').first()).toBeVisible();
+test('every component has a working example in each of its styles', async ({ page }) => {
+  await page.goto('/cozy-island/button/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.ci-live .mk-island-button').first()).toBeVisible();
+  await expect(page.locator('main')).toContainText("from '@monok-ui/cozy-island/react'");
+  await page.goto('/liquid-glass/button/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.lg-live .mk-glass-button').first()).toBeVisible();
+});
 
-  await page.getByRole('combobox', { name: 'Design style' }).click();
-  await page.getByRole('option', { name: 'Liquid Glass', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
-  await expect(example.locator('.mk-glass-button').first()).toBeVisible();
-  await expect(example).toContainText("from '@monok-ui/liquid-glass/react'");
+test('Cozy Island turns to night, filters its cards and finds a component', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/cozy-island/', { waitUntil: 'networkidle' });
+  const cards = page.locator('.ci-card:visible');
+  await expect(cards).toHaveCount(components.filter(({ styles }) => styles.island).length);
+  await page.getByRole('button', { name: 'Chat', exact: true }).click();
+  await expect(cards).toHaveCount(components.filter(({ styles, category }) => styles.island && category === 'chat').length);
 
-  await page.goto('/market/calendar/?design=island', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-example="calendar/basic"]:visible .mk-island-calendar')).toBeVisible();
+  await page.getByRole('switch', { name: 'Daylight' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.ci-scene .ci-dark')).toBeVisible();
 
-  await page.goto('/market/calendar/?design=glass', { waitUntil: 'networkidle' });
-  await expect(page.getByText('Liquid Glass has no Calendar.')).toBeVisible();
-
-  // A component that belongs to no style stays as it is, on every platform.
-  await page.goto('/market/waveform/?platform=angular', { waitUntil: 'networkidle' });
-  const waveform = page.locator('.variant[data-only="angular"] .mk-waveform').first();
-  await expect(waveform).toBeVisible();
-  expect((await waveform.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(300);
+  await page.getByRole('combobox', { name: 'Find a component' }).fill('calen');
+  await page.getByRole('option', { name: 'Calendar' }).click();
+  await expect(page).toHaveURL('/cozy-island/calendar/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
 test('forms submit real values', async ({ page }) => {
@@ -149,31 +153,26 @@ test('forms submit real values', async ({ page }) => {
   await expect(hook.getByLabel('Email')).toBeFocused();
 });
 
-test('the unified market searches and filters all components', async ({ page }) => {
+test('the market shows every style, and its search looks in all of them', async ({ page }) => {
   await page.goto('/market/', { waitUntil: 'networkidle' });
-  const status = page.locator('.market-head [role="status"]');
-  await expect(status).toHaveText(`${components.length} components`);
+  for (const { name, home } of designs) await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', home);
+  // What stands on a poster can be used and does not follow the link around it.
+  await page.getByRole('switch', { name: 'Sunny' }).click();
+  await expect(page.getByRole('switch', { name: 'Sunny' })).not.toBeChecked();
+  await expect(page).toHaveURL('/market/');
+
   await page.keyboard.press('/');
-  await page.keyboard.type('playr card');
-  await expect(page.locator('.market-card h2').first()).toHaveText('PlayerCard');
-  await expect(page).toHaveURL('/market/?q=playr+card');
+  await page.keyboard.type('buton');
+  const hits = page.locator('.mk-hit');
+  await expect(hits.filter({ hasText: 'Liquid Glass' }).first()).toHaveAttribute('href', '/liquid-glass/button/');
+  await expect(hits.filter({ hasText: 'Cozy Island' }).first()).toHaveAttribute('href', '/cozy-island/button/');
+  await expect(page).toHaveURL('/market/?q=buton');
   await page.reload();
-  await expect(status).toHaveText('1 component');
-  await expect(page.locator('.market-card h2').first()).toHaveText('PlayerCard');
-
-  await page.getByRole('button', { name: 'Clear all' }).click();
-  await page.getByRole('button', { name: /Liquid Glass/ }).click();
-  await expect(status).toHaveText(`${components.filter((component) => component.styles.glass).length} components`);
-  await expect(page.locator('html')).toHaveAttribute('data-site-design', 'glass');
-  await expect(page.locator('.market-card .mk-glass-button').first()).toBeVisible();
-});
-
-test('a filter that does not exist any more is ignored, and the menu keeps its search', async ({ page }) => {
-  await page.goto('/market/?category=gone', { waitUntil: 'networkidle' });
-  await expect(page.locator('.market-card')).toHaveCount(components.length);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('header').getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('dialog').getByRole('combobox', { name: 'Search the docs' })).toBeVisible();
+  await expect(hits.first()).toBeVisible();
+  await page.getByRole('button', { name: 'Clear the search' }).click();
+  await expect(hits).toHaveCount(0);
+  await page.locator('.mk-poster-island').click({ position: { x: 300, y: 300 } });
+  await expect(page).toHaveURL('/cozy-island/');
 });
 
 test('old addresses still work', async ({ page }) => {
@@ -183,8 +182,9 @@ test('old addresses still work', async ({ page }) => {
     ['/quick-start/vue/', '/start/?platform=vue'],
     ['/marketplace/website/', '/market/'],
     ['/components/', '/market/'],
-    ['/components/button/', '/market/button/'],
-    ['/components/tooltip/', '/market/tooltip/'],
+    ['/components/button/', '/cozy-island/button/'],
+    ['/market/tooltip/', '/cozy-island/tooltip/'],
+    ['/market/slider/', '/liquid-glass/slider/'],
     ['/market/about/', '/market/'],
     ['/market/nocturne/', '/theming/'],
     ['/market/popover/', '/market/'],

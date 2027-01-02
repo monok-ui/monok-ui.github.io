@@ -1,11 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import islandManifest from '@monok-ui/cozy-island/manifest.json';
-import glassManifest from '@monok-ui/liquid-glass/manifest.json';
-import Example from '../components/Example.astro';
-import StyleProps from '../components/StyleProps.astro';
 import { designs } from '../lib/designs';
-import { listNames, platforms } from '../lib/platforms';
 import { components, docsRepository, sectionFor, sections } from '../lib/site';
 import Base from './Base.astro';
 
@@ -18,23 +13,13 @@ interface Props {
 const { frontmatter, headings, file } = Astro.props;
 const path = Astro.url.pathname;
 const section = sectionFor(path);
-/** The pages in this layout, one after another. Liquid Glass has a layout of its own. */
-const order = sections.filter(({ href }) => href !== '/liquid-glass/').flatMap((entry) => entry.items);
+/** The pages in this layout, one after another. The Market and the styles have pages of their own look. */
+const order = sections.filter(({ href }) => designs.every(({ home }) => home !== href)).flatMap((entry) => entry.items);
 const index = order.findIndex((item) => item.href === path);
 const previous = index < 0 ? undefined : order[index - 1];
 const next = index < 0 ? undefined : order[index + 1];
 const toc = headings.filter((heading) => heading.depth === 2);
-/** A component page on a platform that does not have the component. */
 const component = components.find((entry) => `/market/${entry.slug}/` === path);
-const without = component ? platforms.filter(({ id }) => !component.platforms.includes(id)) : [];
-const elsewhere = component?.platforms.filter((id) => id !== 'react') ?? [];
-/** The page is written for the first style that has the component. Every other one gets a part of its own. */
-const [shownStyle, ...otherStyles] = designs.filter(({ id }) => component?.styles[id]);
-const withoutStyle = component && !component.standalone ? designs.filter(({ id }) => !component.styles[id]) : [];
-/** A style that lacks the component shows the page as it is written. */
-const written = otherStyles.length > 0 ? [shownStyle!, ...withoutStyle].map(({ id }) => id).join(' ') : undefined;
-const manifests = { glass: glassManifest, island: islandManifest };
-const leadIn = (id: string) => manifests[id as keyof typeof manifests].components.find(({ name }) => name === component!.name)?.ai.summary;
 const source = file?.replaceAll('\\', '/').split('/src/')[1];
 ---
 
@@ -59,57 +44,14 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
     </nav>
     <main class="prose" id="content">
       <h1>{frontmatter.title}</h1>
-      <p class="lead" data-only-design={written}>{frontmatter.description}</p>
-      {otherStyles.map(({ id }) => <p class="lead" data-only-design={id}>{leadIn(id)}</p>)}
-      {
-        without.map((platform) => (
-          <p class="notice" data-only={platform.id}>
-            <strong>
-              {platform.name} has no {component!.name}.
-            </strong>{' '}
-            {`This page shows the React version.${elsewhere.length > 0 ? ` It also exists for ${listNames(elsewhere)}.` : ''}`}
-          </p>
-        ))
-      }
-      {
-        withoutStyle.map((design) => (
-          <p class="notice" data-only-design={design.id}>
-            <strong>
-              {design.name} has no {component!.name}.
-            </strong>{' '}
-            {`This page shows the one of ${shownStyle!.name}.`}
-          </p>
-        ))
-      }
-      {
-        component?.standalone && (
-          <p class="notice">
-            <strong>{component.name} belongs to no style.</strong>{' '}
-            It is a package of its own and looks the same whichever style you choose above.
-          </p>
-        )
-      }
-      {
-        otherStyles.length > 0 ? (
-          <>
-            <div class="only" data-only-design={written}>
-              <slot />
-            </div>
-            {otherStyles.map(({ id, name }) => (
-              <div class="only" data-only-design={id}>
-                <Example of={`${component!.slug}/basic`} design={id} />
-                <h2 id={`${id}-props`}>Props</h2>
-                {id === 'glass' && (
-                  <p>Attributes of the HTML element it is made of are accepted too, including <code>ref</code>.</p>
-                )}
-                <StyleProps of={component!.slug} design={id} />
-              </div>
-            ))}
-          </>
-        ) : (
-          <slot />
-        )
-      }
+      <p class="lead">{frontmatter.description}</p>
+      {component && (
+        <p class="notice">
+          <strong>{component.name} belongs to no style.</strong>{' '}
+          It is a package of its own and looks the same next to every one of them.
+        </p>
+      )}
+      <slot />
       {(previous || next) && (
         <nav class="pager" aria-label="Previous and next page">
           {previous && (
@@ -150,10 +92,9 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
 </Base>
 
 <script>
-  import { subscribeToDesign } from '../runtime/design';
   import { subscribeToPlatform } from '../runtime/platform';
 
-  /** Hides links to sections that are not there on the chosen platform or in the chosen style. */
+  /** Hides links to sections that are not there on the chosen platform. */
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.doc-toc a')];
   const update = () => {
     for (const link of links) {
@@ -164,6 +105,5 @@ const source = file?.replaceAll('\\', '/').split('/src/')[1];
     if (box) box.hidden = links.every((link) => link.parentElement!.hidden);
   };
   subscribeToPlatform(update);
-  subscribeToDesign(update);
   update();
 </script>

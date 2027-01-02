@@ -1,6 +1,6 @@
 import { useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import type { DesignStyle } from '../lib/designs';
-import { readMode, readModeOnServer, subscribeToMode } from './design';
+import { readMode, readModeOnServer, subscribeToMode } from './mode';
 
 /** Gives components of a style the color mode of the site through `data-theme` (and `.mk-island` for Cozy Island). */
 export function Stage({ design = 'island', children }: { design?: DesignStyle['id']; children: ReactNode }) {

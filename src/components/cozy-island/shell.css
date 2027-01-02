@@ -1,0 +1,152 @@
+/* The pages of Cozy Island. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, p, ul, pre { margin: 0; padding: 0; }
+}
+
+html {
+  --ci-page: #f8f8f0;
+  --ci-ink: #725d42;
+  --ci-strong: #6b4420;
+  --ci-quiet: #7a6549;
+  --ci-edge: #e8dcc8;
+  --ci-bar-edge: #e3cfa6;
+  --ci-on: #ffeea0;
+  --ci-link: #0b7268;
+  background: var(--ci-page);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-theme='dark'] {
+  --ci-page: #211d19;
+  --ci-ink: #e6d6bd;
+  --ci-strong: #fff1da;
+  --ci-quiet: #c9b698;
+  --ci-edge: #17130f;
+  --ci-bar-edge: #1a1612;
+  --ci-on: #6b5526;
+  --ci-link: #7fe0d3;
+  color-scheme: dark;
+}
+
+body { margin: 0; background: var(--ci-page); color: var(--ci-ink); font: 500 17px/1.55 Nunito, system-ui, sans-serif; }
+body a { color: inherit; text-decoration: none; }
+body a:focus-visible { outline: 3px solid #ffcc00; outline-offset: 3px; border-radius: 12px; }
+.ci-skip { position: absolute; z-index: 9; inset: 8px auto auto 8px; padding: 10px 18px; border-radius: 20px; background: var(--ci-paper); font-weight: 700; translate: 0 -80px; }
+.ci-skip:focus { translate: 0 0; }
+
+/* The scene */
+.ci-scene { position: relative; isolation: isolate; background: #a6e6dc; }
+html[data-theme='dark'] .ci-scene { background: #2f4f7c; }
+[data-route='overview'] .ci-scene { height: clamp(620px, 48.6vw, 860px); }
+[data-route='component'] .ci-scene { display: grid; min-height: clamp(520px, 37.5vw, 680px); }
+.ci-scene > img, .ci-scene > picture > img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ci-shore { position: absolute; inset: auto 0 -1px; width: 100%; height: 66px; fill: var(--ci-page); pointer-events: none; }
+.ci-hero { position: absolute; top: 128px; left: max(40px, 50vw - 648px); color: #6b4420; }
+html[data-theme='dark'] .ci-hero { color: #fff1da; }
+.ci-hero h1 { margin-left: -0.05em; font-size: clamp(84px, 10.6vw, 160px); font-weight: 900; line-height: 0.84; letter-spacing: -0.04em; }
+.ci-hero p { max-width: 17em; margin-top: 26px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+
+/* The bar */
+.ci-bar { position: absolute; z-index: 3; inset: 20px 28px auto; display: flex; align-items: center; gap: 30px; min-height: 64px; padding: 10px 20px 10px 26px; border-radius: 34px; background: var(--ci-paper); box-shadow: 0 5px 0 var(--ci-bar-edge); color: var(--ci-strong); font-weight: 700; }
+.ci-home { font-size: 21px; font-weight: 900; white-space: nowrap; }
+.ci-links { display: flex; gap: 26px; margin-right: auto; }
+.ci-links a { white-space: nowrap; }
+.ci-links a:hover, .ci-text a, .ci-install a { text-decoration: underline; text-underline-offset: 4px; }
+.ci-find { width: 240px; }
+.ci-menu { display: none; }
+.ci-menu-links { display: grid; gap: 18px; }
+.ci-menu-links h3 { color: var(--ci-quiet); font-size: 14px; }
+.ci-menu-links section { display: grid; grid-template-columns: 1fr 1fr; }
+.ci-menu-links h3 { grid-column: 1 / -1; }
+.ci-menu-links a { padding: 8px 10px; border-radius: 14px; color: var(--ci-strong); font-weight: 700; overflow-wrap: anywhere; }
+.ci-menu-links [aria-current] { background: var(--ci-on); }
+
+/* The overview */
+.ci-page { max-width: 1376px; margin-inline: auto; padding: 24px 40px 96px; }
+.ci-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-bottom: 36px; }
+.ci-cats { display: flex; flex-wrap: wrap; gap: 10px; }
+.ci-install { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ci-install code { padding: 9px 16px; border-radius: 18px; background: var(--ci-paper); box-shadow: inset 0 0 0 2px var(--ci-edge); font: 400 14px/1.4 'Commit Mono', monospace; overflow-wrap: anywhere; }
+.ci-install small { color: var(--ci-quiet); font-size: 14px; }
+.ci-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 34px 26px; }
+.ci-card { padding: 12px 12px 22px; border-radius: 30px; background: var(--ci-paper); box-shadow: 0 6px 0 var(--ci-edge); transition: translate 0.2s, box-shadow 0.2s; }
+.ci-card[hidden] { display: none; }
+.ci-card:hover { translate: 0 -4px; box-shadow: 0 10px 0 var(--ci-edge); }
+.ci-card:active { translate: 0 4px; box-shadow: 0 2px 0 var(--ci-edge); }
+body .ci-card:focus-visible { border-radius: 30px; }
+.ci-card h2 { margin: 18px 12px 3px; color: var(--ci-strong); font-size: 25px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+.ci-card p { margin-inline: 12px; }
+
+/* A component */
+.ci-live { display: grid; place-items: center; min-width: 0; padding: 116px 24px 96px; }
+.ci-live-inner { width: fit-content; max-width: min(100%, 720px); font-size: 15px; }
+.ci-live-inner:has([style*='width:100%']) { width: min(100%, 480px); }
+/* Examples keep to the left of their stage. On paper they fill it. */
+.ci-live-inner.ci-paper [data-style-stage] > * { max-width: none !important; }
+.ci-live-inner[data-slug='button'] { width: min(100%, 470px); }
+.ci-live-inner[data-slug='calendar'] { width: min(100%, 560px); }
+.ci-live-inner:is([data-slug='checkbox'], [data-slug='radio'], [data-slug='rate'], [data-slug='switch'], [data-slug='select'], [data-slug='date-picker'], [data-slug='time-picker'], [data-slug='scrollbar'], [data-slug='progress'], [data-slug='tag']) { width: min(100%, 360px); }
+.ci-live-inner:is([data-slug='table'], [data-slug='uptime-bar'], [data-slug='pagination'], [data-slug='conversation']) { width: min(100%, 580px); }
+.ci-live-inner:is([data-slug='button'], [data-slug='badge'], [data-slug='tooltip'], [data-slug='modal'], [data-slug='drawer'], [data-slug='loading'], [data-slug='notification']) { zoom: 1.25; }
+.ci-live-inner.ci-paper { padding: 26px 28px; }
+.ci-read { display: grid; grid-template-columns: 230px minmax(0, 800px); justify-content: center; gap: 72px; padding: 30px 40px 110px; }
+.ci-index { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); padding: 16px 12px 22px; overflow-y: auto; border-radius: 26px; background: var(--ci-paper); box-shadow: 0 6px 0 var(--ci-edge); scrollbar-width: thin; scrollbar-color: var(--ci-edge) transparent; }
+.ci-index h3 { margin: 14px 14px 4px; color: var(--ci-quiet); font-size: 14px; font-weight: 700; }
+.ci-index a { display: block; padding: 4px 14px; border-radius: 14px; font-size: 16px; font-weight: 700; }
+.ci-index a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ci-index [aria-current] { background: var(--ci-on); color: var(--ci-strong); }
+.ci-read main { min-width: 0; }
+.ci-read h1 { margin-left: -0.04em; color: var(--ci-strong); font-size: clamp(52px, 6.4vw, 92px); font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+.ci-lead { max-width: 32em; margin: 14px 0 30px; font-size: 21px; line-height: 1.42; }
+.ci-read main > section > h2 { margin: 48px 0 18px 8px; font-size: inherit; }
+.ci-read main > section > h3 { margin: 30px 0 10px; color: var(--ci-strong); font-size: 18px; }
+.ci-read main > .ci-install, .ci-read main > astro-island > .ci-install { margin-block: 20px 34px; }
+.ci-text { display: grid; gap: 14px; max-width: 44em; }
+.ci-text ul { display: grid; gap: 8px; padding-left: 1.2em; }
+.ci-text a { color: var(--ci-link); font-weight: 700; }
+.ci-text code, .ci-read td code, .ci-read h3 code { font: 400 0.9em 'Commit Mono', monospace; overflow-wrap: anywhere; }
+.ci-text code { padding: 1px 6px; border-radius: 8px; background: color-mix(in srgb, var(--ci-ink) 11%, transparent); }
+.ci-read td em { display: block; color: #a63a2b; font-size: 13px; font-style: normal; font-weight: 700; }
+html[data-theme='dark'] .ci-read td em { color: #ffaa98; }
+.ci-type { display: block; margin-top: 3px; color: var(--ci-quiet); font-size: 12.5px; }
+.ci-next { display: inline-grid; margin-top: 64px; padding: 16px 28px 18px; border-radius: 26px; background: var(--ci-paper); box-shadow: 0 6px 0 var(--ci-edge); color: var(--ci-strong); font-size: 26px; font-weight: 900; line-height: 1.2; }
+.ci-next small { color: var(--ci-quiet); font-size: 15px; font-weight: 700; }
+
+@media (max-width: 1100px) {
+  .ci-links, .ci-find { display: none; }
+  .ci-home { margin-right: auto; }
+  .ci-menu { display: block; }
+  .ci-read { grid-template-columns: minmax(0, 800px); }
+  .ci-index { display: none; }
+}
+
+@media (max-width: 760px) {
+  .ci-bar { inset: 12px 12px auto; gap: 14px; min-height: 56px; padding: 6px 10px 6px 22px; }
+  [data-route='overview'] .ci-scene { height: 600px; }
+  [data-route='component'] .ci-scene { min-height: 440px; }
+  .ci-hero { top: 92px; left: 24px; }
+  .ci-hero h1 { font-size: 76px; }
+  .ci-hero p { margin-top: 18px; font-size: 18px; }
+  .ci-page { padding: 18px 14px 64px; }
+  .ci-live { padding: 96px 16px 80px; }
+  .ci-live-inner { zoom: 1 !important; }
+  /* These two never break: a ribbon and a row of page numbers. */
+  .ci-read h2 .mk-island-title { zoom: 0.72; }
+  .ci-live-inner[data-slug='pagination'] { zoom: 0.82 !important; }
+  .ci-live-inner.ci-paper { padding: 20px 18px; }
+  .ci-read { padding: 18px 18px 72px; }
+  .ci-lead { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 0.45s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ci-card { transition: none; }
+}

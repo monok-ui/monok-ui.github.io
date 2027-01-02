@@ -1,4 +1,4 @@
-import type { DesignStyle } from './designs.ts';
+import { designs, type DesignStyle } from './designs.ts';
 
 export const categories = {
   forms: 'Forms & Inputs',
@@ -48,7 +48,7 @@ const inIsland = new Set([
   'composer', 'conversation', 'markdown', 'message', 'message-actions', 'reasoning', 'sources', 'suggestions', 'tool-call',
 ]);
 
-/** The listed components in the Market. Styles are for React only; feature components name their platforms. */
+/** Every component. Styles are for React only; feature components name their platforms. */
 const list: Array<Omit<ComponentEntry, 'platforms' | 'styles'> & { platforms?: string[] }> = [
   { slug: 'button', name: 'Button', category: 'actions', summary: 'Runs an action, and shows progress while it runs.', summaries: { glass: 'Runs an action, and shows a spinner while you say it is loading.' } },
   { slug: 'input', name: 'Input', category: 'forms', summary: 'One line of text with a label, help and error text.', summaries: { glass: 'One line of text on glass, with an icon and a button to clear it.' } },
@@ -119,10 +119,10 @@ const list: Array<Omit<ComponentEntry, 'platforms' | 'styles'> & { platforms?: s
   { slug: 'suggestions', name: 'Suggestions', category: 'chat', summary: 'Offers questions to start with.' },
   { slug: 'image', name: 'Image', category: 'media', summary: 'Frames a picture and opens it large.' },
   { slug: 'carousel', name: 'Carousel', category: 'media', summary: 'Shows slides one after another.' },
-  { slug: 'player-card', name: 'PlayerCard', category: 'media', summary: 'A standalone music player that fits the width it gets.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
-  { slug: 'waveform', name: 'Waveform', category: 'media', summary: 'A standalone seek bar drawn as the sound itself.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
-  { slug: 'track-list', name: 'TrackList', category: 'media', summary: 'Standalone tracks list with moving bars on the one that plays.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
-  { slug: 'glow-tile', name: 'GlowTile', category: 'actions', summary: 'A standalone icon button lit in its own color.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'player-card', name: 'PlayerCard', category: 'media', summary: 'A music player that fits the width it gets.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'waveform', name: 'Waveform', category: 'media', summary: 'A seek bar drawn as the sound itself.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'track-list', name: 'TrackList', category: 'media', summary: 'A list of tracks, with moving bars on the one that plays.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
+  { slug: 'glow-tile', name: 'GlowTile', category: 'actions', summary: 'An icon button lit in its own color.', platforms: ['react', 'vue', 'angular', 'react-native'], standalone: true },
 ];
 
 export const components: ComponentEntry[] = list.map(({ platforms: given, ...entry }) => {
@@ -164,22 +164,18 @@ export const sections: Section[] = [
     title: 'Market',
     href: '/market/',
     items: [
-      { title: 'All components', href: '/market/' },
-      ...components.map(({ name, slug, platforms }) => ({
-        title: name,
-        href: `/market/${slug}/`,
-        platforms,
-      })),
+      { title: 'All styles', href: '/market/' },
+      ...components.filter(({ standalone }) => standalone).map(({ name, slug, platforms }) => ({ title: name, href: `/market/${slug}/`, platforms })),
     ],
   },
-  {
-    title: 'Liquid Glass',
-    href: '/liquid-glass/',
+  ...designs.map(({ id, name: title, home }) => ({
+    title,
+    href: home,
     items: [
-      { title: 'Overview', href: '/liquid-glass/' },
-      ...components.filter(({ styles }) => styles.glass).map(({ name, slug }) => ({ title: name, href: `/liquid-glass/${slug}/` })),
+      { title: 'Overview', href: home },
+      ...components.filter(({ styles }) => styles[id]).map(({ name, slug }) => ({ title: name, href: `${home}${slug}/` })),
     ],
-  },
+  })),
   {
     title: 'Theming',
     href: '/theming/',

@@ -1,0 +1,104 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { Title } from '@monok-ui/cozy-island/react';
+import styleApi from '../../generated/style-api.json';
+import CozyIsland from '../../layouts/CozyIsland.astro';
+import { Code } from '../../components/cozy-island/Code';
+import { Install } from '../../components/cozy-island/Install';
+import { PropsTable, type PropRow } from '../../components/cozy-island/PropsTable';
+import { install, islandComponents, islandGroups, islandHome, onPaper } from '../../lib/cozy-island';
+import { textOf } from '../../lib/texts';
+
+interface ApiEntry {
+  name: string;
+  tables: Array<{ title: string; rows: PropRow[] }>;
+}
+
+export function getStaticPaths() {
+  return islandComponents.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { slug, name, summary } = entry;
+
+const sources = import.meta.glob<string>('../../examples/*/basic/react.tsx', { query: '?raw', import: 'default', eager: true });
+const source = sources[`../../examples/${slug}/basic/react.tsx`];
+const runners = import.meta.glob<{ default: AstroComponentFactory }>('../../generated/examples/*/basic.astro');
+const load = runners[`../../generated/examples/${slug}/basic.astro`];
+if (!source || !load) throw new Error(`Missing example src/examples/${slug}/basic/react.tsx`);
+const Run = (await load()).default;
+
+const entries = (styleApi as unknown as Record<string, Record<string, ApiEntry[]>>).island?.[slug];
+if (!entries?.length) throw new Error(`Missing Cozy Island props for "${slug}"`);
+
+const text = textOf(slug, 'island');
+const colors = ['app-teal', 'app-orange', 'app-pink', 'app-green', 'app-blue'] as const;
+const at = islandComponents.findIndex((item) => item.slug === slug);
+const next = islandComponents[(at + 1) % islandComponents.length]!;
+---
+
+<CozyIsland title={name} description={summary} route="component">
+  <Fragment slot="scene">
+    <img class="ci-light" src={`/cozy-island/${slug}-stage.webp`} alt="" loading="lazy" />
+    <img class="ci-dark" src={`/cozy-island/${slug}-stage-dark.webp`} alt="" loading="lazy" />
+    <section class="ci-live" aria-label={`${name} example`}>
+      <div class:list={['ci-live-inner', onPaper(slug) && 'ci-paper']} data-slug={slug}>
+        <Run platform="react" design="island" />
+      </div>
+    </section>
+  </Fragment>
+
+  <div class="ci-read">
+    <nav class="ci-index" aria-label="Components">
+      <a href={islandHome}>All components</a>
+      {islandGroups.map(({ title, items }) => (
+        <section>
+          <h3>{title}</h3>
+          {items.map((item) => <a href={item.href} aria-current={item.slug === slug ? 'page' : undefined}>{item.name}</a>)}
+        </section>
+      ))}
+    </nav>
+
+    <main id="content">
+      <h1>{name}</h1>
+      <p class="ci-lead">{summary}</p>
+      <Code client:idle code={source.trim()} />
+      <Install client:idle command={install} />
+      {text.intro && <div class="ci-text" set:html={text.intro} />}
+      {text.notes.map(({ title, html }, index) => (
+        <section>
+          <h2><Title size="middle" color={colors[index % colors.length]}>{title}</Title></h2>
+          <div class="ci-text" set:html={html} />
+        </section>
+      ))}
+      <section>
+        <h2><Title size="middle" color="app-yellow">Props</Title></h2>
+        {entries.map(({ name: part, tables }) => (
+          <>
+            {entries.length > 1 && <h3><code>{part}</code></h3>}
+            {tables.map(({ rows }) => <PropsTable client:visible rows={rows} />)}
+          </>
+        ))}
+      </section>
+      <a class="ci-next" href={next.href}><small>Next on the island</small>{next.name}</a>
+    </main>
+  </div>
+
+  <script>
+    // The list keeps its place from page to page, and the current row stays in view.
+    const list = document.querySelector<HTMLElement>('.ci-index');
+    if (list) {
+      const key = 'ci-scroll-index';
+      try {
+        list.scrollTop = Number(sessionStorage.getItem(key)) || 0;
+        addEventListener('pagehide', () => sessionStorage.setItem(key, String(Math.round(list.scrollTop))));
+      } catch {
+        // Private windows can block storage. The list then starts at the current row.
+      }
+      const row = list.querySelector<HTMLElement>('[aria-current]');
+      if (row && (row.offsetTop < list.scrollTop || row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)) {
+        list.scrollTop = row.offsetTop - list.clientHeight / 2;
+      }
+    }
+  </script>
+</CozyIsland>

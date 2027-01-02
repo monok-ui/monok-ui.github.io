@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { redirects } from '../redirects.mjs';
-import { designIds } from '../src/lib/designs.ts';
+import { designIds, type DesignStyle } from '../src/lib/designs.ts';
 import { fileIn, platforms } from '../src/lib/platforms.ts';
 import { components, sections } from '../src/lib/site.ts';
 
@@ -17,41 +17,39 @@ if (!fs.existsSync(dist)) {
   process.exit(1);
 }
 
-// 1. Every listed Market component has a page with a live example on each of its platforms, props and notes on use.
+// 1. Every component has a live example, and what its pages need.
 const examples = list('src/examples').map((file) => file.replaceAll('\\', '/')).filter((file) => /\.\w+$/.test(file));
-const exists = (file: string) => examples.includes(file);
-/** Examples a platform cannot show, and why. The page hides that part for it. */
-const impossible: Record<string, string> = {
-  'select/scroll react-native': 'the open list covers the screen, so nothing behind it scrolls',
-  'sheet/sides react-native': 'a sheet always opens from the bottom',
-  'tabs/vertical react-native': 'tabs are always in a row',
-  'pagination/links react-native': 'there are no links',
-  'forms/native react-native': 'there is no form element',
+const react = platforms.find(({ id }) => id === 'react')!;
+/** The pictures of a component in each style: its card, the scene of its page, and both at night. */
+const pictures: Record<DesignStyle['id'], (slug: string) => string[]> = {
+  glass: (slug) => ['', '-dark', '-wide', '-wide-dark'].map((view) => `public/liquid-glass/${slug}${view}.jpg`),
+  island: (slug) => ['', '-dark', '-stage', '-stage-dark'].map((view) => `public/cozy-island/${slug}${view}.webp`),
 };
-for (const { slug, name, platforms: everywhere, styles, standalone } of components) {
-  const available = standalone ? everywhere : (styles.island ?? []);
-  const page = read(`src/pages/market/${slug}.mdx`);
-  if (!page.includes(`<Example of="${slug}/basic"`)) problems.push(`${name}: the page does not start with its basic example`);
-  for (const file of [...(standalone ? ['react.tsx', 'vue.vue', 'angular.ts', 'react-native.tsx'] : []), ...designIds.filter((id) => styles[id]).map((id) => fileIn({ id: 'react', name: 'React', file: 'react.tsx', lang: 'tsx' }, id))]) {
+for (const { slug, name, styles, standalone } of components) {
+  const needed = standalone ? platforms.map(({ file }) => file) : designIds.filter((id) => styles[id]).map((id) => fileIn(react, id));
+  for (const file of needed) {
     const first = `${slug}/basic/${file}`;
-    if (!exists(first)) problems.push(`${name}: no ${first}`);
-    else if (!new RegExp(`\\b${name === 'Toast' ? 'toast' : name}\\b`).test(read(`src/examples/${first}`))) problems.push(`${first} does not use the component`);
+    if (!examples.includes(first)) problems.push(`${name}: no ${first}`);
+    else if (!new RegExp(`\\b${name}\\b`).test(read(`src/examples/${first}`))) problems.push(`${first} does not use the component`);
   }
-  for (const example of new Set(examples.filter((file) => file.startsWith(`${slug}/`)).map((file) => file.split('/')[1]!))) {
-    for (const { id, file } of platforms) {
-      const has = exists(`${slug}/${example}/${file}`);
-      const reason = impossible[`${slug}/${example} ${id}`];
-      if (available.includes(id) && !has && !reason) problems.push(`${slug}/${example}: no ${id} example`);
-      if (has && reason) problems.push(`${slug}/${example}: has a ${id} example, so take it off the list of impossible ones`);
-      if (!available.includes(id) && has) problems.push(`${slug}/${example}: has a ${id} example, but ${name} is not on ${id}`);
-    }
+  for (const file of examples.filter((it) => it.startsWith(`${slug}/`))) {
+    if (!needed.includes(file.split('/').at(-1)!)) problems.push(`${file}: ${name} is not on this platform or in this style`);
   }
-  if (!/<(Style)?Props of="/.test(page)) problems.push(`${name}: the page has no props table`);
-  // A card, the scene it grows into, and both at night.
-  for (const view of styles.glass ? ['', '-dark', '-wide', '-wide-dark'] : []) {
-    if (!fs.existsSync(path.join(root, `public/liquid-glass/${slug}${view}.jpg`))) problems.push(`${name}: no picture public/liquid-glass/${slug}${view}.jpg`);
+  for (const id of designIds.filter((it) => styles[it])) {
+    for (const file of pictures[id](slug)) if (!fs.existsSync(path.join(root, file))) problems.push(`${name}: no picture ${file}`);
   }
-  if (!/^## (Keyboard|Accessibility)$/m.test(page)) problems.push(`${name}: no keyboard or accessibility notes`);
+  const text = standalone ? `src/pages/market/${slug}.mdx` : `src/texts/${slug}.md`;
+  if (!fs.existsSync(path.join(root, text))) {
+    problems.push(`${name}: no ${text}`);
+    continue;
+  }
+  const words = read(text);
+  if (!/^## (Keyboard|Accessibility)$/m.test(words)) problems.push(`${name}: no keyboard or accessibility notes`);
+  if (standalone && !words.includes(`<Example of="${slug}/basic"`)) problems.push(`${name}: the page does not start with its basic example`);
+  if (standalone && !/<Props of="/.test(words)) problems.push(`${name}: the page has no props table`);
+}
+for (const file of list('src/texts')) {
+  if (!components.some(({ slug, standalone }) => !standalone && `${slug}.md` === file)) problems.push(`src/texts/${file}: no such component`);
 }
 
 // 2. Examples import only what readers can install, use no site styles, and each one is shown somewhere.
@@ -86,7 +84,8 @@ for (const file of examples) {
   }
   if (/className=|\bclass="/.test(code)) problems.push(`${file}: depends on a class name from this site`);
   const example = file.split('/').slice(0, 2).join('/');
-  if (!sources.includes(`of="${example}"`)) problems.push(`${example}: not used on any page`);
+  // The pages of a style take the basic example by themselves.
+  if (!sources.includes(`of="${example}"`) && !components.some(({ slug, standalone }) => !standalone && example === `${slug}/basic`)) problems.push(`${example}: not used on any page`);
 }
 
 // 3. CSS variables named on the site exist in the published stylesheets.

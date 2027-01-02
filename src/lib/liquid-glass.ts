@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { designById } from './designs.ts';
 import { components } from './site.ts';
 
 /** The pages of Liquid Glass, in the order of its overview. The picture of each is `public/liquid-glass/<slug>.jpg`. */
@@ -8,7 +9,7 @@ const order = [
   'conversation', 'composer', 'message', 'markdown', 'tool-call', 'reasoning', 'sources', 'suggestions', 'message-actions', 'code-block', 'tooltip', 'disclosure',
 ];
 
-export const libraryHome = '/liquid-glass/';
+export const libraryHome = designById('glass').home;
 export const libraryPage = (slug: string): string => `${libraryHome}${slug}/`;
 export const install = 'pnpm add @monok-ui/liquid-glass';
 

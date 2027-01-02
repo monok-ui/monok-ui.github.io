@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Button, Drawer } from '@monok-ui/cozy-island/react';
 import type { Section } from '../lib/site';
-import DesignSelect from './DesignSelect';
 import PlatformSelect from './PlatformSelect';
 import Search from './Search';
 
@@ -17,7 +16,6 @@ export default function MobileMenu({ sections, current }: { sections: Section[];
       <Drawer open={open} onClose={() => setOpen(false)} placement="right" title="Menu" pushBackground={false}>
         <nav className="menu-links" aria-label="All pages">
           <Search />
-          <DesignSelect label="Design style" />
           <PlatformSelect label="Platform" />
           {sections.map((section) => (
             <div key={section.href}>

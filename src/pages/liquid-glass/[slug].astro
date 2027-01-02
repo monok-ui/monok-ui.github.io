@@ -8,9 +8,9 @@ import { CopyButton } from '../../components/liquid-glass/CopyButton';
 import { GlassScrollArea } from '../../components/liquid-glass/GlassScrollArea';
 import { GlassToolbar } from '../../components/liquid-glass/GlassToolbar';
 import { ModeSwitch } from '../../components/liquid-glass/ModeSwitch';
-import { getGlassText } from '../../lib/glass-text';
 import { glassComponents, install, libraryHome, stageSizes, stageStyleFor } from '../../lib/liquid-glass';
-import { components, repository } from '../../lib/site';
+import { repository } from '../../lib/site';
+import { textOf } from '../../lib/texts';
 
 interface ApiRow {
   name: string;
@@ -35,9 +35,6 @@ export function getStaticPaths() {
 const { entry } = Astro.props;
 const { slug } = entry;
 
-const siteEntry = components.find((item) => item.slug === slug);
-if (!siteEntry) throw new Error(`Missing Market entry for Liquid Glass component "${slug}"`);
-
 const exampleSources = import.meta.glob<string>('../../examples/*/basic/react.glass.tsx', {
   query: '?raw',
   import: 'default',
@@ -55,7 +52,7 @@ const Run = (await loadRunner()).default;
 const apiEntries = (styleApi as unknown as Record<string, Record<string, ApiEntry[]>>).glass?.[slug];
 if (!apiEntries?.length) throw new Error(`Missing Liquid Glass API entries for "${slug}"`);
 
-const text = getGlassText(slug, entry.name, Boolean(siteEntry.styles.island));
+const text = textOf(slug, 'glass');
 const spec = stageSizes[slug] ?? {};
 const noZoom = spec.zoom === undefined;
 const stageStyle = stageStyleFor(slug);

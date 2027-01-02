@@ -6,13 +6,11 @@ import '@fontsource/nunito/latin-500.css';
 import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-900.css';
 import '@monok-ui/cozy-island/styles.css';
-import '@monok-ui/liquid-glass/styles.css';
 import '@monok-ui/glow-tile/styles.css';
 import '@monok-ui/waveform/styles.css';
 import '@monok-ui/track-list/styles.css';
 import '@monok-ui/player-card/styles.css';
 import '../styles/site.css';
-import DesignSelect from '../components/DesignSelect';
 import MobileMenu from '../components/MobileMenu';
 import PlatformSelect from '../components/PlatformSelect';
 import Search from '../components/Search';
@@ -31,7 +29,7 @@ const fullTitle = `${title} | Monok UI`;
 ---
 
 <!doctype html>
-<html lang="en" data-mk-mode="light" data-site-design="island" data-platform="react">
+<html lang="en" data-mk-mode="light" data-theme="light" data-platform="react">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,7 +70,6 @@ const fullTitle = `${title} | Monok UI`;
           }
         </nav>
         <div class="site-tools">
-          <DesignSelect client:load />
           <PlatformSelect client:load />
           <Search client:load />
           <button type="button" class="icon-button" data-mode-toggle aria-label="Switch between light and dark">
@@ -103,6 +100,8 @@ const fullTitle = `${title} | Monok UI`;
       </div>
     </footer>
     <script>
+      import { chooseMode, readMode } from '../runtime/mode';
+
       const root = document.documentElement;
 
       // Examples start when they come into view. Until then they get a color mode that was chosen here.
@@ -115,13 +114,7 @@ const fullTitle = `${title} | Monok UI`;
       new MutationObserver(colorWaiting).observe(root, { attributeFilter: ['data-mk-mode'] });
 
       document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
-        const next = root.getAttribute('data-mk-mode') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-mk-mode', next);
-        try {
-          localStorage.setItem('monok-mode', next);
-        } catch {
-          // Private windows can block storage. The choice then lasts for this page.
-        }
+        chooseMode(readMode() === 'dark' ? 'light' : 'dark');
       });
 
       document.addEventListener('click', async (event) => {

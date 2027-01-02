@@ -35,11 +35,11 @@ const groups: SidebarGroupData[] = groupOrder
 
 const styleOptions = [...designs]
   .sort((a, b) => (a.id === 'glass' ? -1 : b.id === 'glass' ? 1 : 0))
-  .map(({ id, name }) => ({ id, name }));
+  .map(({ id, name, home }) => ({ id, name, home }));
 ---
 
 <!doctype html>
-<html lang="en" data-mk-mode="light" data-theme="light" data-site-design="glass" data-platform="react">
+<html lang="en" data-mk-mode="light" data-theme="light" data-platform="react">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,17 +53,6 @@ const styleOptions = [...designs]
     {/* By address and before the page's own styles. Imported, a build puts it in a file shared with other pages, after them, and it overrides them. */}
     <link rel="stylesheet" href={libraryStyles} />
     <script is:inline src="/theme.js"></script>
-    <script is:inline>
-      // Glass reads `data-theme`, and the site keeps the reader's choice in `data-mk-mode`.
-      (function () {
-        var root = document.documentElement;
-        function follow() {
-          root.setAttribute('data-theme', root.getAttribute('data-mk-mode') === 'dark' ? 'dark' : 'light');
-        }
-        follow();
-        new MutationObserver(follow).observe(root, { attributeFilter: ['data-mk-mode'] });
-      })();
-    </script>
     <script is:inline>
       // Cross-document view transitions: name only the card connecting to the stage, set transition type, and keep scroll positions.
       (function () {

@@ -64,6 +64,23 @@ const movedComponents = [
   'wheel-picker',
 ];
 
+/** Component pages that were in the Market until each style had pages of its own. */
+const toIsland = [
+  'button', 'input', 'checkbox', 'switch', 'select', 'date-picker', 'tooltip', 'modal', 'tabs', 'pagination', 'progress', 'skeleton', 'card',
+  'table', 'badge', 'avatar', 'notification', 'radio', 'time-picker', 'rate', 'form', 'upload', 'drawer', 'back-top', 'collapse', 'calendar',
+  'title', 'divider', 'background', 'scrollbar', 'cursor', 'footer', 'tag', 'code-block', 'loading', 'no-data', 'uptime-bar', 'countdown',
+  'count-up', 'time', 'typewriter', 'conversation', 'message', 'message-actions', 'composer', 'markdown', 'reasoning', 'tool-call', 'sources',
+  'suggestions', 'image', 'carousel',
+];
+
+/** The same for what only Liquid Glass has. */
+const toGlass = [
+  'radio-group', 'segmented-control', 'slider', 'combobox', 'menu', 'context-menu', 'dialog', 'sheet', 'stepper', 'spinner', 'glass', 'toolbar',
+  'tab-bar', 'sidebar', 'search-field', 'scroll-area', 'disclosure',
+];
+
+const styled = Object.fromEntries([...toIsland.map((slug) => [slug, `/cozy-island/${slug}/`]), ...toGlass.map((slug) => [slug, `/liquid-glass/${slug}/`])]);
+
 export const redirects = {
   '/guides/add-native-service': '/advanced/',
   '/guides/audit-csp-headers': '/advanced/',
@@ -98,7 +115,7 @@ export const redirects = {
   '/reference/core-accept-language': '/advanced/',
   '/reference/core-aspect-crop': '/advanced/',
   '/reference/core-base64-url': '/advanced/',
-  '/reference/core-button-group': '/market/button/',
+  '/reference/core-button-group': styled.button,
   '/reference/core-content-encoding': '/advanced/',
   '/reference/core-csp-nonce': '/advanced/',
   '/reference/core-csp-policy': '/advanced/',
@@ -111,13 +128,13 @@ export const redirects = {
   '/reference/core-hsts-header': '/advanced/',
   '/reference/core-http-header': '/advanced/',
   '/reference/core-http-status': '/advanced/',
-  '/reference/core-input-group': '/market/input/',
+  '/reference/core-input-group': styled.input,
   '/reference/core-json-pointer': '/advanced/',
   '/reference/core-kbd-chord': '/advanced/',
   '/reference/core-kernel': '/advanced/state-machines/',
   '/reference/core-link-header': '/advanced/',
   '/reference/core-mime-type': '/advanced/',
-  '/reference/core-number-field': '/market/input/',
+  '/reference/core-number-field': styled.input,
   '/reference/core-presence': '/advanced/state-machines/',
   '/reference/core-progress-label': '/advanced/',
   '/reference/core-range-header': '/advanced/',
@@ -173,5 +190,6 @@ export const redirects = {
   '/market/color-well': '/market/',
   '/market/message-list': '/market/',
   '/market/message-bar': '/market/',
-  ...Object.fromEntries(movedComponents.map((slug) => [`/components/${slug}`, `/market/${slug}/`])),
+  ...Object.fromEntries(Object.entries(styled).map(([slug, page]) => [`/market/${slug}`, page])),
+  ...Object.fromEntries(movedComponents.map((slug) => [`/components/${slug}`, styled[slug] ?? '/market/'])),
 };

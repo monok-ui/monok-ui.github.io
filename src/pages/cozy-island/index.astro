@@ -1,0 +1,45 @@
+---
+import CozyIsland from '../../layouts/CozyIsland.astro';
+import { Filter } from '../../components/cozy-island/Filter';
+import { Install } from '../../components/cozy-island/Install';
+import { Piece } from '../../components/cozy-island/pieces';
+import { install, islandComponents, islandGroups } from '../../lib/cozy-island';
+
+const description = 'React components of warm paper that sink when you press them.';
+const modes = ['light', 'dark'] as const;
+const tail = { light: '', dark: '-dark' };
+---
+
+<CozyIsland title="Cozy Island" description={description} route="overview">
+  <Fragment slot="scene">
+    {modes.map((mode) => (
+      <picture>
+        <source media="(max-width: 760px)" srcset={`/cozy-island/hero-phone${tail[mode]}.webp`} />
+        <img class={`ci-${mode}`} src={`/cozy-island/hero${tail[mode]}.webp`} alt="" loading="lazy" />
+      </picture>
+    ))}
+    <section class="ci-hero" aria-labelledby="style-name">
+      <h1 id="style-name">Cozy<br />Island</h1>
+      <p>{description}</p>
+    </section>
+  </Fragment>
+
+  <main class="ci-page" id="content">
+    <div class="ci-tools">
+      <Filter client:load groups={islandGroups.map(({ id, title }) => ({ id, title }))} total={islandComponents.length} />
+      <Install client:load command={install} />
+    </div>
+    <div class="ci-grid">
+      {islandComponents.map(({ slug, name, summary, category, href }) => (
+        <a class="ci-card" href={href} data-category={category}>
+          <div class="ci-pic">
+            {modes.map((mode) => <img class={`ci-${mode}`} src={`/cozy-island/${slug}${tail[mode]}.webp`} alt="" loading="lazy" />)}
+            <Piece client:visible slug={slug} />
+          </div>
+          <h2>{name}</h2>
+          <p>{summary}</p>
+        </a>
+      ))}
+    </div>
+  </main>
+</CozyIsland>

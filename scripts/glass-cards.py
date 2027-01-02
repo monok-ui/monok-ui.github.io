@@ -4,7 +4,8 @@ Each component gets one still scene in the same rose, coral, yellow, and crimson
 shot straight down with an orthographic camera so edges stay crisp behind the glass.
 Card views render at 1440x1080 (4:3, ortho scale 4.6). Wide views pull back to 2240x1400
 (16:10, ortho scale 9.6, x = 1.17) and add framing forms outside the card without moving it.
-"overview" renders the wide backdrop behind the overview page (wide view only).
+"overview" renders the wide backdrop behind the overview page (wide view only), "market" the poster
+in the Market (card view only).
 
 Usage:
   blender -b --factory-startup -P scripts/glass-cards.py -- [options]
@@ -12,7 +13,7 @@ Usage:
 Options:
   --views LIST     Comma-separated: card, wide (default: card,wide)
   --modes LIST     Comma-separated: light, dark (default: light,dark)
-  --slugs LIST     "all" or comma-separated slugs, including "overview" (default: all)
+  --slugs LIST     "all" or comma-separated slugs, including "overview" and "market" (default: all)
   --width INT      Override output width; height follows view aspect (0 = 1440/2240)
   --samples INT    Cycles samples (default: 128)
   --quality INT    JPEG quality (default: 88)
@@ -701,6 +702,16 @@ def overview(p):
     ball(0.8, (5.6, 4.7, 0.8), b)
 
 
+def market(p):
+    """The poster of the style in the Market."""
+    a, b, c = mat(p['a']), mat(p['b']), mat(p['c'])
+    torus(2.1, 0.76, (1.75, -0.1, 0.76), a)
+    ball(0.9, (-2.7, 0.9, 0.9), b)
+    disc(1.9, 0.5, (-2.4, -3.2, 0), c, bevel=0.18)
+    capsule(4.6, 0.62, (1.9, -3.3, 0.62), b, rot=(0, 0, math.radians(24)))
+    ball(0.42, (-0.9, -1.6, 0.42), a)
+
+
 def parse_args():
     raw = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     parser = argparse.ArgumentParser(add_help=False)
@@ -718,7 +729,7 @@ def main():
     opts = parse_args()
     os.makedirs(opts.out, exist_ok=True)
     known = list(scenes(PALETTE))
-    all_slugs = known + ['overview']
+    all_slugs = known + ['overview', 'market']
 
     views = [v.strip() for v in opts.views.split(',') if v.strip()]
     modes = [m.strip() for m in opts.modes.split(',') if m.strip()]
@@ -736,7 +747,7 @@ def main():
 
     for slug in wanted:
         for view in views:
-            if slug == 'overview' and view != 'wide':
+            if slug == 'overview' and view != 'wide' or slug == 'market' and view != 'card':
                 continue
             cfg = VIEWS[view]
             width = opts.width or cfg['width']
@@ -744,6 +755,8 @@ def main():
             height = width * ah // aw
             scale = 16.0 if slug == 'overview' else cfg['scale']
             cam_x = 0.0 if slug == 'overview' else cfg['x']
+            if slug == 'market':
+                height, scale = width * 85 // 72, 9.4
 
             for mode in modes:
                 dark = mode == 'dark'
@@ -753,6 +766,8 @@ def main():
                 finish(mat(p['ground'], 0.6), False)
                 if slug == 'overview':
                     overview(p)
+                elif slug == 'market':
+                    market(p)
                 else:
                     is_wide = view == 'wide'
                     scenes(p, wide=is_wide)[slug]()

@@ -17,15 +17,15 @@ Style works are for React only, so form pages show Cozy Island on React. Feature
 
 ## With plain HTML
 
-Give fields a `name` where they forward native attributes, and keep array-valued groups such as `Checkbox` in state, mirroring them into hidden inputs if you submit with `FormData`. Cozy Island's [Form](/market/form/) handles field names, rules and validation for you with `Form.Item` and `useForm`.
+Give fields a `name` where they forward native attributes, and keep array-valued groups such as `Checkbox` in state, mirroring them into hidden inputs if you submit with `FormData`. Cozy Island's [Form](/cozy-island/form/) handles field names, rules and validation for you with `Form.Item` and `useForm`.
 
 <Example of="forms/native" />
 
-The browser checks `required` on native inputs such as [Input](/market/input/). Custom controls such as [Select](/market/select/) validate through `Form.Item` rules instead.
+The browser checks `required` on native inputs such as [Input](/cozy-island/input/). Custom controls such as [Select](/cozy-island/select/) validate through `Form.Item` rules instead.
 
 ## With React Hook Form
 
-Wrap controlled fields in `Controller` and pass `value` and `onChange` through. Spread `register` directly onto [Input](/market/input/) since it forwards native input attributes. This library is only an example: any form library works the same way.
+Wrap controlled fields in `Controller` and pass `value` and `onChange` through. Spread `register` directly onto [Input](/cozy-island/input/) since it forwards native input attributes. This library is only an example: any form library works the same way.
 
 <Example of="forms/hook" />
 

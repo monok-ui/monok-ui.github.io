@@ -1,20 +1,111 @@
 ---
-import Market from '../../components/Market';
-import Base from '../../layouts/Base.astro';
+import '@fontsource-variable/mona-sans/standard.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource/nunito/latin-500.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-900.css';
+import '@monok-ui/cozy-island/styles.css';
+import '@monok-ui/liquid-glass/styles.css';
+import '@monok-ui/glow-tile/styles.css';
+import '@monok-ui/player-card/styles.css';
+import '@monok-ui/track-list/styles.css';
+import '@monok-ui/waveform/styles.css';
+import '../../components/cozy-island/pieces.css';
+import '../../components/liquid-glass/pieces.css';
+import '../../styles/market.css';
+import { Market } from '../../components/market/Market';
+import { Poster } from '../../components/market/Posters';
+import { Solo } from '../../components/market/Solo';
+import { designs, type DesignStyle } from '../../lib/designs';
+import { listNames } from '../../lib/platforms';
+import { components, docsRepository, repository } from '../../lib/site';
+
+const title = 'Market | Monok UI';
+const description = 'Every style of Monok UI, and the components that belong to none.';
+const posters: Record<DesignStyle['id'], { line: string; light: string; dark: string }> = {
+  glass: { line: 'Clear controls that bend the light behind them.', light: '/liquid-glass/market.jpg', dark: '/liquid-glass/market-dark.jpg' },
+  island: { line: 'Warm paper and buttons that sink when you press them.', light: '/cozy-island/poster.webp', dark: '/cozy-island/poster-dark.webp' },
+};
+const styles = [...designs].reverse().map(({ id, name, home }) => ({ id, name, home, ...posters[id], count: components.filter(({ styles: has }) => has[id]).length }));
+const solo = ['player-card', 'waveform', 'glow-tile', 'track-list'].map((slug) => components.find((item) => item.slug === slug)!);
 ---
 
-<Base
-  title="Market"
-  description="Every Monok UI component, in every style and on every platform."
-  bodyClass="market-page"
->
-  <main id="content">
-    <div class="market-intro">
-      <h1>Market</h1>
-      <p>
-        Every component in one place. Pick a style at the top of the page to see them in it, or read <a href="/theming/">how styles work</a>.
-      </p>
-    </div>
-    <Market client:load />
-  </main>
-</Base>
+<!doctype html>
+<html lang="en" data-mk-mode="light" data-theme="light" data-platform="react">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      @layer base;
+      .ci-dark, .mk-dark, html[data-theme='dark'] :is(.ci-light, .mk-light) { display: none; }
+      html[data-theme='dark'] :is(.ci-dark, .mk-dark) { display: block; }
+    </style>
+    <script is:inline src="/theme.js"></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL('/market/', Astro.site)} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="mk">
+    <a class="mk-skip" href="#content">Skip to content</a>
+    <header class="mk-top">
+      <a class="mk-brand" href="/">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="currentColor"></rect>
+          <g fill="var(--mk-page)">
+            <rect x="6" y="6" width="10" height="24" rx="4"></rect>
+            <rect x="20" y="6" width="10" height="10" rx="4"></rect>
+            <rect x="20" y="20" width="10" height="10" rx="4"></rect>
+          </g>
+        </svg>
+        Monok UI
+      </a>
+      <nav aria-label="Main">
+        <a href="/market/" aria-current="page">Market</a>
+        <a href="/start/">Docs</a>
+        <a href={repository}>GitHub</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <Market client:load>
+        <div class="mk-posters">
+          {styles.map(({ id, name, home, line, count, light, dark }) => (
+            <article class={`mk-poster mk-poster-${id}`}>
+              <div class="mk-art" data-mk-glass-backdrop={id === 'glass' ? '' : undefined}>
+                <img class="mk-light" src={light} alt="" loading="lazy" />
+                <img class="mk-dark" src={dark} alt="" loading="lazy" />
+              </div>
+              <div class="mk-poster-text">
+                <h2><a href={home}>{name}</a></h2>
+                <p>{line} {count}&nbsp;components for React.</p>
+              </div>
+              <Poster client:load id={id} />
+            </article>
+          ))}
+        </div>
+
+        <h2 class="mk-h2">Or take just one</h2>
+        <p class="mk-lead">These four belong to no style. They bring their own look and work in {listNames(solo[0]!.platforms)}.</p>
+        <div class="mk-solo">
+          {solo.map(({ slug, name, summary }) => (
+            <article class={`mk-tile mk-tile-${slug}`}>
+              <div class="mk-tile-stage"><Solo client:visible slug={slug} /></div>
+              <h3><a href={`/market/${slug}/`}>{name}</a></h3>
+              <p>{summary}</p>
+            </article>
+          ))}
+        </div>
+      </Market>
+    </main>
+
+    <footer class="mk-foot">
+      <span>Monok UI is open source under the MIT License.</span>
+      <a href={repository}>Source</a>
+      <a href={docsRepository}>This site</a>
+    </footer>
+  </body>
+</html>

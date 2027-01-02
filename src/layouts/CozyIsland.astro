@@ -1,0 +1,65 @@
+---
+/** Every Cozy Island page: a scene with the bar over it, the shore, and the page below. */
+import '@fontsource/nunito/latin-500.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-900.css';
+import '@fontsource/commit-mono/400.css';
+import libraryStyles from '@monok-ui/cozy-island/styles.css?url';
+import '../components/cozy-island/pieces.css';
+import '../components/cozy-island/shell.css';
+import { IslandBar } from '../components/cozy-island/IslandBar';
+import { islandGroups, islandHome } from '../lib/cozy-island';
+import { designs } from '../lib/designs';
+import { repository } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  route: 'overview' | 'component';
+}
+
+const { title, description, route } = Astro.props;
+const fullTitle = title === 'Cozy Island' ? 'Cozy Island | Monok UI' : `${title}, Cozy Island | Monok UI`;
+const links = [
+  { title: 'Market', href: '/market/' },
+  ...designs.filter(({ id }) => id !== 'island').map(({ name, home }) => ({ title: name, href: home })),
+  { title: 'Get started', href: '/start/' },
+  { title: 'GitHub', href: `${repository}/tree/master/styles/cozy-island` },
+];
+const groups = islandGroups.map(({ title: kind, items }) => ({ title: kind, items: items.map(({ name, href }) => ({ title: name, href })) }));
+---
+
+<!doctype html>
+<html lang="en" data-mk-mode="light" data-theme="light" data-platform="react">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      @layer base;
+      /* Before the other styles, so that the picture of the other time of day is not fetched. */
+      .ci-dark, html[data-theme='dark'] .ci-light { display: none; }
+      html[data-theme='dark'] .ci-dark { display: block; }
+    </style>
+    {/* By address, so that it always comes before the styles of the page. */}
+    <link rel="stylesheet" href={libraryStyles} />
+    <script is:inline src="/theme.js"></script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="mk-island" data-route={route}>
+    <a class="ci-skip" href="#content">Skip to content</a>
+    <div class="ci-scene">
+      <slot name="scene" />
+      <IslandBar client:load home={islandHome} links={links} groups={groups} current={Astro.url.pathname} />
+      <svg class="ci-shore" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 38C120 4 250 4 380 30S640 66 780 34 1040 2 1180 26s190 30 260 10V71H0Z"></path>
+      </svg>
+    </div>
+    <slot />
+  </body>
+</html>
